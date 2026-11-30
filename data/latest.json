@@ -1,0 +1,965 @@
+{
+ "schema": 1,
+ "updated_at": "2026-11-30T22:05:09+09:00",
+ "updated_label": "2026-11-30 22:05 KST",
+ "market_date": "2026-11-30",
+ "market_note": "한국장 11/30 종가 · 미국장 11/27 마감",
+ "sources": [
+  "네이버 금융 (종목·수급)",
+  "야후 파이낸스 (시세·지표)"
+ ],
+ "vcp": {
+  "kr": [
+   {
+    "type": "VCP_SQUEEZE",
+    "symbol": "010170.KQ",
+    "name": "대한광통신",
+    "price": 14450.0,
+    "chg": 2.63,
+    "bbw_pct": 33.6,
+    "bbw_rank": 15.0,
+    "range_ratio": 0.74,
+    "vol_dry": 0.89,
+    "today_vol_ratio": 0.64,
+    "dist_high20": -6.2,
+    "above_200": true,
+    "above_50": false,
+    "tv_unit": 443.0,
+    "ma200_gap_pct": 7.9
+   },
+   {
+    "type": "VCP_SQUEEZE",
+    "symbol": "003490.KS",
+    "name": "대한항공",
+    "price": 31300.0,
+    "chg": 3.81,
+    "bbw_pct": 13.6,
+    "bbw_rank": 23.0,
+    "range_ratio": 1.01,
+    "vol_dry": 0.67,
+    "today_vol_ratio": 1.03,
+    "dist_high20": -5.0,
+    "above_200": true,
+    "above_50": true,
+    "tv_unit": 977.0,
+    "ma200_gap_pct": 15.9
+   },
+   {
+    "type": "VCP_SQUEEZE",
+    "symbol": "323280.KQ",
+    "name": "태성",
+    "price": 54000.0,
+    "chg": 4.45,
+    "bbw_pct": 31.2,
+    "bbw_rank": 23.0,
+    "range_ratio": 0.81,
+    "vol_dry": 1.07,
+    "today_vol_ratio": 0.93,
+    "dist_high20": -0.9,
+    "above_200": false,
+    "above_50": true,
+    "tv_unit": 153.0,
+    "ma200_gap_pct": -1.3
+   },
+   {
+    "type": "VCP_SQUEEZE",
+    "symbol": "086280.KS",
+    "name": "현대글로비스",
+    "price": 211500.0,
+    "chg": 4.44,
+    "bbw_pct": 10.2,
+    "bbw_rank": 24.0,
+    "range_ratio": 0.97,
+    "vol_dry": 0.82,
+    "today_vol_ratio": 2.33,
+    "dist_high20": -0.2,
+    "above_200": false,
+    "above_50": true,
+    "tv_unit": 604.0,
+    "ma200_gap_pct": -0.6
+   }
+  ],
+  "us": [
+   {
+    "type": "VCP_SQUEEZE",
+    "symbol": "DV",
+    "name": "DoubleVerify",
+    "price": 13.62,
+    "chg": 0.15,
+    "bbw_pct": 0.5,
+    "bbw_rank": 8.0,
+    "range_ratio": 1.15,
+    "vol_dry": 0.82,
+    "today_vol_ratio": 8.21,
+    "dist_high20": -0.1,
+    "above_200": true,
+    "above_50": true,
+    "tv_unit": 288.6,
+    "ma200_gap_pct": 17.1
+   }
+  ]
+ },
+ "coil": [
+  {
+   "type": "RESISTANCE_COIL",
+   "symbol": "316140.KS",
+   "name": "우리금융지주",
+   "price": 31200.0,
+   "chg": 0.32,
+   "resist_label": "120일선",
+   "resist_val": 32157.5,
+   "gap_pct": -2.98,
+   "swing5_pct": 0.96,
+   "today_vol_ratio": 4.05,
+   "tv_unit": 2109.0
+  },
+  {
+   "type": "RESISTANCE_COIL",
+   "symbol": "DV",
+   "name": "DoubleVerify",
+   "price": 13.62,
+   "chg": 0.15,
+   "resist_label": "60일고점",
+   "resist_val": 13.65,
+   "gap_pct": -0.22,
+   "swing5_pct": 0.44,
+   "today_vol_ratio": 8.21,
+   "tv_unit": 288.6
+  },
+  {
+   "type": "RESISTANCE_COIL",
+   "symbol": "AAPL",
+   "name": "Apple",
+   "price": 358.54,
+   "chg": 0.83,
+   "resist_label": "60일고점",
+   "resist_val": 360.83,
+   "gap_pct": -0.63,
+   "swing5_pct": 4.66,
+   "today_vol_ratio": 0.44,
+   "tv_unit": 8133.1
+  },
+  {
+   "type": "RESISTANCE_COIL",
+   "symbol": "T",
+   "name": "AT&T",
+   "price": 23.21,
+   "chg": 1.04,
+   "resist_label": "120일선",
+   "resist_val": 23.37,
+   "gap_pct": -0.67,
+   "swing5_pct": 4.08,
+   "today_vol_ratio": 0.47,
+   "tv_unit": 485.2
+  }
+ ],
+ "surgeKosdaq": [
+  {
+   "symbol": "203650.KQ",
+   "name": "드림시큐리티",
+   "close": 2800.0,
+   "chg": 24.44,
+   "vol_ratio": 16.6,
+   "tv_ratio": 22.3,
+   "tv_unit": 765.0,
+   "above_ma20": true
+  },
+  {
+   "symbol": "462350.KQ",
+   "name": "이노스페이스",
+   "close": 5920.0,
+   "chg": 6.28,
+   "vol_ratio": 14.7,
+   "tv_ratio": 16.2,
+   "tv_unit": 253.0,
+   "above_ma20": true
+  },
+  {
+   "symbol": "158430.KQ",
+   "name": "아톤",
+   "close": 6600.0,
+   "chg": 26.68,
+   "vol_ratio": 13.0,
+   "tv_ratio": 18.0,
+   "tv_unit": 755.0,
+   "above_ma20": true
+  },
+  {
+   "symbol": "356680.KQ",
+   "name": "엑스게이트",
+   "close": 18550.0,
+   "chg": 29.99,
+   "vol_ratio": 10.0,
+   "tv_ratio": 13.7,
+   "tv_unit": 2290.0,
+   "above_ma20": true
+  },
+  {
+   "symbol": "264850.KQ",
+   "name": "이랜시스",
+   "close": 5930.0,
+   "chg": 8.81,
+   "vol_ratio": 9.9,
+   "tv_ratio": 12.0,
+   "tv_unit": 191.0,
+   "above_ma20": true
+  }
+ ],
+ "surgeKospi": [
+  {
+   "symbol": "279570.KS",
+   "name": "케이뱅크",
+   "close": 5370.0,
+   "chg": 3.07,
+   "vol_ratio": 10.5,
+   "tv_ratio": 10.7,
+   "tv_unit": 263.0,
+   "above_ma20": true
+  },
+  {
+   "symbol": "006800.KS",
+   "name": "미래에셋증권",
+   "close": 24950.0,
+   "chg": 7.78,
+   "vol_ratio": 4.1,
+   "tv_ratio": 4.7,
+   "tv_unit": 1277.0,
+   "above_ma20": true
+  },
+  {
+   "symbol": "316140.KS",
+   "name": "우리금융지주",
+   "close": 31200.0,
+   "chg": 0.32,
+   "vol_ratio": 4.1,
+   "tv_ratio": 4.0,
+   "tv_unit": 2109.0,
+   "above_ma20": false
+  }
+ ],
+ "surgeUs": [
+  {
+   "symbol": "DV",
+   "name": "DoubleVerify",
+   "close": 13.62,
+   "chg": 0.15,
+   "vol_ratio": 8.2,
+   "tv_ratio": 8.2,
+   "tv_unit": 288.6,
+   "above_ma20": true
+  }
+ ],
+ "preSurge": {
+  "KOSDAQ": [
+   {
+    "symbol": "439960.KQ",
+    "name": "코스모로보틱스",
+    "close": 5820.0,
+    "chg": 1.75,
+    "vol_ratio": 3.5,
+    "tv_ratio": 4.3,
+    "tv_unit": 345.0,
+    "above_ma20": true
+   },
+   {
+    "symbol": "138360.KQ",
+    "name": "앤로보틱스",
+    "close": 1469.0,
+    "chg": -0.94,
+    "vol_ratio": 3.1,
+    "tv_ratio": 3.4,
+    "tv_unit": 196.0,
+    "above_ma20": true
+   },
+   {
+    "symbol": "381620.KQ",
+    "name": "제닉스로보틱스",
+    "close": 8130.0,
+    "chg": 1.37,
+    "vol_ratio": 2.9,
+    "tv_ratio": 3.8,
+    "tv_unit": 175.0,
+    "above_ma20": true
+   },
+   {
+    "symbol": "319400.KQ",
+    "name": "현대무벡스",
+    "close": 19500.0,
+    "chg": 0.0,
+    "vol_ratio": 2.3,
+    "tv_ratio": 2.7,
+    "tv_unit": 547.0,
+    "above_ma20": true
+   },
+   {
+    "symbol": "125490.KQ",
+    "name": "한라캐스트",
+    "close": 12800.0,
+    "chg": 2.98,
+    "vol_ratio": 2.2,
+    "tv_ratio": 2.7,
+    "tv_unit": 320.0,
+    "above_ma20": true
+   }
+  ],
+  "KOSPI": [
+   {
+    "symbol": "316140.KS",
+    "name": "우리금융지주",
+    "close": 31200.0,
+    "chg": 0.32,
+    "vol_ratio": 4.1,
+    "tv_ratio": 4.0,
+    "tv_unit": 2109.0,
+    "above_ma20": false
+   }
+  ],
+  "US": [
+   {
+    "symbol": "DV",
+    "name": "DoubleVerify",
+    "close": 13.62,
+    "chg": 0.15,
+    "vol_ratio": 8.2,
+    "tv_ratio": 8.2,
+    "tv_unit": 288.6,
+    "above_ma20": true
+   }
+  ]
+ },
+ "alerts": [
+  {
+   "id": "ibs",
+   "emoji": "⚡",
+   "name": "IBS 초단타 (2분할)",
+   "short": "한국 15:15 · 미국 05:45",
+   "count": 7,
+   "schedule": "평일 15:15 KST · 화~토 05:45 KST",
+   "condition": "<b>IBS = (현재가−당일저가)/(당일고가−당일저가) &lt; 0.2</b> → 1차 50% 매수, 더 낮은 자리에서 2차 50% · <b>직전 거래일 고가 돌파</b> 시 전량 청산",
+   "groups": [
+    {
+     "label": "한국",
+     "market": "KR",
+     "items": [
+      {
+       "symbol": "000660.KS",
+       "name": "SK하이닉스",
+       "price": 1237000.0,
+       "chg": 11.44,
+       "market": "KR"
+      },
+      {
+       "symbol": "005930.KS",
+       "name": "삼성전자",
+       "price": 191700.0,
+       "chg": 7.04,
+       "market": "KR"
+      },
+      {
+       "symbol": "122630.KS",
+       "name": "KODEX 레버리지",
+       "price": 55950.0,
+       "chg": 12.05,
+       "market": "KR"
+      }
+     ],
+     "note": "KODEX 레버리지는 200일선 위에서만 1차 진입"
+    },
+    {
+     "label": "미국",
+     "market": "US",
+     "items": [
+      {
+       "symbol": "USD",
+       "name": "반도체 2배",
+       "price": 41.88,
+       "chg": 6.38,
+       "market": "US"
+      },
+      {
+       "symbol": "SMH",
+       "name": "반도체 1배",
+       "price": 440.06,
+       "chg": 4.17,
+       "market": "US"
+      },
+      {
+       "symbol": "SSO",
+       "name": "S&P500 2배",
+       "price": 62.15,
+       "chg": 3.27,
+       "market": "US"
+      },
+      {
+       "symbol": "TSM",
+       "name": "TSMC",
+       "price": 353.34,
+       "chg": 3.21,
+       "market": "US"
+      }
+     ],
+     "note": "TSM은 200일선 위에서만 1차 진입"
+    }
+   ]
+  },
+  {
+   "id": "larry",
+   "emoji": "📈",
+   "name": "래리 코너스 RSI(2)",
+   "short": "한국 15:15 · 미국 05:45",
+   "count": 29,
+   "schedule": "평일 15:15 KST · 화~토 05:45 KST",
+   "condition": "<b>200일선 위 + RSI(2) &lt; 10</b> → 1차 50% 매수 · 1차보다 하락 시 2차 50% · <b>5일선 돌파</b> 시 전량 매도",
+   "groups": [
+    {
+     "label": "한국",
+     "market": "KR",
+     "items": [
+      {
+       "symbol": "069500.KS",
+       "name": "KODEX 200",
+       "price": 81665.0,
+       "chg": 6.47,
+       "market": "KR"
+      },
+      {
+       "symbol": "005930.KS",
+       "name": "삼성전자",
+       "price": 191700.0,
+       "chg": 7.04,
+       "market": "KR"
+      },
+      {
+       "symbol": "000660.KS",
+       "name": "SK하이닉스",
+       "price": 1237000.0,
+       "chg": 11.44,
+       "market": "KR"
+      },
+      {
+       "symbol": "298040.KS",
+       "name": "효성중공업",
+       "price": 1895000.0,
+       "chg": 9.92,
+       "market": "KR"
+      },
+      {
+       "symbol": "068270.KS",
+       "name": "셀트리온",
+       "price": 221500.0,
+       "chg": 0.23,
+       "market": "KR"
+      },
+      {
+       "symbol": "267260.KS",
+       "name": "HD현대일렉트릭",
+       "price": 453000.0,
+       "chg": 8.24,
+       "market": "KR"
+      }
+     ]
+    },
+    {
+     "label": "미국 스윙",
+     "market": "US",
+     "items": [
+      {
+       "symbol": "SPY",
+       "name": "SPY",
+       "price": 728.32,
+       "chg": 1.62,
+       "market": "US"
+      },
+      {
+       "symbol": "QQQM",
+       "name": "QQQM",
+       "price": 268.05,
+       "chg": 2.68,
+       "market": "US"
+      },
+      {
+       "symbol": "USD",
+       "name": "반도체 2배",
+       "price": 41.88,
+       "chg": 6.38,
+       "market": "US"
+      },
+      {
+       "symbol": "UPRO",
+       "name": "S&P500 3배",
+       "price": 122.57,
+       "chg": 4.94,
+       "market": "US"
+      },
+      {
+       "symbol": "SSO",
+       "name": "S&P500 2배",
+       "price": 62.15,
+       "chg": 3.27,
+       "market": "US"
+      },
+      {
+       "symbol": "SMH",
+       "name": "반도체 1배",
+       "price": 440.06,
+       "chg": 4.17,
+       "market": "US"
+      },
+      {
+       "symbol": "NVDA",
+       "name": "엔비디아",
+       "price": 150.49,
+       "chg": 0.8,
+       "market": "US"
+      },
+      {
+       "symbol": "AMZN",
+       "name": "아마존",
+       "price": 254.12,
+       "chg": 3.96,
+       "market": "US"
+      },
+      {
+       "symbol": "NBIS",
+       "name": "네비우스",
+       "price": 89.46,
+       "chg": 5.26,
+       "market": "US"
+      },
+      {
+       "symbol": "QLD",
+       "name": "나스닥 2배",
+       "price": 71.75,
+       "chg": 5.28,
+       "market": "US"
+      },
+      {
+       "symbol": "IWM",
+       "name": "러셀2000",
+       "price": 273.79,
+       "chg": 1.83,
+       "market": "US"
+      }
+     ]
+    },
+    {
+     "label": "미국 코어 참고용",
+     "market": "US",
+     "items": [
+      {
+       "symbol": "CRWD",
+       "name": "크라우드스트라이크",
+       "price": 217.2,
+       "chg": 3.77,
+       "market": "US"
+      },
+      {
+       "symbol": "V",
+       "name": "비자",
+       "price": 429.56,
+       "chg": 1.22,
+       "market": "US"
+      },
+      {
+       "symbol": "AVGO",
+       "name": "브로드컴",
+       "price": 312.34,
+       "chg": 3.82,
+       "market": "US"
+      },
+      {
+       "symbol": "PLTR",
+       "name": "팔란티어",
+       "price": 172.17,
+       "chg": 5.24,
+       "market": "US"
+      },
+      {
+       "symbol": "GEV",
+       "name": "GE버노바",
+       "price": 735.31,
+       "chg": 2.84,
+       "market": "US"
+      },
+      {
+       "symbol": "KO",
+       "name": "코카콜라",
+       "price": 97.4,
+       "chg": -0.19,
+       "market": "US"
+      },
+      {
+       "symbol": "XOM",
+       "name": "엑슨모빌",
+       "price": 160.18,
+       "chg": 1.33,
+       "market": "US"
+      },
+      {
+       "symbol": "APH",
+       "name": "암페놀",
+       "price": 75.14,
+       "chg": 2.82,
+       "market": "US"
+      },
+      {
+       "symbol": "PANW",
+       "name": "팔로알토",
+       "price": 366.76,
+       "chg": 2.98,
+       "market": "US"
+      },
+      {
+       "symbol": "LLY",
+       "name": "일라이릴리",
+       "price": 1392.38,
+       "chg": 0.01,
+       "market": "US"
+      },
+      {
+       "symbol": "WMT",
+       "name": "월마트",
+       "price": 133.13,
+       "chg": 0.9,
+       "market": "US"
+      },
+      {
+       "symbol": "CAH",
+       "name": "카디널헬스",
+       "price": 282.86,
+       "chg": -0.02,
+       "market": "US"
+      }
+     ],
+     "note": "청·백팀 코어 물량과 구분 표기"
+    }
+   ]
+  },
+  {
+   "id": "recovery",
+   "emoji": "🚨",
+   "name": "리커버리 매수법 (4분할)",
+   "short": "15분 간격 · 미국장 23:30~06:00",
+   "count": 13,
+   "schedule": "15분 간격 · 한국장 상시 · 미국장 23:30~06:00 KST",
+   "condition": "안전형 <b>RSI(14) &lt; 30</b> · 적극형 <b>RSI &lt; 35</b> → 4분할 매수, 평단 대비 <b>+7%</b> 익절 (한국형은 <b>−7%</b> 추가매수 · <b>+5%</b> 익절)",
+   "groups": [
+    {
+     "label": "미국 안전형",
+     "market": "US",
+     "items": [
+      {
+       "symbol": "TQQQ",
+       "name": "나스닥 3배",
+       "price": 48.85,
+       "chg": 7.88,
+       "market": "US"
+      },
+      {
+       "symbol": "SOXL",
+       "name": "반도체 3배",
+       "price": 36.57,
+       "chg": 14.21,
+       "market": "US"
+      },
+      {
+       "symbol": "ARM",
+       "name": "ARM",
+       "price": 171.57,
+       "chg": 6.23,
+       "market": "US"
+      }
+     ]
+    },
+    {
+     "label": "미국 적극형",
+     "market": "US",
+     "items": [
+      {
+       "symbol": "TQQQ",
+       "name": "나스닥 3배",
+       "price": 48.85,
+       "chg": 7.88,
+       "market": "US"
+      },
+      {
+       "symbol": "SOXL",
+       "name": "반도체 3배",
+       "price": 36.57,
+       "chg": 14.21,
+       "market": "US"
+      },
+      {
+       "symbol": "TECL",
+       "name": "기술 3배",
+       "price": 111.35,
+       "chg": 7.86,
+       "market": "US"
+      },
+      {
+       "symbol": "UPRO",
+       "name": "S&P500 3배",
+       "price": 122.57,
+       "chg": 4.94,
+       "market": "US"
+      },
+      {
+       "symbol": "NBIS",
+       "name": "네비우스",
+       "price": 89.46,
+       "chg": 5.26,
+       "market": "US"
+      },
+      {
+       "symbol": "CEG",
+       "name": "컨스텔레이션",
+       "price": 238.1,
+       "chg": 1.2,
+       "market": "US"
+      }
+     ]
+    },
+    {
+     "label": "한국 안전형",
+     "market": "KR",
+     "items": [
+      {
+       "symbol": "233740.KS",
+       "name": "KODEX 코스닥150레버리지",
+       "price": 4915.0,
+       "chg": 7.67,
+       "market": "KR",
+       "rsi": 62.1
+      }
+     ]
+    },
+    {
+     "label": "한국형 (−7% / +5%)",
+     "market": "KR",
+     "items": [
+      {
+       "symbol": "233740.KS",
+       "name": "KODEX 코스닥150레버리지",
+       "price": 4915.0,
+       "chg": 7.67,
+       "market": "KR",
+       "rsi": 62.1
+      },
+      {
+       "symbol": "122630.KS",
+       "name": "KODEX 레버리지",
+       "price": 55950.0,
+       "chg": 12.05,
+       "market": "KR"
+      },
+      {
+       "symbol": "042700.KS",
+       "name": "한미반도체",
+       "price": 167900.0,
+       "chg": 4.16,
+       "market": "KR"
+      },
+      {
+       "symbol": "000660.KS",
+       "name": "SK하이닉스",
+       "price": 1237000.0,
+       "chg": 11.44,
+       "market": "KR"
+      },
+      {
+       "symbol": "005930.KS",
+       "name": "삼성전자",
+       "price": 191700.0,
+       "chg": 7.04,
+       "market": "KR"
+      },
+      {
+       "symbol": "207940.KS",
+       "name": "삼성바이오로직스",
+       "price": 1340000.0,
+       "chg": -0.81,
+       "market": "KR"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "targets",
+   "emoji": "📉",
+   "name": "목표가 · 지수 알림",
+   "short": "ARM $148↓ · NBIS $62↓ · 한미 13만↓",
+   "count": 4,
+   "schedule": "미국장 15분 간격 · 한국장 평일 09:00~15:35",
+   "condition": "<b>ARM ≤ $148</b> · <b>NBIS ≤ $62</b> · <b>한미반도체 &lt; 130,000원</b> · <b>코스닥 RSI(14) ≤ 30</b> (1차) / ≤ 25 (2차) / ≤ 20 (3차) 분할 매수",
+   "groups": [
+    {
+     "label": "미국",
+     "market": "US",
+     "items": [
+      {
+       "symbol": "ARM",
+       "name": "ARM",
+       "price": 171.57,
+       "chg": 6.23,
+       "market": "US"
+      },
+      {
+       "symbol": "NBIS",
+       "name": "네비우스",
+       "price": 89.46,
+       "chg": 5.26,
+       "market": "US"
+      }
+     ]
+    },
+    {
+     "label": "한국",
+     "market": "KR",
+     "items": [
+      {
+       "symbol": "042700.KS",
+       "name": "한미반도체",
+       "price": 167900.0,
+       "chg": 4.16,
+       "market": "KR"
+      },
+      {
+       "symbol": "^KQ11",
+       "name": "코스닥 지수",
+       "price": 736.55,
+       "chg": 3.89,
+       "market": "KR",
+       "rsi": 61.0
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "portfolio": {
+  "name": "1위 신형(APH)",
+  "team_label": "청 5 · 백 5",
+  "size_label": "1억 5,000만 원",
+  "ratio_label": "청 50 : 백 50",
+  "rebalance": "분기 1회 · ±5%p 이탈 점검",
+  "status": "12월 2분할 진입 대기",
+  "holdings_note": "1차+2차 주수",
+  "tranches": [
+   {
+    "date": "12/11 (금)",
+    "label": "1차 진입 50%",
+    "amount": "약 7,500만 원 · FOMC·CPI 소화 후"
+   },
+   {
+    "date": "12/19 (토)",
+    "label": "2차 진입 50%",
+    "amount": "약 7,500만 원 + 자투리"
+   }
+  ],
+  "holdings": [
+   {
+    "team": "청",
+    "name": "팔란티어",
+    "symbol": "PLTR",
+    "shares": "33 + 32",
+    "weight": 10
+   },
+   {
+    "team": "청",
+    "name": "암페놀",
+    "symbol": "APH",
+    "shares": "75 + 74",
+    "weight": 10
+   },
+   {
+    "team": "청",
+    "name": "팔로알토",
+    "symbol": "PANW",
+    "shares": "15 + 15",
+    "weight": 10
+   },
+   {
+    "team": "청",
+    "name": "GE버노바",
+    "symbol": "GEV",
+    "shares": "8 + 7",
+    "weight": 10
+   },
+   {
+    "team": "청",
+    "name": "일라이릴리",
+    "symbol": "LLY",
+    "shares": "4 + 4",
+    "weight": 10
+   },
+   {
+    "team": "백",
+    "name": "미국채 0-3M",
+    "symbol": "SGOV",
+    "shares": "56 + 55",
+    "weight": 10
+   },
+   {
+    "team": "백",
+    "name": "GLDM 금",
+    "symbol": "GLDM",
+    "shares": "78 + 77",
+    "weight": 10
+   },
+   {
+    "team": "백",
+    "name": "엑슨모빌",
+    "symbol": "XOM",
+    "shares": "35 + 35",
+    "weight": 10
+   },
+   {
+    "team": "백",
+    "name": "월마트",
+    "symbol": "WMT",
+    "shares": "42 + 42",
+    "weight": 10
+   },
+   {
+    "team": "백",
+    "name": "카디널헬스",
+    "symbol": "CAH",
+    "shares": "20 + 19",
+    "weight": 10
+   }
+  ]
+ },
+ "journal": {
+  "record": "4전 4승",
+  "pnl_krw": 281108,
+  "strategy": "리커버리 매수법 실전",
+  "trades": [
+   {
+    "symbol": "SOXL",
+    "label": "11/25 매수 → 11/26 매도 · 19주 · 리커버리 매수법 (100만 시드)",
+    "pnl_krw": 58573,
+    "pnl_pct": 7.6
+   },
+   {
+    "symbol": "TQQQ",
+    "label": "11/25 매수 → 11/26 매도 · 9주 · 리커버리 매수법 (100만 시드)",
+    "pnl_krw": 39248,
+    "pnl_pct": 7.68
+   },
+   {
+    "symbol": "SOXL",
+    "label": "11/27 매수 → 11/28 매도 · 25주 · 리커버리 적극형 (500만 시드)",
+    "pnl_krw": 83312,
+    "pnl_pct": 7.69
+   },
+   {
+    "symbol": "TECL",
+    "label": "11/27 매수 → 11/28 매도 · 10주 · 리커버리 적극형 (500만 시드)",
+    "pnl_krw": 99975,
+    "pnl_pct": 7.21
+   }
+  ],
+  "note": "주문·체결은 제이님 계좌에서 직접 했고, 일지는 체결가·주수 기준으로 확정된 기록만 담았어요."
+ }
+}
