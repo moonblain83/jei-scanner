@@ -717,7 +717,7 @@
   var LWC_URL = 'https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js';
   var CHART_BG = '#0b1120', COL_UP = '#34d399', COL_DN = '#f87171';
   var cmSeq = 0, cmCurT = null, cmIndi = 'ma', cmPeriod = 'day';
-  var cmChart = null, cmBars = [], CHARTS = null, lwcState = 0, cmBarsCache = {};
+  var cmChart = null, cmBars = [], CHARTS = null, lwcState = 0, cmBarsCache = {}, cmLastSym = null;
 
   /* 이평선 5선 — 전부 단순이평(SMA). 색은 지표 모드와 무관하게 고정 */
   var SMA_LINES = [
@@ -1285,7 +1285,8 @@
     if(!d || !d.sym) return;
     var t = tickerInfo(d.sym);
     var seq = ++cmSeq;
-    if(cmCurT && cmCurT.sym !== t.sym) cmPeriod = 'day';
+    if(cmLastSym !== t.sym) cmPeriod = 'day';
+    cmLastSym = t.sym;
     cmCurT = t;
     var m = $('#chartModal');
     if(m){ m.classList.add('on'); }
