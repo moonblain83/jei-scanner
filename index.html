@@ -831,19 +831,21 @@
     });
   }
 
-  /* 지표: 이평선(5·20·60·120·240) / 일목균형표 / 둘 다 */
-  function tvStudyList(){
-    var list = [];
-    if(cmIndi === 'ichi' || cmIndi === 'both'){
-      list.push({id: 'IchimokuCloud@tv-basicstudies'});
-    }
-    if(cmIndi === 'ma' || cmIndi === 'both'){
-      [5, 20, 60, 120, 240].forEach(function(n){
-        list.push({id: 'MASimple@tv-basicstudies', inputs: {length: n}});
-      });
-    }
-    return list;
+  /* 지표: 이평선(5·20·60·120·240) / 일목균형표 / 둘 다
+     — 무료 위젯은 지표를 5개까지만 만들 수 있어, 남는 이평선은 차트 준비 후 API로 추가한다. */
+  var TV_MA = [5, 20, 60, 120, 240];
+  function tvStudyPlan(){
+    var list = [], extra = [];
+    if(cmIndi === 'ichi' || cmIndi === 'both') list.push({id: 'IchimokuCloud@tv-basicstudies'});
+    var room = 5 - list.length;
+    var mas = (cmIndi === 'ma' || cmIndi === 'both') ? TV_MA : [];
+    mas.forEach(function(n, i){
+      if(i < room) list.push({id: 'MASimple@tv-basicstudies', inputs: {length: n}});
+      else extra.push(n);
+    });
+    return {list: list, extra: extra};
   }
+  function tvStudyList(){ return tvStudyPlan().list; }
   function tvStudiesParam(){
     var ids = tvStudyList().map(function(s){ return s.id; });
     return encodeURIComponent(JSON.stringify(ids));
@@ -920,9 +922,11 @@
   function tvWidget(t, seq){
     var el = $('#cmTv');
     if(!el) return;
+    var plan = tvStudyPlan();
+    var widget = null;
     try{
       el.innerHTML = '';
-      new window.TradingView.widget({
+      widget = new window.TradingView.widget({
         container_id: 'cmTv',
         autosize: true,
         symbol: t.tv,
@@ -938,7 +942,7 @@
         allow_symbol_change: false,
         save_image: false,
         details: false,
-        studies: tvStudyList(),
+        studies: plan.list,
         studies_overrides: {
           'MASimple@tv-basicstudies': {length: 20},
           'MA@tv-basicstudies': {length: 20}
@@ -957,6 +961,17 @@
         }
       });
     }catch(e){ tvIframe(t, seq); return; }
+    /* 위젯 지표 상한(5개)을 넘는 이평선은 차트 준비 후 API로 붙인다 */
+    if(plan.extra.length && widget && widget.onChartReady){
+      try{
+        widget.onChartReady(function(){
+          if(seq !== cmSeq) return;
+          plan.extra.forEach(function(n){
+            try{ widget.chart().createStudy('Moving Average', false, false, [n]); }catch(e){}
+          });
+        });
+      }catch(e){}
+    }
     /* tv.js가 아무 것도 그리지 못한 경우 iframe 임베드로 대체 */
     setTimeout(function(){
       if(seq !== cmSeq) return;
