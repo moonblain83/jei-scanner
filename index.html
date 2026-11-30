@@ -1033,6 +1033,7 @@
     cmLoadMsg('차트 불러오는 중…');
     chartsEnsure(function(){
       if(seq !== cmSeq) return;
+      cmSetActs(t);
       if(!barsOf(t.sym)){
         cmLoadMsg('이 종목의 일봉 데이터가 아직 없어요.<br>아래 버튼으로 바로 확인할 수 있어요');
         return;
@@ -1293,6 +1294,14 @@
       + (chg == null ? '' : '<span class="' + (chg >= 0 ? 'up' : 'dn') + '">' + signed(chg, 2) + '</span>');
   }
 
+  /* 하단 바로가기 버튼 — 미국 종목 네이버 링크는 charts.json meta 로딩 후 갱신된다 */
+  function cmSetActs(t){
+    var acts = $('#cmActs');
+    if(!acts) return;
+    acts.className = 'cm-acts' + (t.mkt === 'US' ? ' three' : '');
+    acts.innerHTML = cmButtons(t);
+  }
+
   /* ── 모달 열기/닫기 · 토글 ── */
   function cmOpen(d){
     if(!d || !d.sym) return;
@@ -1327,11 +1336,7 @@
         cv.textContent = '';
       }
     }
-    var acts = $('#cmActs');
-    if(acts){
-      acts.className = 'cm-acts' + (t.mkt === 'US' ? ' three' : '');
-      acts.innerHTML = cmButtons(t);
-    }
+    cmSetActs(t);
     $$('#cmIndSeg button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-i') === cmIndi)); });
     $$('#cmPeriodSeg button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-p') === cmPeriod)); });
     cmLegend();
