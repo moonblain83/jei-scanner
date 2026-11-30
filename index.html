@@ -1133,6 +1133,22 @@
       return isUS ? '$' + fmt(p, 2) : fmt(Math.round(p), 0) + '원';
     }
 
+    /* 지표 계산은 차트 생성 전에 — 축 하한(거래량 자리를 비워둔 구간) 라벨을 감추기 위해 */
+    var spec = chartSpec(cmIndi);
+    var ich = spec.cloud ? ichimoku(bars, cmPeriod) : null;
+    var floor = Infinity;
+    for(var bi=0;bi<bars.length;bi++){ if(bars[bi].l < floor) floor = bars[bi].l; }
+    if(ich){
+      ['conv','base','lag','leadA','leadB'].forEach(function(k){
+        var arr = ich[k];
+        for(var ai=0;ai<arr.length;ai++){ if(arr[ai] != null && arr[ai] < floor) floor = arr[ai]; }
+      });
+    }
+    function axisLabel(p){
+      if(floor < Infinity && p != null && p < floor) return '';
+      return fmtPx(p);
+    }
+
     var chart = LW.createChart(box, {
       autoSize: true,
       layout: {
@@ -1150,7 +1166,7 @@
         vertLine: {color: 'rgba(148,163,184,.55)', width: 1, labelBackgroundColor: '#1e293b'},
         horzLine: {color: 'rgba(148,163,184,.55)', width: 1, labelBackgroundColor: '#1e293b'}
       },
-      localization: {priceFormatter: fmtPx},
+      localization: {priceFormatter: axisLabel},
       handleScroll: {mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false},
       handleScale: {axisPressedMouseMove: true, mouseWheel: true, pinch: true}
     });
@@ -1165,9 +1181,6 @@
     vol.setData(bars.map(function(b){
       return {time: b.t, value: b.v, color: (b.c >= b.o ? 'rgba(52,211,153,.42)' : 'rgba(248,113,113,.42)')};
     }));
-
-    var spec = chartSpec(cmIndi);
-    var ich = spec.cloud ? ichimoku(bars, cmPeriod) : null;
 
     /* 구름대(캔들 뒤) */
     if(ich && chart.addCustomSeries){
