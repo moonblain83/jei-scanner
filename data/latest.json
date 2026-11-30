@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updated_at": "2026-11-30T22:25:43+09:00",
- "updated_label": "2026-11-30 22:25 KST",
+ "updated_at": "2026-11-30T22:27:41+09:00",
+ "updated_label": "2026-11-30 22:27 KST",
  "market_date": "2026-11-30",
  "market_note": "한국장 11/30 종가 · 미국장 11/27 마감",
  "sources": [
@@ -863,70 +863,90 @@
     "name": "팔란티어",
     "symbol": "PLTR",
     "shares": "33 + 32",
-    "weight": 10
+    "weight": 10,
+    "price": 172.17,
+    "chg": 5.24
    },
    {
     "team": "청",
     "name": "암페놀",
     "symbol": "APH",
     "shares": "75 + 74",
-    "weight": 10
+    "weight": 10,
+    "price": 75.14,
+    "chg": 2.82
    },
    {
     "team": "청",
     "name": "팔로알토",
     "symbol": "PANW",
     "shares": "15 + 15",
-    "weight": 10
+    "weight": 10,
+    "price": 366.76,
+    "chg": 2.98
    },
    {
     "team": "청",
     "name": "GE버노바",
     "symbol": "GEV",
     "shares": "8 + 7",
-    "weight": 10
+    "weight": 10,
+    "price": 735.31,
+    "chg": 2.84
    },
    {
     "team": "청",
     "name": "일라이릴리",
     "symbol": "LLY",
     "shares": "4 + 4",
-    "weight": 10
+    "weight": 10,
+    "price": 1392.38,
+    "chg": 0.01
    },
    {
     "team": "백",
     "name": "미국채 0-3M",
     "symbol": "SGOV",
     "shares": "56 + 55",
-    "weight": 10
+    "weight": 10,
+    "price": 100.71,
+    "chg": 0.03
    },
    {
     "team": "백",
     "name": "GLDM 금",
     "symbol": "GLDM",
     "shares": "78 + 77",
-    "weight": 10
+    "weight": 10,
+    "price": 72.16,
+    "chg": 2.08
    },
    {
     "team": "백",
     "name": "엑슨모빌",
     "symbol": "XOM",
     "shares": "35 + 35",
-    "weight": 10
+    "weight": 10,
+    "price": 160.18,
+    "chg": 1.33
    },
    {
     "team": "백",
     "name": "월마트",
     "symbol": "WMT",
     "shares": "42 + 42",
-    "weight": 10
+    "weight": 10,
+    "price": 133.13,
+    "chg": 0.9
    },
    {
     "team": "백",
     "name": "카디널헬스",
     "symbol": "CAH",
     "shares": "20 + 19",
-    "weight": 10
+    "weight": 10,
+    "price": 282.86,
+    "chg": -0.02
    }
   ]
  },

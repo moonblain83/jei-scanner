@@ -765,7 +765,11 @@
     var tk = $('#cmTk');
     if(tk) tk.textContent = (t.mkt === 'US') ? t.code : (t.ex === 'IDX' ? t.code + ' 지수' : t.code + ' · ' + t.ex);
     var pv = $('#cmPx');
-    if(pv) pv.textContent = (d.px !== '' && d.px != null && !isNaN(parseFloat(d.px))) ? price(parseFloat(d.px), t.mkt) : '—';
+    if(pv){
+      var hasPx = (d.px !== '' && d.px != null && !isNaN(parseFloat(d.px)));
+      pv.textContent = hasPx ? price(parseFloat(d.px), t.mkt) : '';
+      pv.className = 'cm-px' + (hasPx ? '' : ' hidden');
+    }
     var cv = $('#cmChg');
     if(cv){
       if(d.chg !== '' && d.chg != null && !isNaN(parseFloat(d.chg))){
@@ -913,7 +917,8 @@
       var box = $('#cmTv');
       var empty = false;
       try{ empty = !box || !box.childElementCount; }catch(e){ empty = true; }
-      if(empty) tvIframe(t, seq);
+      if(empty){ tvIframe(t, seq); return; }
+      var l = $('#cmLoad'); if(l) l.style.display = 'none';
     }, 4000);
   }
 
@@ -1041,7 +1046,8 @@
       h += '<div class="sec"><h2>📋 10종목 구성</h2><span class="cnt">각 10%</span><span class="hint">'+(p.holdings_note||'1차 / 2차 주수')+'</span></div>';
       h += '<div class="card" style="padding:10px 13px">';
       (p.holdings||[]).forEach(function(x){
-        h += '<div class="hold chartable" data-sym="'+esc(x.symbol||'')+'" data-nm="'+esc(x.name)+'" data-px="" data-chg=""'
+        h += '<div class="hold chartable" data-sym="'+esc(x.symbol||'')+'" data-nm="'+esc(x.name)+'"'
+          + ' data-px="'+(x.price!=null?esc(x.price):'')+'" data-chg="'+(x.chg!=null?esc(x.chg):'')+'"'
           + ' role="button" tabindex="0" title="'+esc(x.name)+' 차트 보기">'
           + '<span class="team '+(x.team==='청'?'c1':'c2')+'">'+esc(x.team)+'</span>'
           + '<div><div class="hn">'+esc(x.name)+' <span class="cico">📈</span></div><div class="ht">'+esc(x.symbol)+'</div></div>'
