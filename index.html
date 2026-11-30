@@ -320,6 +320,11 @@
   .cm-nvimg img{width:100%;height:auto;display:block}
   #chartModal.nv-mode .cm-nvimg{padding:0}
   .cm-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:9px 12px 2px;flex:none}
+  .cm-ind{display:none;align-items:center;gap:8px;padding:6px 10px;background:var(--card2);border-bottom:1px solid var(--line);flex:none}
+  #chartModal.ind-mode .cm-ind{display:flex}
+  .cm-indl{font-size:10.5px;font-weight:800;color:var(--tx3);letter-spacing:-0.01em;white-space:nowrap}
+  .cm-nvnote{font-size:10px;font-weight:700;color:var(--tx3);padding:5px 10px 7px;background:var(--card2);border-top:1px solid var(--line);line-height:1.45;flex:none}
+  .cm-nvnote b{color:var(--cyan)}
   .cm-act{
     display:flex;align-items:center;justify-content:center;gap:5px;padding:11px 8px;border-radius:11px;
     font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-0.02em;text-decoration:none;
@@ -448,6 +453,14 @@
         <span class="chg flat hidden" id="cmChg"></span>
       </div>
     </div>
+    <div class="cm-ind" id="cmInd">
+      <span class="cm-indl">지표</span>
+      <div class="cm-seg" id="cmIndSeg">
+        <button type="button" data-i="ma" aria-pressed="true" title="이동평균선 5 · 20 · 60 · 120 · 240일">이평선</button>
+        <button type="button" data-i="ichi" aria-pressed="false" title="일목균형표(전환·기준·선행스팬·구름대)">일목</button>
+        <button type="button" data-i="both" aria-pressed="false" title="이평선 + 일목균형표">둘 다</button>
+      </div>
+    </div>
     <div class="cm-chart" id="cmChart">
       <div class="cm-load" id="cmLoad">차트 불러오는 중…</div>
       <div class="cm-tv" id="cmTv"></div>
@@ -461,6 +474,7 @@
           </div>
         </div>
         <div class="cm-nvimg"><img id="cmNvImg" alt="네이버 금융 차트" loading="eager" referrerpolicy="no-referrer"></div>
+        <div class="cm-nvnote">일목균형표·보조지표는 아래 <b>네이버 증권 차트 열기</b>에서 바로 볼 수 있어요</div>
       </div>
     </div>
     <div class="cm-acts" id="cmActs"></div>
@@ -691,7 +705,7 @@
   }
 
   /* ══════════════ 종목 탭 → 차트 모달 ══════════════ */
-  var cmSeq = 0, tvLoadState = 0, cmPeriod = 'day', cmCurT = null;
+  var cmSeq = 0, tvLoadState = 0, cmPeriod = 'day', cmCurT = null, cmIndi = 'ma';
 
   /* 티커 → 트레이딩뷰 심볼 · 네이버 · 야후 링크 */
   function tickerInfo(sym){
@@ -724,7 +738,7 @@
   }
 
   /* 테스트에서 차트 매핑·모달을 직접 점검할 수 있는 훅 */
-  window.__scannerChart = { info: tickerInfo, open: cmOpen, close: cmClose };
+  window.__scannerChart = { info: tickerInfo, open: cmOpen, close: cmClose, indi: cmSetIndi };
 
   /* 카드/칩/행에서 종목 정보 찾기 */
   function cmData(node, box){
@@ -817,8 +831,38 @@
     });
   }
 
+  /* 지표: 이평선(5·20·60·120·240) / 일목균형표 / 둘 다 */
+  function tvStudyList(){
+    var list = [];
+    if(cmIndi === 'ma' || cmIndi === 'both'){
+      [5, 20, 60, 120, 240].forEach(function(n){
+        list.push({id: 'MASimple@tv-basicstudies', inputs: {length: n}});
+      });
+    }
+    if(cmIndi === 'ichi' || cmIndi === 'both'){
+      list.push({id: 'IchimokuCloud@tv-basicstudies'});
+    }
+    return list;
+  }
+  function tvStudiesParam(){
+    var ids = tvStudyList().map(function(s){ return s.id; });
+    return encodeURIComponent(JSON.stringify(ids));
+  }
+  function cmSetIndi(k){
+    cmIndi = (k === 'ichi' || k === 'both') ? k : 'ma';
+    $$('#cmIndSeg button').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-i') === cmIndi));
+    });
+    if(cmCurT && cmCurT.mkt === 'US') cmRenderChart(cmCurT, ++cmSeq);
+  }
+
   function cmRenderChart(t, seq){
-    var m = $('#chartModal'); if(m) m.classList.add('on');
+    var m = $('#chartModal');
+    if(m){
+      m.classList.add('on');
+      m.classList.remove('nv-mode');
+      if(t.mkt === 'US') m.classList.add('ind-mode'); else m.classList.remove('ind-mode');
+    }
     if(document.body && document.body.classList) document.body.classList.add('cm-lock');
     var tvBox = $('#cmTv'); if(tvBox) tvBox.innerHTML = '';
     var nv = $('#cmNv'); if(nv) nv.classList.remove('on');
@@ -894,7 +938,7 @@
         allow_symbol_change: false,
         save_image: false,
         details: false,
-        studies: ['MASimple@tv-basicstudies'],
+        studies: tvStudyList(),
         studies_overrides: {
           'MASimple@tv-basicstudies': {length: 20},
           'MA@tv-basicstudies': {length: 20}
@@ -930,7 +974,7 @@
     var q = [
       'symbol=' + encodeURIComponent(t.tv),
       'interval=D', 'hidesidetoolbar=1', 'symboledit=0', 'saveimage=0',
-      'toolbarbg=0e1526', 'studies=' + encodeURIComponent('MASimple@tv-basicstudies'),
+      'toolbarbg=0e1526', 'studies=' + tvStudiesParam(),
       'theme=dark', 'style=1', 'timezone=Asia%2FSeoul', 'locale=kr',
       'withdateranges=1', 'hideideas=1', 'hideideasbutton=1'
     ].join('&');
@@ -964,6 +1008,10 @@
         cmPeriod = b.getAttribute('data-p') || 'day';
         if(cmCurT && cmCurT.nv) cmNvImg(cmCurT, cmPeriod);
       });
+    });
+    /* 지표(이평선/일목/둘 다) 토글 */
+    $$('#cmIndSeg button').forEach(function(b){
+      b.addEventListener('click', function(){ cmSetIndi(b.getAttribute('data-i')); });
     });
     /* 시트를 아래로 쓸어내려 닫기 */
     var ty = null;
