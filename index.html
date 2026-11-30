@@ -254,6 +254,64 @@
   footer{margin:22px 2px 0;font-size:10.5px;color:var(--tx3);line-height:1.7;font-weight:600}
   footer .src{color:var(--tx2)}
   .homescreen{margin-top:10px;padding:9px 11px;border-radius:11px;background:rgba(34,211,238,.06);border:1px dashed rgba(34,211,238,.28);color:var(--tx2);font-size:10.5px;line-height:1.55}
+
+  /* ── 종목 탭 → 차트 ── */
+  .chartable{cursor:pointer}
+  .chartable:active{transform:scale(.992)}
+  .cico{
+    font-size:9.5px;font-weight:800;color:var(--cyan);opacity:.92;letter-spacing:-0.01em;
+    white-space:nowrap;flex:none;
+  }
+  .chip .cico{font-size:9px;opacity:.8}
+  .chip.chartable:active{border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.08)}
+  .hold.chartable:active,.trade.chartable:active{background:rgba(34,211,238,.06)}
+
+  /* ── 차트 모달 (다크 바텀시트) ── */
+  #chartModal{position:fixed;inset:0;z-index:200;display:none}
+  #chartModal.on{display:block}
+  .cm-bd{
+    position:absolute;inset:0;background:rgba(3,7,14,.76);
+    backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:cmFade .18s ease;
+  }
+  @keyframes cmFade{from{opacity:0}to{opacity:1}}
+  .cm-sheet{
+    position:absolute;left:0;right:0;bottom:0;max-width:620px;margin:0 auto;
+    display:flex;flex-direction:column;max-height:94vh;
+    background:linear-gradient(180deg,#111827,#0b1120 62%);
+    border:1px solid var(--line2);border-bottom:none;border-radius:20px 20px 0 0;
+    box-shadow:0 -22px 55px -14px rgba(0,0,0,.92);
+    padding-bottom:calc(var(--safeB) + 10px);
+    animation:cmUp .24s cubic-bezier(.2,.8,.2,1);
+  }
+  @keyframes cmUp{from{transform:translateY(26px);opacity:.35}to{transform:none;opacity:1}}
+  .cm-grab{width:38px;height:4px;border-radius:99px;background:#2b374f;margin:8px auto 0;flex:none}
+  .cm-head{padding:7px 13px 9px;border-bottom:1px solid rgba(31,42,68,.85);flex:none}
+  .cm-top{display:flex;align-items:center;gap:7px}
+  .cm-nm{font-size:15.5px;font-weight:800;letter-spacing:-0.03em;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cm-tk{font-family:var(--num);font-size:10.5px;color:var(--tx3);font-weight:700;margin-top:1px}
+  .cm-x{
+    margin-left:auto;flex:none;width:32px;height:32px;border-radius:10px;font-family:inherit;
+   background:rgba(255,255,255,.06);border:1px solid var(--line2);color:var(--tx2);font-size:13px;cursor:pointer;
+  }
+  .cm-x:active{background:rgba(255,255,255,.13)}
+  .cm-q{display:flex;align-items:center;gap:7px;margin-top:5px;flex-wrap:wrap}
+  .cm-px{font-family:var(--num);font-size:18px;font-weight:800;letter-spacing:-0.025em}
+  .cm-chart{position:relative;flex:1 1 auto;height:46vh;min-height:280px;background:#0b1120;overflow:hidden}
+  .cm-load{
+    position:absolute;inset:0;z-index:1;display:grid;place-items:center;text-align:center;padding:16px;
+    color:var(--tx3);font-size:11.5px;font-weight:700;line-height:1.6;
+  }
+  .cm-tv{position:absolute;inset:0;z-index:2}
+  .cm-tv iframe{width:100%;height:100%;border:0;display:block;background:#0b1120}
+  .cm-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:9px 12px 2px;flex:none}
+  .cm-act{
+    display:flex;align-items:center;justify-content:center;gap:5px;padding:11px 8px;border-radius:11px;
+    font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-0.02em;text-decoration:none;
+    border:1px solid var(--line2);background:var(--card2);color:var(--tx);
+  }
+  .cm-act.pri{background:linear-gradient(135deg,rgba(34,211,238,.17),rgba(56,232,200,.09));border-color:rgba(34,211,238,.42);color:var(--cyan)}
+  .cm-act:active{transform:scale(.98);opacity:.9}
+  body.cm-lock{overflow:hidden;touch-action:none}
 </style>
 </head>
 <body>
@@ -355,6 +413,33 @@
   </footer>
 </main>
 
+<!-- ══ 차트 모달 · 바텀시트 ══ -->
+<div id="chartModal">
+  <div class="cm-bd" id="cmBd"></div>
+  <div class="cm-sheet" role="dialog" aria-modal="true" aria-labelledby="cmName">
+    <div class="cm-grab" id="cmGrab"></div>
+    <div class="cm-head" id="cmHead">
+      <div class="cm-top">
+        <span class="mkt kr" id="cmMkt">KR</span>
+        <div style="min-width:0">
+          <div class="cm-nm" id="cmName">종목</div>
+          <div class="cm-tk" id="cmTk">—</div>
+        </div>
+        <button class="cm-x" id="cmX" aria-label="차트 닫기">✕</button>
+      </div>
+      <div class="cm-q">
+        <span class="cm-px" id="cmPx">—</span>
+        <span class="chg flat hidden" id="cmChg"></span>
+      </div>
+    </div>
+    <div class="cm-chart" id="cmChart">
+      <div class="cm-load" id="cmLoad">차트 불러오는 중…</div>
+      <div class="cm-tv" id="cmTv"></div>
+    </div>
+    <div class="cm-acts" id="cmActs"></div>
+  </div>
+</div>
+
 <!--DATA_INJECT-->
 
 <script>
@@ -408,7 +493,13 @@
   function stockCard(s, kind, metrics, badges){
     var mkt = s.market || (String(s.symbol||'').indexOf('K')>=0 ? 'KR' : 'US');
     var mk = s.symbol ? String(s.symbol).replace(/\.(KS|KQ)$/,'') : '';
-    var h = '<article class="card stock '+kind+'">';
+    var sym = s.symbol ? String(s.symbol) : '';
+    var pxv = s.price!=null ? s.price : s.close;
+    var data = sym
+      ? ' data-sym="'+esc(sym)+'" data-nm="'+esc(s.name)+'" data-px="'+(pxv!=null?esc(pxv):'')+'" data-chg="'+(s.chg!=null?esc(s.chg):'')+'"'
+        +' role="button" tabindex="0" title="'+esc(s.name)+' 차트 보기"'
+      : '';
+    var h = '<article class="card stock '+kind+(sym?' chartable':'')+'"'+data+'>';
     h += '<div class="srow1">';
     h += '<span class="mkt '+(mkt==='US'?'us':'kr')+'">'+(mkt==='US'?'US':'KR')+'</span>';
     h += '<span class="nm">'+esc(s.name)+'</span>';
@@ -417,7 +508,7 @@
     h += '</div>';
     h += '<div class="srow1" style="margin-top:5px">';
     h += '<span class="chg '+cls(s.chg)+'">'+signed(s.chg)+'</span>';
-    if(s.chg==null) h += '';
+    if(sym) h += '<span class="cico">📈 차트</span>';
     h += '</div>';
     if(badges && badges.length){
       h += '<div class="badges">'+badges.join('')+'</div>';
@@ -572,6 +663,245 @@
     return '<div class="card empty"><span class="e">🔍</span>'+esc(t)+(s?'<div style="margin-top:3px;color:#4c5670">'+esc(s)+'</div>':'')+'</div>';
   }
 
+  /* ══════════════ 종목 탭 → 차트 모달 ══════════════ */
+  var cmSeq = 0, tvLoadState = 0;
+
+  /* 티커 → 트레이딩뷰 심볼 · 네이버 · 야후 링크 */
+  function tickerInfo(sym){
+    var s = String(sym||'').trim();
+    var up = s.toUpperCase();
+    if(up === '^KQ11' || up === 'KQ11'){
+      return {mkt:'KR', ex:'IDX', badge:'지수', code:'KOSDAQ', tv:'KRX:KOSDAQ',
+        naver:'https://m.stock.naver.com/domestic/index/KOSDAQ/total', naverLabel:'네이버 코스닥 지수'};
+    }
+    if(up === '^KS11' || up === 'KS11'){
+      return {mkt:'KR', ex:'IDX', badge:'지수', code:'KOSPI', tv:'KRX:KOSPI',
+        naver:'https://m.stock.naver.com/domestic/index/KOSPI/total', naverLabel:'네이버 코스피 지수'};
+    }
+    var m = up.match(/^(\d{6})\.(KS|KQ)$/);
+    if(m){
+      var code = m[1], kq = (m[2] === 'KQ');
+      return {mkt:'KR', ex:(kq ? 'KOSDAQ' : 'KOSPI'), badge:(kq ? 'KOSDAQ' : 'KOSPI'), code:code,
+        tv:(kq ? 'KOSDAQ:' : 'KRX:') + code,
+        naver:'https://m.stock.naver.com/domestic/stock/' + code + '/total',
+        naverLabel:'네이버 증권 차트 열기'};
+    }
+    if(/^\d{6}$/.test(up)){
+      return {mkt:'KR', ex:'KOSPI', badge:'KOSPI', code:up, tv:'KRX:' + up,
+        naver:'https://m.stock.naver.com/domestic/stock/' + up + '/total',
+        naverLabel:'네이버 증권 차트 열기'};
+    }
+    var us = up.replace(/^\^/, '');
+    return {mkt:'US', ex:'US', badge:'US', code:us, tv:us,
+      yahoo:'https://finance.yahoo.com/quote/' + encodeURIComponent(us)};
+  }
+
+  /* 테스트에서 차트 매핑·모달을 직접 점검할 수 있는 훅 */
+  window.__scannerChart = { info: tickerInfo, open: cmOpen, close: cmClose };
+
+  /* 카드/칩/행에서 종목 정보 찾기 */
+  function cmData(node, box){
+    var t = node;
+    while(t && t !== box && t !== document){
+      if(t.getAttribute){
+        var sym = t.getAttribute('data-sym');
+        if(sym) return {sym:sym, nm:t.getAttribute('data-nm') || sym,
+          px:t.getAttribute('data-px'), chg:t.getAttribute('data-chg')};
+      }
+      t = t.parentNode;
+    }
+    return null;
+  }
+
+  function cmAct(href, label, pri, icon){
+    return '<a class="cm-act' + (pri ? ' pri' : '') + '" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">'
+      + '<span>' + icon + '</span>' + esc(label) + '</a>';
+  }
+  function cmButtons(t){
+    var tvUrl = 'https://www.tradingview.com/chart/?symbol=' + encodeURIComponent(t.tv);
+    if(t.mkt === 'KR'){
+      return cmAct(t.naver, t.naverLabel || '네이버 증권 차트 열기', true, '📊')
+           + cmAct(tvUrl, '트레이딩뷰 열기', false, '📈');
+    }
+    return cmAct(tvUrl, '트레이딩뷰 열기', true, '📈')
+         + cmAct(t.yahoo, '야후 파이낸스 열기', false, '💵');
+  }
+
+  function cmOpen(d){
+    if(!d || !d.sym) return;
+    var t = tickerInfo(d.sym);
+    var seq = ++cmSeq;
+    var badge = $('#cmMkt');
+    if(badge){ badge.className = 'mkt ' + (t.mkt === 'US' ? 'us' : 'kr'); badge.textContent = t.badge; }
+    var nm = $('#cmName'); if(nm) nm.textContent = d.nm || d.sym;
+    var tk = $('#cmTk');
+    if(tk) tk.textContent = (t.mkt === 'US') ? t.code : (t.ex === 'IDX' ? t.code + ' 지수' : t.code + ' · ' + t.ex);
+    var pv = $('#cmPx');
+    if(pv) pv.textContent = (d.px !== '' && d.px != null && !isNaN(parseFloat(d.px))) ? price(parseFloat(d.px), t.mkt) : '—';
+    var cv = $('#cmChg');
+    if(cv){
+      if(d.chg !== '' && d.chg != null && !isNaN(parseFloat(d.chg))){
+        var cn = parseFloat(d.chg);
+        cv.className = 'chg ' + cls(cn);
+        cv.textContent = signed(cn);
+      }else{
+        cv.className = 'chg flat hidden';
+        cv.textContent = '';
+      }
+    }
+    var acts = $('#cmActs'); if(acts) acts.innerHTML = cmButtons(t);
+    cmRenderChart(t, seq);
+  }
+
+  function cmClose(){
+    cmSeq++;
+    var m = $('#chartModal'); if(m) m.classList.remove('on');
+    if(document.body && document.body.classList) document.body.classList.remove('cm-lock');
+    var tvBox = $('#cmTv'); if(tvBox) tvBox.innerHTML = '';
+    var load = $('#cmLoad'); if(load) load.textContent = '차트 불러오는 중…';
+  }
+
+  function cmRenderChart(t, seq){
+    var m = $('#chartModal'); if(m) m.classList.add('on');
+    if(document.body && document.body.classList) document.body.classList.add('cm-lock');
+    var tvBox = $('#cmTv'); if(tvBox) tvBox.innerHTML = '';
+    var load = $('#cmLoad');
+    if(load){ load.style.display = 'grid'; load.textContent = '차트 불러오는 중…'; }
+    tvEnsure(
+      function(){ if(seq === cmSeq) tvWidget(t, seq); },
+      function(){ if(seq === cmSeq) tvIframe(t, seq); }
+    );
+    setTimeout(function(){
+      if(seq !== cmSeq) return;
+      var l = $('#cmLoad');
+      if(l && l.style.display !== 'none') l.textContent = '차트가 보이지 않으면 아래 버튼으로 열어 주세요';
+    }, 6000);
+  }
+
+  /* TradingView 공식 위젯(tv.js) 동적 로드 */
+  function tvEnsure(ok, fail, tries){
+    tries = tries || 0;
+    if(window.TradingView && window.TradingView.widget) return ok();
+    if(tvLoadState === 0){
+      tvLoadState = 1;
+      try{
+        var s = document.createElement('script');
+        s.src = 'https://s3.tradingview.com/tv.js';
+        s.async = true;
+        s.onload = function(){ tvLoadState = 2; };
+        s.onerror = function(){ tvLoadState = 3; };
+        (document.head || document.documentElement).appendChild(s);
+      }catch(e){ tvLoadState = 3; }
+    }
+    if(tvLoadState === 3 || tries > 30){
+      if(tvLoadState !== 3) tvLoadState = 3;
+      return fail();
+    }
+    setTimeout(function(){ tvEnsure(ok, fail, tries + 1); }, 250);
+  }
+
+  function tvWidget(t, seq){
+    var el = $('#cmTv');
+    if(!el) return;
+    try{
+      el.innerHTML = '';
+      new window.TradingView.widget({
+        container_id: 'cmTv',
+        autosize: true,
+        symbol: t.tv,
+        interval: 'D',
+        timezone: 'Asia/Seoul',
+        theme: 'dark',
+        style: '1',
+        locale: 'kr',
+        toolbar_bg: '#0e1526',
+        enable_publishing: false,
+        withdateranges: true,
+        hide_side_toolbar: true,
+        allow_symbol_change: false,
+        save_image: false,
+        details: false,
+        studies: ['MASimple@tv-basicstudies'],
+        disabled_features: ['use_localstorage_for_settings', 'header_symbol_search', 'symbol_search_hot_key',
+          'left_toolbar', 'header_compare', 'header_fullscreen_button'],
+        overrides: {
+          'paneProperties.background': '#0b1120',
+          'paneProperties.backgroundType': 'solid',
+          'mainSeriesProperties.candleStyle.upColor': '#34d399',
+          'mainSeriesProperties.candleStyle.downColor': '#f87171',
+          'mainSeriesProperties.candleStyle.borderUpColor': '#34d399',
+          'mainSeriesProperties.candleStyle.borderDownColor': '#f87171',
+          'mainSeriesProperties.candleStyle.wickUpColor': '#34d399',
+          'mainSeriesProperties.candleStyle.wickDownColor': '#f87171'
+        }
+      });
+    }catch(e){ tvIframe(t, seq); return; }
+    /* tv.js가 아무 것도 그리지 못한 경우 iframe 임베드로 대체 */
+    setTimeout(function(){
+      if(seq !== cmSeq) return;
+      var box = $('#cmTv');
+      var empty = false;
+      try{ empty = !box || !box.childElementCount; }catch(e){ empty = true; }
+      if(empty) tvIframe(t, seq);
+    }, 4000);
+  }
+
+  function tvIframe(t, seq){
+    var el = $('#cmTv');
+    if(!el) return;
+    var q = [
+      'symbol=' + encodeURIComponent(t.tv),
+      'interval=D', 'hidesidetoolbar=1', 'symboledit=0', 'saveimage=0',
+      'toolbarbg=0e1526', 'studies=' + encodeURIComponent('MASimple@tv-basicstudies'),
+      'theme=dark', 'style=1', 'timezone=Asia%2FSeoul', 'locale=kr',
+      'withdateranges=1', 'hideideas=1', 'hideideasbutton=1'
+    ].join('&');
+    var url = 'https://s.tradingview.com/widgetembed/?' + q;
+    var title = esc((t.code || t.tv) + ' 트레이딩뷰 차트');
+    try{
+      el.innerHTML = "<iframe src='" + url + "' title='" + title + "' frameborder='0' scrolling='no'"
+        + " allowtransparency='true' style='width:100%;height:100%;border:0;background:#0b1120'></iframe>";
+    }catch(e){}
+  }
+
+  function cmBind(){
+    ['#vcpList', '#coilList', '#surgeList', '#preList', '#bigList', '#alertList', '#bookBody'].forEach(function(sel){
+      var box = $(sel);
+      if(!box || typeof box.addEventListener !== 'function') return;
+      box.addEventListener('click', function(ev){
+        var d = cmData(ev.target, box);
+        if(d) cmOpen(d);
+      });
+      box.addEventListener('keydown', function(ev){
+        if(ev.key !== 'Enter' && ev.key !== ' ' && ev.key !== 'Spacebar') return;
+        var d = cmData(ev.target, box);
+        if(d){ ev.preventDefault(); cmOpen(d); }
+      });
+    });
+    var x = $('#cmX'); if(x) x.addEventListener('click', cmClose);
+    var bd = $('#cmBd'); if(bd) bd.addEventListener('click', cmClose);
+    /* 시트를 아래로 쓸어내려 닫기 */
+    var ty = null;
+    ['#cmGrab', '#cmHead'].forEach(function(sel){
+      var el = $(sel);
+      if(!el || typeof el.addEventListener !== 'function') return;
+      el.addEventListener('touchstart', function(ev){
+        ty = (ev.touches && ev.touches[0]) ? ev.touches[0].clientY : null;
+      }, {passive:true});
+      el.addEventListener('touchend', function(ev){
+        if(ty == null) return;
+        var y = (ev.changedTouches && ev.changedTouches[0]) ? ev.changedTouches[0].clientY : ty;
+        if(y - ty > 55) cmClose();
+        ty = null;
+      }, {passive:true});
+    });
+    if(typeof document.addEventListener === 'function'){
+      document.addEventListener('keydown', function(ev){
+        if(ev.key === 'Escape' || ev.key === 'Esc') cmClose();
+      });
+    }
+  }
+
   function renderAlerts(){
     var list = (DATA && DATA.alerts) || [];
     var total = 0;
@@ -587,7 +917,12 @@
           var mk = t.symbol && String(t.symbol).indexOf('.K')>=0 ? 'KR':'US';
           var cc = t.chg==null?'' : '<span class="cc '+(t.chg>0?'up':(t.chg<0?'dn':'flat'))+'">'+signed(t.chg,1)+'</span>';
           var rs = (t.rsi!=null) ? '<span class="cp" style="color:#a78bfa">RSI '+t.rsi+'</span>' : '';
-          return '<span class="chip">'+esc(t.name)+'<span class="cp">'+price(t.price, mk)+'</span>'+rs+cc+'</span>';
+          var sym = t.symbol ? String(t.symbol) : '';
+          var data = sym
+            ? ' data-sym="'+esc(sym)+'" data-nm="'+esc(t.name)+'" data-px="'+(t.price!=null?esc(t.price):'')+'" data-chg="'+(t.chg!=null?esc(t.chg):'')+'"'
+              +' role="button" tabindex="0" title="'+esc(t.name)+' 차트 보기"'
+            : '';
+          return '<span class="chip chartable"'+data+'>'+esc(t.name)+'<span class="cp">'+price(t.price, mk)+'</span>'+rs+cc+'<span class="cico">📈</span></span>';
         }).join('') + '</div>';
       });
       var hits = (a.groups||[]).some(function(g){ return (g.items||[]).some(inQ); });
@@ -628,9 +963,10 @@
       h += '<div class="sec"><h2>📋 10종목 구성</h2><span class="cnt">각 10%</span><span class="hint">'+(p.holdings_note||'1차 / 2차 주수')+'</span></div>';
       h += '<div class="card" style="padding:10px 13px">';
       (p.holdings||[]).forEach(function(x){
-        h += '<div class="hold">'
+        h += '<div class="hold chartable" data-sym="'+esc(x.symbol||'')+'" data-nm="'+esc(x.name)+'" data-px="" data-chg=""'
+          + ' role="button" tabindex="0" title="'+esc(x.name)+' 차트 보기">'
           + '<span class="team '+(x.team==='청'?'c1':'c2')+'">'+esc(x.team)+'</span>'
-          + '<div><div class="hn">'+esc(x.name)+'</div><div class="ht">'+esc(x.symbol)+'</div></div>'
+          + '<div><div class="hn">'+esc(x.name)+' <span class="cico">📈</span></div><div class="ht">'+esc(x.symbol)+'</div></div>'
           + '<span class="hs">'+esc(x.shares||'')+'</span>'
           + '<span class="hw">'+(x.weight!=null?x.weight+'%':'')+'</span>'
           + '</div>';
@@ -642,9 +978,10 @@
       h += '<div class="card" style="padding:12px 13px">';
       h += '<div class="jsum"><span class="rec">'+esc(j.record||'')+' · 누적</span><span class="pnl">'+ (j.pnl_krw>=0?'+':'') + num(j.pnl_krw,0)+'원</span></div>';
       (j.trades||[]).forEach(function(t){
-        h += '<div class="trade">'
+        h += '<div class="trade chartable" data-sym="'+esc(t.symbol||'')+'" data-nm="'+esc(t.symbol||'')+'" data-px="" data-chg=""'
+          + ' role="button" tabindex="0" title="'+esc(t.symbol||'')+' 차트 보기">'
           + '<span class="ts">'+esc(t.symbol)+'</span>'
-          + '<div><div class="td">'+esc(t.label)+'</div></div>'
+          + '<div><div class="td">'+esc(t.label)+' <span class="cico">📈</span></div></div>'
           + '<span class="tp">'+ (t.pnl_krw>=0?'+':'') + num(t.pnl_krw,0)+'원 <span style="color:#6f7c94;font-weight:700">('+signed(t.pnl_pct,2)+')</span></span>'
           + '</div>';
       });
@@ -699,6 +1036,9 @@
     state.q = this.value.trim();
     renderVcp(); renderSurge(); renderAlerts();
   });
+
+  /* ── 종목 탭 → 차트 모달 바인딩 ── */
+  cmBind();
 
   /* ── meta ── */
   function setMeta(){
