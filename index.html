@@ -924,10 +924,11 @@
     };
   }
 
-  function legendChips(mode, barCount){
+  function legendChips(mode, barCount, unit){
     var spec = chartSpec(mode), chips = [], n = barCount || 0;
+    var u = (unit === 'week') ? '주' : (unit === 'month' ? '월' : '일');
     spec.smas.forEach(function(s){
-      chips.push({label: s.n + '일', color: s.color, note: 'SMA', off: !!(n && s.n > n)});
+      chips.push({label: s.n + u, color: s.color, note: 'SMA', off: !!(n && s.n > n)});
     });
     spec.ichi.forEach(function(d){
       chips.push({label: d.label, color: d.color, note: d.note, off: !!(n && d.need > n)});
@@ -945,7 +946,7 @@
     if(!box) return;
     box.className = 'cm-legend';
     var n = (cmChart && cmBars) ? cmBars.length : 0;
-    box.innerHTML = legendChips(cmIndi, n).map(function(c){
+    box.innerHTML = legendChips(cmIndi, n, cmPeriod).map(function(c){
       return '<span class="cm-lg' + (c.off ? ' off' : '') + '"' + (c.off ? ' title="이 봉 단위에서는 데이터가 부족해 보이지 않아요"' : '') + '>'
         + '<i class="' + (c.box ? 'box' : '') + '" style="background:' + c.color + '"></i>'
         + esc(c.label) + (c.note ? '<em>' + esc(c.note) + '</em>' : '') + '</span>';
