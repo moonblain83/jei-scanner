@@ -472,9 +472,9 @@
     <div class="cm-ind" id="cmInd">
       <span class="cm-indl">지표</span>
       <div class="cm-seg" id="cmIndSeg">
-        <button type="button" data-i="ma" aria-pressed="true" title="단순이동평균 5 · 20 · 60 · 120 · 240">이평선</button>
+        <button type="button" data-i="ma" aria-pressed="true" title="단순이동평균 5 · 10 · 20 · 60 · 120 · 200 · 240">이평선</button>
         <button type="button" data-i="ichi" aria-pressed="false" title="일목균형표 (9 · 26 · 52, 선행스팬 26봉 투영)">일목</button>
-        <button type="button" data-i="both" aria-pressed="false" title="일목균형표 + 단순이동평균 5선">둘 다</button>
+        <button type="button" data-i="both" aria-pressed="false" title="일목균형표 + 단순이동평균 7선">둘 다</button>
       </div>
     </div>
     <div class="cm-legend" id="cmLegend"></div>
@@ -719,12 +719,14 @@
   var cmSeq = 0, cmCurT = null, cmIndi = 'ma', cmPeriod = 'day';
   var cmChart = null, cmBars = [], CHARTS = null, lwcState = 0, cmBarsCache = {}, cmLastSym = null;
 
-  /* 이평선 5선 — 전부 단순이평(SMA). 색은 지표 모드와 무관하게 고정 */
+  /* 이평선 7선 — 전부 단순이평(SMA). 색은 지표 모드와 무관하게 고정 */
   var SMA_LINES = [
     {n: 5,   color: '#facc15'},
+    {n: 10,  color: '#e879f9'},
     {n: 20,  color: '#38bdf8'},
     {n: 60,  color: '#34d399'},
     {n: 120, color: '#fb923c'},
+    {n: 200, color: '#f43f5e'},
     {n: 240, color: '#a78bfa'}
   ];
   /* 일목균형표 — 전통 9 / 26 / 52 */
