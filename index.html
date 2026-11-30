@@ -329,6 +329,9 @@
   .cm-lg i{display:block;width:12px;height:3px;border-radius:2px;flex:none}
   .cm-lg i.box{height:9px;border-radius:2px;border:1px solid rgba(255,255,255,.16)}
   .cm-lg em{font-style:normal;font-size:8.5px;font-weight:700;color:var(--tx3);letter-spacing:0}
+  .cm-lg.off{opacity:.32}
+  .cm-src{flex:none;padding:5px 12px 0;font-size:9px;font-weight:600;color:var(--tx3);text-align:center}
+  .cm-src a{color:var(--tx3);text-decoration:none;border-bottom:1px dotted rgba(139,150,173,.5)}
   .cm-act{
     display:flex;align-items:center;justify-content:center;gap:5px;padding:11px 8px;border-radius:11px;
     font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-0.02em;text-decoration:none;
@@ -481,6 +484,7 @@
       <div class="cm-load" id="cmLoad">차트 불러오는 중…</div>
     </div>
     <div class="cm-acts" id="cmActs"></div>
+    <div class="cm-src">차트 엔진 <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener noreferrer">Lightweight Charts™ by TradingView</a> · Apache-2.0</div>
   </div>
 </div>
 
@@ -725,11 +729,11 @@
   ];
   /* 일목균형표 — 전통 9 / 26 / 52 */
   var ICHI_LINES = [
-    {key: 'conv',  label: '전환선',    note: '9',      color: '#38bdf8'},
-    {key: 'base',  label: '기준선',    note: '26',     color: '#f472b6'},
-    {key: 'lag',   label: '후행스팬',  note: '26봉 전', color: '#facc15'},
-    {key: 'leadA', label: '선행스팬A', note: '26봉 후', color: '#34d399'},
-    {key: 'leadB', label: '선행스팬B', note: '26봉 후', color: '#fb923c'}
+    {key: 'conv',  label: '전환선',    note: '9',      need: 9,  color: '#38bdf8'},
+    {key: 'base',  label: '기준선',    note: '26',     need: 26, color: '#f472b6'},
+    {key: 'lag',   label: '후행스팬',  note: '26봉 전', need: 27, color: '#facc15'},
+    {key: 'leadA', label: '선행스팬A', note: '26봉 후', need: 35, color: '#34d399'},
+    {key: 'leadB', label: '선행스팬B', note: '26봉 후', need: 52, color: '#fb923c'}
   ];
   /* 구름대 — 선행스팬A >= B 양운(초록 반투명) / A < B 음운(빨강 반투명) */
   var CLOUD_FILL = {up: 'rgba(52, 211, 153, 0.22)', down: 'rgba(248, 113, 113, 0.22)', shift: 26};
@@ -914,19 +918,24 @@
     return {
       smas: withMa ? SMA_LINES.map(function(s){ return {n:s.n, color:s.color}; }) : [],
       ichi: withIchi ? ICHI_LINES.map(function(d){
-        return {key:d.key, label:d.label, note:d.note, color:d.color};
+        return {key:d.key, label:d.label, note:d.note, need:d.need, color:d.color};
       }) : [],
       cloud: withIchi ? {up: CLOUD_FILL.up, down: CLOUD_FILL.down, shift: CLOUD_FILL.shift} : null
     };
   }
 
-  function legendChips(mode){
-    var spec = chartSpec(mode), chips = [];
-    spec.smas.forEach(function(s){ chips.push({label: s.n + '일', color: s.color, note: 'SMA'}); });
-    spec.ichi.forEach(function(d){ chips.push({label: d.label, color: d.color, note: d.note}); });
+  function legendChips(mode, barCount){
+    var spec = chartSpec(mode), chips = [], n = barCount || 0;
+    spec.smas.forEach(function(s){
+      chips.push({label: s.n + '일', color: s.color, note: 'SMA', off: !!(n && s.n > n)});
+    });
+    spec.ichi.forEach(function(d){
+      chips.push({label: d.label, color: d.color, note: d.note, off: !!(n && d.need > n)});
+    });
     if(spec.cloud){
-      chips.push({label: '양운', color: spec.cloud.up, box: true});
-      chips.push({label: '음운', color: spec.cloud.down, box: true});
+      var short = !!(n && n < 52);
+      chips.push({label: '양운', color: spec.cloud.up, box: true, off: short});
+      chips.push({label: '음운', color: spec.cloud.down, box: true, off: short});
     }
     return chips;
   }
@@ -935,8 +944,10 @@
     var box = $('#cmLegend');
     if(!box) return;
     box.className = 'cm-legend';
-    box.innerHTML = legendChips(cmIndi).map(function(c){
-      return '<span class="cm-lg"><i class="' + (c.box ? 'box' : '') + '" style="background:' + c.color + '"></i>'
+    var n = (cmChart && cmBars) ? cmBars.length : 0;
+    box.innerHTML = legendChips(cmIndi, n).map(function(c){
+      return '<span class="cm-lg' + (c.off ? ' off' : '') + '"' + (c.off ? ' title="이 봉 단위에서는 데이터가 부족해 보이지 않아요"' : '') + '>'
+        + '<i class="' + (c.box ? 'box' : '') + '" style="background:' + c.color + '"></i>'
         + esc(c.label) + (c.note ? '<em>' + esc(c.note) + '</em>' : '') + '</span>';
     }).join('');
   }
@@ -1127,7 +1138,8 @@
         background: {type: 'solid', color: CHART_BG},
         textColor: '#8b96ad',
         fontSize: 10,
-        fontFamily: "'SF Mono', ui-monospace, Menlo, monospace"
+        fontFamily: "'SF Mono', ui-monospace, Menlo, monospace",
+        attributionLogo: false
       },
       grid: {vertLines: {color: 'rgba(31,42,68,.5)'}, horzLines: {color: 'rgba(31,42,68,.5)'}},
       rightPriceScale: {borderColor: 'rgba(31,42,68,.95)', scaleMargins: {top: 0.06, bottom: 0.26}},
@@ -1244,10 +1256,11 @@
 
     var load = $('#cmLoad');
     if(load) load.style.display = 'none';
+    cmLegend();
     var note = $('#cmTfNote');
     if(note){
       var label = (cmPeriod === 'week' ? '주봉' : (cmPeriod === 'month' ? '월봉' : '일봉'));
-      note.textContent = label + ' ' + bars.length + '개 · 일봉 ' + all.length + '개';
+      note.textContent = label + ' ' + bars.length + '개' + (cmPeriod === 'day' ? '' : ' · 일봉 ' + all.length + '개');
     }
   }
 
@@ -1271,6 +1284,7 @@
     if(!d || !d.sym) return;
     var t = tickerInfo(d.sym);
     var seq = ++cmSeq;
+    if(cmCurT && cmCurT.sym !== t.sym) cmPeriod = 'day';
     cmCurT = t;
     var m = $('#chartModal');
     if(m){ m.classList.add('on'); }
