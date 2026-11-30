@@ -767,7 +767,9 @@
     var pv = $('#cmPx');
     if(pv){
       var hasPx = (d.px !== '' && d.px != null && !isNaN(parseFloat(d.px)));
-      pv.textContent = hasPx ? price(parseFloat(d.px), t.mkt) : '';
+      var pvTxt = '';
+      if(hasPx) pvTxt = (t.ex === 'IDX') ? num(parseFloat(d.px), 2) : price(parseFloat(d.px), t.mkt);
+      pv.textContent = pvTxt;
       pv.className = 'cm-px' + (hasPx ? '' : ' hidden');
     }
     var cv = $('#cmChg');
@@ -997,15 +999,16 @@
         if(!items.length) return;
         body += '<div class="grouplbl">'+esc(g.label)+(g.note?' · '+esc(g.note):'')+' <span style="color:#4c5670">'+items.length+'</span></div>';
         body += '<div class="chips">'+ items.map(function(t){
-          var mk = t.symbol && String(t.symbol).indexOf('.K')>=0 ? 'KR':'US';
+          var sym = t.symbol ? String(t.symbol) : '';
+          var ti = tickerInfo(sym);
+          var pxt = (ti.ex === 'IDX') ? num(t.price, 2) : price(t.price, ti.mkt);
           var cc = t.chg==null?'' : '<span class="cc '+(t.chg>0?'up':(t.chg<0?'dn':'flat'))+'">'+signed(t.chg,1)+'</span>';
           var rs = (t.rsi!=null) ? '<span class="cp" style="color:#a78bfa">RSI '+t.rsi+'</span>' : '';
-          var sym = t.symbol ? String(t.symbol) : '';
           var data = sym
             ? ' data-sym="'+esc(sym)+'" data-nm="'+esc(t.name)+'" data-px="'+(t.price!=null?esc(t.price):'')+'" data-chg="'+(t.chg!=null?esc(t.chg):'')+'"'
               +' role="button" tabindex="0" title="'+esc(t.name)+' 차트 보기"'
             : '';
-          return '<span class="chip chartable"'+data+'>'+esc(t.name)+'<span class="cp">'+price(t.price, mk)+'</span>'+rs+cc+'<span class="cico">📈</span></span>';
+          return '<span class="chip chartable"'+data+'>'+esc(t.name)+'<span class="cp">'+pxt+'</span>'+rs+cc+'<span class="cico">📈</span></span>';
         }).join('') + '</div>';
       });
       var hits = (a.groups||[]).some(function(g){ return (g.items||[]).some(inQ); });
