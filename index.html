@@ -323,6 +323,11 @@
   .cm-ind{display:none;align-items:center;gap:8px;padding:6px 10px;background:var(--card2);border-bottom:1px solid var(--line);flex:none}
   #chartModal.ind-mode .cm-ind{display:flex}
   .cm-indl{font-size:10.5px;font-weight:800;color:var(--tx3);letter-spacing:-0.01em;white-space:nowrap}
+  .cm-legend{display:none;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:5px 10px 6px;background:var(--card2);border-bottom:1px solid var(--line);flex:none}
+  #chartModal.ind-mode .cm-legend.on{display:flex}
+  .cm-lg{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;color:var(--tx2);letter-spacing:-0.01em;white-space:nowrap}
+  .cm-lg i{display:block;width:12px;height:3px;border-radius:2px;flex:none}
+  .cm-lg em{font-style:normal;font-size:8.5px;font-weight:700;color:var(--tx3);letter-spacing:0}
   .cm-nvnote{font-size:10px;font-weight:700;color:var(--tx3);padding:5px 10px 7px;background:var(--card2);border-top:1px solid var(--line);line-height:1.45;flex:none}
   .cm-nvnote b{color:var(--cyan)}
   .cm-act{
@@ -456,11 +461,12 @@
     <div class="cm-ind" id="cmInd">
       <span class="cm-indl">지표</span>
       <div class="cm-seg" id="cmIndSeg">
-        <button type="button" data-i="ma" aria-pressed="true" title="이동평균선 5 · 20 · 60 · 120 · 240일">이평선</button>
+        <button type="button" data-i="ma" aria-pressed="true" title="이동평균선 5 · 20 · 60 · 120 · 240일 (5 DEMA · 20 EMA · 60 VWMA · 120 WMA · 240 SMA)">이평선</button>
         <button type="button" data-i="ichi" aria-pressed="false" title="일목균형표(전환·기준·선행스팬·구름대)">일목</button>
         <button type="button" data-i="both" aria-pressed="false" title="일목균형표 + 이평선 20 · 60 · 120 · 240일">둘 다</button>
       </div>
     </div>
+    <div class="cm-legend" id="cmLegend"></div>
     <div class="cm-chart" id="cmChart">
       <div class="cm-load" id="cmLoad">차트 불러오는 중…</div>
       <div class="cm-tv" id="cmTv"></div>
@@ -737,8 +743,8 @@
       yahoo:'https://finance.yahoo.com/quote/' + encodeURIComponent(us)};
   }
 
-  /* 테스트에서 차트 매핑·모달을 직접 점검할 수 있는 훅 */
-  window.__scannerChart = { info: tickerInfo, open: cmOpen, close: cmClose, indi: cmSetIndi };
+  /* 테스트에서 차트 매핑·모달·지표 구성을 직접 점검할 수 있는 훅 */
+  window.__scannerChart = { info: tickerInfo, open: cmOpen, close: cmClose, indi: cmSetIndi, plan: tvStudyPlan };
 
   /* 카드/칩/행에서 종목 정보 찾기 */
   function cmData(node, box){
@@ -808,6 +814,7 @@
     if(document.body && document.body.classList) document.body.classList.remove('cm-lock');
     var tvBox = $('#cmTv'); if(tvBox) tvBox.innerHTML = '';
     var nv = $('#cmNv'); if(nv) nv.classList.remove('on');
+    cmLegend(null);
     var nvImg = $('#cmNvImg'); if(nvImg) nvImg.removeAttribute && nvImg.removeAttribute('src');
     var load = $('#cmLoad'); if(load) load.textContent = '차트 불러오는 중…';
   }
@@ -832,26 +839,71 @@
   }
 
   /* 지표: 이평선(5·20·60·120·240) / 일목균형표 / 둘 다
-     — 무료 위젯은 지표를 5개까지만 만들 수 있어, 남는 이평선은 차트 준비 후 API로 추가한다. */
-  var TV_MA = [5, 20, 60, 120, 240];
+     — 무료 tv.js 위젯에서 실측한 제약 두 가지:
+       ① 같은 지표(MASimple)를 여러 개 넣으면 studies_overrides가 '지표 이름' 단위로 적용돼
+          모든 이평선이 같은 색이 된다(개별 색 지정 불가: moving average_1, 'moving average 1',
+          createStudy 개별 overrides 모두 무효 — 위젯에 chart API 자체가 없다).
+       ② 그래서 이평선은 이동평균 종류를 달리해 지표 이름을 다르게 만들고 선마다 색을 따로 준다.
+          일수(5·20·60·120·240)는 그대로 유지. 어떤 선이 무슨 종류인지는 범례에 같이 적는다.
+     — 지표는 위젯당 5개까지: 이평선 5개 / 일목+'둘 다'는 20·60·120·240 4개. */
+  var MA_DEFS = [
+    {n: 5,   id: 'DoubleEMA@tv-basicstudies',        len: 'Length', key: 'dema.dema',           type: 'DEMA'},
+    {n: 20,  id: 'MAExp@tv-basicstudies',            len: 'length', key: 'ema.ma',              type: 'EMA'},
+    {n: 60,  id: 'MAVolumeWeighted@tv-basicstudies', len: 'length', key: 'vwma.vwma',           type: 'VWMA'},
+    {n: 120, id: 'MAWeighted@tv-basicstudies',       len: 'length', key: 'wma.ma',              type: 'WMA'},
+    {n: 240, id: 'MASimple@tv-basicstudies',         len: 'length', key: 'moving average.ma',   type: 'SMA'}
+  ];
+  /* 모드별 이평선 색 — '둘 다'에서는 일목 선 색(시안·핑크·노랑·민트·주황)과 겹치지 않게 바꾼다 */
+  var MA_COLORS = {
+    ma:   {5: '#facc15', 20: '#38bdf8', 60: '#34d399', 120: '#fb923c', 240: '#a78bfa'},
+    both: {            20: '#e2e8f0', 60: '#a3e635', 120: '#f43f5e', 240: '#a78bfa'}
+  };
+  /* 일목균형표 선 색 — studies_overrides 키: 'ichimoku cloud.<설정창 plot 이름>.color' */
+  var ICHI_DEFS = [
+    {plot: 'conversion line', color: '#38bdf8', name: '전환'},
+    {plot: 'base line',       color: '#f472b6', name: '기준'},
+    {plot: 'lagging span',    color: '#facc15', name: '후행'},
+    {plot: 'lead 1',          color: '#34d399', name: '선행A'},
+    {plot: 'lead 2',          color: '#fb923c', name: '선행B'}
+  ];
   function tvStudyPlan(){
-    var list = [], extra = [];
     var withIchi = (cmIndi === 'ichi' || cmIndi === 'both');
-    if(withIchi) list.push({id: 'IchimokuCloud@tv-basicstudies'});
-    var room = 5 - list.length;
-    var mas = (cmIndi === 'ma' || cmIndi === 'both') ? TV_MA : [];
-    /* 일목과 함께일 때는 짧은 쪽은 일목 전환선(9)이 맡고, 이평선은 20·60·120·240 추세선만 */
-    if(withIchi) mas = mas.filter(function(n){ return n !== 5; });
-    mas.forEach(function(n, i){
-      if(i < room) list.push({id: 'MASimple@tv-basicstudies', inputs: {length: n}});
-      else extra.push(n);
+    var withMa = (cmIndi === 'ma' || cmIndi === 'both');
+    var list = [], ov = {}, chips = [];
+    if(withIchi){
+      list.push({id: 'IchimokuCloud@tv-basicstudies', version: 2.0});
+      ICHI_DEFS.forEach(function(d){
+        ov['ichimoku cloud.' + d.plot + '.color'] = d.color;
+        ov['ichimoku cloud.' + d.plot + '.linewidth'] = 2;
+        chips.push({label: d.name, color: d.color, note: ''});
+      });
+    }
+    var palette = withIchi ? MA_COLORS.both : MA_COLORS.ma;
+    MA_DEFS.forEach(function(d){
+      if(!withMa || !palette[d.n]) return;
+      var inputs = {}; inputs[d.len] = d.n;
+      list.push({id: d.id, inputs: inputs});
+      ov[d.key + '.color'] = palette[d.n];
+      ov[d.key + '.linewidth'] = 2;
+      chips.push({label: d.n + '일', color: palette[d.n], note: d.type});
     });
-    return {list: list, extra: extra};
+    return {list: list, overrides: ov, chips: chips};
   }
-  function tvStudyList(){ return tvStudyPlan().list; }
   function tvStudiesParam(){
-    var ids = tvStudyList().map(function(s){ return s.id; });
+    var ids = tvStudyPlan().list.map(function(s){ return s.id; });
     return encodeURIComponent(JSON.stringify(ids));
+  }
+  /* 차트 위 범례 — 어떤 선이 무슨 색·무슨 종류인지 */
+  function cmLegend(plan){
+    var box = $('#cmLegend');
+    if(!box) return;
+    var chips = (plan && plan.chips) ? plan.chips : [];
+    if(!chips.length){ box.className = 'cm-legend'; box.innerHTML = ''; return; }
+    box.className = 'cm-legend on';
+    box.innerHTML = chips.map(function(c){
+      return '<span class="cm-lg"><i style="background:' + c.color + '"></i>' + esc(c.label)
+           + (c.note ? '<em>' + esc(c.note) + '</em>' : '') + '</span>';
+    }).join('');
   }
   function cmSetIndi(k){
     cmIndi = (k === 'ichi' || k === 'both') ? k : 'ma';
@@ -871,6 +923,7 @@
     if(document.body && document.body.classList) document.body.classList.add('cm-lock');
     var tvBox = $('#cmTv'); if(tvBox) tvBox.innerHTML = '';
     var nv = $('#cmNv'); if(nv) nv.classList.remove('on');
+    cmLegend(t.mkt === 'US' ? tvStudyPlan() : null);
     var load = $('#cmLoad');
     if(load){ load.style.display = 'grid'; load.textContent = '차트 불러오는 중…'; }
 
@@ -926,6 +979,7 @@
     var el = $('#cmTv');
     if(!el) return;
     var plan = tvStudyPlan();
+    cmLegend(plan);
     var widget = null;
     try{
       el.innerHTML = '';
@@ -946,10 +1000,7 @@
         save_image: false,
         details: false,
         studies: plan.list,
-        studies_overrides: {
-          'MASimple@tv-basicstudies': {length: 20},
-          'MA@tv-basicstudies': {length: 20}
-        },
+        studies_overrides: plan.overrides,
         disabled_features: ['use_localstorage_for_settings', 'header_symbol_search', 'symbol_search_hot_key',
           'left_toolbar', 'header_compare', 'header_fullscreen_button'],
         overrides: {
@@ -964,25 +1015,6 @@
         }
       });
     }catch(e){ tvIframe(t, seq); return; }
-    /* 위젯 지표 상한(5개)을 넘는 이평선은 차트 준비 후 API로 붙인다 */
-    if(plan.extra.length && widget){
-      var added = false;
-      var addExtras = function(){
-        if(added || seq !== cmSeq) return;
-        var ch = null;
-        try{ if(widget.chart) ch = widget.chart(); }catch(e){}
-        if(!ch){ try{ if(widget.activeChart) ch = widget.activeChart(); }catch(e){} }
-        if(!ch || typeof ch.createStudy !== 'function') return;
-        added = true;
-        plan.extra.forEach(function(n){
-          var ok = false;
-          try{ ok = !!ch.createStudy('MASimple@tv-basicstudies', false, false, [n]); }catch(e){}
-          if(!ok){ try{ ch.createStudy('Moving Average', false, false, [n]); }catch(e){} }
-        });
-      };
-      try{ if(widget.onChartReady) widget.onChartReady(addExtras); }catch(e){}
-      setTimeout(addExtras, 5000);
-    }
     /* tv.js가 아무 것도 그리지 못한 경우 iframe 임베드로 대체 */
     setTimeout(function(){
       if(seq !== cmSeq) return;
