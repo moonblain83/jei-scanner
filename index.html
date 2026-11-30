@@ -1102,7 +1102,7 @@
     };
     return {
       priceValueBuilder: function(item){
-        if(!item || item.leadA == null || item.leadB == null) return [NaN];
+        if(!item || item.leadA == null || item.leadB == null) return [];
         return [Math.min(item.leadA, item.leadB), Math.max(item.leadA, item.leadB)];
       },
       isWhitespace: function(d){ return !d || d.leadA == null || d.leadB == null; },
