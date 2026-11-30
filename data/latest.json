@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updated_at": "2026-12-01T00:54:32+09:00",
- "updated_label": "2026-12-01 00:54 KST",
+ "updated_at": "2026-12-01T00:55:30+09:00",
+ "updated_label": "2026-12-01 00:55 KST",
  "market_date": "2026-11-30",
  "market_note": "한국장 11/30 종가 · 미국장 11/30 마감",
  "sources": [
@@ -294,29 +294,29 @@
       {
        "symbol": "USD",
        "name": "반도체 2배",
-       "price": 43.03,
-       "chg": 2.75,
+       "price": 43.27,
+       "chg": 3.32,
        "market": "US"
       },
       {
        "symbol": "SMH",
        "name": "반도체 1배",
-       "price": 448.39,
-       "chg": 1.89,
+       "price": 449.57,
+       "chg": 2.16,
        "market": "US"
       },
       {
        "symbol": "SSO",
        "name": "S&P500 2배",
-       "price": 62.64,
-       "chg": 0.79,
+       "price": 62.8,
+       "chg": 1.04,
        "market": "US"
       },
       {
        "symbol": "TSM",
        "name": "TSMC",
-       "price": 366.92,
-       "chg": 3.84,
+       "price": 367.43,
+       "chg": 3.99,
        "market": "US"
       }
      ],
@@ -388,78 +388,78 @@
       {
        "symbol": "SPY",
        "name": "SPY",
-       "price": 731.69,
-       "chg": 0.46,
+       "price": 732.55,
+       "chg": 0.58,
        "market": "US"
       },
       {
        "symbol": "QQQM",
        "name": "QQQM",
-       "price": 270.51,
-       "chg": 0.92,
+       "price": 270.96,
+       "chg": 1.09,
        "market": "US"
       },
       {
        "symbol": "USD",
        "name": "반도체 2배",
-       "price": 43.03,
-       "chg": 2.75,
+       "price": 43.27,
+       "chg": 3.32,
        "market": "US"
       },
       {
        "symbol": "UPRO",
        "name": "S&P500 3배",
-       "price": 124.0,
-       "chg": 1.17,
+       "price": 124.45,
+       "chg": 1.53,
        "market": "US"
       },
       {
        "symbol": "SSO",
        "name": "S&P500 2배",
-       "price": 62.64,
-       "chg": 0.79,
+       "price": 62.8,
+       "chg": 1.04,
        "market": "US"
       },
       {
        "symbol": "SMH",
        "name": "반도체 1배",
-       "price": 448.39,
-       "chg": 1.89,
+       "price": 449.57,
+       "chg": 2.16,
        "market": "US"
       },
       {
        "symbol": "NVDA",
        "name": "엔비디아",
-       "price": 149.39,
-       "chg": -0.73,
+       "price": 149.72,
+       "chg": -0.51,
        "market": "US"
       },
       {
        "symbol": "AMZN",
        "name": "아마존",
-       "price": 257.66,
-       "chg": 1.39,
+       "price": 257.95,
+       "chg": 1.51,
        "market": "US"
       },
       {
        "symbol": "NBIS",
        "name": "네비우스",
-       "price": 96.01,
-       "chg": 7.32,
+       "price": 96.94,
+       "chg": 8.36,
        "market": "US"
       },
       {
        "symbol": "QLD",
        "name": "나스닥 2배",
-       "price": 73.08,
-       "chg": 1.85,
+       "price": 73.33,
+       "chg": 2.2,
        "market": "US"
       },
       {
        "symbol": "IWM",
        "name": "러셀2000",
-       "price": 273.15,
-       "chg": -0.23,
+       "price": 273.34,
+       "chg": -0.16,
        "market": "US"
       }
      ]
@@ -471,84 +471,84 @@
       {
        "symbol": "CRWD",
        "name": "크라우드스트라이크",
-       "price": 233.22,
-       "chg": 7.37,
+       "price": 233.62,
+       "chg": 7.56,
        "market": "US"
       },
       {
        "symbol": "V",
        "name": "비자",
-       "price": 427.29,
-       "chg": -0.53,
+       "price": 427.35,
+       "chg": -0.51,
        "market": "US"
       },
       {
        "symbol": "AVGO",
        "name": "브로드컴",
-       "price": 323.91,
-       "chg": 3.7,
+       "price": 324.74,
+       "chg": 3.97,
        "market": "US"
       },
       {
        "symbol": "PLTR",
        "name": "팔란티어",
-       "price": 172.66,
-       "chg": 0.28,
+       "price": 172.87,
+       "chg": 0.41,
        "market": "US"
       },
       {
        "symbol": "GEV",
        "name": "GE버노바",
-       "price": 762.7,
-       "chg": 3.72,
+       "price": 765.26,
+       "chg": 4.07,
        "market": "US"
       },
       {
        "symbol": "KO",
        "name": "코카콜라",
-       "price": 96.13,
-       "chg": -1.3,
+       "price": 96.17,
+       "chg": -1.26,
        "market": "US"
       },
       {
        "symbol": "XOM",
        "name": "엑슨모빌",
-       "price": 162.58,
-       "chg": 1.5,
+       "price": 162.6,
+       "chg": 1.51,
        "market": "US"
       },
       {
        "symbol": "APH",
        "name": "암페놀",
-       "price": 78.31,
-       "chg": 4.22,
+       "price": 78.42,
+       "chg": 4.37,
        "market": "US"
       },
       {
        "symbol": "PANW",
        "name": "팔로알토",
-       "price": 404.13,
-       "chg": 10.19,
+       "price": 404.86,
+       "chg": 10.39,
        "market": "US"
       },
       {
        "symbol": "LLY",
        "name": "일라이릴리",
-       "price": 1389.53,
-       "chg": -0.2,
+       "price": 1388.81,
+       "chg": -0.26,
        "market": "US"
       },
       {
        "symbol": "WMT",
        "name": "월마트",
-       "price": 128.95,
-       "chg": -3.14,
+       "price": 129.06,
+       "chg": -3.05,
        "market": "US"
       },
       {
        "symbol": "CAH",
        "name": "카디널헬스",
-       "price": 281.38,
+       "price": 281.39,
        "chg": -0.52,
        "market": "US"
       }
@@ -573,22 +573,22 @@
       {
        "symbol": "TQQQ",
        "name": "나스닥 3배",
-       "price": 50.24,
-       "chg": 2.84,
+       "price": 50.45,
+       "chg": 3.28,
        "market": "US"
       },
       {
        "symbol": "SOXL",
        "name": "반도체 3배",
-       "price": 39.52,
-       "chg": 8.08,
+       "price": 39.84,
+       "chg": 8.94,
        "market": "US"
       },
       {
        "symbol": "ARM",
        "name": "ARM",
-       "price": 169.74,
-       "chg": -1.06,
+       "price": 170.33,
+       "chg": -0.71,
        "market": "US"
       }
      ]
@@ -600,43 +600,43 @@
       {
        "symbol": "TQQQ",
        "name": "나스닥 3배",
-       "price": 50.24,
-       "chg": 2.84,
+       "price": 50.45,
+       "chg": 3.28,
        "market": "US"
       },
       {
        "symbol": "SOXL",
        "name": "반도체 3배",
-       "price": 39.52,
-       "chg": 8.08,
+       "price": 39.84,
+       "chg": 8.94,
        "market": "US"
       },
       {
        "symbol": "TECL",
        "name": "기술 3배",
-       "price": 115.93,
-       "chg": 4.12,
+       "price": 116.5,
+       "chg": 4.63,
        "market": "US"
       },
       {
        "symbol": "UPRO",
        "name": "S&P500 3배",
-       "price": 124.0,
-       "chg": 1.17,
+       "price": 124.45,
+       "chg": 1.53,
        "market": "US"
       },
       {
        "symbol": "NBIS",
        "name": "네비우스",
-       "price": 96.01,
-       "chg": 7.32,
+       "price": 96.94,
+       "chg": 8.36,
        "market": "US"
       },
       {
        "symbol": "CEG",
        "name": "컨스텔레이션",
-       "price": 239.08,
-       "chg": 0.41,
+       "price": 239.81,
+       "chg": 0.72,
        "market": "US"
       }
      ]
@@ -722,15 +722,15 @@
       {
        "symbol": "ARM",
        "name": "ARM",
-       "price": 169.74,
-       "chg": -1.06,
+       "price": 170.33,
+       "chg": -0.71,
        "market": "US"
       },
       {
        "symbol": "NBIS",
        "name": "네비우스",
-       "price": 96.01,
-       "chg": 7.32,
+       "price": 96.94,
+       "chg": 8.36,
        "market": "US"
       }
      ]
@@ -786,8 +786,8 @@
     "symbol": "PLTR",
     "shares": "33 + 32",
     "weight": 10,
-    "price": 172.71,
-    "chg": 0.31
+    "price": 172.81,
+    "chg": 0.37
    },
    {
     "team": "청",
@@ -795,8 +795,8 @@
     "symbol": "APH",
     "shares": "75 + 74",
     "weight": 10,
-    "price": 78.31,
-    "chg": 4.22
+    "price": 78.42,
+    "chg": 4.37
    },
    {
     "team": "청",
@@ -804,8 +804,8 @@
     "symbol": "PANW",
     "shares": "15 + 15",
     "weight": 10,
-    "price": 404.13,
-    "chg": 10.19
+    "price": 404.86,
+    "chg": 10.39
    },
    {
     "team": "청",
@@ -813,8 +813,8 @@
     "symbol": "GEV",
     "shares": "8 + 7",
     "weight": 10,
-    "price": 762.7,
-    "chg": 3.72
+    "price": 765.26,
+    "chg": 4.07
    },
    {
     "team": "청",
@@ -822,8 +822,8 @@
     "symbol": "LLY",
     "shares": "4 + 4",
     "weight": 10,
-    "price": 1389.53,
-    "chg": -0.2
+    "price": 1388.81,
+    "chg": -0.26
    },
    {
     "team": "백",
@@ -831,7 +831,7 @@
     "symbol": "SGOV",
     "shares": "56 + 55",
     "weight": 10,
-    "price": 100.72,
+    "price": 100.71,
     "chg": 0.0
    },
    {
@@ -840,8 +840,8 @@
     "symbol": "GLDM",
     "shares": "78 + 77",
     "weight": 10,
-    "price": 72.05,
-    "chg": -0.16
+    "price": 72.06,
+    "chg": -0.15
    },
    {
     "team": "백",
@@ -849,8 +849,8 @@
     "symbol": "XOM",
     "shares": "35 + 35",
     "weight": 10,
-    "price": 162.58,
-    "chg": 1.5
+    "price": 162.6,
+    "chg": 1.51
    },
    {
     "team": "백",
@@ -858,8 +858,8 @@
     "symbol": "WMT",
     "shares": "42 + 42",
     "weight": 10,
-    "price": 128.95,
-    "chg": -3.14
+    "price": 129.06,
+    "chg": -3.05
    },
    {
     "team": "백",
@@ -867,7 +867,7 @@
     "symbol": "CAH",
     "shares": "20 + 19",
     "weight": 10,
-    "price": 281.38,
+    "price": 281.39,
     "chg": -0.52
    }
   ]

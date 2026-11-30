@@ -644,10 +644,10 @@
       r.market = mk;
       var badges = [];
       var rk = rocketBadge(r); if(rk) badges.push(rk);
-      badges.push(pill((r.pivot_basis||r.resist_label||'저항선')+' 피벗','violet'));
+      badges.push(pill('저항선 밀착','violet'));
       if(r.swing5_pct!=null && r.swing5_pct<=2) badges.push(pill('5일 변동 '+num(r.swing5_pct,2)+'%','warn'));
       var metrics = [
-        {k:'피벗', v:price(r.pivot, mk), c:'c'},
+        {k:'피벗'+(r.pivot_basis?' · '+r.pivot_basis:''), v:price(r.pivot, mk), c:'c'},
         {k:'피벗 이격', v:gapTxt(r.pivotGapPct), c:(r.breakout?'g':'a')},
         {k:'손절 −7%', v:price(r.stopPrice, mk), c:'r'},
         {k:'5일 변동폭', v:num(r.swing5_pct,2)+'%'},
