@@ -296,40 +296,39 @@
   .cm-x:active{background:rgba(255,255,255,.13)}
   .cm-q{display:flex;align-items:center;gap:7px;margin-top:5px;flex-wrap:wrap}
   .cm-px{font-family:var(--num);font-size:18px;font-weight:800;letter-spacing:-0.025em}
-  .cm-chart{position:relative;flex:1 1 auto;height:46vh;min-height:280px;background:#0b1120;overflow:hidden}
+  .cm-chart{position:relative;flex:1 1 auto;height:54vh;min-height:300px;background:#0b1120;overflow:hidden}
+  .cm-cv{position:absolute;inset:0;z-index:1}
   .cm-load{
-    position:absolute;inset:0;z-index:1;display:grid;place-items:center;text-align:center;padding:16px;
-    color:var(--tx3);font-size:11.5px;font-weight:700;line-height:1.6;
+    position:absolute;inset:0;z-index:4;display:grid;place-items:center;text-align:center;padding:16px;
+    color:var(--tx3);font-size:11.5px;font-weight:700;line-height:1.6;pointer-events:none;
+    background:transparent;
   }
-  .cm-tv{position:absolute;inset:0;z-index:2}
-  .cm-tv iframe{width:100%;height:100%;border:0;display:block;background:#0b1120}
-  .cm-nv{position:absolute;inset:0;z-index:3;display:none;flex-direction:column;background:#0b1120}
-  .cm-nv.on{display:flex}
-  #chartModal.nv-mode .cm-chart{height:auto;min-height:0;flex:0 0 auto}
-  #chartModal.nv-mode .cm-nv{position:static;inset:auto;flex:none}
-  #chartModal.nv-mode .cm-tv{display:none}
-  .cm-nvbar{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--card2);border-bottom:1px solid var(--line);flex:none}
-  .cm-nvs{font-size:10.5px;font-weight:800;color:var(--tx2);letter-spacing:-0.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .cm-seg{margin-left:auto;flex:none;display:flex;gap:2px;background:var(--bg2);padding:3px;border-radius:8px;border:1px solid var(--line)}
+  .cm-ohlc{
+    position:absolute;left:7px;top:5px;z-index:3;display:flex;flex-wrap:wrap;gap:1px 9px;
+    font-family:var(--num);font-size:10px;font-weight:700;color:var(--tx3);letter-spacing:-0.01em;
+    pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.9);max-width:76%;
+  }
+  .cm-ohlc b{font-weight:800;color:var(--tx2)}
+  .cm-ohlc .up{color:#34d399}
+  .cm-ohlc .dn{color:#f87171}
+  .cm-tf,.cm-ind{display:flex;align-items:center;gap:8px;padding:5px 10px;background:var(--card2);border-bottom:1px solid var(--line);flex:none}
+  .cm-tf .cm-seg{margin-left:0}
+  .cm-tfnote{margin-left:auto;font-size:9.5px;font-weight:700;color:var(--tx3);white-space:nowrap}
+  .cm-seg{flex:none;display:flex;gap:2px;background:var(--bg2);padding:3px;border-radius:8px;border:1px solid var(--line)}
   .cm-seg button{
     border:none;background:transparent;color:var(--tx2);font-family:inherit;font-size:11px;font-weight:800;
     padding:3px 9px;border-radius:6px;cursor:pointer;
   }
   .cm-seg button[aria-pressed="true"]{background:var(--card3);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(34,211,238,.35)}
-  .cm-nvimg{flex:1 1 auto;display:grid;place-items:center;background:#fff;overflow:hidden;padding:4px 2px}
-  .cm-nvimg img{width:100%;height:auto;display:block}
-  #chartModal.nv-mode .cm-nvimg{padding:0}
   .cm-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:9px 12px 2px;flex:none}
-  .cm-ind{display:none;align-items:center;gap:8px;padding:6px 10px;background:var(--card2);border-bottom:1px solid var(--line);flex:none}
-  #chartModal.ind-mode .cm-ind{display:flex}
+  .cm-acts.three{grid-template-columns:repeat(3,1fr)}
+  .cm-acts.three .cm-act{font-size:11px;padding:10px 4px;gap:3px;letter-spacing:-0.03em}
   .cm-indl{font-size:10.5px;font-weight:800;color:var(--tx3);letter-spacing:-0.01em;white-space:nowrap}
-  .cm-legend{display:none;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:5px 10px 6px;background:var(--card2);border-bottom:1px solid var(--line);flex:none}
-  #chartModal.ind-mode .cm-legend.on{display:flex}
+  .cm-legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:5px 10px 6px;background:var(--card2);border-bottom:1px solid var(--line);flex:none}
   .cm-lg{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;color:var(--tx2);letter-spacing:-0.01em;white-space:nowrap}
   .cm-lg i{display:block;width:12px;height:3px;border-radius:2px;flex:none}
+  .cm-lg i.box{height:9px;border-radius:2px;border:1px solid rgba(255,255,255,.16)}
   .cm-lg em{font-style:normal;font-size:8.5px;font-weight:700;color:var(--tx3);letter-spacing:0}
-  .cm-nvnote{font-size:10px;font-weight:700;color:var(--tx3);padding:5px 10px 7px;background:var(--card2);border-top:1px solid var(--line);line-height:1.45;flex:none}
-  .cm-nvnote b{color:var(--cyan)}
   .cm-act{
     display:flex;align-items:center;justify-content:center;gap:5px;padding:11px 8px;border-radius:11px;
     font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-0.02em;text-decoration:none;
@@ -458,36 +457,35 @@
         <span class="chg flat hidden" id="cmChg"></span>
       </div>
     </div>
+    <div class="cm-tf">
+      <span class="cm-indl">봉</span>
+      <div class="cm-seg" id="cmPeriodSeg">
+        <button type="button" data-p="day" aria-pressed="true">일봉</button>
+        <button type="button" data-p="week" aria-pressed="false">주봉</button>
+        <button type="button" data-p="month" aria-pressed="false">월봉</button>
+      </div>
+      <span class="cm-tfnote" id="cmTfNote">—</span>
+    </div>
     <div class="cm-ind" id="cmInd">
       <span class="cm-indl">지표</span>
       <div class="cm-seg" id="cmIndSeg">
-        <button type="button" data-i="ma" aria-pressed="true" title="이동평균선 5 · 20 · 60 · 120 · 240일 (5 DEMA · 20 EMA · 60 VWMA · 120 WMA · 240 SMA)">이평선</button>
-        <button type="button" data-i="ichi" aria-pressed="false" title="일목균형표(전환·기준·선행스팬·구름대)">일목</button>
-        <button type="button" data-i="both" aria-pressed="false" title="일목균형표 + 이평선 20 · 60 · 120 · 240일">둘 다</button>
+        <button type="button" data-i="ma" aria-pressed="true" title="단순이동평균 5 · 20 · 60 · 120 · 240">이평선</button>
+        <button type="button" data-i="ichi" aria-pressed="false" title="일목균형표 (9 · 26 · 52, 선행스팬 26봉 투영)">일목</button>
+        <button type="button" data-i="both" aria-pressed="false" title="일목균형표 + 단순이동평균 5선">둘 다</button>
       </div>
     </div>
     <div class="cm-legend" id="cmLegend"></div>
     <div class="cm-chart" id="cmChart">
+      <div class="cm-cv" id="cmCv"></div>
+      <div class="cm-ohlc" id="cmOhlc"></div>
       <div class="cm-load" id="cmLoad">차트 불러오는 중…</div>
-      <div class="cm-tv" id="cmTv"></div>
-      <div class="cm-nv" id="cmNv">
-        <div class="cm-nvbar">
-          <span class="cm-nvs" id="cmNvLabel">네이버 금융 · 일봉</span>
-          <div class="cm-seg" id="cmNvSeg">
-            <button type="button" data-p="day" aria-pressed="true">일</button>
-            <button type="button" data-p="week" aria-pressed="false">주</button>
-            <button type="button" data-p="month" aria-pressed="false">월</button>
-          </div>
-        </div>
-        <div class="cm-nvimg"><img id="cmNvImg" alt="네이버 금융 차트" loading="eager" referrerpolicy="no-referrer"></div>
-        <div class="cm-nvnote">일목균형표·보조지표는 아래 <b>네이버 증권 차트 열기</b>에서 바로 볼 수 있어요</div>
-      </div>
     </div>
     <div class="cm-acts" id="cmActs"></div>
   </div>
 </div>
 
 <!--DATA_INJECT-->
+<!--CHARTS_INJECT-->
 
 <script>
 (function(){
@@ -710,20 +708,48 @@
     return '<div class="card empty"><span class="e">🔍</span>'+esc(t)+(s?'<div style="margin-top:3px;color:#4c5670">'+esc(s)+'</div>':'')+'</div>';
   }
 
-  /* ══════════════ 종목 탭 → 차트 모달 ══════════════ */
-  var cmSeq = 0, tvLoadState = 0, cmPeriod = 'day', cmCurT = null, cmIndi = 'ma';
+  /* ══════════════ 종목 탭 → 자체 캔들차트 (Lightweight Charts v4) ══════════════ */
+  /* 데이터: data/charts.json — 심볼별 [날짜, 시, 고, 저, 종, 거래량] (일봉 400개) */
+  var LWC_URL = 'https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js';
+  var CHART_BG = '#0b1120', COL_UP = '#34d399', COL_DN = '#f87171';
+  var cmSeq = 0, cmCurT = null, cmIndi = 'ma', cmPeriod = 'day';
+  var cmChart = null, cmBars = [], CHARTS = null, lwcState = 0, cmBarsCache = {};
 
-  /* 티커 → 트레이딩뷰 심볼 · 네이버 · 야후 링크 */
+  /* 이평선 5선 — 전부 단순이평(SMA). 색은 지표 모드와 무관하게 고정 */
+  var SMA_LINES = [
+    {n: 5,   color: '#facc15'},
+    {n: 20,  color: '#38bdf8'},
+    {n: 60,  color: '#34d399'},
+    {n: 120, color: '#fb923c'},
+    {n: 240, color: '#a78bfa'}
+  ];
+  /* 일목균형표 — 전통 9 / 26 / 52 */
+  var ICHI_LINES = [
+    {key: 'conv',  label: '전환선',    note: '9',      color: '#38bdf8'},
+    {key: 'base',  label: '기준선',    note: '26',     color: '#f472b6'},
+    {key: 'lag',   label: '후행스팬',  note: '26봉 전', color: '#facc15'},
+    {key: 'leadA', label: '선행스팬A', note: '26봉 후', color: '#34d399'},
+    {key: 'leadB', label: '선행스팬B', note: '26봉 후', color: '#fb923c'}
+  ];
+  /* 구름대 — 선행스팬A >= B 양운(초록 반투명) / A < B 음운(빨강 반투명) */
+  var CLOUD_FILL = {up: 'rgba(52, 211, 153, 0.22)', down: 'rgba(248, 113, 113, 0.22)', shift: 26};
+
+  /* 티커 → 시장 · 트레이딩뷰 심볼 · 네이버/야후 링크 */
   function tickerInfo(sym){
+    var t = tickerInfoRaw(sym);
+    t.sym = String(sym||'').trim();
+    return t;
+  }
+  function tickerInfoRaw(sym){
     var s = String(sym||'').trim();
     var up = s.toUpperCase();
     if(up === '^KQ11' || up === 'KQ11'){
       return {mkt:'KR', ex:'IDX', badge:'지수', code:'KOSDAQ', tv:'KRX:KOSDAQ',
-        naver:'https://m.stock.naver.com/domestic/index/KOSDAQ/total', naverLabel:'네이버 코스닥 지수'};
+        naver:'https://m.stock.naver.com/domestic/index/KOSDAQ/total', naverLabel:'네이버 코스닥 열기'};
     }
     if(up === '^KS11' || up === 'KS11'){
       return {mkt:'KR', ex:'IDX', badge:'지수', code:'KOSPI', tv:'KRX:KOSPI',
-        naver:'https://m.stock.naver.com/domestic/index/KOSPI/total', naverLabel:'네이버 코스피 지수'};
+        naver:'https://m.stock.naver.com/domestic/index/KOSPI/total', naverLabel:'네이버 코스피 열기'};
     }
     var m = up.match(/^(\d{6})\.(KS|KQ)$/);
     if(m){
@@ -731,20 +757,199 @@
       return {mkt:'KR', ex:(kq ? 'KOSDAQ' : 'KOSPI'), badge:(kq ? 'KOSDAQ' : 'KOSPI'), code:code, nv:code,
         tv:(kq ? 'KOSDAQ:' : 'KRX:') + code,
         naver:'https://m.stock.naver.com/domestic/stock/' + code + '/total',
-        naverLabel:'네이버 증권 차트 열기'};
+        naverLabel:'네이버 증권 열기'};
     }
     if(/^\d{6}$/.test(up)){
       return {mkt:'KR', ex:'KOSPI', badge:'KOSPI', code:up, nv:up, tv:'KRX:' + up,
         naver:'https://m.stock.naver.com/domestic/stock/' + up + '/total',
-        naverLabel:'네이버 증권 차트 열기'};
+        naverLabel:'네이버 증권 열기'};
     }
     var us = up.replace(/^\^/, '');
     return {mkt:'US', ex:'US', badge:'US', code:us, tv:us,
       yahoo:'https://finance.yahoo.com/quote/' + encodeURIComponent(us)};
   }
 
-  /* 테스트에서 차트 매핑·모달·지표 구성을 직접 점검할 수 있는 훅 */
-  window.__scannerChart = { info: tickerInfo, open: cmOpen, close: cmClose, indi: cmSetIndi, plan: tvStudyPlan };
+  /* 차트 데이터(인라인 주입 또는 data/charts.json) 확보 */
+  function chartData(){
+    if(!CHARTS && window.__SCANNER_CHARTS__) CHARTS = window.__SCANNER_CHARTS__;
+    return CHARTS;
+  }
+
+  /* 미국 종목 네이버 해외주식 링크 — charts.json meta.nv(예: PLTR.O)가 있으면 종목 페이지, 없으면 검색 */
+  function naverUsUrl(sym){
+    var meta = (chartData() && CHARTS.meta) || {};
+    var e = meta[sym] || {};
+    if(e.nv) return 'https://m.stock.naver.com/worldstock/stock/' + e.nv + '/total';
+    return 'https://m.stock.naver.com/search?query=' + encodeURIComponent(sym);
+  }
+  function naverUsLabel(sym){
+    var meta = (chartData() && CHARTS.meta) || {};
+    var e = meta[sym] || {};
+    return e.nv ? '네이버 증권(해외)' : '네이버 해외주식 검색';
+  }
+
+  /* ── 순수 계산: 리샘플 · 단순이평 · 일목균형표 (테스트 훅으로 노출) ── */
+  function barsOf(sym){
+    if(!chartData() || !CHARTS.symbols) return null;
+    var raw = CHARTS.symbols[sym];
+    if(!raw || !raw.length) return null;
+    if(cmBarsCache[sym]) return cmBarsCache[sym];
+    var out = [];
+    for(var i=0;i<raw.length;i++){
+      var r = raw[i];
+      out.push({t:r[0], o:+r[1], h:+r[2], l:+r[3], c:+r[4], v:+(r[5]||0)});
+    }
+    cmBarsCache[sym] = out;
+    return out;
+  }
+
+  function weekKey(t){
+    var d = new Date(t + 'T00:00:00Z');
+    var dow = (d.getUTCDay() + 6) % 7;            /* 월요일 = 0 */
+    d.setUTCDate(d.getUTCDate() - dow);
+    return d.toISOString().slice(0,10);
+  }
+
+  function resample(bars, period){
+    if(period !== 'week' && period !== 'month') return bars.slice();
+    var out = [], cur = null, key = null;
+    for(var i=0;i<bars.length;i++){
+      var b = bars[i];
+      var k = (period === 'month') ? b.t.slice(0,7) : weekKey(b.t);
+      if(k !== key){
+        if(cur) out.push(cur);
+        key = k;
+        cur = {t:b.t, o:b.o, h:b.h, l:b.l, c:b.c, v:b.v};
+      }else{
+        cur.t = b.t;
+        if(b.h > cur.h) cur.h = b.h;
+        if(b.l < cur.l) cur.l = b.l;
+        cur.c = b.c;
+        cur.v += b.v;
+      }
+    }
+    if(cur) out.push(cur);
+    return out;
+  }
+
+  function sma(bars, n){
+    var out = [], sum = 0;
+    for(var i=0;i<bars.length;i++){
+      sum += bars[i].c;
+      if(i >= n) sum -= bars[i-n].c;
+      out.push(i >= n-1 ? sum / n : null);
+    }
+    return out;
+  }
+
+  function rollingMid(bars, n){
+    var out = [];
+    for(var i=0;i<bars.length;i++){
+      if(i < n-1){ out.push(null); continue; }
+      var hi = -Infinity, lo = Infinity;
+      for(var j=i-n+1;j<=i;j++){
+        if(bars[j].h > hi) hi = bars[j].h;
+        if(bars[j].l < lo) lo = bars[j].l;
+      }
+      out.push((hi + lo) / 2);
+    }
+    return out;
+  }
+
+  function isoDay(d){ return d.toISOString().slice(0,10); }
+
+  /* 마지막 봉 이후 26봉의 날짜(일봉은 주말 건너뜀) */
+  function futureDates(lastT, period, count){
+    var out = [], d = new Date(lastT + 'T00:00:00Z'), j;
+    if(period === 'week'){
+      for(j=1;j<=count;j++){
+        var w = new Date(d.getTime());
+        w.setUTCDate(w.getUTCDate() + 7*j);
+        out.push(isoDay(w));
+      }
+      return out;
+    }
+    if(period === 'month'){
+      var y = d.getUTCFullYear(), m = d.getUTCMonth(), day = d.getUTCDate();
+      for(j=1;j<=count;j++){
+        var first = new Date(Date.UTC(y, m + j, 1));
+        var dim = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth()+1, 0)).getUTCDate();
+        out.push(isoDay(new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), Math.min(day, dim)))));
+      }
+      return out;
+    }
+    while(out.length < count){
+      d.setUTCDate(d.getUTCDate() + 1);
+      var dow = d.getUTCDay();
+      if(dow === 0 || dow === 6) continue;
+      out.push(isoDay(d));
+    }
+    return out;
+  }
+
+  /* 일목균형표 — 봉 배열 + 선행스팬 26봉 미래 투영을 붙인 times 기준 배열 */
+  function ichimoku(bars, period){
+    var n = bars.length;
+    var conv = rollingMid(bars, 9), base = rollingMid(bars, 26), spanB = rollingMid(bars, 52);
+    var times = bars.map(function(b){ return b.t; }).concat(futureDates(bars[n-1].t, period || 'day', 26));
+    var out = {times: times, conv: [], base: [], lag: [], leadA: [], leadB: [], spanB: []};
+    for(var i=0;i<times.length;i++){
+      var live = (i < n);
+      out.conv.push(live ? conv[i] : null);
+      out.base.push(live ? base[i] : null);
+      out.spanB.push(live ? spanB[i] : null);
+      out.lag.push(i + 26 < n ? bars[i+26].c : null);
+      var src = i - 26;
+      var has = (src >= 0 && src < n);
+      out.leadA.push(has && conv[src] != null && base[src] != null ? (conv[src] + base[src]) / 2 : null);
+      out.leadB.push(has && spanB[src] != null ? spanB[src] : null);
+    }
+    return out;
+  }
+
+  /* 지표 모드별 그릴 선 사양(범례도 여기서) */
+  function chartSpec(mode){
+    var withIchi = (mode === 'ichi' || mode === 'both');
+    var withMa = (mode === 'ma' || mode === 'both');
+    return {
+      smas: withMa ? SMA_LINES.map(function(s){ return {n:s.n, color:s.color}; }) : [],
+      ichi: withIchi ? ICHI_LINES.map(function(d){
+        return {key:d.key, label:d.label, note:d.note, color:d.color};
+      }) : [],
+      cloud: withIchi ? {up: CLOUD_FILL.up, down: CLOUD_FILL.down, shift: CLOUD_FILL.shift} : null
+    };
+  }
+
+  function legendChips(mode){
+    var spec = chartSpec(mode), chips = [];
+    spec.smas.forEach(function(s){ chips.push({label: s.n + '일', color: s.color, note: 'SMA'}); });
+    spec.ichi.forEach(function(d){ chips.push({label: d.label, color: d.color, note: d.note}); });
+    if(spec.cloud){
+      chips.push({label: '양운', color: spec.cloud.up, box: true});
+      chips.push({label: '음운', color: spec.cloud.down, box: true});
+    }
+    return chips;
+  }
+
+  function cmLegend(){
+    var box = $('#cmLegend');
+    if(!box) return;
+    box.className = 'cm-legend';
+    box.innerHTML = legendChips(cmIndi).map(function(c){
+      return '<span class="cm-lg"><i class="' + (c.box ? 'box' : '') + '" style="background:' + c.color + '"></i>'
+        + esc(c.label) + (c.note ? '<em>' + esc(c.note) + '</em>' : '') + '</span>';
+    }).join('');
+  }
+
+  /* 테스트에서 계산·구성·모달을 직접 점검할 수 있는 훅 */
+  window.__scannerChart = {
+    info: tickerInfo, open: cmOpen, close: cmClose, indi: cmSetIndi, period: cmSetPeriod,
+    spec: chartSpec, legend: legendChips, sma: sma, ichimoku: ichimoku, resample: resample,
+    bars: barsOf, hasData: function(sym){ return !!barsOf(sym); },
+    state: function(){ return {indi: cmIndi, period: cmPeriod}; },
+    count: function(){ return (chartData() && CHARTS.symbols) ? Object.keys(CHARTS.symbols).length : 0; },
+    naverUs: naverUsUrl
+  };
 
   /* 카드/칩/행에서 종목 정보 찾기 */
   function cmData(node, box){
@@ -764,21 +969,312 @@
     return '<a class="cm-act' + (pri ? ' pri' : '') + '" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">'
       + '<span>' + icon + '</span>' + esc(label) + '</a>';
   }
+
   function cmButtons(t){
     var tvUrl = 'https://www.tradingview.com/chart/?symbol=' + encodeURIComponent(t.tv);
     if(t.mkt === 'KR'){
-      return cmAct(t.naver, t.naverLabel || '네이버 증권 차트 열기', true, '📊')
+      return cmAct(t.naver, t.naverLabel || '네이버 증권 열기', true, '📊')
            + cmAct(tvUrl, '트레이딩뷰 열기', false, '📈');
     }
-    return cmAct(tvUrl, '트레이딩뷰 열기', true, '📈')
+    return cmAct(naverUsUrl(t.code), naverUsLabel(t.code), false, '📊')
+         + cmAct(tvUrl, '트레이딩뷰 열기', true, '📈')
          + cmAct(t.yahoo, '야후 파이낸스 열기', false, '💵');
   }
 
+  /* ── 데이터·라이브러리 로딩 ── */
+  function chartsEnsure(ok, fail){
+    if(CHARTS) return ok();
+    if(window.__SCANNER_CHARTS__){ CHARTS = window.__SCANNER_CHARTS__; return ok(); }
+    if(typeof fetch !== 'function') return fail();
+    fetch('data/charts.json?t=' + Date.now(), {cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(d){ CHARTS = d || {}; ok(); })
+      .catch(function(){ fail(); });
+  }
+
+  function lwcEnsure(ok, fail, tries){
+    tries = tries || 0;
+    if(window.LightweightCharts && window.LightweightCharts.createChart) return ok();
+    if(!document.createElement) return fail();
+    if(lwcState === 0){
+      lwcState = 1;
+      try{
+        var s = document.createElement('script');
+        s.src = LWC_URL;
+        s.async = true;
+        s.onload = function(){ lwcState = 2; };
+        s.onerror = function(){ lwcState = 3; };
+        (document.head || document.documentElement).appendChild(s);
+      }catch(e){ lwcState = 3; }
+    }
+    if(lwcState === 3 || tries > 40) return fail();
+    setTimeout(function(){ lwcEnsure(ok, fail, tries + 1); }, 250);
+  }
+
+  function cmLoadMsg(html){
+    var load = $('#cmLoad');
+    if(load){ load.style.display = 'grid'; load.innerHTML = html; }
+    setOhlc(null);
+  }
+
+  function cmLoadChart(t, seq){
+    cmLoadMsg('차트 불러오는 중…');
+    chartsEnsure(function(){
+      if(seq !== cmSeq) return;
+      if(!barsOf(t.sym)){
+        cmLoadMsg('이 종목의 일봉 데이터가 아직 없어요.<br>아래 버튼으로 바로 확인할 수 있어요');
+        return;
+      }
+      lwcEnsure(function(){
+        if(seq !== cmSeq) return;
+        buildChart(t, seq);
+      }, function(){
+        if(seq !== cmSeq) return;
+        cmLoadMsg('차트 라이브러리를 불러오지 못했어요.<br>인터넷 연결을 확인하거나 아래 버튼으로 열어 주세요');
+      });
+    }, function(){
+      if(seq !== cmSeq) return;
+      cmLoadMsg('일봉 데이터(charts.json)를 불러오지 못했어요.<br>아래 버튼으로 바로 확인할 수 있어요');
+    });
+  }
+
+  /* ── 구름대(양운/음운) 채우기 — ICustomSeriesPaneView ── */
+  function drawCloudSeg(ctx, p, c){
+    var s0 = p.a - p.b, s1 = c.a - c.b;
+    if(s0 === 0) s0 = (s1 >= 0 ? 1 : -1);
+    if(s1 === 0) s1 = s0;
+    function tri(x0,y0,x1,y1,x2,y2, up){
+      ctx.beginPath();
+      ctx.moveTo(x0,y0); ctx.lineTo(x1,y1); ctx.lineTo(x2,y2); ctx.closePath();
+      ctx.fillStyle = up ? CLOUD_FILL.up : CLOUD_FILL.down;
+      ctx.fill();
+    }
+    if(s0 * s1 < 0){
+      var t = s0 / (s0 - s1);
+      var xc = p.x + (c.x - p.x) * t;
+      var yc = p.ya + (c.ya - p.ya) * t;
+      tri(p.x, p.ya, p.x, p.yb, xc, yc, s0 > 0);
+      tri(xc, yc, c.x, c.ya, c.x, c.yb, s1 > 0);
+    }else{
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.ya); ctx.lineTo(c.x, c.ya);
+      ctx.lineTo(c.x, c.yb); ctx.lineTo(p.x, p.yb);
+      ctx.closePath();
+      ctx.fillStyle = (s0 + s1) > 0 ? CLOUD_FILL.up : CLOUD_FILL.down;
+      ctx.fill();
+    }
+  }
+
+  function makeCloudView(){
+    var state = {bars: [], visibleRange: null};
+    var renderer = {
+      draw: function(target, priceConverter){
+        var bars = state.bars, vis = state.visibleRange;
+        if(!bars || !bars.length || !vis) return;
+        target.useBitmapCoordinateSpace(function(scope){
+          var ctx = scope.context;
+          var hr = scope.horizontalPixelRatio || 1, vr = scope.verticalPixelRatio || 1;
+          var from = Math.max(0, vis.from - 1), to = Math.min(bars.length, vis.to + 1);
+          var prev = null;
+          for(var i=from;i<to;i++){
+            var item = bars[i].originalData;
+            if(!item || item.leadA == null || item.leadB == null){ prev = null; continue; }
+            var ya = priceConverter(item.leadA), yb = priceConverter(item.leadB);
+            if(ya == null || yb == null){ prev = null; continue; }
+            var cur = {x: bars[i].x * hr, ya: ya * vr, yb: yb * vr, a: item.leadA, b: item.leadB};
+            if(prev && cur.x > prev.x) drawCloudSeg(ctx, prev, cur);
+            prev = cur;
+          }
+        });
+      }
+    };
+    return {
+      priceValueBuilder: function(item){
+        if(!item || item.leadA == null || item.leadB == null) return [NaN];
+        return [Math.min(item.leadA, item.leadB), Math.max(item.leadA, item.leadB)];
+      },
+      isWhitespace: function(d){ return !d || d.leadA == null || d.leadB == null; },
+      update: function(data){ state.bars = data.bars || []; state.visibleRange = data.visibleRange || null; },
+      defaultOptions: function(){ return {}; },
+      renderer: function(){ return renderer; }
+    };
+  }
+
+  /* ── 차트 본체 ── */
+  function buildChart(t, seq){
+    var LW = window.LightweightCharts;
+    var box = $('#cmCv');
+    if(!LW || !box) return;
+    var all = barsOf(t.sym);
+    if(!all) return;
+    var bars = resample(all, cmPeriod);
+    if(!bars.length) return;
+
+    if(cmChart){ try{ cmChart.remove(); }catch(e){} cmChart = null; }
+    try{ box.innerHTML = ''; }catch(e){}
+    cmBars = bars;
+
+    var isUS = (t.mkt === 'US'), isIdx = (t.ex === 'IDX');
+    function fmtPx(p){
+      if(p == null || isNaN(p)) return '—';
+      if(isIdx) return fmt(p, 2);
+      return isUS ? '$' + fmt(p, 2) : fmt(Math.round(p), 0) + '원';
+    }
+
+    var chart = LW.createChart(box, {
+      autoSize: true,
+      layout: {
+        background: {type: 'solid', color: CHART_BG},
+        textColor: '#8b96ad',
+        fontSize: 10,
+        fontFamily: "'SF Mono', ui-monospace, Menlo, monospace"
+      },
+      grid: {vertLines: {color: 'rgba(31,42,68,.5)'}, horzLines: {color: 'rgba(31,42,68,.5)'}},
+      rightPriceScale: {borderColor: 'rgba(31,42,68,.95)', scaleMargins: {top: 0.06, bottom: 0.26}},
+      timeScale: {borderColor: 'rgba(31,42,68,.95)', timeVisible: false, secondsVisible: false, rightOffset: 6},
+      crosshair: {
+        mode: (LW.CrosshairMode && LW.CrosshairMode.Normal != null) ? LW.CrosshairMode.Normal : 0,
+        vertLine: {color: 'rgba(148,163,184,.55)', width: 1, labelBackgroundColor: '#1e293b'},
+        horzLine: {color: 'rgba(148,163,184,.55)', width: 1, labelBackgroundColor: '#1e293b'}
+      },
+      localization: {priceFormatter: fmtPx},
+      handleScroll: {mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false},
+      handleScale: {axisPressedMouseMove: true, mouseWheel: true, pinch: true}
+    });
+    cmChart = chart;
+
+    /* 거래량 — 하단 20% */
+    var vol = chart.addHistogramSeries({
+      priceScaleId: 'vol', priceFormat: {type: 'volume'},
+      priceLineVisible: false, lastValueVisible: false
+    });
+    chart.priceScale('vol').applyOptions({scaleMargins: {top: 0.8, bottom: 0}});
+    vol.setData(bars.map(function(b){
+      return {time: b.t, value: b.v, color: (b.c >= b.o ? 'rgba(52,211,153,.42)' : 'rgba(248,113,113,.42)')};
+    }));
+
+    var spec = chartSpec(cmIndi);
+    var ich = spec.cloud ? ichimoku(bars, cmPeriod) : null;
+
+    /* 구름대(캔들 뒤) */
+    if(ich && chart.addCustomSeries){
+      var cloudData = [];
+      for(var i=0;i<ich.times.length;i++){
+        if(ich.leadA[i] == null || ich.leadB[i] == null) continue;
+        cloudData.push({time: ich.times[i], leadA: ich.leadA[i], leadB: ich.leadB[i]});
+      }
+      try{
+        var cloud = chart.addCustomSeries(makeCloudView(), {
+          priceLineVisible: false, lastValueVisible: false, color: CLOUD_FILL.up
+        });
+        cloud.setData(cloudData);
+      }catch(e){
+        /* 구름 채우기 실패해도 선은 그대로 그린다 */
+      }
+    }
+
+    /* 캔들 */
+    var candle = chart.addCandlestickSeries({
+      upColor: COL_UP, downColor: COL_DN,
+      borderUpColor: COL_UP, borderDownColor: COL_DN,
+      wickUpColor: COL_UP, wickDownColor: COL_DN
+    });
+    candle.setData(bars.map(function(b){
+      return {time: b.t, open: b.o, high: b.h, low: b.l, close: b.c};
+    }));
+
+    var solid = (LW.LineStyle && LW.LineStyle.Solid != null) ? LW.LineStyle.Solid : 0;
+    var dashed = (LW.LineStyle && LW.LineStyle.Dashed != null) ? LW.LineStyle.Dashed : 2;
+    function lineStyle(color, width, style){
+      return {color: color, lineWidth: width || 1.5, lineStyle: style == null ? solid : style,
+        priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false};
+    }
+
+    /* 일목균형표 5선 */
+    if(ich){
+      spec.ichi.forEach(function(d){
+        var arr = ich[d.key];
+        var data = [];
+        for(var i2=0;i2<arr.length;i2++){
+          if(arr[i2] == null) continue;
+          data.push({time: ich.times[i2], value: arr[i2]});
+        }
+        var s = chart.addLineSeries(lineStyle(d.color, 1.6, d.key === 'lag' ? dashed : solid));
+        s.setData(data);
+      });
+    }
+
+    /* 이평선 5선 (진짜 단순이평) */
+    spec.smas.forEach(function(sd){
+      var vals = sma(bars, sd.n);
+      var data = [];
+      for(var i3=0;i3<bars.length;i3++){
+        if(vals[i3] == null) continue;
+        data.push({time: bars[i3].t, value: vals[i3]});
+      }
+      var s2 = chart.addLineSeries(lineStyle(sd.color, 2, solid));
+      s2.setData(data);
+    });
+
+    /* 보이는 범위: 최근 130봉 + 선행스팬 26봉 */
+    var fromIdx = Math.max(0, bars.length - 130);
+    var toT = ich ? ich.times[ich.times.length - 1] : bars[bars.length - 1].t;
+    try{ chart.timeScale().setVisibleRange({from: bars[fromIdx].t, to: toT}); }catch(e){}
+
+    /* 십자선 → 상단 OHLC */
+    var idxByTime = {};
+    bars.forEach(function(b, i4){ idxByTime[b.t] = i4; });
+    function onMove(time){
+      var idx = (time != null && idxByTime[time] != null) ? idxByTime[time] : bars.length - 1;
+      var b = bars[idx];
+      if(!b){ setOhlc(null); return; }
+      var prev = bars[idx - 1];
+      var chg = (prev && prev.c) ? (b.c / prev.c - 1) * 100 : null;
+      setOhlc(b, chg);
+    }
+    chart.subscribeCrosshairMove(function(param){
+      if(seq !== cmSeq) return;
+      onMove(param && param.time);
+    });
+    chart.subscribeClick(function(param){
+      if(seq !== cmSeq) return;
+      onMove(param && param.time);
+    });
+    onMove(null);
+
+    var load = $('#cmLoad');
+    if(load) load.style.display = 'none';
+    var note = $('#cmTfNote');
+    if(note){
+      var label = (cmPeriod === 'week' ? '주봉' : (cmPeriod === 'month' ? '월봉' : '일봉'));
+      note.textContent = label + ' ' + bars.length + '개 · 일봉 ' + all.length + '개';
+    }
+  }
+
+  function setOhlc(b, chg){
+    var box = $('#cmOhlc');
+    if(!box) return;
+    if(!b){ box.innerHTML = ''; return; }
+    var t = cmCurT || {};
+    function f(v){
+      if(v == null || isNaN(v)) return '—';
+      if(t.ex === 'IDX') return fmt(v, 2);
+      return t.mkt === 'US' ? fmt(v, 2) : fmt(Math.round(v), 0);
+    }
+    box.innerHTML = '<span>시 <b>' + f(b.o) + '</b></span><span>고 <b>' + f(b.h) + '</b></span>'
+      + '<span>저 <b>' + f(b.l) + '</b></span><span>종 <b>' + f(b.c) + '</b></span>'
+      + (chg == null ? '' : '<span class="' + (chg >= 0 ? 'up' : 'dn') + '">' + signed(chg, 2) + '</span>');
+  }
+
+  /* ── 모달 열기/닫기 · 토글 ── */
   function cmOpen(d){
     if(!d || !d.sym) return;
     var t = tickerInfo(d.sym);
     var seq = ++cmSeq;
     cmCurT = t;
+    var m = $('#chartModal');
+    if(m){ m.classList.add('on'); }
+    if(document.body && document.body.classList) document.body.classList.add('cm-lock');
     var badge = $('#cmMkt');
     if(badge){ badge.className = 'mkt ' + (t.mkt === 'US' ? 'us' : 'kr'); badge.textContent = t.badge; }
     var nm = $('#cmName'); if(nm) nm.textContent = d.nm || d.sym;
@@ -787,9 +1283,8 @@
     var pv = $('#cmPx');
     if(pv){
       var hasPx = (d.px !== '' && d.px != null && !isNaN(parseFloat(d.px)));
-      var pvTxt = '';
-      if(hasPx) pvTxt = (t.ex === 'IDX') ? num(parseFloat(d.px), 2) : price(parseFloat(d.px), t.mkt);
-      pv.textContent = pvTxt;
+      if(hasPx) pv.textContent = (t.ex === 'IDX') ? num(parseFloat(d.px), 2) : price(parseFloat(d.px), t.mkt);
+      else pv.textContent = '';
       pv.className = 'cm-px' + (hasPx ? '' : ' hidden');
     }
     var cv = $('#cmChg');
@@ -803,245 +1298,45 @@
         cv.textContent = '';
       }
     }
-    var acts = $('#cmActs'); if(acts) acts.innerHTML = cmButtons(t);
-    cmRenderChart(t, seq);
+    var acts = $('#cmActs');
+    if(acts){
+      acts.className = 'cm-acts' + (t.mkt === 'US' ? ' three' : '');
+      acts.innerHTML = cmButtons(t);
+    }
+    $$('#cmIndSeg button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-i') === cmIndi)); });
+    $$('#cmPeriodSeg button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-p') === cmPeriod)); });
+    cmLegend();
+    cmLoadChart(t, seq);
   }
 
   function cmClose(){
     cmSeq++;
     cmCurT = null;
-    var m = $('#chartModal'); if(m){ m.classList.remove('on'); m.classList.remove('nv-mode'); }
+    var m = $('#chartModal');
+    if(m){ m.classList.remove('on'); }
     if(document.body && document.body.classList) document.body.classList.remove('cm-lock');
-    var tvBox = $('#cmTv'); if(tvBox) tvBox.innerHTML = '';
-    var nv = $('#cmNv'); if(nv) nv.classList.remove('on');
-    cmLegend(null);
-    var nvImg = $('#cmNvImg'); if(nvImg) nvImg.removeAttribute && nvImg.removeAttribute('src');
-    var load = $('#cmLoad'); if(load) load.textContent = '차트 불러오는 중…';
+    if(cmChart){ try{ cmChart.remove(); }catch(e){} cmChart = null; }
+    var cv = $('#cmCv'); if(cv) cv.innerHTML = '';
+    var oh = $('#cmOhlc'); if(oh) oh.innerHTML = '';
+    cmBars = [];
+    var load = $('#cmLoad'); if(load) load.style.display = 'grid';
   }
 
-  /* 한국 종목 — 네이버 금융 캔들차트(일/주/월) 이미지 */
-  function cmNvImg(t, period, seq){
-    var p = period || 'day';
-    var lbl = $('#cmNvLabel');
-    if(lbl) lbl.textContent = '네이버 금융 · ' + (p === 'week' ? '주봉' : (p === 'month' ? '월봉' : '일봉')) + ' · 5·20·60·120일선';
-    var img = $('#cmNvImg');
-    if(img){
-      img.onerror = function(){
-        var l = $('#cmLoad');
-        if(l){ l.style.display = 'grid'; l.textContent = '네이버 차트를 불러오지 못했어요. 아래 버튼으로 바로 열 수 있어요'; }
-      };
-      img.alt = (t.code || '') + ' 네이버 캔들차트';
-      img.src = 'https://ssl.pstatic.net/imgfinance/chart/item/candle/' + p + '/' + t.nv + '.png?t=' + Date.now();
-    }
-    $$('#cmNvSeg button').forEach(function(b){
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-p') === p));
-    });
-  }
-
-  /* 지표: 이평선(5·20·60·120·240) / 일목균형표 / 둘 다
-     — 무료 tv.js 위젯에서 실측한 제약 두 가지:
-       ① 같은 지표(MASimple)를 여러 개 넣으면 studies_overrides가 '지표 이름' 단위로 적용돼
-          모든 이평선이 같은 색이 된다(개별 색 지정 불가: moving average_1, 'moving average 1',
-          createStudy 개별 overrides 모두 무효 — 위젯에 chart API 자체가 없다).
-       ② 그래서 이평선은 이동평균 종류를 달리해 지표 이름을 다르게 만들고 선마다 색을 따로 준다.
-          일수(5·20·60·120·240)는 그대로 유지. 어떤 선이 무슨 종류인지는 범례에 같이 적는다.
-     — 지표는 위젯당 5개까지: 이평선 5개 / 일목+'둘 다'는 20·60·120·240 4개. */
-  var MA_DEFS = [
-    {n: 5,   id: 'DoubleEMA@tv-basicstudies',        len: 'Length', key: 'dema.dema',           type: 'DEMA'},
-    {n: 20,  id: 'MAExp@tv-basicstudies',            len: 'length', key: 'ema.ma',              type: 'EMA'},
-    {n: 60,  id: 'MAVolumeWeighted@tv-basicstudies', len: 'length', key: 'vwma.vwma',           type: 'VWMA'},
-    {n: 120, id: 'MAWeighted@tv-basicstudies',       len: 'length', key: 'wma.ma',              type: 'WMA'},
-    {n: 240, id: 'MASimple@tv-basicstudies',         len: 'length', key: 'moving average.ma',   type: 'SMA'}
-  ];
-  /* 모드별 이평선 색 — '둘 다'에서는 일목 선 색(시안·핑크·노랑·민트·주황)과 겹치지 않게 바꾼다 */
-  var MA_COLORS = {
-    ma:   {5: '#facc15', 20: '#38bdf8', 60: '#34d399', 120: '#fb923c', 240: '#a78bfa'},
-    both: {            20: '#e2e8f0', 60: '#a3e635', 120: '#f43f5e', 240: '#a78bfa'}
-  };
-  /* 일목균형표 선 색 — studies_overrides 키: 'ichimoku cloud.<설정창 plot 이름>.color' */
-  var ICHI_DEFS = [
-    {plot: 'conversion line', color: '#38bdf8', name: '전환'},
-    {plot: 'base line',       color: '#f472b6', name: '기준'},
-    {plot: 'lagging span',    color: '#facc15', name: '후행'},
-    {plot: 'lead 1',          color: '#34d399', name: '선행A'},
-    {plot: 'lead 2',          color: '#fb923c', name: '선행B'}
-  ];
-  function tvStudyPlan(){
-    var withIchi = (cmIndi === 'ichi' || cmIndi === 'both');
-    var withMa = (cmIndi === 'ma' || cmIndi === 'both');
-    var list = [], ov = {}, chips = [];
-    if(withIchi){
-      list.push({id: 'IchimokuCloud@tv-basicstudies', version: 2.0});
-      ICHI_DEFS.forEach(function(d){
-        ov['ichimoku cloud.' + d.plot + '.color'] = d.color;
-        ov['ichimoku cloud.' + d.plot + '.linewidth'] = 2;
-        chips.push({label: d.name, color: d.color, note: ''});
-      });
-    }
-    var palette = withIchi ? MA_COLORS.both : MA_COLORS.ma;
-    MA_DEFS.forEach(function(d){
-      if(!withMa || !palette[d.n]) return;
-      var inputs = {}; inputs[d.len] = d.n;
-      list.push({id: d.id, inputs: inputs});
-      ov[d.key + '.color'] = palette[d.n];
-      ov[d.key + '.linewidth'] = 2;
-      chips.push({label: d.n + '일', color: palette[d.n], note: d.type});
-    });
-    return {list: list, overrides: ov, chips: chips};
-  }
-  function tvStudiesParam(){
-    var ids = tvStudyPlan().list.map(function(s){ return s.id; });
-    return encodeURIComponent(JSON.stringify(ids));
-  }
-  /* 차트 위 범례 — 어떤 선이 무슨 색·무슨 종류인지 */
-  function cmLegend(plan){
-    var box = $('#cmLegend');
-    if(!box) return;
-    var chips = (plan && plan.chips) ? plan.chips : [];
-    if(!chips.length){ box.className = 'cm-legend'; box.innerHTML = ''; return; }
-    box.className = 'cm-legend on';
-    box.innerHTML = chips.map(function(c){
-      return '<span class="cm-lg"><i style="background:' + c.color + '"></i>' + esc(c.label)
-           + (c.note ? '<em>' + esc(c.note) + '</em>' : '') + '</span>';
-    }).join('');
-  }
   function cmSetIndi(k){
     cmIndi = (k === 'ichi' || k === 'both') ? k : 'ma';
     $$('#cmIndSeg button').forEach(function(b){
       b.setAttribute('aria-pressed', String(b.getAttribute('data-i') === cmIndi));
     });
-    if(cmCurT && cmCurT.mkt === 'US') cmRenderChart(cmCurT, ++cmSeq);
+    cmLegend();
+    if(cmCurT && cmChart) buildChart(cmCurT, cmSeq);
   }
 
-  function cmRenderChart(t, seq){
-    var m = $('#chartModal');
-    if(m){
-      m.classList.add('on');
-      m.classList.remove('nv-mode');
-      if(t.mkt === 'US') m.classList.add('ind-mode'); else m.classList.remove('ind-mode');
-    }
-    if(document.body && document.body.classList) document.body.classList.add('cm-lock');
-    var tvBox = $('#cmTv'); if(tvBox) tvBox.innerHTML = '';
-    var nv = $('#cmNv'); if(nv) nv.classList.remove('on');
-    cmLegend(t.mkt === 'US' ? tvStudyPlan() : null);
-    var load = $('#cmLoad');
-    if(load){ load.style.display = 'grid'; load.textContent = '차트 불러오는 중…'; }
-
-    /* 한국 종목 — 무료 트레이딩뷰 위젯은 한국 종목을 제공하지 않아 네이버 캔들차트로 */
-    if(t.mkt === 'KR' && t.nv){
-      if(load) load.style.display = 'none';
-      if(nv) nv.classList.add('on');
-      if(m) m.classList.add('nv-mode');
-      cmNvImg(t, cmPeriod, seq);
-      return;
-    }
-    if(m) m.classList.remove('nv-mode');
-    /* 한국 지수 — 네이버 지수 차트 이미지가 없어 외부 열기 버튼 안내 */
-    if(t.mkt === 'KR'){
-      if(load) load.textContent = '지수 차트는 아래 버튼에서 바로 볼 수 있어요';
-      return;
-    }
-
-    tvEnsure(
-      function(){ if(seq === cmSeq) tvWidget(t, seq); },
-      function(){ if(seq === cmSeq) tvIframe(t, seq); }
-    );
-    setTimeout(function(){
-      if(seq !== cmSeq) return;
-      var l = $('#cmLoad');
-      if(l && l.style.display !== 'none') l.textContent = '차트가 보이지 않으면 아래 버튼으로 열어 주세요';
-    }, 6000);
-  }
-
-  /* TradingView 공식 위젯(tv.js) 동적 로드 */
-  function tvEnsure(ok, fail, tries){
-    tries = tries || 0;
-    if(window.TradingView && window.TradingView.widget) return ok();
-    if(tvLoadState === 0){
-      tvLoadState = 1;
-      try{
-        var s = document.createElement('script');
-        s.src = 'https://s3.tradingview.com/tv.js';
-        s.async = true;
-        s.onload = function(){ tvLoadState = 2; };
-        s.onerror = function(){ tvLoadState = 3; };
-        (document.head || document.documentElement).appendChild(s);
-      }catch(e){ tvLoadState = 3; }
-    }
-    if(tvLoadState === 3 || tries > 30){
-      if(tvLoadState !== 3) tvLoadState = 3;
-      return fail();
-    }
-    setTimeout(function(){ tvEnsure(ok, fail, tries + 1); }, 250);
-  }
-
-  function tvWidget(t, seq){
-    var el = $('#cmTv');
-    if(!el) return;
-    var plan = tvStudyPlan();
-    cmLegend(plan);
-    var widget = null;
-    try{
-      el.innerHTML = '';
-      widget = new window.TradingView.widget({
-        container_id: 'cmTv',
-        autosize: true,
-        symbol: t.tv,
-        interval: 'D',
-        timezone: 'Asia/Seoul',
-        theme: 'dark',
-        style: '1',
-        locale: 'kr',
-        toolbar_bg: '#0e1526',
-        enable_publishing: false,
-        withdateranges: true,
-        hide_side_toolbar: true,
-        allow_symbol_change: false,
-        save_image: false,
-        details: false,
-        studies: plan.list,
-        studies_overrides: plan.overrides,
-        disabled_features: ['use_localstorage_for_settings', 'header_symbol_search', 'symbol_search_hot_key',
-          'left_toolbar', 'header_compare', 'header_fullscreen_button'],
-        overrides: {
-          'paneProperties.background': '#0b1120',
-          'paneProperties.backgroundType': 'solid',
-          'mainSeriesProperties.candleStyle.upColor': '#34d399',
-          'mainSeriesProperties.candleStyle.downColor': '#f87171',
-          'mainSeriesProperties.candleStyle.borderUpColor': '#34d399',
-          'mainSeriesProperties.candleStyle.borderDownColor': '#f87171',
-          'mainSeriesProperties.candleStyle.wickUpColor': '#34d399',
-          'mainSeriesProperties.candleStyle.wickDownColor': '#f87171'
-        }
-      });
-    }catch(e){ tvIframe(t, seq); return; }
-    /* tv.js가 아무 것도 그리지 못한 경우 iframe 임베드로 대체 */
-    setTimeout(function(){
-      if(seq !== cmSeq) return;
-      var box = $('#cmTv');
-      var empty = false;
-      try{ empty = !box || !box.childElementCount; }catch(e){ empty = true; }
-      if(empty){ tvIframe(t, seq); return; }
-      var l = $('#cmLoad'); if(l) l.style.display = 'none';
-    }, 4000);
-  }
-
-  function tvIframe(t, seq){
-    var el = $('#cmTv');
-    if(!el) return;
-    var q = [
-      'symbol=' + encodeURIComponent(t.tv),
-      'interval=D', 'hidesidetoolbar=1', 'symboledit=0', 'saveimage=0',
-      'toolbarbg=0e1526', 'studies=' + tvStudiesParam(),
-      'theme=dark', 'style=1', 'timezone=Asia%2FSeoul', 'locale=kr',
-      'withdateranges=1', 'hideideas=1', 'hideideasbutton=1'
-    ].join('&');
-    var url = 'https://s.tradingview.com/widgetembed/?' + q;
-    var title = esc((t.code || t.tv) + ' 트레이딩뷰 차트');
-    try{
-      el.innerHTML = "<iframe src='" + url + "' title='" + title + "' frameborder='0' scrolling='no'"
-        + " allowtransparency='true' style='width:100%;height:100%;border:0;background:#0b1120'></iframe>";
-    }catch(e){}
+  function cmSetPeriod(p){
+    cmPeriod = (p === 'week' || p === 'month') ? p : 'day';
+    $$('#cmPeriodSeg button').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-p') === cmPeriod));
+    });
+    if(cmCurT && cmChart) buildChart(cmCurT, cmSeq);
   }
 
   function cmBind(){
@@ -1060,12 +1355,9 @@
     });
     var x = $('#cmX'); if(x) x.addEventListener('click', cmClose);
     var bd = $('#cmBd'); if(bd) bd.addEventListener('click', cmClose);
-    /* 네이버 차트 기간(일/주/월) 토글 */
-    $$('#cmNvSeg button').forEach(function(b){
-      b.addEventListener('click', function(){
-        cmPeriod = b.getAttribute('data-p') || 'day';
-        if(cmCurT && cmCurT.nv) cmNvImg(cmCurT, cmPeriod);
-      });
+    /* 봉 단위(일/주/월) 토글 — 일봉 데이터를 클라이언트에서 리샘플 */
+    $$('#cmPeriodSeg button').forEach(function(b){
+      b.addEventListener('click', function(){ cmSetPeriod(b.getAttribute('data-p')); });
     });
     /* 지표(이평선/일목/둘 다) 토글 */
     $$('#cmIndSeg button').forEach(function(b){
