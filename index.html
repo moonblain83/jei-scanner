@@ -178,6 +178,12 @@
   .pill.warn{color:var(--amber);border-color:rgba(251,191,36,.30);background:var(--amber-dim)}
   .pill.cyan{color:var(--cyan);border-color:rgba(34,211,238,.30);background:var(--cyan-dim)}
   .pill.violet{color:var(--violet);border-color:rgba(167,139,250,.30);background:var(--violet-dim)}
+  .pill.rocket{
+    color:#04141a;background:linear-gradient(135deg,#34d399,#22d3ee);border-color:transparent;
+    font-weight:800;letter-spacing:-0.01em;box-shadow:0 4px 12px -7px rgba(52,211,153,.95);
+  }
+  .pill.wait{color:var(--tx2);border-color:rgba(34,211,238,.22);background:rgba(34,211,238,.05)}
+  .pill.wait b{font-family:var(--num);color:var(--cyan);font-weight:800}
   .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px;padding-top:9px;border-top:1px solid rgba(31,42,68,.8)}
   .m{text-align:left}
   .m .k{font-size:9.5px;color:var(--tx3);font-weight:700;letter-spacing:-0.01em;display:block}
@@ -397,7 +403,7 @@
 
     <div class="sec"><h2>🧲 저항선 밀착 · 매물 소화</h2><span class="cnt" id="cCoil">0</span><span class="hint">200/120일선 · 60일 고점 −3.5% 이내</span></div>
     <div id="coilList"></div>
-    <p class="note">VCP는 <b>가격이 좁은 박스에서 거래량까지 마르며 눌리는 자리</b>예요. 200일선 위 + 볼밴폭 60일 하위 + 박스 수축이 겹칠수록 돌파 준비가 된 자리로 봤습니다.</p>
+    <p class="note">VCP는 <b>가격이 좁은 박스에서 거래량까지 마르며 눌리는 자리</b>예요. 200일선 위 + 볼밴폭 60일 하위 + 박스 수축이 겹칠수록 돌파 준비가 된 자리로 봤습니다.<br><b>피벗</b>은 VCP는 직전 20거래일 고점, 저항선 밀착은 넘어야 할 저항선(또는 60일 고점)이고, <b>손절 −7%</b>는 피벗에서 7% 아래(미너비니 정석)예요. <b>🚀 돌파!</b>는 피벗 0.2% 이내까지 붙으면서 거래량이 20일 평균의 1.5배를 넘은 경우입니다.</p>
   </section>
 
   <!-- ══ 2. 거래량 급증 ══ -->
@@ -537,6 +543,18 @@
     var q = state.q.toLowerCase();
     return ((o.name||'')+' '+(o.symbol||'')).toLowerCase().indexOf(q) >= 0;
   }
+  /* 피벗까지 남은 거리: pivotGapPct>0 이면 피벗 아래(돌파 전) */
+  function gapTxt(g){
+    if(g==null||isNaN(g)) return '—';
+    if(g<=0.2) return '도달';
+    return '−'+num(g,1)+'%';
+  }
+  function rocketBadge(r){
+    if(r.breakout) return pill('🚀 돌파!','rocket');
+    if(r.pivotGapPct==null) return '';
+    if(r.pivotGapPct>0.2) return '<span class="pill wait">⏳ 돌파 <b>'+gapTxt(r.pivotGapPct)+'</b></span>';
+    return '<span class="pill wait">⏳ 피벗 도달 · <b>물량 대기</b></span>';
+  }
 
   /* ── stock card ── */
   function stockCard(s, kind, metrics, badges){
@@ -592,20 +610,21 @@
     }).sort(function(a,b){ return (a.bbw_pct||99)-(b.bbw_pct||99); });
 
     var html = out.map(function(r){
+      var mk2 = r.market === 'US' ? 'US' : 'KR';
       var badges = [];
+      var rk = rocketBadge(r); if(rk) badges.push(rk);
       badges.push(r.above_200 ? pill('200일선 ↑','on') : pill('200일선 ↓','off'));
       badges.push(r.above_50 ? pill('50일선 ↑','on') : pill('50일선 ↓','off'));
       if(r.bbw_rank!=null && r.bbw_rank<=10) badges.push(pill('볼밴 하위 '+Math.round(r.bbw_rank)+'%','cyan'));
-      if(r.dist_high20!=null && r.dist_high20>=-1) badges.push(pill('20일 고점 밀착','warn'));
       if(r.vol_dry!=null && r.vol_dry<=0.85) badges.push(pill('거래량 마름','violet'));
       if(coilSyms[r.symbol]) badges.push(pill('저항선 밀착','violet'));
       var metrics = [
+        {k:'피벗'+(r.pivot_basis?' · '+r.pivot_basis:''), v:price(r.pivot, mk2), c:'c'},
+        {k:'피벗 이격', v:gapTxt(r.pivotGapPct), c:(r.breakout?'g':'a')},
+        {k:'손절 −7%', v:price(r.stopPrice, mk2), c:'r'},
         {k:'볼밴폭', v:num(r.bbw_pct,1)+'%', c:'c'},
-        {k:'200일선 이격', v:(r.ma200_gap_pct!=null? signed(r.ma200_gap_pct,1) : '—'), c:(r.ma200_gap_pct!=null?(r.ma200_gap_pct>=0?'g':'r'):'')},
-        {k:'20일 고점', v:(r.dist_high20!=null? signed(r.dist_high20,1):'—'), c:'a'},
-        {k:'볼밴 순위', v:(r.bbw_rank!=null? Math.round(r.bbw_rank)+'%':'—')},
         {k:'오늘 거래량', v:(r.today_vol_ratio!=null? num(r.today_vol_ratio,1)+'배':'—')},
-        {k:'거래대금', v:tv(r.tv_unit, r.market===undefined?'KR':(String(r.symbol||'').indexOf('.K')>=0?'KR':'US'))}
+        {k:'거래대금', v:tv(r.tv_unit, mk2)}
       ];
       return stockCard(r, 'vcp', metrics, badges);
     }).join('');
@@ -623,15 +642,17 @@
     $('#coilList').innerHTML = coil.map(function(r){
       var mk = String(r.symbol||'').indexOf('.K')>=0?'KR':'US';
       r.market = mk;
-      var badges = [pill(r.resist_label+' 아래', 'violet')];
+      var badges = [];
+      var rk = rocketBadge(r); if(rk) badges.push(rk);
+      badges.push(pill((r.pivot_basis||r.resist_label||'저항선')+' 피벗','violet'));
       if(r.swing5_pct!=null && r.swing5_pct<=2) badges.push(pill('5일 변동 '+num(r.swing5_pct,2)+'%','warn'));
       var metrics = [
-        {k:'저항선', v:price(r.resist_val, mk), c:'c'},
-        {k:'이격', v:signed(r.gap_pct,2), c:'a'},
+        {k:'피벗', v:price(r.pivot, mk), c:'c'},
+        {k:'피벗 이격', v:gapTxt(r.pivotGapPct), c:(r.breakout?'g':'a')},
+        {k:'손절 −7%', v:price(r.stopPrice, mk), c:'r'},
         {k:'5일 변동폭', v:num(r.swing5_pct,2)+'%'},
         {k:'오늘 거래량', v:num(r.today_vol_ratio,1)+'배'},
-        {k:'거래대금', v:tv(r.tv_unit, mk)},
-        {k:'종가', v:price(r.price, mk)}
+        {k:'거래대금', v:tv(r.tv_unit, mk)}
       ];
       return stockCard(r, 'coil', metrics, badges);
     }).join('') || emptyBox('저항선에 붙은 종목이 없어요','오늘은 해당 없음');
