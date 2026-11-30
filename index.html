@@ -458,7 +458,7 @@
       <div class="cm-seg" id="cmIndSeg">
         <button type="button" data-i="ma" aria-pressed="true" title="이동평균선 5 · 20 · 60 · 120 · 240일">이평선</button>
         <button type="button" data-i="ichi" aria-pressed="false" title="일목균형표(전환·기준·선행스팬·구름대)">일목</button>
-        <button type="button" data-i="both" aria-pressed="false" title="이평선 + 일목균형표">둘 다</button>
+        <button type="button" data-i="both" aria-pressed="false" title="일목균형표 + 이평선 20 · 60 · 120 · 240일">둘 다</button>
       </div>
     </div>
     <div class="cm-chart" id="cmChart">
@@ -836,9 +836,12 @@
   var TV_MA = [5, 20, 60, 120, 240];
   function tvStudyPlan(){
     var list = [], extra = [];
-    if(cmIndi === 'ichi' || cmIndi === 'both') list.push({id: 'IchimokuCloud@tv-basicstudies'});
+    var withIchi = (cmIndi === 'ichi' || cmIndi === 'both');
+    if(withIchi) list.push({id: 'IchimokuCloud@tv-basicstudies'});
     var room = 5 - list.length;
     var mas = (cmIndi === 'ma' || cmIndi === 'both') ? TV_MA : [];
+    /* 일목과 함께일 때는 짧은 쪽은 일목 전환선(9)이 맡고, 이평선은 20·60·120·240 추세선만 */
+    if(withIchi) mas = mas.filter(function(n){ return n !== 5; });
     mas.forEach(function(n, i){
       if(i < room) list.push({id: 'MASimple@tv-basicstudies', inputs: {length: n}});
       else extra.push(n);
