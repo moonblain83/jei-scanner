@@ -303,6 +303,18 @@
   }
   .cm-tv{position:absolute;inset:0;z-index:2}
   .cm-tv iframe{width:100%;height:100%;border:0;display:block;background:#0b1120}
+  .cm-nv{position:absolute;inset:0;z-index:3;display:none;flex-direction:column;background:#0b1120}
+  .cm-nv.on{display:flex}
+  .cm-nvbar{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--card2);border-bottom:1px solid var(--line);flex:none}
+  .cm-nvs{font-size:10.5px;font-weight:800;color:var(--tx2);letter-spacing:-0.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cm-seg{margin-left:auto;flex:none;display:flex;gap:2px;background:var(--bg2);padding:3px;border-radius:8px;border:1px solid var(--line)}
+  .cm-seg button{
+    border:none;background:transparent;color:var(--tx2);font-family:inherit;font-size:11px;font-weight:800;
+    padding:3px 9px;border-radius:6px;cursor:pointer;
+  }
+  .cm-seg button[aria-pressed="true"]{background:var(--card3);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(34,211,238,.35)}
+  .cm-nvimg{flex:1 1 auto;display:grid;place-items:center;background:#fff;overflow:hidden;padding:4px 2px}
+  .cm-nvimg img{width:100%;height:auto;display:block}
   .cm-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:9px 12px 2px;flex:none}
   .cm-act{
     display:flex;align-items:center;justify-content:center;gap:5px;padding:11px 8px;border-radius:11px;
@@ -435,6 +447,17 @@
     <div class="cm-chart" id="cmChart">
       <div class="cm-load" id="cmLoad">차트 불러오는 중…</div>
       <div class="cm-tv" id="cmTv"></div>
+      <div class="cm-nv" id="cmNv">
+        <div class="cm-nvbar">
+          <span class="cm-nvs" id="cmNvLabel">네이버 금융 · 일봉</span>
+          <div class="cm-seg" id="cmNvSeg">
+            <button type="button" data-p="day" aria-pressed="true">일</button>
+            <button type="button" data-p="week" aria-pressed="false">주</button>
+            <button type="button" data-p="month" aria-pressed="false">월</button>
+          </div>
+        </div>
+        <div class="cm-nvimg"><img id="cmNvImg" alt="네이버 금융 차트" loading="eager" referrerpolicy="no-referrer"></div>
+      </div>
     </div>
     <div class="cm-acts" id="cmActs"></div>
   </div>
@@ -664,7 +687,7 @@
   }
 
   /* ══════════════ 종목 탭 → 차트 모달 ══════════════ */
-  var cmSeq = 0, tvLoadState = 0;
+  var cmSeq = 0, tvLoadState = 0, cmPeriod = 'day', cmCurT = null;
 
   /* 티커 → 트레이딩뷰 심볼 · 네이버 · 야후 링크 */
   function tickerInfo(sym){
@@ -681,13 +704,13 @@
     var m = up.match(/^(\d{6})\.(KS|KQ)$/);
     if(m){
       var code = m[1], kq = (m[2] === 'KQ');
-      return {mkt:'KR', ex:(kq ? 'KOSDAQ' : 'KOSPI'), badge:(kq ? 'KOSDAQ' : 'KOSPI'), code:code,
+      return {mkt:'KR', ex:(kq ? 'KOSDAQ' : 'KOSPI'), badge:(kq ? 'KOSDAQ' : 'KOSPI'), code:code, nv:code,
         tv:(kq ? 'KOSDAQ:' : 'KRX:') + code,
         naver:'https://m.stock.naver.com/domestic/stock/' + code + '/total',
         naverLabel:'네이버 증권 차트 열기'};
     }
     if(/^\d{6}$/.test(up)){
-      return {mkt:'KR', ex:'KOSPI', badge:'KOSPI', code:up, tv:'KRX:' + up,
+      return {mkt:'KR', ex:'KOSPI', badge:'KOSPI', code:up, nv:up, tv:'KRX:' + up,
         naver:'https://m.stock.naver.com/domestic/stock/' + up + '/total',
         naverLabel:'네이버 증권 차트 열기'};
     }
@@ -731,6 +754,7 @@
     if(!d || !d.sym) return;
     var t = tickerInfo(d.sym);
     var seq = ++cmSeq;
+    cmCurT = t;
     var badge = $('#cmMkt');
     if(badge){ badge.className = 'mkt ' + (t.mkt === 'US' ? 'us' : 'kr'); badge.textContent = t.badge; }
     var nm = $('#cmName'); if(nm) nm.textContent = d.nm || d.sym;
@@ -755,18 +779,55 @@
 
   function cmClose(){
     cmSeq++;
+    cmCurT = null;
     var m = $('#chartModal'); if(m) m.classList.remove('on');
     if(document.body && document.body.classList) document.body.classList.remove('cm-lock');
     var tvBox = $('#cmTv'); if(tvBox) tvBox.innerHTML = '';
+    var nv = $('#cmNv'); if(nv) nv.classList.remove('on');
+    var nvImg = $('#cmNvImg'); if(nvImg) nvImg.removeAttribute && nvImg.removeAttribute('src');
     var load = $('#cmLoad'); if(load) load.textContent = '차트 불러오는 중…';
+  }
+
+  /* 한국 종목 — 네이버 금융 캔들차트(일/주/월) 이미지 */
+  function cmNvImg(t, period, seq){
+    var p = period || 'day';
+    var lbl = $('#cmNvLabel');
+    if(lbl) lbl.textContent = '네이버 금융 · ' + (p === 'week' ? '주봉' : (p === 'month' ? '월봉' : '일봉')) + ' · 5·20·60·120일선';
+    var img = $('#cmNvImg');
+    if(img){
+      img.onerror = function(){
+        var l = $('#cmLoad');
+        if(l){ l.style.display = 'grid'; l.textContent = '네이버 차트를 불러오지 못했어요. 아래 버튼으로 바로 열 수 있어요'; }
+      };
+      img.alt = (t.code || '') + ' 네이버 캔들차트';
+      img.src = 'https://ssl.pstatic.net/imgfinance/chart/item/candle/' + p + '/' + t.nv + '.png?t=' + Date.now();
+    }
+    $$('#cmNvSeg button').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-p') === p));
+    });
   }
 
   function cmRenderChart(t, seq){
     var m = $('#chartModal'); if(m) m.classList.add('on');
     if(document.body && document.body.classList) document.body.classList.add('cm-lock');
     var tvBox = $('#cmTv'); if(tvBox) tvBox.innerHTML = '';
+    var nv = $('#cmNv'); if(nv) nv.classList.remove('on');
     var load = $('#cmLoad');
     if(load){ load.style.display = 'grid'; load.textContent = '차트 불러오는 중…'; }
+
+    /* 한국 종목 — 무료 트레이딩뷰 위젯은 한국 종목을 제공하지 않아 네이버 캔들차트로 */
+    if(t.mkt === 'KR' && t.nv){
+      if(load) load.style.display = 'none';
+      if(nv) nv.classList.add('on');
+      cmNvImg(t, cmPeriod, seq);
+      return;
+    }
+    /* 한국 지수 — 네이버 지수 차트 이미지가 없어 외부 열기 버튼 안내 */
+    if(t.mkt === 'KR'){
+      if(load) load.textContent = '지수 차트는 아래 버튼에서 바로 볼 수 있어요';
+      return;
+    }
+
     tvEnsure(
       function(){ if(seq === cmSeq) tvWidget(t, seq); },
       function(){ if(seq === cmSeq) tvIframe(t, seq); }
@@ -880,6 +941,13 @@
     });
     var x = $('#cmX'); if(x) x.addEventListener('click', cmClose);
     var bd = $('#cmBd'); if(bd) bd.addEventListener('click', cmClose);
+    /* 네이버 차트 기간(일/주/월) 토글 */
+    $$('#cmNvSeg button').forEach(function(b){
+      b.addEventListener('click', function(){
+        cmPeriod = b.getAttribute('data-p') || 'day';
+        if(cmCurT && cmCurT.nv) cmNvImg(cmCurT, cmPeriod);
+      });
+    });
     /* 시트를 아래로 쓸어내려 닫기 */
     var ty = null;
     ['#cmGrab', '#cmHead'].forEach(function(sel){
