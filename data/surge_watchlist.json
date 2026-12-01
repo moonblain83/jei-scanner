@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-02T05:59:09+09:00",
+ "updated_at": "2026-12-02T06:21:24+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
- "count": 28,
+ "count": 29,
  "items": [
   {
    "symbol": "VAL",
@@ -19,6 +19,19 @@
    "surge_days": 1
   },
   {
+   "symbol": "AES",
+   "name": "The AES",
+   "market": "US",
+   "detected_date": "2026-12-01",
+   "close": 15.04,
+   "vol_ratio": 5.0,
+   "tv_ratio": 5.1,
+   "above_ma20": true,
+   "first_seen": "2026-12-02T06:21:24+09:00",
+   "updated_at": "2026-12-02T06:21:24+09:00",
+   "surge_days": 1
+  },
+  {
    "symbol": "462350.KQ",
    "name": "이노스페이스",
    "market": "KOSDAQ",
@@ -28,7 +41,7 @@
    "tv_ratio": 16.2,
    "above_ma20": true,
    "first_seen": "2026-12-01T09:59:08+09:00",
-   "updated_at": "2026-12-02T05:59:09+09:00",
+   "updated_at": "2026-12-02T06:21:24+09:00",
    "surge_days": 1
   },
   {
@@ -67,7 +80,7 @@
    "tv_ratio": 13.7,
    "above_ma20": true,
    "first_seen": "2026-12-01T09:59:08+09:00",
-   "updated_at": "2026-12-02T05:59:09+09:00",
+   "updated_at": "2026-12-02T06:21:24+09:00",
    "surge_days": 1
   },
   {
@@ -80,7 +93,7 @@
    "tv_ratio": 22.3,
    "above_ma20": true,
    "first_seen": "2026-12-02T00:29:03+09:00",
-   "updated_at": "2026-12-02T05:59:09+09:00",
+   "updated_at": "2026-12-02T06:21:24+09:00",
    "surge_days": 1
   },
   {
@@ -93,7 +106,7 @@
    "tv_ratio": 18.0,
    "above_ma20": true,
    "first_seen": "2026-12-01T08:01:32+09:00",
-   "updated_at": "2026-12-02T05:59:09+09:00",
+   "updated_at": "2026-12-02T06:21:24+09:00",
    "surge_days": 1
   },
   {
@@ -106,7 +119,7 @@
    "tv_ratio": 22.3,
    "above_ma20": true,
    "first_seen": "2026-12-01T12:58:54+09:00",
-   "updated_at": "2026-12-02T05:59:09+09:00",
+   "updated_at": "2026-12-02T06:21:24+09:00",
    "surge_days": 1
   },
   {
