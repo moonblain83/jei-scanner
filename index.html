@@ -424,6 +424,12 @@
 
     <div class="sec"><h2>🚀 거래대금 폭발</h2><span class="cnt" id="cBig">0</span><span class="hint">오늘 거래대금 상위</span></div>
     <div id="bigList"></div>
+
+    <div class="sec"><h2>🎨 한국장 주도 테마</h2><span class="cnt" id="cFlowTheme">0</span><span class="hint">0659 강세 테마</span></div>
+    <div id="flowThemeList"></div>
+
+    <div class="sec"><h2>💰 한국장 거래대금·수급 TOP</h2><span class="cnt" id="cFlowTop">0</span><span class="hint">0177 · 0796 수급전환</span></div>
+    <div id="flowTopList"></div>
     <p class="note"><b>PRE_SURGE</b>는 주가가 아직 조용한데 거래량만 먼저 실리는 자리예요. 급등 뒤 추격보다 <b>급등 전 선행 신호</b>를 잡는 쪽에 무게를 뒀습니다.</p>
   </section>
 
@@ -702,6 +708,46 @@
     all = all.filter(function(r){ if(seen[r.symbol]) return false; seen[r.symbol]=1; return true; });
     var big = all.sort(function(a,b){ return (b.tv_unit||0)-(a.tv_unit||0); }).slice(0,5);
     $('#bigList').innerHTML = big.map(function(r){ return surgeCard(r, r.kind==='surge'?'surge':'pre'); }).join('') || emptyBox('데이터가 없어요','');
+
+    /* 한국장 주도 테마 & 거래대금·수급 TOP (0177·0659·0796) */
+    var flow = (DATA && DATA.krMoneyFlow) ? DATA.krMoneyFlow : {};
+    var fThemes = (flow.top_themes || []).filter(function(t){
+      if(!state.q) return true;
+      var q = state.q.toLowerCase();
+      return String(t.name||'').toLowerCase().indexOf(q)>=0 || (t.matched_top||[]).join(' ').toLowerCase().indexOf(q)>=0;
+    });
+    $('#flowThemeList').innerHTML = fThemes.map(function(t){
+      var m = (t.matched_top && t.matched_top.length) ? '대금상위: '+t.matched_top.join(', ') : '';
+      var ld = (t.leaders && t.leaders.length) ? '선도: '+t.leaders.join(' · ') : '';
+      return '<div class="card"><div class="row"><div class="name">'+esc(t.name)+'</div><div class="chg up">+'+num(t.change_pct,2)+'%</div></div>'
+        +'<div class="sub">'+(t.rise_count||0)+'/'+(t.total_count||0)+' 종목 상승'+(m?' · <b>'+esc(m)+'</b>':'')+'</div>'
+        +(ld?'<div class="sub" style="margin-top:3px;color:#94a3b8">'+esc(ld)+'</div>':'')+'</div>';
+    }).join('') || emptyBox('테마 데이터가 없어요','');
+
+    var fTop = (flow.top_value || []).filter(function(r){
+      if(state.mkt === 'US') return false;
+      return inQ(r);
+    });
+    $('#flowTopList').innerHTML = fTop.map(function(r){
+      var turn = (r.supply && r.supply.turnaround && r.supply.turnaround.length) ? r.supply.turnaround : [];
+      var badges = turn.map(function(x){ return pill(x, x.indexOf('연속')>=0 ? 'on' : 'cyan'); });
+      if(!badges.length) badges.push(pill('수급 보합','off'));
+      var metrics = [
+        {k:'거래대금', v:r.trading_value_str||'-', c:'a'},
+        {k:'현재가', v:price(r.price,'KR')},
+        {k:'등락', v:signed(r.change_pct)},
+        {k:'시장', v:r.market||'KR'}
+      ];
+      var o = {name:r.name, symbol:r.symbol||r.code, price:r.price, chg:r.change_pct, market:'KR'};
+      var cardHtml = stockCard(o, 'surge', metrics, badges);
+      if(r.news && r.code !== '005930' && r.code !== '000660'){
+        cardHtml = cardHtml.replace(/<\/div>$/, '<div class="sub" style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(148,163,184,0.12);color:#cbd5e1">📰 '+esc(r.news)+'</div></div>');
+      }
+      return cardHtml;
+    }).join('') || emptyBox('거래대금 데이터가 없어요','');
+
+    $('#cFlowTheme').textContent = fThemes.length;
+    $('#cFlowTop').textContent = fTop.length;
 
     $('#cSurge').textContent = s.length;
     $('#cPre').textContent = p.length;
@@ -1397,7 +1443,7 @@
   }
 
   function cmBind(){
-    ['#vcpList', '#coilList', '#surgeList', '#preList', '#bigList', '#alertList', '#bookBody'].forEach(function(sel){
+    ['#vcpList', '#coilList', '#surgeList', '#preList', '#bigList', '#flowTopList', '#alertList', '#bookBody'].forEach(function(sel){
       var box = $(sel);
       if(!box || typeof box.addEventListener !== 'function') return;
       box.addEventListener('click', function(ev){
