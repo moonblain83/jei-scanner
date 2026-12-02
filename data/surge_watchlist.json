@@ -1,21 +1,48 @@
 {
  "schema": 1,
- "updated_at": "2026-12-02T09:59:28+09:00",
+ "updated_at": "2026-12-02T10:29:22+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
- "count": 32,
+ "count": 34,
  "items": [
   {
    "symbol": "085620.KS",
    "name": "미래에셋생명",
    "market": "KOSPI",
    "detected_date": "2026-12-02",
-   "close": 27000.0,
-   "vol_ratio": 8.7,
-   "tv_ratio": 11.3,
+   "close": 27150.0,
+   "vol_ratio": 12.5,
+   "tv_ratio": 16.3,
    "above_ma20": true,
    "first_seen": "2026-12-02T09:59:28+09:00",
-   "updated_at": "2026-12-02T09:59:28+09:00",
+   "updated_at": "2026-12-02T10:29:22+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "082270.KQ",
+   "name": "젬백스",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-02",
+   "close": 14850.0,
+   "vol_ratio": 3.3,
+   "tv_ratio": 5.0,
+   "above_ma20": true,
+   "first_seen": "2026-12-01T10:59:08+09:00",
+   "updated_at": "2026-12-02T10:29:22+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-01"
+  },
+  {
+   "symbol": "067170.KQ",
+   "name": "오텍",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-02",
+   "close": 2570.0,
+   "vol_ratio": 46.9,
+   "tv_ratio": 63.0,
+   "above_ma20": true,
+   "first_seen": "2026-12-02T10:29:22+09:00",
+   "updated_at": "2026-12-02T10:29:22+09:00",
    "surge_days": 1
   },
   {
@@ -28,7 +55,20 @@
    "tv_ratio": 4.4,
    "above_ma20": true,
    "first_seen": "2026-12-02T09:59:28+09:00",
-   "updated_at": "2026-12-02T09:59:28+09:00",
+   "updated_at": "2026-12-02T10:29:22+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "007610.KS",
+   "name": "선도전기",
+   "market": "KOSPI",
+   "detected_date": "2026-12-02",
+   "close": 4095.0,
+   "vol_ratio": 30.0,
+   "tv_ratio": 40.2,
+   "above_ma20": true,
+   "first_seen": "2026-12-02T10:29:22+09:00",
+   "updated_at": "2026-12-02T10:29:22+09:00",
    "surge_days": 1
   },
   {
@@ -36,12 +76,12 @@
    "name": "대원전선",
    "market": "KOSPI",
    "detected_date": "2026-12-02",
-   "close": 10050.0,
-   "vol_ratio": 6.4,
-   "tv_ratio": 8.0,
+   "close": 10430.0,
+   "vol_ratio": 10.4,
+   "tv_ratio": 13.4,
    "above_ma20": true,
    "first_seen": "2026-12-02T09:59:28+09:00",
-   "updated_at": "2026-12-02T09:59:28+09:00",
+   "updated_at": "2026-12-02T10:29:22+09:00",
    "surge_days": 1
   },
   {
@@ -56,6 +96,34 @@
    "first_seen": "2026-12-01T23:59:31+09:00",
    "updated_at": "2026-12-01T23:59:31+09:00",
    "surge_days": 1
+  },
+  {
+   "symbol": "SMMT",
+   "name": "Summit Therapeutics",
+   "market": "US",
+   "detected_date": "2026-12-01",
+   "close": 20.41,
+   "vol_ratio": 9.0,
+   "tv_ratio": 14.3,
+   "above_ma20": true,
+   "first_seen": "2026-12-01T08:01:32+09:00",
+   "updated_at": "2026-12-02T10:29:22+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-11-30"
+  },
+  {
+   "symbol": "RIG",
+   "name": "Transocean Ltd (Switz…",
+   "market": "US",
+   "detected_date": "2026-12-01",
+   "close": 5.08,
+   "vol_ratio": 6.0,
+   "tv_ratio": 5.8,
+   "above_ma20": false,
+   "first_seen": "2026-12-01T10:29:00+09:00",
+   "updated_at": "2026-12-02T10:29:22+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-11-30"
   },
   {
    "symbol": "AES",
@@ -159,19 +227,6 @@
    "above_ma20": true,
    "first_seen": "2026-12-01T12:58:54+09:00",
    "updated_at": "2026-12-02T06:21:24+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "082270.KQ",
-   "name": "젬백스",
-   "market": "KOSDAQ",
-   "detected_date": "2026-12-01",
-   "close": 13630.0,
-   "vol_ratio": 6.5,
-   "tv_ratio": 10.4,
-   "above_ma20": true,
-   "first_seen": "2026-12-01T10:59:08+09:00",
-   "updated_at": "2026-12-01T12:29:08+09:00",
    "surge_days": 1
   },
   {
@@ -289,32 +344,6 @@
    "above_ma20": true,
    "first_seen": "2026-12-01T08:01:32+09:00",
    "updated_at": "2026-12-01T19:17:40+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "SMMT",
-   "name": "Summit Therapeutics",
-   "market": "US",
-   "detected_date": "2026-11-30",
-   "close": 20.41,
-   "vol_ratio": 9.0,
-   "tv_ratio": 14.3,
-   "above_ma20": true,
-   "first_seen": "2026-12-01T08:01:32+09:00",
-   "updated_at": "2026-12-01T19:17:40+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "RIG",
-   "name": "Transocean Ltd (Switz…",
-   "market": "US",
-   "detected_date": "2026-11-30",
-   "close": 5.08,
-   "vol_ratio": 6.0,
-   "tv_ratio": 5.8,
-   "above_ma20": false,
-   "first_seen": "2026-12-01T10:29:00+09:00",
-   "updated_at": "2026-12-01T10:59:08+09:00",
    "surge_days": 1
   },
   {
