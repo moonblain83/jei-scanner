@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updated_at": "2026-12-03T05:58:54+09:00",
- "updated_label": "2026-12-03 05:58 KST",
+ "updated_at": "2026-12-03T06:19:31+09:00",
+ "updated_label": "2026-12-03 06:19 KST",
  "market_date": "2026-12-02",
  "us_market_date": "2026-12-02",
  "market_note": "한국장 12/02 종가 · 미국장 12/02 마감",
@@ -61,23 +61,23 @@
     "type": "VCP_SQUEEZE",
     "symbol": "AAPL",
     "name": "Apple",
-    "price": 351.14,
-    "chg": -0.01,
+    "price": 350.95,
+    "chg": -0.07,
     "bbw_pct": 4.9,
     "bbw_rank": 12.0,
     "range_ratio": 0.76,
     "vol_dry": 0.89,
-    "today_vol_ratio": 0.47,
+    "today_vol_ratio": 0.62,
     "dist_high20": -2.7,
     "above_200": true,
     "above_50": true,
-    "tv_unit": 8010.3,
+    "tv_unit": 10711.1,
     "pivot_basis": "20일 고점",
     "pivot": 360.83,
-    "pivotGapPct": 2.76,
+    "pivotGapPct": 2.82,
     "stopPrice": 335.57,
     "breakout": false,
-    "ma200_gap_pct": 14.7
+    "ma200_gap_pct": 14.6
    }
   ]
  },
@@ -158,17 +158,17 @@
    "type": "RESISTANCE_COIL",
    "symbol": "AAPL",
    "name": "Apple",
-   "price": 351.14,
-   "chg": -0.01,
+   "price": 350.95,
+   "chg": -0.07,
    "resist_label": "60일고점",
    "resist_val": 360.83,
-   "gap_pct": -2.69,
-   "swing5_pct": 2.11,
-   "today_vol_ratio": 0.47,
-   "tv_unit": 8010.3,
+   "gap_pct": -2.74,
+   "swing5_pct": 2.16,
+   "today_vol_ratio": 0.62,
+   "tv_unit": 10711.1,
    "pivot_basis": "60일 고점",
    "pivot": 360.83,
-   "pivotGapPct": 2.76,
+   "pivotGapPct": 2.82,
    "stopPrice": 335.57,
    "breakout": false
   },
@@ -176,17 +176,17 @@
    "type": "RESISTANCE_COIL",
    "symbol": "SPY",
    "name": "SPDR S&P 500",
-   "price": 739.09,
-   "chg": 0.01,
+   "price": 738.86,
+   "chg": -0.03,
    "resist_label": "120일선",
    "resist_val": 755.66,
-   "gap_pct": -2.19,
+   "gap_pct": -2.22,
    "swing5_pct": 3.12,
-   "today_vol_ratio": 0.42,
-   "tv_unit": 19750.4,
+   "today_vol_ratio": 0.51,
+   "tv_unit": 23973.7,
    "pivot_basis": "120일선",
    "pivot": 755.66,
-   "pivotGapPct": 2.24,
+   "pivotGapPct": 2.27,
    "stopPrice": 702.76,
    "breakout": false
   },
@@ -194,17 +194,17 @@
    "type": "RESISTANCE_COIL",
    "symbol": "PCG",
    "name": "Pacific Gas & Electric",
-   "price": 14.63,
-   "chg": 1.42,
+   "price": 14.64,
+   "chg": 1.46,
    "resist_label": "60일고점",
    "resist_val": 14.92,
-   "gap_pct": -1.91,
-   "swing5_pct": 2.63,
-   "today_vol_ratio": 1.6,
-   "tv_unit": 556.9,
+   "gap_pct": -1.88,
+   "swing5_pct": 2.66,
+   "today_vol_ratio": 1.86,
+   "tv_unit": 649.6,
    "pivot_basis": "60일고점",
    "pivot": 14.92,
-   "pivotGapPct": 1.95,
+   "pivotGapPct": 1.91,
    "stopPrice": 13.88,
    "breakout": false
   },
@@ -212,17 +212,17 @@
    "type": "RESISTANCE_COIL",
    "symbol": "T",
    "name": "AT&T",
-   "price": 23.03,
-   "chg": 1.14,
+   "price": 23.05,
+   "chg": 1.23,
    "resist_label": "120일선",
    "resist_val": 23.37,
-   "gap_pct": -1.44,
+   "gap_pct": -1.36,
    "swing5_pct": 1.93,
-   "today_vol_ratio": 0.66,
-   "tv_unit": 662.6,
+   "today_vol_ratio": 0.77,
+   "tv_unit": 778.5,
    "pivot_basis": "120일선",
    "pivot": 23.37,
-   "pivotGapPct": 1.48,
+   "pivotGapPct": 1.39,
    "stopPrice": 21.73,
    "breakout": false
   },
@@ -230,17 +230,17 @@
    "type": "RESISTANCE_COIL",
    "symbol": "ADT",
    "name": "ADT",
-   "price": 9.94,
-   "chg": 0.0,
+   "price": 9.93,
+   "chg": -0.1,
    "resist_label": "60일고점",
    "resist_val": 9.99,
-   "gap_pct": -0.55,
+   "gap_pct": -0.65,
    "swing5_pct": 0.61,
-   "today_vol_ratio": 1.35,
-   "tv_unit": 283.5,
+   "today_vol_ratio": 1.48,
+   "tv_unit": 311.5,
    "pivot_basis": "60일고점",
    "pivot": 9.99,
-   "pivotGapPct": 0.5,
+   "pivotGapPct": 0.6,
    "stopPrice": 9.29,
    "breakout": false
   }
@@ -323,11 +323,21 @@
   {
    "symbol": "GTLB",
    "name": "GitLab",
-   "close": 53.83,
-   "chg": 13.16,
-   "vol_ratio": 6.4,
-   "tv_ratio": 7.3,
-   "tv_unit": 1011.5,
+   "close": 53.71,
+   "chg": 12.91,
+   "vol_ratio": 6.8,
+   "tv_ratio": 7.8,
+   "tv_unit": 1077.7,
+   "above_ma20": true
+  },
+  {
+   "symbol": "LFTO",
+   "name": "Liftoff Mobile",
+   "close": 26.21,
+   "chg": 9.35,
+   "vol_ratio": 5.2,
+   "tv_ratio": 5.9,
+   "tv_unit": 264.9,
    "above_ma20": true
   },
   {
@@ -341,33 +351,23 @@
    "above_ma20": true
   },
   {
-   "symbol": "LFTO",
-   "name": "Liftoff Mobile",
-   "close": 26.24,
-   "chg": 9.47,
-   "vol_ratio": 4.7,
-   "tv_ratio": 5.4,
-   "tv_unit": 242.9,
-   "above_ma20": true
-  },
-  {
    "symbol": "NWL",
    "name": "Newell Brands",
-   "close": 6.89,
-   "chg": 17.49,
-   "vol_ratio": 4.0,
-   "tv_ratio": 4.8,
-   "tv_unit": 154.9,
+   "close": 6.9,
+   "chg": 17.75,
+   "vol_ratio": 4.3,
+   "tv_ratio": 5.1,
+   "tv_unit": 166.6,
    "above_ma20": true
   },
   {
    "symbol": "M",
    "name": "Macy's",
-   "close": 20.95,
-   "chg": -15.44,
-   "vol_ratio": 4.4,
-   "tv_ratio": 3.8,
-   "tv_unit": 603.5,
+   "close": 20.97,
+   "chg": -15.38,
+   "vol_ratio": 4.7,
+   "tv_ratio": 4.0,
+   "tv_unit": 636.1,
    "above_ma20": false
   }
  ],
@@ -428,7 +428,7 @@
     "change_pct": 0.4,
     "trading_value_m": 4890907000000,
     "trading_value_str": "4조 8,909억원",
-    "news": "“진짜 바닥 지났나”… 5거래일째 오른 코스피, 5300선 회복",
+    "news": "[서울데이터랩] 다우 오르고 나스닥 내린 뉴욕증시 혼조 마감…반도체...",
     "supply": {
      "bizdate": "20261202",
      "f_today": 282398,
@@ -901,8 +901,8 @@
       {
        "symbol": "USD",
        "name": "반도체 2배",
-       "price": 45.24,
-       "chg": -4.78,
+       "price": 45.3,
+       "chg": -4.65,
        "market": "US"
       },
       {
@@ -915,15 +915,15 @@
       {
        "symbol": "SSO",
        "name": "S&P500 2배",
-       "price": 63.89,
-       "chg": -0.06,
+       "price": 63.87,
+       "chg": -0.09,
        "market": "US"
       },
       {
        "symbol": "TSM",
        "name": "TSMC",
-       "price": 371.36,
-       "chg": -1.84,
+       "price": 370.61,
+       "chg": -2.04,
        "market": "US"
       }
      ],
@@ -995,36 +995,36 @@
       {
        "symbol": "SPY",
        "name": "SPY",
-       "price": 739.01,
-       "chg": -0.01,
+       "price": 738.86,
+       "chg": -0.03,
        "market": "US"
       },
       {
        "symbol": "QQQM",
        "name": "QQQM",
-       "price": 274.41,
-       "chg": -0.52,
+       "price": 274.35,
+       "chg": -0.54,
        "market": "US"
       },
       {
        "symbol": "USD",
        "name": "반도체 2배",
-       "price": 45.24,
-       "chg": -4.78,
+       "price": 45.3,
+       "chg": -4.65,
        "market": "US"
       },
       {
        "symbol": "UPRO",
        "name": "S&P500 3배",
-       "price": 127.75,
-       "chg": -0.05,
+       "price": 127.62,
+       "chg": -0.16,
        "market": "US"
       },
       {
        "symbol": "SSO",
        "name": "S&P500 2배",
-       "price": 63.89,
-       "chg": -0.06,
+       "price": 63.87,
+       "chg": -0.09,
        "market": "US"
       },
       {
@@ -1037,36 +1037,36 @@
       {
        "symbol": "NVDA",
        "name": "엔비디아",
-       "price": 151.47,
-       "chg": -3.32,
+       "price": 151.72,
+       "chg": -3.16,
        "market": "US"
       },
       {
        "symbol": "AMZN",
        "name": "아마존",
-       "price": 262.67,
-       "chg": 0.07,
+       "price": 262.47,
+       "chg": -0.0,
        "market": "US"
       },
       {
        "symbol": "NBIS",
        "name": "네비우스",
-       "price": 102.3,
-       "chg": -1.29,
+       "price": 102.32,
+       "chg": -1.27,
        "market": "US"
       },
       {
        "symbol": "QLD",
        "name": "나스닥 2배",
-       "price": 75.15,
-       "chg": -1.09,
+       "price": 75.12,
+       "chg": -1.13,
        "market": "US"
       },
       {
        "symbol": "IWM",
        "name": "러셀2000",
-       "price": 277.06,
-       "chg": 0.56,
+       "price": 276.97,
+       "chg": 0.53,
        "market": "US"
       }
      ]
@@ -1078,85 +1078,85 @@
       {
        "symbol": "CRWD",
        "name": "크라우드스트라이크",
-       "price": 239.32,
-       "chg": 2.73,
+       "price": 239.25,
+       "chg": 2.7,
        "market": "US"
       },
       {
        "symbol": "V",
        "name": "비자",
-       "price": 433.0,
-       "chg": 1.89,
+       "price": 433.11,
+       "chg": 1.92,
        "market": "US"
       },
       {
        "symbol": "AVGO",
        "name": "브로드컴",
-       "price": 340.74,
-       "chg": -0.33,
+       "price": 340.36,
+       "chg": -0.44,
        "market": "US"
       },
       {
        "symbol": "PLTR",
        "name": "팔란티어",
-       "price": 183.96,
-       "chg": 1.89,
+       "price": 183.84,
+       "chg": 1.82,
        "market": "US"
       },
       {
        "symbol": "GEV",
        "name": "GE버노바",
-       "price": 818.99,
-       "chg": 2.03,
+       "price": 819.28,
+       "chg": 2.06,
        "market": "US"
       },
       {
        "symbol": "KO",
        "name": "코카콜라",
-       "price": 94.5,
-       "chg": 0.55,
+       "price": 94.58,
+       "chg": 0.64,
        "market": "US"
       },
       {
        "symbol": "XOM",
        "name": "엑슨모빌",
-       "price": 163.07,
+       "price": 163.06,
        "chg": 0.59,
        "market": "US"
       },
       {
        "symbol": "APH",
        "name": "암페놀",
-       "price": 81.89,
-       "chg": -2.3,
+       "price": 81.86,
+       "chg": -2.33,
        "market": "US"
       },
       {
        "symbol": "PANW",
        "name": "팔로알토",
-       "price": 405.09,
-       "chg": 1.89,
+       "price": 404.58,
+       "chg": 1.76,
        "market": "US"
       },
       {
        "symbol": "LLY",
        "name": "일라이릴리",
-       "price": 1411.85,
-       "chg": 2.54,
+       "price": 1410.55,
+       "chg": 2.44,
        "market": "US"
       },
       {
        "symbol": "WMT",
        "name": "월마트",
-       "price": 126.63,
-       "chg": -0.57,
+       "price": 126.64,
+       "chg": -0.56,
        "market": "US"
       },
       {
        "symbol": "CAH",
        "name": "카디널헬스",
-       "price": 268.95,
-       "chg": 1.39,
+       "price": 268.85,
+       "chg": 1.35,
        "market": "US"
       }
      ],
@@ -1180,22 +1180,22 @@
       {
        "symbol": "TQQQ",
        "name": "나스닥 3배",
-       "price": 52.3,
-       "chg": -1.55,
+       "price": 52.27,
+       "chg": -1.62,
        "market": "US"
       },
       {
        "symbol": "SOXL",
        "name": "반도체 3배",
-       "price": 42.2,
-       "chg": -7.59,
+       "price": 42.1,
+       "chg": -7.82,
        "market": "US"
       },
       {
        "symbol": "ARM",
        "name": "ARM",
-       "price": 174.1,
-       "chg": -3.0,
+       "price": 173.82,
+       "chg": -3.15,
        "market": "US"
       }
      ]
@@ -1207,43 +1207,43 @@
       {
        "symbol": "TQQQ",
        "name": "나스닥 3배",
-       "price": 52.3,
-       "chg": -1.55,
+       "price": 52.27,
+       "chg": -1.62,
        "market": "US"
       },
       {
        "symbol": "SOXL",
        "name": "반도체 3배",
-       "price": 42.2,
-       "chg": -7.59,
+       "price": 42.1,
+       "chg": -7.82,
        "market": "US"
       },
       {
        "symbol": "TECL",
        "name": "기술 3배",
-       "price": 119.68,
-       "chg": -2.46,
+       "price": 119.5,
+       "chg": -2.61,
        "market": "US"
       },
       {
        "symbol": "UPRO",
        "name": "S&P500 3배",
-       "price": 127.75,
-       "chg": -0.05,
+       "price": 127.62,
+       "chg": -0.16,
        "market": "US"
       },
       {
        "symbol": "NBIS",
        "name": "네비우스",
-       "price": 102.3,
-       "chg": -1.29,
+       "price": 102.32,
+       "chg": -1.27,
        "market": "US"
       },
       {
        "symbol": "CEG",
        "name": "컨스텔레이션",
-       "price": 261.39,
-       "chg": 3.14,
+       "price": 261.14,
+       "chg": 3.04,
        "market": "US"
       }
      ]
@@ -1329,15 +1329,15 @@
       {
        "symbol": "ARM",
        "name": "ARM",
-       "price": 174.1,
-       "chg": -3.0,
+       "price": 173.82,
+       "chg": -3.15,
        "market": "US"
       },
       {
        "symbol": "NBIS",
        "name": "네비우스",
-       "price": 102.3,
-       "chg": -1.29,
+       "price": 102.32,
+       "chg": -1.27,
        "market": "US"
       }
      ]
@@ -1393,8 +1393,8 @@
     "symbol": "PLTR",
     "shares": "33 + 32",
     "weight": 10,
-    "price": 183.96,
-    "chg": 1.89
+    "price": 183.84,
+    "chg": 1.82
    },
    {
     "team": "청",
@@ -1402,8 +1402,8 @@
     "symbol": "APH",
     "shares": "75 + 74",
     "weight": 10,
-    "price": 81.89,
-    "chg": -2.3
+    "price": 81.86,
+    "chg": -2.33
    },
    {
     "team": "청",
@@ -1411,8 +1411,8 @@
     "symbol": "PANW",
     "shares": "15 + 15",
     "weight": 10,
-    "price": 405.03,
-    "chg": 1.88
+    "price": 404.58,
+    "chg": 1.76
    },
    {
     "team": "청",
@@ -1420,8 +1420,8 @@
     "symbol": "GEV",
     "shares": "8 + 7",
     "weight": 10,
-    "price": 818.99,
-    "chg": 2.03
+    "price": 819.28,
+    "chg": 2.06
    },
    {
     "team": "청",
@@ -1429,8 +1429,8 @@
     "symbol": "LLY",
     "shares": "4 + 4",
     "weight": 10,
-    "price": 1411.51,
-    "chg": 2.51
+    "price": 1410.55,
+    "chg": 2.44
    },
    {
     "team": "백",
@@ -1439,7 +1439,7 @@
     "shares": "56 + 55",
     "weight": 10,
     "price": 100.42,
-    "chg": 0.01
+    "chg": 0.02
    },
    {
     "team": "백",
@@ -1447,7 +1447,7 @@
     "symbol": "GLDM",
     "shares": "78 + 77",
     "weight": 10,
-    "price": 72.44,
+    "price": 72.43,
     "chg": 1.46
    },
    {
@@ -1456,7 +1456,7 @@
     "symbol": "XOM",
     "shares": "35 + 35",
     "weight": 10,
-    "price": 163.07,
+    "price": 163.06,
     "chg": 0.59
    },
    {
@@ -1465,8 +1465,8 @@
     "symbol": "WMT",
     "shares": "42 + 42",
     "weight": 10,
-    "price": 126.63,
-    "chg": -0.57
+    "price": 126.64,
+    "chg": -0.56
    },
    {
     "team": "백",
@@ -1474,8 +1474,8 @@
     "symbol": "CAH",
     "shares": "20 + 19",
     "weight": 10,
-    "price": 268.95,
-    "chg": 1.39
+    "price": 268.85,
+    "chg": 1.35
    }
   ]
  },
