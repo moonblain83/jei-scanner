@@ -1,10 +1,91 @@
 {
  "schema": 1,
- "updated_at": "2026-12-03T06:19:32+09:00",
+ "updated_at": "2026-12-03T09:59:33+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
- "count": 48,
+ "count": 51,
  "items": [
+  {
+   "symbol": "310200.KQ",
+   "name": "애니플러스",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-03",
+   "close": 2945.0,
+   "vol_ratio": 6.5,
+   "tv_ratio": 7.7,
+   "above_ma20": true,
+   "first_seen": "2026-12-03T09:59:33+09:00",
+   "updated_at": "2026-12-03T09:59:33+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "115500.KQ",
+   "name": "케이씨에스",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-03",
+   "close": 11840.0,
+   "vol_ratio": 3.5,
+   "tv_ratio": 4.0,
+   "above_ma20": true,
+   "first_seen": "2026-12-01T12:58:54+09:00",
+   "updated_at": "2026-12-03T09:59:33+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-01"
+  },
+  {
+   "symbol": "059210.KQ",
+   "name": "메타바이오메드",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-03",
+   "close": 4620.0,
+   "vol_ratio": 22.9,
+   "tv_ratio": 32.1,
+   "above_ma20": true,
+   "first_seen": "2026-12-03T09:59:33+09:00",
+   "updated_at": "2026-12-03T09:59:33+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "007610.KS",
+   "name": "선도전기",
+   "market": "KOSPI",
+   "detected_date": "2026-12-03",
+   "close": 4020.0,
+   "vol_ratio": 13.3,
+   "tv_ratio": 14.3,
+   "above_ma20": true,
+   "first_seen": "2026-12-02T10:29:22+09:00",
+   "updated_at": "2026-12-03T09:59:33+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-02"
+  },
+  {
+   "symbol": "006345.KS",
+   "name": "대원전선우",
+   "market": "KOSPI",
+   "detected_date": "2026-12-03",
+   "close": 12160.0,
+   "vol_ratio": 14.4,
+   "tv_ratio": 21.0,
+   "above_ma20": true,
+   "first_seen": "2026-12-03T09:59:33+09:00",
+   "updated_at": "2026-12-03T09:59:33+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "006340.KS",
+   "name": "대원전선",
+   "market": "KOSPI",
+   "detected_date": "2026-12-03",
+   "close": 11980.0,
+   "vol_ratio": 6.7,
+   "tv_ratio": 8.2,
+   "above_ma20": true,
+   "first_seen": "2026-12-02T09:59:28+09:00",
+   "updated_at": "2026-12-03T09:59:33+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-02"
+  },
   {
    "symbol": "NWL",
    "name": "Newell Brands",
@@ -15,7 +96,7 @@
    "tv_ratio": 5.1,
    "above_ma20": true,
    "first_seen": "2026-12-03T04:28:57+09:00",
-   "updated_at": "2026-12-03T06:19:32+09:00",
+   "updated_at": "2026-12-03T09:59:33+09:00",
    "surge_days": 1
   },
   {
@@ -25,10 +106,10 @@
    "detected_date": "2026-12-02",
    "close": 20.97,
    "vol_ratio": 4.7,
-   "tv_ratio": 4.0,
+   "tv_ratio": 4.1,
    "above_ma20": false,
    "first_seen": "2026-12-03T04:58:57+09:00",
-   "updated_at": "2026-12-03T06:19:32+09:00",
+   "updated_at": "2026-12-03T09:59:33+09:00",
    "surge_days": 1
   },
   {
@@ -41,7 +122,7 @@
    "tv_ratio": 5.9,
    "above_ma20": true,
    "first_seen": "2026-12-03T04:28:57+09:00",
-   "updated_at": "2026-12-03T06:19:32+09:00",
+   "updated_at": "2026-12-03T09:59:33+09:00",
    "surge_days": 1
   },
   {
@@ -54,7 +135,7 @@
    "tv_ratio": 7.8,
    "above_ma20": true,
    "first_seen": "2026-12-03T04:28:57+09:00",
-   "updated_at": "2026-12-03T06:19:32+09:00",
+   "updated_at": "2026-12-03T09:59:33+09:00",
    "surge_days": 1
   },
   {
@@ -67,7 +148,7 @@
    "tv_ratio": 5.1,
    "above_ma20": true,
    "first_seen": "2026-12-02T06:21:24+09:00",
-   "updated_at": "2026-12-03T06:19:32+09:00",
+   "updated_at": "2026-12-03T09:59:33+09:00",
    "surge_days": 1
   },
   {
@@ -318,32 +399,6 @@
    "surge_days": 1
   },
   {
-   "symbol": "007610.KS",
-   "name": "선도전기",
-   "market": "KOSPI",
-   "detected_date": "2026-12-02",
-   "close": 4095.0,
-   "vol_ratio": 31.5,
-   "tv_ratio": 42.1,
-   "above_ma20": true,
-   "first_seen": "2026-12-02T10:29:22+09:00",
-   "updated_at": "2026-12-02T15:46:23+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "006340.KS",
-   "name": "대원전선",
-   "market": "KOSPI",
-   "detected_date": "2026-12-02",
-   "close": 11020.0,
-   "vol_ratio": 26.8,
-   "tv_ratio": 36.5,
-   "above_ma20": true,
-   "first_seen": "2026-12-02T09:59:28+09:00",
-   "updated_at": "2026-12-02T15:46:23+09:00",
-   "surge_days": 1
-  },
-  {
    "symbol": "001210.KS",
    "name": "금호전기",
    "market": "KOSPI",
@@ -431,19 +486,6 @@
    "tv_ratio": 18.0,
    "above_ma20": true,
    "first_seen": "2026-12-01T08:01:32+09:00",
-   "updated_at": "2026-12-02T06:21:24+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "115500.KQ",
-   "name": "케이씨에스",
-   "market": "KOSDAQ",
-   "detected_date": "2026-12-01",
-   "close": 9670.0,
-   "vol_ratio": 18.4,
-   "tv_ratio": 22.3,
-   "above_ma20": true,
-   "first_seen": "2026-12-01T12:58:54+09:00",
    "updated_at": "2026-12-02T06:21:24+09:00",
    "surge_days": 1
   },
