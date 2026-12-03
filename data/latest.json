@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "updated_at": "2026-12-03T15:44:20+09:00",
- "updated_label": "2026-12-03 15:44 KST",
+ "updated_at": "2026-12-04T04:29:17+09:00",
+ "updated_label": "2026-12-04 04:29 KST",
  "market_date": "2026-12-03",
- "us_market_date": "2026-12-02",
- "market_note": "한국장 12/03 종가 · 미국장 12/02 마감",
+ "us_market_date": "2026-12-03",
+ "market_note": "한국장 12/03 종가 · 미국장 12/03 마감",
  "sources": [
   "네이버 금융 (종목·수급)",
   "야후 파이낸스 (시세·지표)"
@@ -15,111 +15,111 @@
     "type": "VCP_SQUEEZE",
     "symbol": "003490.KS",
     "name": "대한항공",
-    "price": 31100.0,
-    "chg": 0.48,
-    "bbw_pct": 11.6,
+    "price": 31150.0,
+    "chg": -0.16,
+    "bbw_pct": 11.8,
     "bbw_rank": 2.0,
-    "range_ratio": 0.85,
-    "vol_dry": 0.78,
-    "today_vol_ratio": 0.46,
-    "dist_high20": -5.6,
+    "range_ratio": 1.03,
+    "vol_dry": 0.75,
+    "today_vol_ratio": 0.55,
+    "dist_high20": -5.5,
     "above_200": true,
     "above_50": true,
-    "tv_unit": 385.0,
+    "tv_unit": 472.0,
     "pivot_basis": "20일 고점",
     "pivot": 32950,
-    "pivotGapPct": 5.95,
+    "pivotGapPct": 5.78,
     "stopPrice": 30644,
     "breakout": false,
-    "ma200_gap_pct": 14.7
+    "ma200_gap_pct": 14.3
    },
    {
     "type": "VCP_SQUEEZE",
     "symbol": "031980.KQ",
     "name": "피에스케이홀딩스",
-    "price": 149400.0,
-    "chg": -0.07,
-    "bbw_pct": 36.5,
-    "bbw_rank": 16.0,
-    "range_ratio": 0.9,
+    "price": 150100.0,
+    "chg": 1.21,
+    "bbw_pct": 35.2,
+    "bbw_rank": 13.0,
+    "range_ratio": 0.88,
     "vol_dry": 0.79,
-    "today_vol_ratio": 0.47,
-    "dist_high20": -6.6,
+    "today_vol_ratio": 0.66,
+    "dist_high20": -6.8,
     "above_200": true,
     "above_50": false,
-    "tv_unit": 160.0,
+    "tv_unit": 228.0,
     "pivot_basis": "20일 고점",
-    "pivot": 161100,
-    "pivotGapPct": 7.83,
-    "stopPrice": 149823,
+    "pivot": 181200,
+    "pivotGapPct": 20.72,
+    "stopPrice": 168516,
     "breakout": false,
-    "ma200_gap_pct": 16.3
+    "ma200_gap_pct": 16.8
    },
    {
     "type": "VCP_SQUEEZE",
-    "symbol": "086790.KS",
-    "name": "하나금융지주",
-    "price": 121900.0,
-    "chg": 0.91,
-    "bbw_pct": 9.5,
-    "bbw_rank": 9.0,
-    "range_ratio": 0.79,
-    "vol_dry": 1.45,
-    "today_vol_ratio": 0.47,
-    "dist_high20": -4.0,
-    "above_200": false,
-    "above_50": false,
-    "tv_unit": 421.0,
+    "symbol": "068270.KS",
+    "name": "셀트리온",
+    "price": 219000.0,
+    "chg": -1.57,
+    "bbw_pct": 10.5,
+    "bbw_rank": 18.0,
+    "range_ratio": 0.78,
+    "vol_dry": 0.87,
+    "today_vol_ratio": 0.83,
+    "dist_high20": -3.1,
+    "above_200": true,
+    "above_50": true,
+    "tv_unit": 1215.0,
     "pivot_basis": "20일 고점",
-    "pivot": 127000,
-    "pivotGapPct": 4.18,
-    "stopPrice": 118110,
+    "pivot": 226000,
+    "pivotGapPct": 3.2,
+    "stopPrice": 210180,
     "breakout": false,
-    "ma200_gap_pct": -0.9
+    "ma200_gap_pct": 16.5
+   },
+   {
+    "type": "VCP_SQUEEZE",
+    "symbol": "140410.KQ",
+    "name": "메지온",
+    "price": 64700.0,
+    "chg": 0.0,
+    "bbw_pct": 16.6,
+    "bbw_rank": 9.0,
+    "range_ratio": 0.88,
+    "vol_dry": 0.73,
+    "today_vol_ratio": 0.81,
+    "dist_high20": -6.6,
+    "above_200": false,
+    "above_50": true,
+    "tv_unit": 66.0,
+    "pivot_basis": "20일 고점",
+    "pivot": 69300,
+    "pivotGapPct": 7.11,
+    "stopPrice": 64449,
+    "breakout": false,
+    "ma200_gap_pct": -14.0
    },
    {
     "type": "VCP_SQUEEZE",
     "symbol": "035720.KS",
     "name": "카카오",
-    "price": 31600.0,
-    "chg": 0.8,
-    "bbw_pct": 10.3,
-    "bbw_rank": 11.0,
-    "range_ratio": 0.78,
-    "vol_dry": 0.68,
-    "today_vol_ratio": 0.55,
-    "dist_high20": -5.1,
+    "price": 31750.0,
+    "chg": 2.42,
+    "bbw_pct": 10.6,
+    "bbw_rank": 12.0,
+    "range_ratio": 0.81,
+    "vol_dry": 0.66,
+    "today_vol_ratio": 0.7,
+    "dist_high20": -4.7,
     "above_200": false,
     "above_50": true,
-    "tv_unit": 306.0,
+    "tv_unit": 397.0,
     "pivot_basis": "20일 고점",
     "pivot": 33300,
-    "pivotGapPct": 5.38,
+    "pivotGapPct": 4.88,
     "stopPrice": 30969,
     "breakout": false,
-    "ma200_gap_pct": -21.0
-   },
-   {
-    "type": "VCP_SQUEEZE",
-    "symbol": "214450.KQ",
-    "name": "파마리서치",
-    "price": 273000.0,
-    "chg": 1.49,
-    "bbw_pct": 20.9,
-    "bbw_rank": 16.0,
-    "range_ratio": 0.75,
-    "vol_dry": 0.84,
-    "today_vol_ratio": 0.48,
-    "dist_high20": -5.0,
-    "above_200": false,
-    "above_50": true,
-    "tv_unit": 127.0,
-    "pivot_basis": "20일 고점",
-    "pivot": 287500,
-    "pivotGapPct": 5.31,
-    "stopPrice": 267375,
-    "breakout": false,
-    "ma200_gap_pct": -14.2
+    "ma200_gap_pct": -21.8
    }
   ],
   "us": [
@@ -127,61 +127,43 @@
     "type": "VCP_SQUEEZE",
     "symbol": "AAPL",
     "name": "Apple",
-    "price": 350.95,
-    "chg": -0.07,
-    "bbw_pct": 4.9,
-    "bbw_rank": 12.0,
-    "range_ratio": 0.76,
-    "vol_dry": 0.89,
-    "today_vol_ratio": 0.63,
-    "dist_high20": -2.7,
+    "price": 346.09,
+    "chg": -1.38,
+    "bbw_pct": 5.1,
+    "bbw_rank": 17.0,
+    "range_ratio": 0.65,
+    "vol_dry": 0.88,
+    "today_vol_ratio": 0.43,
+    "dist_high20": -4.1,
     "above_200": true,
     "above_50": true,
-    "tv_unit": 10794.9,
+    "tv_unit": 7060.8,
     "pivot_basis": "20일 고점",
     "pivot": 360.83,
-    "pivotGapPct": 2.82,
+    "pivotGapPct": 4.26,
     "stopPrice": 335.57,
     "breakout": false,
-    "ma200_gap_pct": 14.6
+    "ma200_gap_pct": 12.9
    }
   ]
  },
  "coil": [
   {
    "type": "RESISTANCE_COIL",
-   "symbol": "006400.KS",
-   "name": "삼성SDI",
-   "price": 476000.0,
-   "chg": 2.48,
-   "resist_label": "120일선",
-   "resist_val": 491962.5,
-   "gap_pct": -3.24,
-   "swing5_pct": 5.19,
-   "today_vol_ratio": 0.69,
-   "tv_unit": 2122.0,
-   "pivot_basis": "120일선",
-   "pivot": 491962,
-   "pivotGapPct": 3.35,
-   "stopPrice": 457525,
-   "breakout": false
-  },
-  {
-   "type": "RESISTANCE_COIL",
    "symbol": "316140.KS",
    "name": "우리금융지주",
-   "price": 31800.0,
-   "chg": 0.95,
+   "price": 31850.0,
+   "chg": 1.76,
    "resist_label": "120일선",
-   "resist_val": 32207.08,
-   "gap_pct": -1.26,
-   "swing5_pct": 2.25,
-   "today_vol_ratio": 0.73,
-   "tv_unit": 410.0,
+   "resist_val": 32193.33,
+   "gap_pct": -1.07,
+   "swing5_pct": 2.41,
+   "today_vol_ratio": 0.64,
+   "tv_unit": 362.0,
    "pivot_basis": "120일선",
-   "pivot": 32207,
-   "pivotGapPct": 1.28,
-   "stopPrice": 29953,
+   "pivot": 32193,
+   "pivotGapPct": 1.08,
+   "stopPrice": 29940,
    "breakout": false
   },
   {
@@ -189,177 +171,105 @@
    "symbol": "086790.KS",
    "name": "하나금융지주",
    "price": 121900.0,
-   "chg": 0.91,
+   "chg": 0.66,
    "resist_label": "200일선",
-   "resist_val": 123069.0,
-   "gap_pct": -0.95,
+   "resist_val": 123038.0,
+   "gap_pct": -0.92,
    "swing5_pct": 3.13,
-   "today_vol_ratio": 0.47,
-   "tv_unit": 421.0,
+   "today_vol_ratio": 0.61,
+   "tv_unit": 553.0,
    "pivot_basis": "200일선",
-   "pivot": 123069,
-   "pivotGapPct": 0.96,
-   "stopPrice": 114454,
-   "breakout": false
-  },
-  {
-   "type": "RESISTANCE_COIL",
-   "symbol": "086280.KS",
-   "name": "현대글로비스",
-   "price": 210500.0,
-   "chg": 1.45,
-   "resist_label": "200일선",
-   "resist_val": 212267.0,
-   "gap_pct": -0.83,
-   "swing5_pct": 4.44,
-   "today_vol_ratio": 0.6,
-   "tv_unit": 149.0,
-   "pivot_basis": "200일선",
-   "pivot": 212267,
-   "pivotGapPct": 0.84,
-   "stopPrice": 197408,
-   "breakout": false
-  },
-  {
-   "type": "RESISTANCE_COIL",
-   "symbol": "AAPL",
-   "name": "Apple",
-   "price": 350.95,
-   "chg": -0.07,
-   "resist_label": "60일고점",
-   "resist_val": 360.83,
-   "gap_pct": -2.74,
-   "swing5_pct": 2.16,
-   "today_vol_ratio": 0.63,
-   "tv_unit": 10794.9,
-   "pivot_basis": "60일 고점",
-   "pivot": 360.83,
-   "pivotGapPct": 2.82,
-   "stopPrice": 335.57,
+   "pivot": 123038,
+   "pivotGapPct": 0.93,
+   "stopPrice": 114425,
    "breakout": false
   },
   {
    "type": "RESISTANCE_COIL",
    "symbol": "SPY",
    "name": "SPDR S&P 500",
-   "price": 738.86,
-   "chg": -0.03,
+   "price": 737.84,
+   "chg": -0.14,
    "resist_label": "120일선",
-   "resist_val": 755.66,
-   "gap_pct": -2.22,
-   "swing5_pct": 3.12,
-   "today_vol_ratio": 0.54,
-   "tv_unit": 25385.6,
+   "resist_val": 755.63,
+   "gap_pct": -2.35,
+   "swing5_pct": 1.47,
+   "today_vol_ratio": 0.36,
+   "tv_unit": 16935.9,
    "pivot_basis": "120일선",
-   "pivot": 755.66,
-   "pivotGapPct": 2.27,
-   "stopPrice": 702.76,
+   "pivot": 755.63,
+   "pivotGapPct": 2.41,
+   "stopPrice": 702.74,
    "breakout": false
   },
   {
    "type": "RESISTANCE_COIL",
-   "symbol": "PCG",
-   "name": "Pacific Gas & Electric",
-   "price": 14.64,
-   "chg": 1.46,
-   "resist_label": "60일고점",
-   "resist_val": 14.92,
-   "gap_pct": -1.88,
-   "swing5_pct": 2.66,
-   "today_vol_ratio": 1.86,
-   "tv_unit": 649.6,
-   "pivot_basis": "60일고점",
-   "pivot": 14.92,
-   "pivotGapPct": 1.91,
-   "stopPrice": 13.88,
-   "breakout": false
-  },
-  {
-   "type": "RESISTANCE_COIL",
-   "symbol": "T",
-   "name": "AT&T",
-   "price": 23.05,
-   "chg": 1.23,
-   "resist_label": "120일선",
-   "resist_val": 23.37,
-   "gap_pct": -1.36,
-   "swing5_pct": 1.93,
-   "today_vol_ratio": 0.8,
-   "tv_unit": 800.5,
-   "pivot_basis": "120일선",
-   "pivot": 23.37,
-   "pivotGapPct": 1.39,
-   "stopPrice": 21.73,
-   "breakout": false
-  },
-  {
-   "type": "RESISTANCE_COIL",
-   "symbol": "ADT",
-   "name": "ADT",
-   "price": 9.93,
-   "chg": -0.1,
-   "resist_label": "60일고점",
-   "resist_val": 9.99,
-   "gap_pct": -0.65,
-   "swing5_pct": 0.61,
-   "today_vol_ratio": 1.48,
-   "tv_unit": 311.6,
-   "pivot_basis": "60일고점",
-   "pivot": 9.99,
-   "pivotGapPct": 0.6,
-   "stopPrice": 9.29,
+   "symbol": "QQQM",
+   "name": "Invesco Nasdaq 100",
+   "price": 276.02,
+   "chg": 0.61,
+   "resist_label": "200일선",
+   "resist_val": 282.03,
+   "gap_pct": -2.13,
+   "swing5_pct": 2.97,
+   "today_vol_ratio": 0.46,
+   "tv_unit": 816.4,
+   "pivot_basis": "200일선",
+   "pivot": 282.03,
+   "pivotGapPct": 2.18,
+   "stopPrice": 262.29,
    "breakout": false
   }
  ],
  "surgeKosdaq": [
   {
-   "symbol": "059210.KQ",
-   "name": "메타바이오메드",
-   "close": 4620.0,
-   "chg": 29.96,
-   "vol_ratio": 28.7,
-   "tv_ratio": 40.2,
-   "tv_unit": 216.0,
+   "symbol": "032790.KQ",
+   "name": "엠젠솔루션",
+   "close": 1380.0,
+   "chg": 17.25,
+   "vol_ratio": 144.8,
+   "tv_ratio": 190.4,
+   "tv_unit": 128.0,
    "above_ma20": true
   },
   {
-   "symbol": "046120.KQ",
-   "name": "오르비텍",
-   "close": 4210.0,
-   "chg": 29.94,
-   "vol_ratio": 23.4,
-   "tv_ratio": 33.2,
-   "tv_unit": 195.0,
+   "symbol": "042370.KQ",
+   "name": "비츠로테크",
+   "close": 10080.0,
+   "chg": 26.32,
+   "vol_ratio": 59.7,
+   "tv_ratio": 78.9,
+   "tv_unit": 847.0,
    "above_ma20": true
   },
   {
-   "symbol": "250060.KQ",
-   "name": "모비스",
-   "close": 3270.0,
-   "chg": 1.71,
-   "vol_ratio": 20.4,
-   "tv_ratio": 23.2,
-   "tv_unit": 173.0,
+   "symbol": "310200.KQ",
+   "name": "애니플러스",
+   "close": 2660.0,
+   "chg": 26.67,
+   "vol_ratio": 53.7,
+   "tv_ratio": 72.4,
+   "tv_unit": 208.0,
    "above_ma20": true
   },
   {
-   "symbol": "094480.KQ",
-   "name": "갤럭시아머니트리",
-   "close": 4990.0,
-   "chg": 11.26,
-   "vol_ratio": 19.0,
-   "tv_ratio": 22.5,
-   "tv_unit": 117.0,
+   "symbol": "125020.KQ",
+   "name": "티씨머티리얼즈",
+   "close": 4040.0,
+   "chg": 10.08,
+   "vol_ratio": 10.9,
+   "tv_ratio": 11.9,
+   "tv_unit": 156.0,
    "above_ma20": true
   },
   {
-   "symbol": "115440.KQ",
-   "name": "우리넷",
-   "close": 11200.0,
-   "chg": 29.93,
-   "vol_ratio": 15.0,
-   "tv_ratio": 21.5,
-   "tv_unit": 364.0,
+   "symbol": "066430.KQ",
+   "name": "아이로보틱스",
+   "close": 2040.0,
+   "chg": -7.9,
+   "vol_ratio": 6.0,
+   "tv_ratio": 6.4,
+   "tv_unit": 125.0,
    "above_ma20": true
   }
  ],
@@ -367,141 +277,130 @@
   {
    "symbol": "007610.KS",
    "name": "선도전기",
-   "close": 4015.0,
-   "chg": -1.95,
-   "vol_ratio": 21.1,
-   "tv_ratio": 22.6,
-   "tv_unit": 228.0,
+   "close": 4095.0,
+   "chg": 30.0,
+   "vol_ratio": 31.7,
+   "tv_ratio": 42.4,
+   "tv_unit": 149.0,
    "above_ma20": true
   },
   {
    "symbol": "006340.KS",
    "name": "대원전선",
-   "close": 11680.0,
-   "chg": 5.99,
-   "vol_ratio": 12.1,
-   "tv_ratio": 14.4,
-   "tv_unit": 3589.0,
+   "close": 11020.0,
+   "chg": 29.95,
+   "vol_ratio": 29.2,
+   "tv_ratio": 39.7,
+   "tv_unit": 3394.0,
    "above_ma20": true
   },
   {
    "symbol": "001440.KS",
    "name": "대한전선",
-   "close": 23650.0,
-   "chg": 16.79,
-   "vol_ratio": 9.6,
-   "tv_ratio": 12.5,
-   "tv_unit": 3876.0,
+   "close": 20250.0,
+   "chg": 4.38,
+   "vol_ratio": 4.0,
+   "tv_ratio": 4.5,
+   "tv_unit": 1225.0,
    "above_ma20": true
   },
   {
-   "symbol": "064400.KS",
-   "name": "LG씨엔에스",
-   "close": 90800.0,
-   "chg": 20.58,
-   "vol_ratio": 3.9,
-   "tv_ratio": 4.8,
-   "tv_unit": 3433.0,
+   "symbol": "018880.KS",
+   "name": "한온시스템",
+   "close": 3670.0,
+   "chg": 6.69,
+   "vol_ratio": 3.1,
+   "tv_ratio": 3.6,
+   "tv_unit": 470.0,
    "above_ma20": true
   }
  ],
  "surgeUs": [
   {
-   "symbol": "GTLB",
-   "name": "GitLab",
-   "close": 53.71,
-   "chg": 12.91,
-   "vol_ratio": 6.8,
-   "tv_ratio": 7.8,
-   "tv_unit": 1079.3,
+   "symbol": "BIIB",
+   "name": "Biogen",
+   "close": 299.34,
+   "chg": 15.28,
+   "vol_ratio": 3.6,
+   "tv_ratio": 4.2,
+   "tv_unit": 1179.8,
    "above_ma20": true
   },
   {
-   "symbol": "LFTO",
-   "name": "Liftoff Mobile",
-   "close": 26.21,
-   "chg": 9.35,
-   "vol_ratio": 5.2,
-   "tv_ratio": 5.9,
-   "tv_unit": 265.0,
+   "symbol": "NTSK",
+   "name": "Netskope",
+   "close": 36.29,
+   "chg": 28.14,
+   "vol_ratio": 3.3,
+   "tv_ratio": 4.9,
+   "tv_unit": 844.2,
    "above_ma20": true
   },
   {
-   "symbol": "NWL",
-   "name": "Newell Brands",
-   "close": 6.9,
-   "chg": 17.75,
-   "vol_ratio": 4.3,
+   "symbol": "QNT",
+   "name": "Quantinuum",
+   "close": 56.84,
+   "chg": 29.21,
+   "vol_ratio": 3.2,
    "tv_ratio": 5.1,
-   "tv_unit": 166.7,
+   "tv_unit": 531.8,
    "above_ma20": true
   },
   {
-   "symbol": "M",
-   "name": "Macy's",
-   "close": 20.97,
-   "chg": -15.38,
-   "vol_ratio": 4.7,
-   "tv_ratio": 4.1,
-   "tv_unit": 639.9,
-   "above_ma20": false
-  },
-  {
-   "symbol": "LFST",
-   "name": "LifeStance Health Gro…",
-   "close": 12.88,
-   "chg": -7.14,
-   "vol_ratio": 3.9,
-   "tv_ratio": 3.5,
-   "tv_unit": 496.3,
-   "above_ma20": false
+   "symbol": "LSCC",
+   "name": "Lattice Semiconductor…",
+   "close": 141.43,
+   "chg": 16.0,
+   "vol_ratio": 3.1,
+   "tv_ratio": 4.0,
+   "tv_unit": 1174.6,
+   "above_ma20": true
   }
  ],
  "preSurge": {
   "KOSDAQ": [
    {
-    "symbol": "250060.KQ",
-    "name": "모비스",
-    "close": 3270.0,
-    "chg": 1.71,
-    "vol_ratio": 20.4,
-    "tv_ratio": 23.2,
-    "tv_unit": 173.0,
+    "symbol": "069540.KQ",
+    "name": "빛과전자",
+    "close": 3695.0,
+    "chg": 1.93,
+    "vol_ratio": 4.1,
+    "tv_ratio": 4.4,
+    "tv_unit": 1070.0,
     "above_ma20": true
    },
    {
-    "symbol": "310200.KQ",
-    "name": "애니플러스",
-    "close": 2715.0,
-    "chg": 2.07,
-    "vol_ratio": 12.8,
-    "tv_ratio": 14.0,
-    "tv_unit": 185.0,
+    "symbol": "452190.KQ",
+    "name": "한빛레이저",
+    "close": 4705.0,
+    "chg": -0.11,
+    "vol_ratio": 2.7,
+    "tv_ratio": 2.9,
+    "tv_unit": 166.0,
     "above_ma20": true
    },
    {
-    "symbol": "042370.KQ",
-    "name": "비츠로테크",
-    "close": 9990.0,
-    "chg": -0.89,
-    "vol_ratio": 3.8,
-    "tv_ratio": 4.0,
-    "tv_unit": 209.0,
+    "symbol": "456010.KQ",
+    "name": "아이씨티케이",
+    "close": 27700.0,
+    "chg": -1.77,
+    "vol_ratio": 2.6,
+    "tv_ratio": 3.3,
+    "tv_unit": 562.0,
     "above_ma20": true
-   }
-  ],
-  "KOSPI": [
+   },
    {
-    "symbol": "007610.KS",
-    "name": "선도전기",
-    "close": 4015.0,
-    "chg": -1.95,
-    "vol_ratio": 21.1,
-    "tv_ratio": 22.6,
-    "tv_unit": 228.0,
+    "symbol": "356680.KQ",
+    "name": "엑스게이트",
+    "close": 19900.0,
+    "chg": 1.89,
+    "vol_ratio": 2.4,
+    "tv_ratio": 2.9,
+    "tv_unit": 1109.0,
     "above_ma20": true
    }
   ],
+  "KOSPI": [],
   "US": []
  },
  "krMoneyFlow": {
@@ -510,20 +409,18 @@
     "code": "000660",
     "name": "SK하이닉스",
     "market": "KOSPI",
-    "price": 1337000,
-    "change_pct": 3.56,
-    "trading_value_m": 4274471000000,
-    "trading_value_str": "4조 2,745억원",
-    "news": "코스피 3% 급등해 5500선 돌파…삼성전자 20만원 회복",
+    "price": 1332000,
+    "change_pct": 3.18,
+    "trading_value_m": 4508971000000,
+    "trading_value_str": "4조 5,090억원",
+    "news": "한달만에… 반갑다, '5500피'",
     "supply": {
-     "bizdate": "20261202",
-     "f_today": 282398,
-     "o_today": -540347,
-     "f_streak": 5,
+     "bizdate": "20261203",
+     "f_today": -57738,
+     "o_today": -48285,
+     "f_streak": -1,
      "o_streak": -5,
-     "turnaround": [
-      "외인 5일 연속순매수"
-     ]
+     "turnaround": []
     },
     "symbol": "000660.KS"
    },
@@ -531,20 +428,20 @@
     "code": "005930",
     "name": "삼성전자",
     "market": "KOSPI",
-    "price": 201000,
-    "change_pct": 2.81,
-    "trading_value_m": 2637991000000,
-    "trading_value_str": "2조 6,380억원",
-    "news": "코스피 3% 급등해 5500선 돌파…삼성전자 20만원 회복",
+    "price": 200000,
+    "change_pct": 2.3,
+    "trading_value_m": 2797737000000,
+    "trading_value_str": "2조 7,977억원",
+    "news": "'갤럭시 폰'에서 길드원과 소통… 삼성전자·넥슨 '플레이커넥트'",
     "supply": {
-     "bizdate": "20261202",
-     "f_today": 1255230,
-     "o_today": 73179,
-     "f_streak": 4,
-     "o_streak": 1,
+     "bizdate": "20261203",
+     "f_today": 1468553,
+     "o_today": 1366556,
+     "f_streak": 5,
+     "o_streak": 2,
      "turnaround": [
-      "외인 4일 연속순매수",
-      "기관 매수전환"
+      "외인 5일 연속순매수",
+      "기관 2일 연속순매수"
      ]
     },
     "symbol": "005930.KS"
@@ -553,19 +450,20 @@
     "code": "009150",
     "name": "삼성전기",
     "market": "KOSPI",
-    "price": 1060000,
-    "change_pct": 6.53,
-    "trading_value_m": 1119148000000,
-    "trading_value_str": "1조 1,191억원",
-    "news": "코스피 3% 급등해 5500선 돌파…삼성전자 20만원 회복",
+    "price": 1069000,
+    "change_pct": 7.44,
+    "trading_value_m": 1195832000000,
+    "trading_value_str": "1조 1,958억원",
+    "news": "한달만에… 반갑다, '5500피'",
     "supply": {
-     "bizdate": "20261202",
-     "f_today": 208998,
-     "o_today": -21106,
+     "bizdate": "20261203",
+     "f_today": 86726,
+     "o_today": 117373,
      "f_streak": 5,
-     "o_streak": -1,
+     "o_streak": 1,
      "turnaround": [
-      "외인 5일 연속순매수"
+      "외인 5일 연속순매수",
+      "기관 매수전환"
      ]
     },
     "symbol": "009150.KS"
@@ -574,19 +472,19 @@
     "code": "402340",
     "name": "SK스퀘어",
     "market": "KOSPI",
-    "price": 851000,
-    "change_pct": 1.79,
-    "trading_value_m": 550059000000,
-    "trading_value_str": "5,501억원",
-    "news": "코스피 3% 급등해 5500선 돌파…삼성전자 20만원 회복",
+    "price": 854000,
+    "change_pct": 2.15,
+    "trading_value_m": 573322000000,
+    "trading_value_str": "5,733억원",
+    "news": "최태원 장녀 ‘1인 3역’… SK그룹 경영 전면에",
     "supply": {
-     "bizdate": "20261202",
-     "f_today": 70138,
-     "o_today": -16719,
-     "f_streak": 1,
-     "o_streak": -1,
+     "bizdate": "20261203",
+     "f_today": -77785,
+     "o_today": 76602,
+     "f_streak": -1,
+     "o_streak": 1,
      "turnaround": [
-      "외인 매수전환"
+      "기관 매수전환"
      ]
     },
     "symbol": "402340.KS"
@@ -595,39 +493,63 @@
     "code": "005935",
     "name": "삼성전자우",
     "market": "KOSPI",
-    "price": 164900,
-    "change_pct": 3.84,
-    "trading_value_m": 452282000000,
-    "trading_value_str": "4,523억원",
-    "news": "코스피 3% 급등해 5500선 돌파…삼성전자 20만원 회복",
+    "price": 165000,
+    "change_pct": 3.9,
+    "trading_value_m": 494974000000,
+    "trading_value_str": "4,950억원",
+    "news": "“마침내 그들이 왔다” 9월 만에 처음…‘삼전닉스’ 주가 신바람 나...",
     "supply": {
-     "bizdate": "20261202",
-     "f_today": 164491,
-     "o_today": -116014,
-     "f_streak": 2,
-     "o_streak": -2,
+     "bizdate": "20261203",
+     "f_today": 550870,
+     "o_today": -205742,
+     "f_streak": 3,
+     "o_streak": -3,
      "turnaround": [
-      "외인 2일 연속순매수"
+      "외인 3일 연속순매수"
      ]
     },
     "symbol": "005935.KS"
    },
    {
+    "code": "064400",
+    "name": "LG씨엔에스",
+    "market": "KOSPI",
+    "price": 93000,
+    "change_pct": 23.51,
+    "trading_value_m": 468357000000,
+    "trading_value_str": "4,684억원",
+    "news": "국방혁신기술보안협회, 국방 스마트 물류 고도화 3자 협력",
+    "supply": {
+     "bizdate": "20261203",
+     "f_today": 489382,
+     "o_today": 336925,
+     "f_streak": 5,
+     "o_streak": 1,
+     "turnaround": [
+      "외인 5일 연속순매수",
+      "기관 매수전환"
+     ]
+    },
+    "symbol": "064400.KS"
+   },
+   {
     "code": "001440",
     "name": "대한전선",
     "market": "KOSPI",
-    "price": 23750,
-    "change_pct": 17.28,
-    "trading_value_m": 383350000000,
-    "trading_value_str": "3,834억원",
-    "news": "기관이 끌고 외국인이 민다…코스피 한 달 만에 5500선 돌파",
+    "price": 23850,
+    "change_pct": 17.78,
+    "trading_value_m": 400988000000,
+    "trading_value_str": "4,010억원",
+    "news": "한달만에… 반갑다, '5500피'",
     "supply": {
-     "bizdate": "20261202",
-     "f_today": -876360,
-     "o_today": -240798,
-     "f_streak": -1,
-     "o_streak": -1,
-     "turnaround": []
+     "bizdate": "20261203",
+     "f_today": -693133,
+     "o_today": 395614,
+     "f_streak": -2,
+     "o_streak": 1,
+     "turnaround": [
+      "기관 매수전환"
+     ]
     },
     "symbol": "001440.KS"
    },
@@ -635,19 +557,20 @@
     "code": "006340",
     "name": "대원전선",
     "market": "KOSPI",
-    "price": 11680,
-    "change_pct": 5.99,
-    "trading_value_m": 358742000000,
-    "trading_value_str": "3,587억원",
-    "news": "기관이 끌고 외국인이 민다…코스피 한 달 만에 5500선 돌파",
+    "price": 11710,
+    "change_pct": 6.26,
+    "trading_value_m": 368125000000,
+    "trading_value_str": "3,681억원",
+    "news": "한달만에… 반갑다, '5500피'",
     "supply": {
-     "bizdate": "20261202",
-     "f_today": -2544907,
-     "o_today": 130414,
-     "f_streak": -1,
-     "o_streak": 1,
+     "bizdate": "20261203",
+     "f_today": 21236,
+     "o_today": 518875,
+     "f_streak": 1,
+     "o_streak": 2,
      "turnaround": [
-      "기관 매수전환"
+      "외인 매수전환",
+      "기관 2일 연속순매수"
      ]
     },
     "symbol": "006340.KS"
@@ -658,60 +581,40 @@
     "market": "KOSDAQ",
     "price": 25850,
     "change_pct": 29.9,
-    "trading_value_m": 331280000000,
-    "trading_value_str": "3,313억원",
-    "news": "엑스게이트, 고성능 차세대 방화벽으로 'TTA 시험인증대상' 최우수상",
+    "trading_value_m": 333029000000,
+    "trading_value_str": "3,330억원",
+    "news": "엑스게이트, 차세대 방화벽 기술력 입증…양자보안 적용 확대",
     "supply": {
-     "bizdate": "20261202",
-     "f_today": 259159,
-     "o_today": 116983,
-     "f_streak": 2,
-     "o_streak": 3,
+     "bizdate": "20261203",
+     "f_today": 471498,
+     "o_today": 147262,
+     "f_streak": 3,
+     "o_streak": 4,
      "turnaround": [
-      "외인 2일 연속순매수",
-      "기관 3일 연속순매수"
+      "외인 3일 연속순매수",
+      "기관 4일 연속순매수"
      ]
     },
     "symbol": "356680.KQ"
    },
    {
-    "code": "064400",
-    "name": "LG씨엔에스",
-    "market": "KOSPI",
-    "price": 90800,
-    "change_pct": 20.58,
-    "trading_value_m": 329929000000,
-    "trading_value_str": "3,299억원",
-    "news": "\"MMF·사모채권도 토큰화\"…코스콤·NH증권·키움증권 맞손",
-    "supply": {
-     "bizdate": "20261202",
-     "f_today": 96131,
-     "o_today": -25753,
-     "f_streak": 5,
-     "o_streak": -3,
-     "turnaround": [
-      "외인 5일 연속순매수"
-     ]
-    },
-    "symbol": "064400.KS"
-   },
-   {
     "code": "267260",
     "name": "HD현대일렉트릭",
     "market": "KOSPI",
-    "price": 592000,
-    "change_pct": 20.08,
-    "trading_value_m": 302559000000,
-    "trading_value_str": "3,026억원",
-    "news": "기관이 끌고 외국인이 민다…코스피 한 달 만에 5500선 돌파",
+    "price": 603000,
+    "change_pct": 22.31,
+    "trading_value_m": 319486000000,
+    "trading_value_str": "3,195억원",
+    "news": "한달만에… 반갑다, '5500피'",
     "supply": {
-     "bizdate": "20261202",
-     "f_today": 12004,
-     "o_today": -14103,
-     "f_streak": 2,
-     "o_streak": -1,
+     "bizdate": "20261203",
+     "f_today": 51162,
+     "o_today": 8444,
+     "f_streak": 3,
+     "o_streak": 1,
      "turnaround": [
-      "외인 2일 연속순매수"
+      "외인 3일 연속순매수",
+      "기관 매수전환"
      ]
     },
     "symbol": "267260.KS"
@@ -720,15 +623,15 @@
     "code": "298040",
     "name": "효성중공업",
     "market": "KOSPI",
-    "price": 2404000,
-    "change_pct": 13.61,
-    "trading_value_m": 285803000000,
-    "trading_value_str": "2,858억원",
-    "news": "美 전력망 규제 완화 기대에…전선·전력기기株 이틀째 강세[이런국장...",
+    "price": 2434000,
+    "change_pct": 15.03,
+    "trading_value_m": 304013000000,
+    "trading_value_str": "3,040억원",
+    "news": "코스피 6거래일 올라 ‘5500피’ 탈환…20만 전자·130만 닉스 회복[마...",
     "supply": {
-     "bizdate": "20261202",
-     "f_today": 9939,
-     "o_today": 4303,
+     "bizdate": "20261203",
+     "f_today": 8460,
+     "o_today": 15533,
      "f_streak": 5,
      "o_streak": 5,
      "turnaround": [
@@ -742,19 +645,19 @@
     "code": "010120",
     "name": "LS ELECTRIC",
     "market": "KOSPI",
-    "price": 172000,
-    "change_pct": 13.38,
-    "trading_value_m": 268906000000,
-    "trading_value_str": "2,689억원",
-    "news": "K전력기기 제2 슈퍼사이클…구자균 회장 '뚝심 경영' 결실",
+    "price": 173200,
+    "change_pct": 14.17,
+    "trading_value_m": 284333000000,
+    "trading_value_str": "2,843억원",
+    "news": "뜨거운 전력株… ETF 수익률 톱5 장악",
     "supply": {
-     "bizdate": "20261202",
-     "f_today": -71414,
-     "o_today": 146379,
-     "f_streak": -2,
-     "o_streak": 3,
+     "bizdate": "20261203",
+     "f_today": -48508,
+     "o_today": 270909,
+     "f_streak": -3,
+     "o_streak": 4,
      "turnaround": [
-      "기관 3일 연속순매수"
+      "기관 4일 연속순매수"
      ]
     },
     "symbol": "010120.KS"
@@ -765,17 +668,17 @@
     "market": "KOSDAQ",
     "price": 36000,
     "change_pct": 29.96,
-    "trading_value_m": 242021000000,
-    "trading_value_str": "2,420억원",
+    "trading_value_m": 258451000000,
+    "trading_value_str": "2,585억원",
     "news": "[이 시각 시황] 코스피 5400선 재탈환…지역화폐·광통신·전력 인프라...",
     "supply": {
-     "bizdate": "20261202",
-     "f_today": 200140,
-     "o_today": -6523,
-     "f_streak": 5,
-     "o_streak": -1,
+     "bizdate": "20261203",
+     "f_today": -86839,
+     "o_today": 42911,
+     "f_streak": -1,
+     "o_streak": 1,
      "turnaround": [
-      "외인 5일 연속순매수"
+      "기관 매수전환"
      ]
     },
     "symbol": "456010.KQ"
@@ -784,18 +687,21 @@
     "code": "034020",
     "name": "두산에너빌리티",
     "market": "KOSPI",
-    "price": 54700,
-    "change_pct": 12.32,
-    "trading_value_m": 230995000000,
-    "trading_value_str": "2,310억원",
-    "news": "[동정] 최원호 원안위원장, 신한울 3·4호기 주요기기 제작 현장 점검",
+    "price": 55100,
+    "change_pct": 13.14,
+    "trading_value_m": 257006000000,
+    "trading_value_str": "2,570억원",
+    "news": "[마켓뷰] 외국인 6거래일 연속 순매수…코스피, 한 달 만에 5500선 탈환",
     "supply": {
-     "bizdate": "20261202",
-     "f_today": -39377,
-     "o_today": -185069,
-     "f_streak": -3,
-     "o_streak": -1,
-     "turnaround": []
+     "bizdate": "20261203",
+     "f_today": 327690,
+     "o_today": 278888,
+     "f_streak": 1,
+     "o_streak": 1,
+     "turnaround": [
+      "외인 매수전환",
+      "기관 매수전환"
+     ]
     },
     "symbol": "034020.KS"
    },
@@ -803,19 +709,19 @@
     "code": "006400",
     "name": "삼성SDI",
     "market": "KOSPI",
-    "price": 478500,
-    "change_pct": 3.01,
-    "trading_value_m": 226620000000,
-    "trading_value_str": "2,266억원",
-    "news": "기업가치 제고 계획 공시 809사…시총 비중 82.5%",
+    "price": 477000,
+    "change_pct": 2.69,
+    "trading_value_m": 237329000000,
+    "trading_value_str": "2,373억원",
+    "news": "삼성SDI, 美서 LFP 배터리 탑재 ESS 첫 출하",
     "supply": {
-     "bizdate": "20261202",
-     "f_today": 20492,
-     "o_today": -34561,
-     "f_streak": 1,
-     "o_streak": -1,
+     "bizdate": "20261203",
+     "f_today": 14086,
+     "o_today": -14305,
+     "f_streak": 2,
+     "o_streak": -2,
      "turnaround": [
-      "외인 매수전환"
+      "외인 2일 연속순매수"
      ]
     },
     "symbol": "006400.KS"
@@ -825,7 +731,7 @@
    {
     "no": 426,
     "name": "양자암호/양자컴퓨팅",
-    "change_pct": 12.71,
+    "change_pct": 15.8,
     "rise_count": 24,
     "total_count": 26,
     "matched_top": [
@@ -833,45 +739,30 @@
      "엑스게이트"
     ],
     "leaders": [
+     "라닉스(+30.0%)",
      "아이씨티케이(+30.0%)",
-     "케이씨에스(+30.0%)",
-     "우리넷(+29.9%)"
+     "드림시큐리티(+30.0%)"
     ]
    },
    {
     "no": 582,
     "name": "스테이블코인",
-    "change_pct": 8.97,
+    "change_pct": 10.23,
     "rise_count": 24,
     "total_count": 24,
     "matched_top": [
      "LG씨엔에스"
     ],
     "leaders": [
-     "아이티센피엔에스(+29.8%)",
-     "드림시큐리티(+24.9%)",
-     "아톤(+23.0%)"
-    ]
-   },
-   {
-    "no": 566,
-    "name": "딥페이크(deepfake)",
-    "change_pct": 8.82,
-    "rise_count": 13,
-    "total_count": 14,
-    "matched_top": [
-     "아이씨티케이"
-    ],
-    "leaders": [
-     "아이씨티케이(+30.0%)",
-     "이스트소프트(+21.7%)",
-     "크라우드웍스(+19.5%)"
+     "드림시큐리티(+30.0%)",
+     "한컴위드(+29.9%)",
+     "아이티센피엔에스(+29.8%)"
     ]
    },
    {
     "no": 55,
     "name": "보안주(정보)",
-    "change_pct": 7.97,
+    "change_pct": 10.14,
     "rise_count": 49,
     "total_count": 52,
     "matched_top": [
@@ -879,15 +770,30 @@
      "엑스게이트"
     ],
     "leaders": [
+     "라닉스(+30.0%)",
      "아이씨티케이(+30.0%)",
-     "케이사인(+29.9%)",
-     "엑스게이트(+29.9%)"
+     "드림시큐리티(+30.0%)"
+    ]
+   },
+   {
+    "no": 566,
+    "name": "딥페이크(deepfake)",
+    "change_pct": 9.58,
+    "rise_count": 13,
+    "total_count": 14,
+    "matched_top": [
+     "아이씨티케이"
+    ],
+    "leaders": [
+     "아이씨티케이(+30.0%)",
+     "크라우드웍스(+21.4%)",
+     "이스트소프트(+21.0%)"
     ]
    },
    {
     "no": 178,
     "name": "전선",
-    "change_pct": 7.68,
+    "change_pct": 8.03,
     "rise_count": 8,
     "total_count": 8,
     "matched_top": [
@@ -895,30 +801,30 @@
      "대원전선"
     ],
     "leaders": [
-     "대한전선(+17.3%)",
-     "LS(+9.9%)",
-     "일진전기(+9.2%)"
+     "대한전선(+17.8%)",
+     "일진전기(+9.8%)",
+     "LS(+9.4%)"
     ]
    },
    {
     "no": 401,
     "name": "원자력발전소 해체",
-    "change_pct": 7.17,
-    "rise_count": 15,
+    "change_pct": 7.66,
+    "rise_count": 14,
     "total_count": 15,
     "matched_top": [
      "두산에너빌리티"
     ],
     "leaders": [
      "오르비텍(+29.9%)",
-     "한전기술(+15.6%)",
-     "두산에너빌리티(+12.3%)"
+     "한전기술(+16.4%)",
+     "두산에너빌리티(+13.1%)"
     ]
    },
    {
     "no": 379,
     "name": "항공기부품",
-    "change_pct": 6.53,
+    "change_pct": 6.8,
     "rise_count": 15,
     "total_count": 16,
     "matched_top": [
@@ -926,14 +832,14 @@
     ],
     "leaders": [
      "오르비텍(+29.9%)",
-     "하나에어로(+16.9%)",
-     "두산에너빌리티(+12.3%)"
+     "하나에어로(+16.0%)",
+     "두산에너빌리티(+13.1%)"
     ]
    },
    {
     "no": 205,
     "name": "원자력발전",
-    "change_pct": 6.51,
+    "change_pct": 6.77,
     "rise_count": 48,
     "total_count": 50,
     "matched_top": [
@@ -944,8 +850,8 @@
     ],
     "leaders": [
      "오르비텍(+29.9%)",
-     "대한전선(+17.3%)",
-     "지투파워(+17.1%)"
+     "대한전선(+17.8%)",
+     "한전기술(+16.4%)"
     ]
    }
   ]
@@ -967,22 +873,22 @@
       {
        "symbol": "000660.KS",
        "name": "SK하이닉스",
-       "price": 1331000.0,
-       "chg": 3.1,
+       "price": 1337000.0,
+       "chg": 6.11,
        "market": "KR"
       },
       {
        "symbol": "005930.KS",
        "name": "삼성전자",
-       "price": 199500.0,
-       "chg": 2.05,
+       "price": 201000.0,
+       "chg": 4.04,
        "market": "KR"
       },
       {
        "symbol": "122630.KS",
        "name": "KODEX 레버리지",
-       "price": 63000.0,
-       "chg": 5.5,
+       "price": 63665.0,
+       "chg": 6.61,
        "market": "KR"
       }
      ],
@@ -995,29 +901,29 @@
       {
        "symbol": "USD",
        "name": "반도체 2배",
-       "price": 45.34,
-       "chg": -4.57,
+       "price": 46.33,
+       "chg": 2.17,
        "market": "US"
       },
       {
        "symbol": "SMH",
        "name": "반도체 1배",
-       "price": 455.42,
-       "chg": -2.51,
+       "price": 465.06,
+       "chg": 2.12,
        "market": "US"
       },
       {
        "symbol": "SSO",
        "name": "S&P500 2배",
-       "price": 63.87,
-       "chg": -0.09,
+       "price": 63.68,
+       "chg": -0.3,
        "market": "US"
       },
       {
        "symbol": "TSM",
        "name": "TSMC",
-       "price": 370.61,
-       "chg": -2.04,
+       "price": 374.75,
+       "chg": 1.12,
        "market": "US"
       }
      ],
@@ -1041,43 +947,43 @@
       {
        "symbol": "069500.KS",
        "name": "KODEX 200",
-       "price": 86440.0,
-       "chg": 2.74,
+       "price": 86900.0,
+       "chg": 3.29,
        "market": "KR"
       },
       {
        "symbol": "005930.KS",
        "name": "삼성전자",
-       "price": 199500.0,
-       "chg": 2.05,
+       "price": 201000.0,
+       "chg": 4.04,
        "market": "KR"
       },
       {
        "symbol": "000660.KS",
        "name": "SK하이닉스",
-       "price": 1331000.0,
-       "chg": 3.1,
+       "price": 1337000.0,
+       "chg": 6.11,
        "market": "KR"
       },
       {
        "symbol": "298040.KS",
        "name": "효성중공업",
-       "price": 2400000.0,
-       "chg": 13.42,
+       "price": 2404000.0,
+       "chg": 21.11,
        "market": "KR"
       },
       {
        "symbol": "068270.KS",
        "name": "셀트리온",
-       "price": 218500.0,
-       "chg": -1.8,
+       "price": 219000.0,
+       "chg": -1.57,
        "market": "KR"
       },
       {
        "symbol": "267260.KS",
        "name": "HD현대일렉트릭",
-       "price": 591000.0,
-       "chg": 19.88,
+       "price": 592000.0,
+       "chg": 23.33,
        "market": "KR"
       }
      ]
@@ -1089,78 +995,78 @@
       {
        "symbol": "SPY",
        "name": "SPY",
-       "price": 738.86,
-       "chg": -0.03,
+       "price": 737.86,
+       "chg": -0.14,
        "market": "US"
       },
       {
        "symbol": "QQQM",
        "name": "QQQM",
-       "price": 274.35,
-       "chg": -0.54,
+       "price": 276.01,
+       "chg": 0.61,
        "market": "US"
       },
       {
        "symbol": "USD",
        "name": "반도체 2배",
-       "price": 45.34,
-       "chg": -4.57,
+       "price": 46.33,
+       "chg": 2.17,
        "market": "US"
       },
       {
        "symbol": "UPRO",
        "name": "S&P500 3배",
-       "price": 127.65,
-       "chg": -0.13,
+       "price": 127.08,
+       "chg": -0.45,
        "market": "US"
       },
       {
        "symbol": "SSO",
        "name": "S&P500 2배",
-       "price": 63.87,
-       "chg": -0.09,
+       "price": 63.68,
+       "chg": -0.3,
        "market": "US"
       },
       {
        "symbol": "SMH",
        "name": "반도체 1배",
-       "price": 455.42,
-       "chg": -2.51,
+       "price": 465.06,
+       "chg": 2.12,
        "market": "US"
       },
       {
        "symbol": "NVDA",
        "name": "엔비디아",
-       "price": 151.72,
-       "chg": -3.16,
+       "price": 149.29,
+       "chg": -1.6,
        "market": "US"
       },
       {
        "symbol": "AMZN",
        "name": "아마존",
-       "price": 262.47,
-       "chg": -0.0,
+       "price": 258.34,
+       "chg": -1.57,
        "market": "US"
       },
       {
        "symbol": "NBIS",
        "name": "네비우스",
-       "price": 102.32,
-       "chg": -1.27,
+       "price": 114.83,
+       "chg": 12.22,
        "market": "US"
       },
       {
        "symbol": "QLD",
        "name": "나스닥 2배",
-       "price": 75.11,
-       "chg": -1.15,
+       "price": 76.06,
+       "chg": 1.26,
        "market": "US"
       },
       {
        "symbol": "IWM",
        "name": "러셀2000",
-       "price": 276.97,
-       "chg": 0.53,
+       "price": 276.11,
+       "chg": -0.31,
        "market": "US"
       }
      ]
@@ -1172,85 +1078,85 @@
       {
        "symbol": "CRWD",
        "name": "크라우드스트라이크",
-       "price": 239.25,
-       "chg": 2.7,
+       "price": 274.66,
+       "chg": 14.8,
        "market": "US"
       },
       {
        "symbol": "V",
        "name": "비자",
-       "price": 433.11,
-       "chg": 1.92,
+       "price": 428.9,
+       "chg": -0.97,
        "market": "US"
       },
       {
        "symbol": "AVGO",
        "name": "브로드컴",
-       "price": 340.36,
-       "chg": -0.44,
+       "price": 341.92,
+       "chg": 0.46,
        "market": "US"
       },
       {
        "symbol": "PLTR",
        "name": "팔란티어",
-       "price": 183.84,
-       "chg": 1.82,
+       "price": 183.02,
+       "chg": -0.45,
        "market": "US"
       },
       {
        "symbol": "GEV",
        "name": "GE버노바",
-       "price": 819.28,
-       "chg": 2.06,
+       "price": 848.11,
+       "chg": 3.52,
        "market": "US"
       },
       {
        "symbol": "KO",
        "name": "코카콜라",
-       "price": 94.58,
-       "chg": 0.64,
+       "price": 94.94,
+       "chg": 0.39,
        "market": "US"
       },
       {
        "symbol": "XOM",
        "name": "엑슨모빌",
-       "price": 163.06,
-       "chg": 0.59,
+       "price": 162.24,
+       "chg": -0.51,
        "market": "US"
       },
       {
        "symbol": "APH",
        "name": "암페놀",
-       "price": 81.86,
-       "chg": -2.33,
+       "price": 82.7,
+       "chg": 1.03,
        "market": "US"
       },
       {
        "symbol": "PANW",
        "name": "팔로알토",
-       "price": 404.58,
-       "chg": 1.76,
+       "price": 469.88,
+       "chg": 16.14,
        "market": "US"
       },
       {
        "symbol": "LLY",
        "name": "일라이릴리",
-       "price": 1410.55,
-       "chg": 2.44,
+       "price": 1389.32,
+       "chg": -1.51,
        "market": "US"
       },
       {
        "symbol": "WMT",
        "name": "월마트",
-       "price": 126.64,
-       "chg": -0.56,
+       "price": 126.07,
+       "chg": -0.45,
        "market": "US"
       },
       {
        "symbol": "CAH",
        "name": "카디널헬스",
-       "price": 268.85,
-       "chg": 1.35,
+       "price": 266.94,
+       "chg": -0.71,
        "market": "US"
       }
      ],
@@ -1274,22 +1180,22 @@
       {
        "symbol": "TQQQ",
        "name": "나스닥 3배",
-       "price": 52.27,
-       "chg": -1.62,
+       "price": 53.2,
+       "chg": 1.77,
        "market": "US"
       },
       {
        "symbol": "SOXL",
        "name": "반도체 3배",
-       "price": 42.1,
-       "chg": -7.82,
+       "price": 46.19,
+       "chg": 9.71,
        "market": "US"
       },
       {
        "symbol": "ARM",
        "name": "ARM",
-       "price": 173.82,
-       "chg": -3.15,
+       "price": 178.18,
+       "chg": 2.51,
        "market": "US"
       }
      ]
@@ -1301,43 +1207,43 @@
       {
        "symbol": "TQQQ",
        "name": "나스닥 3배",
-       "price": 52.27,
-       "chg": -1.62,
+       "price": 53.2,
+       "chg": 1.77,
        "market": "US"
       },
       {
        "symbol": "SOXL",
        "name": "반도체 3배",
-       "price": 42.1,
-       "chg": -7.82,
+       "price": 46.19,
+       "chg": 9.71,
        "market": "US"
       },
       {
        "symbol": "TECL",
        "name": "기술 3배",
-       "price": 119.5,
-       "chg": -2.61,
+       "price": 124.99,
+       "chg": 4.59,
        "market": "US"
       },
       {
        "symbol": "UPRO",
        "name": "S&P500 3배",
-       "price": 127.65,
-       "chg": -0.13,
+       "price": 127.08,
+       "chg": -0.45,
        "market": "US"
       },
       {
        "symbol": "NBIS",
        "name": "네비우스",
-       "price": 102.32,
-       "chg": -1.27,
+       "price": 114.83,
+       "chg": 12.22,
        "market": "US"
       },
       {
        "symbol": "CEG",
        "name": "컨스텔레이션",
-       "price": 261.14,
-       "chg": 3.04,
+       "price": 265.14,
+       "chg": 1.53,
        "market": "US"
       }
      ]
@@ -1349,10 +1255,10 @@
       {
        "symbol": "233740.KS",
        "name": "KODEX 코스닥150레버리지",
-       "price": 5000.0,
-       "chg": 6.04,
+       "price": 5035.0,
+       "chg": 6.79,
        "market": "KR",
-       "rsi": 58.3
+       "rsi": 58.7
       }
      ]
     },
@@ -1363,44 +1269,44 @@
       {
        "symbol": "233740.KS",
        "name": "KODEX 코스닥150레버리지",
-       "price": 5000.0,
-       "chg": 6.04,
+       "price": 5035.0,
+       "chg": 6.79,
        "market": "KR",
-       "rsi": 58.3
+       "rsi": 58.7
       },
       {
        "symbol": "122630.KS",
        "name": "KODEX 레버리지",
-       "price": 63000.0,
-       "chg": 5.5,
+       "price": 63665.0,
+       "chg": 6.61,
        "market": "KR"
       },
       {
        "symbol": "042700.KS",
        "name": "한미반도체",
-       "price": 181700.0,
-       "chg": 2.95,
+       "price": 183200.0,
+       "chg": 5.65,
        "market": "KR"
       },
       {
        "symbol": "000660.KS",
        "name": "SK하이닉스",
-       "price": 1331000.0,
-       "chg": 3.1,
+       "price": 1337000.0,
+       "chg": 6.11,
        "market": "KR"
       },
       {
        "symbol": "005930.KS",
        "name": "삼성전자",
-       "price": 199500.0,
-       "chg": 2.05,
+       "price": 201000.0,
+       "chg": 4.04,
        "market": "KR"
       },
       {
        "symbol": "207940.KS",
        "name": "삼성바이오로직스",
        "price": 1308000.0,
-       "chg": 0.23,
+       "chg": 0.62,
        "market": "KR"
       }
      ]
@@ -1423,15 +1329,15 @@
       {
        "symbol": "ARM",
        "name": "ARM",
-       "price": 173.82,
-       "chg": -3.15,
+       "price": 178.18,
+       "chg": 2.51,
        "market": "US"
       },
       {
        "symbol": "NBIS",
        "name": "네비우스",
-       "price": 102.32,
-       "chg": -1.27,
+       "price": 114.83,
+       "chg": 12.22,
        "market": "US"
       }
      ]
@@ -1443,17 +1349,17 @@
       {
        "symbol": "042700.KS",
        "name": "한미반도체",
-       "price": 181700.0,
-       "chg": 2.95,
+       "price": 183200.0,
+       "chg": 5.65,
        "market": "KR"
       },
       {
        "symbol": "^KQ11",
        "name": "코스닥 지수",
-       "price": 753.97,
-       "chg": 2.97,
+       "price": 756.13,
+       "chg": 3.34,
        "market": "KR",
-       "rsi": 59.3
+       "rsi": 56.5
       }
      ]
     }
@@ -1487,8 +1393,8 @@
     "symbol": "PLTR",
     "shares": "33 + 32",
     "weight": 10,
-    "price": 183.84,
-    "chg": 1.82
+    "price": 183.02,
+    "chg": -0.45
    },
    {
     "team": "청",
@@ -1496,8 +1402,8 @@
     "symbol": "APH",
     "shares": "75 + 74",
     "weight": 10,
-    "price": 81.86,
-    "chg": -2.33
+    "price": 82.7,
+    "chg": 1.03
    },
    {
     "team": "청",
@@ -1505,8 +1411,8 @@
     "symbol": "PANW",
     "shares": "15 + 15",
     "weight": 10,
-    "price": 404.58,
-    "chg": 1.76
+    "price": 469.88,
+    "chg": 16.14
    },
    {
     "team": "청",
@@ -1514,8 +1420,8 @@
     "symbol": "GEV",
     "shares": "8 + 7",
     "weight": 10,
-    "price": 819.28,
-    "chg": 2.06
+    "price": 848.11,
+    "chg": 3.52
    },
    {
     "team": "청",
@@ -1523,8 +1429,8 @@
     "symbol": "LLY",
     "shares": "4 + 4",
     "weight": 10,
-    "price": 1410.55,
-    "chg": 2.44
+    "price": 1389.32,
+    "chg": -1.51
    },
    {
     "team": "백",
@@ -1532,8 +1438,8 @@
     "symbol": "SGOV",
     "shares": "56 + 55",
     "weight": 10,
-    "price": 100.42,
-    "chg": 0.02
+    "price": 100.43,
+    "chg": 0.01
    },
    {
     "team": "백",
@@ -1541,8 +1447,8 @@
     "symbol": "GLDM",
     "shares": "78 + 77",
     "weight": 10,
-    "price": 72.43,
-    "chg": 1.46
+    "price": 74.26,
+    "chg": 2.53
    },
    {
     "team": "백",
@@ -1550,8 +1456,8 @@
     "symbol": "XOM",
     "shares": "35 + 35",
     "weight": 10,
-    "price": 163.06,
-    "chg": 0.59
+    "price": 162.24,
+    "chg": -0.51
    },
    {
     "team": "백",
@@ -1559,8 +1465,8 @@
     "symbol": "WMT",
     "shares": "42 + 42",
     "weight": 10,
-    "price": 126.64,
-    "chg": -0.56
+    "price": 126.07,
+    "chg": -0.45
    },
    {
     "team": "백",
@@ -1568,8 +1474,8 @@
     "symbol": "CAH",
     "shares": "20 + 19",
     "weight": 10,
-    "price": 268.85,
-    "chg": 1.35
+    "price": 266.94,
+    "chg": -0.71
    }
   ]
  },
