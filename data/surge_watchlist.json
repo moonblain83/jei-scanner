@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-03T12:59:14+09:00",
+ "updated_at": "2026-12-03T13:29:04+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
  "count": 59,
@@ -10,12 +10,12 @@
    "name": "애니플러스",
    "market": "KOSDAQ",
    "detected_date": "2026-12-03",
-   "close": 2795.0,
-   "vol_ratio": 11.5,
-   "tv_ratio": 12.9,
+   "close": 2750.0,
+   "vol_ratio": 11.7,
+   "tv_ratio": 13.0,
    "above_ma20": true,
    "first_seen": "2026-12-03T09:59:33+09:00",
-   "updated_at": "2026-12-03T12:59:14+09:00",
+   "updated_at": "2026-12-03T13:29:04+09:00",
    "surge_days": 1
   },
   {
@@ -23,12 +23,12 @@
    "name": "모비스",
    "market": "KOSDAQ",
    "detected_date": "2026-12-03",
-   "close": 3125.0,
-   "vol_ratio": 16.9,
-   "tv_ratio": 18.3,
+   "close": 3095.0,
+   "vol_ratio": 17.2,
+   "tv_ratio": 18.6,
    "above_ma20": true,
    "first_seen": "2026-12-03T10:29:10+09:00",
-   "updated_at": "2026-12-03T12:59:14+09:00",
+   "updated_at": "2026-12-03T13:29:04+09:00",
    "surge_days": 1
   },
   {
@@ -62,12 +62,12 @@
    "name": "갤럭시아머니트리",
    "market": "KOSDAQ",
    "detected_date": "2026-12-03",
-   "close": 4975.0,
-   "vol_ratio": 16.9,
-   "tv_ratio": 19.9,
+   "close": 4940.0,
+   "vol_ratio": 17.4,
+   "tv_ratio": 20.4,
    "above_ma20": true,
    "first_seen": "2026-12-03T11:59:26+09:00",
-   "updated_at": "2026-12-03T12:59:14+09:00",
+   "updated_at": "2026-12-03T13:29:04+09:00",
    "surge_days": 1
   },
   {
@@ -77,10 +77,10 @@
    "detected_date": "2026-12-03",
    "close": 4620.0,
    "vol_ratio": 28.6,
-   "tv_ratio": 40.0,
+   "tv_ratio": 40.1,
    "above_ma20": true,
    "first_seen": "2026-12-03T09:59:33+09:00",
-   "updated_at": "2026-12-03T12:59:14+09:00",
+   "updated_at": "2026-12-03T13:29:04+09:00",
    "surge_days": 1
   },
   {
@@ -93,7 +93,7 @@
    "tv_ratio": 33.0,
    "above_ma20": true,
    "first_seen": "2026-12-03T10:29:10+09:00",
-   "updated_at": "2026-12-03T12:59:14+09:00",
+   "updated_at": "2026-12-03T13:29:04+09:00",
    "surge_days": 1
   },
   {
@@ -101,12 +101,12 @@
    "name": "선도전기",
    "market": "KOSPI",
    "detected_date": "2026-12-03",
-   "close": 4055.0,
-   "vol_ratio": 19.5,
-   "tv_ratio": 21.1,
+   "close": 4030.0,
+   "vol_ratio": 19.8,
+   "tv_ratio": 21.3,
    "above_ma20": true,
    "first_seen": "2026-12-02T10:29:22+09:00",
-   "updated_at": "2026-12-03T12:59:14+09:00",
+   "updated_at": "2026-12-03T13:29:04+09:00",
    "surge_days": 1
   },
   {
@@ -127,12 +127,12 @@
    "name": "대원전선",
    "market": "KOSPI",
    "detected_date": "2026-12-03",
-   "close": 11750.0,
-   "vol_ratio": 10.8,
-   "tv_ratio": 12.9,
+   "close": 11670.0,
+   "vol_ratio": 11.1,
+   "tv_ratio": 13.1,
    "above_ma20": true,
    "first_seen": "2026-12-02T09:59:28+09:00",
-   "updated_at": "2026-12-03T12:59:14+09:00",
+   "updated_at": "2026-12-03T13:29:04+09:00",
    "surge_days": 1
   },
   {
@@ -140,12 +140,12 @@
    "name": "대한전선",
    "market": "KOSPI",
    "detected_date": "2026-12-03",
-   "close": 24050.0,
-   "vol_ratio": 7.1,
-   "tv_ratio": 9.3,
+   "close": 23650.0,
+   "vol_ratio": 7.4,
+   "tv_ratio": 9.6,
    "above_ma20": true,
    "first_seen": "2026-12-03T11:28:59+09:00",
-   "updated_at": "2026-12-03T12:59:14+09:00",
+   "updated_at": "2026-12-03T13:29:04+09:00",
    "surge_days": 1
   },
   {
@@ -184,7 +184,7 @@
    "tv_ratio": 5.1,
    "above_ma20": true,
    "first_seen": "2026-12-03T04:28:57+09:00",
-   "updated_at": "2026-12-03T12:59:14+09:00",
+   "updated_at": "2026-12-03T13:29:04+09:00",
    "surge_days": 1
   },
   {
@@ -197,7 +197,7 @@
    "tv_ratio": 4.1,
    "above_ma20": false,
    "first_seen": "2026-12-03T04:58:57+09:00",
-   "updated_at": "2026-12-03T12:59:14+09:00",
+   "updated_at": "2026-12-03T13:29:04+09:00",
    "surge_days": 1
   },
   {
@@ -210,7 +210,7 @@
    "tv_ratio": 5.9,
    "above_ma20": true,
    "first_seen": "2026-12-03T04:28:57+09:00",
-   "updated_at": "2026-12-03T12:59:14+09:00",
+   "updated_at": "2026-12-03T13:29:04+09:00",
    "surge_days": 1
   },
   {
@@ -223,7 +223,7 @@
    "tv_ratio": 3.5,
    "above_ma20": false,
    "first_seen": "2026-12-03T12:29:17+09:00",
-   "updated_at": "2026-12-03T12:59:14+09:00",
+   "updated_at": "2026-12-03T13:29:04+09:00",
    "surge_days": 1
   },
   {
@@ -236,7 +236,7 @@
    "tv_ratio": 7.8,
    "above_ma20": true,
    "first_seen": "2026-12-03T04:28:57+09:00",
-   "updated_at": "2026-12-03T12:59:14+09:00",
+   "updated_at": "2026-12-03T13:29:04+09:00",
    "surge_days": 1
   },
   {
