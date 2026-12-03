@@ -1,21 +1,21 @@
 {
  "schema": 1,
- "updated_at": "2026-12-03T11:59:26+09:00",
+ "updated_at": "2026-12-03T12:29:17+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
- "count": 58,
+ "count": 59,
  "items": [
   {
    "symbol": "310200.KQ",
    "name": "애니플러스",
    "market": "KOSDAQ",
    "detected_date": "2026-12-03",
-   "close": 2780.0,
-   "vol_ratio": 10.2,
-   "tv_ratio": 11.4,
+   "close": 2735.0,
+   "vol_ratio": 10.9,
+   "tv_ratio": 12.0,
    "above_ma20": true,
    "first_seen": "2026-12-03T09:59:33+09:00",
-   "updated_at": "2026-12-03T11:59:26+09:00",
+   "updated_at": "2026-12-03T12:29:17+09:00",
    "surge_days": 1
   },
   {
@@ -23,12 +23,12 @@
    "name": "모비스",
    "market": "KOSDAQ",
    "detected_date": "2026-12-03",
-   "close": 3130.0,
-   "vol_ratio": 16.0,
-   "tv_ratio": 17.4,
+   "close": 3125.0,
+   "vol_ratio": 16.4,
+   "tv_ratio": 17.9,
    "above_ma20": true,
    "first_seen": "2026-12-03T10:29:10+09:00",
-   "updated_at": "2026-12-03T11:59:26+09:00",
+   "updated_at": "2026-12-03T12:29:17+09:00",
    "surge_days": 1
   },
   {
@@ -62,12 +62,12 @@
    "name": "갤럭시아머니트리",
    "market": "KOSDAQ",
    "detected_date": "2026-12-03",
-   "close": 5020.0,
-   "vol_ratio": 16.5,
-   "tv_ratio": 19.6,
+   "close": 4960.0,
+   "vol_ratio": 16.8,
+   "tv_ratio": 19.7,
    "above_ma20": true,
    "first_seen": "2026-12-03T11:59:26+09:00",
-   "updated_at": "2026-12-03T11:59:26+09:00",
+   "updated_at": "2026-12-03T12:29:17+09:00",
    "surge_days": 1
   },
   {
@@ -76,11 +76,11 @@
    "market": "KOSDAQ",
    "detected_date": "2026-12-03",
    "close": 4620.0,
-   "vol_ratio": 28.4,
-   "tv_ratio": 39.8,
+   "vol_ratio": 28.5,
+   "tv_ratio": 39.9,
    "above_ma20": true,
    "first_seen": "2026-12-03T09:59:33+09:00",
-   "updated_at": "2026-12-03T11:59:26+09:00",
+   "updated_at": "2026-12-03T12:29:17+09:00",
    "surge_days": 1
   },
   {
@@ -93,7 +93,7 @@
    "tv_ratio": 32.9,
    "above_ma20": true,
    "first_seen": "2026-12-03T10:29:10+09:00",
-   "updated_at": "2026-12-03T11:59:26+09:00",
+   "updated_at": "2026-12-03T12:29:17+09:00",
    "surge_days": 1
   },
   {
@@ -101,12 +101,12 @@
    "name": "선도전기",
    "market": "KOSPI",
    "detected_date": "2026-12-03",
-   "close": 4085.0,
-   "vol_ratio": 18.4,
-   "tv_ratio": 20.1,
+   "close": 4035.0,
+   "vol_ratio": 18.8,
+   "tv_ratio": 20.2,
    "above_ma20": true,
    "first_seen": "2026-12-02T10:29:22+09:00",
-   "updated_at": "2026-12-03T11:59:26+09:00",
+   "updated_at": "2026-12-03T12:29:17+09:00",
    "surge_days": 1
   },
   {
@@ -127,12 +127,12 @@
    "name": "대원전선",
    "market": "KOSPI",
    "detected_date": "2026-12-03",
-   "close": 11770.0,
-   "vol_ratio": 10.4,
-   "tv_ratio": 12.4,
+   "close": 11720.0,
+   "vol_ratio": 10.7,
+   "tv_ratio": 12.7,
    "above_ma20": true,
    "first_seen": "2026-12-02T09:59:28+09:00",
-   "updated_at": "2026-12-03T11:59:26+09:00",
+   "updated_at": "2026-12-03T12:29:17+09:00",
    "surge_days": 1
   },
   {
@@ -140,12 +140,12 @@
    "name": "대한전선",
    "market": "KOSPI",
    "detected_date": "2026-12-03",
-   "close": 24050.0,
-   "vol_ratio": 5.9,
-   "tv_ratio": 7.8,
+   "close": 23950.0,
+   "vol_ratio": 6.5,
+   "tv_ratio": 8.6,
    "above_ma20": true,
    "first_seen": "2026-12-03T11:28:59+09:00",
-   "updated_at": "2026-12-03T11:59:26+09:00",
+   "updated_at": "2026-12-03T12:29:17+09:00",
    "surge_days": 1
   },
   {
@@ -184,7 +184,7 @@
    "tv_ratio": 5.1,
    "above_ma20": true,
    "first_seen": "2026-12-03T04:28:57+09:00",
-   "updated_at": "2026-12-03T11:59:26+09:00",
+   "updated_at": "2026-12-03T12:29:17+09:00",
    "surge_days": 1
   },
   {
@@ -197,7 +197,7 @@
    "tv_ratio": 4.1,
    "above_ma20": false,
    "first_seen": "2026-12-03T04:58:57+09:00",
-   "updated_at": "2026-12-03T11:59:26+09:00",
+   "updated_at": "2026-12-03T12:29:17+09:00",
    "surge_days": 1
   },
   {
@@ -210,7 +210,20 @@
    "tv_ratio": 5.9,
    "above_ma20": true,
    "first_seen": "2026-12-03T04:28:57+09:00",
-   "updated_at": "2026-12-03T11:59:26+09:00",
+   "updated_at": "2026-12-03T12:29:17+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "LFST",
+   "name": "LifeStance Health Gro…",
+   "market": "US",
+   "detected_date": "2026-12-02",
+   "close": 12.88,
+   "vol_ratio": 3.9,
+   "tv_ratio": 3.5,
+   "above_ma20": false,
+   "first_seen": "2026-12-03T12:29:17+09:00",
+   "updated_at": "2026-12-03T12:29:17+09:00",
    "surge_days": 1
   },
   {
@@ -223,7 +236,7 @@
    "tv_ratio": 7.8,
    "above_ma20": true,
    "first_seen": "2026-12-03T04:28:57+09:00",
-   "updated_at": "2026-12-03T11:59:26+09:00",
+   "updated_at": "2026-12-03T12:29:17+09:00",
    "surge_days": 1
   },
   {
