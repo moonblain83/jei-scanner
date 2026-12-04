@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-04T11:29:12+09:00",
+ "updated_at": "2026-12-04T11:59:01+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
  "count": 75,
@@ -10,12 +10,12 @@
    "name": "그린리소스",
    "market": "KOSDAQ",
    "detected_date": "2026-12-04",
-   "close": 6430.0,
-   "vol_ratio": 13.2,
-   "tv_ratio": 17.6,
+   "close": 6350.0,
+   "vol_ratio": 13.9,
+   "tv_ratio": 18.3,
    "above_ma20": true,
    "first_seen": "2026-12-04T10:30:27+09:00",
-   "updated_at": "2026-12-04T11:29:12+09:00",
+   "updated_at": "2026-12-04T11:59:01+09:00",
    "surge_days": 1
   },
   {
@@ -23,12 +23,12 @@
    "name": "서남",
    "market": "KOSDAQ",
    "detected_date": "2026-12-04",
-   "close": 2660.0,
-   "vol_ratio": 11.2,
-   "tv_ratio": 13.9,
+   "close": 2620.0,
+   "vol_ratio": 11.8,
+   "tv_ratio": 14.4,
    "above_ma20": true,
    "first_seen": "2026-12-04T11:29:12+09:00",
-   "updated_at": "2026-12-04T11:29:12+09:00",
+   "updated_at": "2026-12-04T11:59:01+09:00",
    "surge_days": 1
   },
   {
@@ -49,12 +49,12 @@
    "name": "케이씨에스",
    "market": "KOSDAQ",
    "detected_date": "2026-12-04",
-   "close": 14170.0,
-   "vol_ratio": 7.8,
-   "tv_ratio": 9.4,
+   "close": 14220.0,
+   "vol_ratio": 8.5,
+   "tv_ratio": 10.4,
    "above_ma20": true,
    "first_seen": "2026-12-01T12:58:54+09:00",
-   "updated_at": "2026-12-04T10:59:18+09:00",
+   "updated_at": "2026-12-04T11:59:01+09:00",
    "surge_days": 1
   },
   {
@@ -76,12 +76,12 @@
    "name": "LG씨엔에스",
    "market": "KOSPI",
    "detected_date": "2026-12-04",
-   "close": 87100.0,
-   "vol_ratio": 3.3,
-   "tv_ratio": 3.7,
+   "close": 84900.0,
+   "vol_ratio": 3.6,
+   "tv_ratio": 3.9,
    "above_ma20": true,
    "first_seen": "2026-12-03T15:29:06+09:00",
-   "updated_at": "2026-12-04T11:29:12+09:00",
+   "updated_at": "2026-12-04T11:59:01+09:00",
    "surge_days": 1
   },
   {
@@ -89,12 +89,12 @@
    "name": "에이전트AI",
    "market": "KOSDAQ",
    "detected_date": "2026-12-04",
-   "close": 3685.0,
-   "vol_ratio": 12.7,
-   "tv_ratio": 24.7,
+   "close": 3710.0,
+   "vol_ratio": 13.6,
+   "tv_ratio": 26.6,
    "above_ma20": true,
    "first_seen": "2026-12-04T11:29:12+09:00",
-   "updated_at": "2026-12-04T11:29:12+09:00",
+   "updated_at": "2026-12-04T11:59:01+09:00",
    "surge_days": 1
   },
   {
@@ -141,12 +141,12 @@
    "name": "파워로직스",
    "market": "KOSDAQ",
    "detected_date": "2026-12-04",
-   "close": 3620.0,
-   "vol_ratio": 14.2,
-   "tv_ratio": 18.6,
+   "close": 3630.0,
+   "vol_ratio": 16.8,
+   "tv_ratio": 22.1,
    "above_ma20": true,
    "first_seen": "2026-12-02T15:28:55+09:00",
-   "updated_at": "2026-12-04T11:29:12+09:00",
+   "updated_at": "2026-12-04T11:59:01+09:00",
    "surge_days": 1
   },
   {
@@ -159,7 +159,7 @@
    "tv_ratio": 4.8,
    "above_ma20": true,
    "first_seen": "2026-12-04T05:59:11+09:00",
-   "updated_at": "2026-12-04T09:59:19+09:00",
+   "updated_at": "2026-12-04T11:59:01+09:00",
    "surge_days": 1
   },
   {
@@ -167,12 +167,12 @@
    "name": "Rocket Companies",
    "market": "US",
    "detected_date": "2026-12-03",
-   "close": 15.58,
-   "vol_ratio": 3.2,
-   "tv_ratio": 3.4,
+   "close": 14.9,
+   "vol_ratio": 6.9,
+   "tv_ratio": 7.0,
    "above_ma20": true,
    "first_seen": "2026-12-04T06:21:37+09:00",
-   "updated_at": "2026-12-04T11:29:12+09:00",
+   "updated_at": "2026-12-04T11:59:01+09:00",
    "surge_days": 1
   },
   {
@@ -194,11 +194,11 @@
    "market": "US",
    "detected_date": "2026-12-03",
    "close": 37.03,
-   "vol_ratio": 4.1,
-   "tv_ratio": 6.0,
+   "vol_ratio": 4.2,
+   "tv_ratio": 6.2,
    "above_ma20": true,
    "first_seen": "2026-12-04T04:29:20+09:00",
-   "updated_at": "2026-12-04T09:59:19+09:00",
+   "updated_at": "2026-12-04T11:59:01+09:00",
    "surge_days": 1
   },
   {
@@ -211,7 +211,7 @@
    "tv_ratio": 5.4,
    "above_ma20": true,
    "first_seen": "2026-12-04T04:29:20+09:00",
-   "updated_at": "2026-12-04T09:59:19+09:00",
+   "updated_at": "2026-12-04T11:59:01+09:00",
    "surge_days": 1
   },
   {
@@ -224,7 +224,7 @@
    "tv_ratio": 6.4,
    "above_ma20": true,
    "first_seen": "2026-12-04T04:29:20+09:00",
-   "updated_at": "2026-12-04T09:59:19+09:00",
+   "updated_at": "2026-12-04T11:59:01+09:00",
    "surge_days": 1
   },
   {
