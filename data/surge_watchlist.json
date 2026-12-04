@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-04T06:21:37+09:00",
+ "updated_at": "2026-12-04T09:29:33+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
  "count": 68,
@@ -11,11 +11,11 @@
    "market": "US",
    "detected_date": "2026-12-03",
    "close": 169.18,
-   "vol_ratio": 4.1,
-   "tv_ratio": 4.7,
+   "vol_ratio": 4.2,
+   "tv_ratio": 4.8,
    "above_ma20": true,
    "first_seen": "2026-12-04T05:59:11+09:00",
-   "updated_at": "2026-12-04T06:21:37+09:00",
+   "updated_at": "2026-12-04T09:29:33+09:00",
    "surge_days": 1
   },
   {
@@ -24,11 +24,11 @@
    "market": "US",
    "detected_date": "2026-12-03",
    "close": 14.9,
-   "vol_ratio": 6.7,
-   "tv_ratio": 6.9,
+   "vol_ratio": 6.9,
+   "tv_ratio": 7.0,
    "above_ma20": true,
    "first_seen": "2026-12-04T06:21:37+09:00",
-   "updated_at": "2026-12-04T06:21:37+09:00",
+   "updated_at": "2026-12-04T09:29:33+09:00",
    "surge_days": 1
   },
   {
@@ -49,12 +49,12 @@
    "name": "Netskope",
    "market": "US",
    "detected_date": "2026-12-03",
-   "close": 37.15,
-   "vol_ratio": 3.8,
-   "tv_ratio": 5.6,
+   "close": 37.03,
+   "vol_ratio": 4.1,
+   "tv_ratio": 6.0,
    "above_ma20": true,
    "first_seen": "2026-12-04T04:29:20+09:00",
-   "updated_at": "2026-12-04T05:59:11+09:00",
+   "updated_at": "2026-12-04T09:29:33+09:00",
    "surge_days": 1
   },
   {
@@ -67,7 +67,7 @@
    "tv_ratio": 5.4,
    "above_ma20": true,
    "first_seen": "2026-12-04T04:29:20+09:00",
-   "updated_at": "2026-12-04T06:21:37+09:00",
+   "updated_at": "2026-12-04T09:29:33+09:00",
    "surge_days": 1
   },
   {
@@ -80,7 +80,7 @@
    "tv_ratio": 6.4,
    "above_ma20": true,
    "first_seen": "2026-12-04T04:29:20+09:00",
-   "updated_at": "2026-12-04T06:21:37+09:00",
+   "updated_at": "2026-12-04T09:29:33+09:00",
    "surge_days": 1
   },
   {
