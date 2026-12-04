@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-04T11:59:01+09:00",
+ "updated_at": "2026-12-04T12:28:56+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
  "count": 75,
@@ -10,12 +10,12 @@
    "name": "그린리소스",
    "market": "KOSDAQ",
    "detected_date": "2026-12-04",
-   "close": 6350.0,
-   "vol_ratio": 13.9,
-   "tv_ratio": 18.3,
+   "close": 6300.0,
+   "vol_ratio": 14.9,
+   "tv_ratio": 19.4,
    "above_ma20": true,
    "first_seen": "2026-12-04T10:30:27+09:00",
-   "updated_at": "2026-12-04T11:59:01+09:00",
+   "updated_at": "2026-12-04T12:28:56+09:00",
    "surge_days": 1
   },
   {
@@ -23,12 +23,12 @@
    "name": "서남",
    "market": "KOSDAQ",
    "detected_date": "2026-12-04",
-   "close": 2620.0,
-   "vol_ratio": 11.8,
-   "tv_ratio": 14.4,
+   "close": 2480.0,
+   "vol_ratio": 12.4,
+   "tv_ratio": 14.3,
    "above_ma20": true,
    "first_seen": "2026-12-04T11:29:12+09:00",
-   "updated_at": "2026-12-04T11:59:01+09:00",
+   "updated_at": "2026-12-04T12:28:56+09:00",
    "surge_days": 1
   },
   {
@@ -76,12 +76,12 @@
    "name": "LG씨엔에스",
    "market": "KOSPI",
    "detected_date": "2026-12-04",
-   "close": 84900.0,
-   "vol_ratio": 3.6,
-   "tv_ratio": 3.9,
+   "close": 84400.0,
+   "vol_ratio": 3.9,
+   "tv_ratio": 4.2,
    "above_ma20": true,
    "first_seen": "2026-12-03T15:29:06+09:00",
-   "updated_at": "2026-12-04T11:59:01+09:00",
+   "updated_at": "2026-12-04T12:28:56+09:00",
    "surge_days": 1
   },
   {
@@ -89,12 +89,12 @@
    "name": "에이전트AI",
    "market": "KOSDAQ",
    "detected_date": "2026-12-04",
-   "close": 3710.0,
-   "vol_ratio": 13.6,
-   "tv_ratio": 26.6,
+   "close": 3370.0,
+   "vol_ratio": 14.9,
+   "tv_ratio": 26.5,
    "above_ma20": true,
    "first_seen": "2026-12-04T11:29:12+09:00",
-   "updated_at": "2026-12-04T11:59:01+09:00",
+   "updated_at": "2026-12-04T12:28:56+09:00",
    "surge_days": 1
   },
   {
@@ -141,13 +141,27 @@
    "name": "파워로직스",
    "market": "KOSDAQ",
    "detected_date": "2026-12-04",
-   "close": 3630.0,
-   "vol_ratio": 16.8,
-   "tv_ratio": 22.1,
+   "close": 3575.0,
+   "vol_ratio": 18.2,
+   "tv_ratio": 23.6,
    "above_ma20": true,
    "first_seen": "2026-12-02T15:28:55+09:00",
-   "updated_at": "2026-12-04T11:59:01+09:00",
+   "updated_at": "2026-12-04T12:28:56+09:00",
    "surge_days": 1
+  },
+  {
+   "symbol": "032790.KQ",
+   "name": "엠젠솔루션",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-04",
+   "close": 1461.0,
+   "vol_ratio": 10.5,
+   "tv_ratio": 11.6,
+   "above_ma20": true,
+   "first_seen": "2026-12-02T14:59:03+09:00",
+   "updated_at": "2026-12-04T12:28:56+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-03"
   },
   {
    "symbol": "SAIC",
@@ -159,7 +173,7 @@
    "tv_ratio": 4.8,
    "above_ma20": true,
    "first_seen": "2026-12-04T05:59:11+09:00",
-   "updated_at": "2026-12-04T11:59:01+09:00",
+   "updated_at": "2026-12-04T12:28:56+09:00",
    "surge_days": 1
   },
   {
@@ -172,7 +186,7 @@
    "tv_ratio": 7.0,
    "above_ma20": true,
    "first_seen": "2026-12-04T06:21:37+09:00",
-   "updated_at": "2026-12-04T11:59:01+09:00",
+   "updated_at": "2026-12-04T12:28:56+09:00",
    "surge_days": 1
   },
   {
@@ -198,7 +212,7 @@
    "tv_ratio": 6.2,
    "above_ma20": true,
    "first_seen": "2026-12-04T04:29:20+09:00",
-   "updated_at": "2026-12-04T11:59:01+09:00",
+   "updated_at": "2026-12-04T12:28:56+09:00",
    "surge_days": 1
   },
   {
@@ -211,7 +225,7 @@
    "tv_ratio": 5.4,
    "above_ma20": true,
    "first_seen": "2026-12-04T04:29:20+09:00",
-   "updated_at": "2026-12-04T11:59:01+09:00",
+   "updated_at": "2026-12-04T12:28:56+09:00",
    "surge_days": 1
   },
   {
@@ -224,7 +238,7 @@
    "tv_ratio": 6.4,
    "above_ma20": true,
    "first_seen": "2026-12-04T04:29:20+09:00",
-   "updated_at": "2026-12-04T11:59:01+09:00",
+   "updated_at": "2026-12-04T12:28:56+09:00",
    "surge_days": 1
   },
   {
@@ -354,19 +368,6 @@
    "tv_ratio": 78.9,
    "above_ma20": true,
    "first_seen": "2026-12-02T11:59:14+09:00",
-   "updated_at": "2026-12-04T06:21:37+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "032790.KQ",
-   "name": "엠젠솔루션",
-   "market": "KOSDAQ",
-   "detected_date": "2026-12-03",
-   "close": 1380.0,
-   "vol_ratio": 144.8,
-   "tv_ratio": 190.4,
-   "above_ma20": true,
-   "first_seen": "2026-12-02T14:59:03+09:00",
    "updated_at": "2026-12-04T06:21:37+09:00",
    "surge_days": 1
   },
