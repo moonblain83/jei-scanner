@@ -1,10 +1,77 @@
 {
  "schema": 1,
- "updated_at": "2026-12-04T09:29:33+09:00",
+ "updated_at": "2026-12-04T09:59:19+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
- "count": 68,
+ "count": 71,
  "items": [
+  {
+   "symbol": "192250.KQ",
+   "name": "케이사인",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-04",
+   "close": 11990.0,
+   "vol_ratio": 9.7,
+   "tv_ratio": 11.3,
+   "above_ma20": true,
+   "first_seen": "2026-12-04T09:59:19+09:00",
+   "updated_at": "2026-12-04T09:59:19+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "115500.KQ",
+   "name": "케이씨에스",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-04",
+   "close": 14710.0,
+   "vol_ratio": 5.2,
+   "tv_ratio": 6.5,
+   "above_ma20": true,
+   "first_seen": "2026-12-01T12:58:54+09:00",
+   "updated_at": "2026-12-04T09:59:19+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-03"
+  },
+  {
+   "symbol": "115440.KQ",
+   "name": "우리넷",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-04",
+   "close": 11070.0,
+   "vol_ratio": 5.3,
+   "tv_ratio": 6.3,
+   "above_ma20": true,
+   "first_seen": "2026-12-03T14:29:12+09:00",
+   "updated_at": "2026-12-04T09:59:19+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-03"
+  },
+  {
+   "symbol": "054920.KQ",
+   "name": "한컴위드",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-04",
+   "close": 5110.0,
+   "vol_ratio": 4.9,
+   "tv_ratio": 5.8,
+   "above_ma20": true,
+   "first_seen": "2026-12-04T09:59:19+09:00",
+   "updated_at": "2026-12-04T09:59:19+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "053300.KQ",
+   "name": "한국정보인증",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-04",
+   "close": 6580.0,
+   "vol_ratio": 6.0,
+   "tv_ratio": 6.7,
+   "above_ma20": true,
+   "first_seen": "2026-12-04T09:59:19+09:00",
+   "updated_at": "2026-12-04T09:59:19+09:00",
+   "surge_days": 1
+  },
   {
    "symbol": "SAIC",
    "name": "Science Applications…",
@@ -15,7 +82,7 @@
    "tv_ratio": 4.8,
    "above_ma20": true,
    "first_seen": "2026-12-04T05:59:11+09:00",
-   "updated_at": "2026-12-04T09:29:33+09:00",
+   "updated_at": "2026-12-04T09:59:19+09:00",
    "surge_days": 1
   },
   {
@@ -28,7 +95,7 @@
    "tv_ratio": 7.0,
    "above_ma20": true,
    "first_seen": "2026-12-04T06:21:37+09:00",
-   "updated_at": "2026-12-04T09:29:33+09:00",
+   "updated_at": "2026-12-04T09:59:19+09:00",
    "surge_days": 1
   },
   {
@@ -54,7 +121,7 @@
    "tv_ratio": 6.0,
    "above_ma20": true,
    "first_seen": "2026-12-04T04:29:20+09:00",
-   "updated_at": "2026-12-04T09:29:33+09:00",
+   "updated_at": "2026-12-04T09:59:19+09:00",
    "surge_days": 1
   },
   {
@@ -67,7 +134,7 @@
    "tv_ratio": 5.4,
    "above_ma20": true,
    "first_seen": "2026-12-04T04:29:20+09:00",
-   "updated_at": "2026-12-04T09:29:33+09:00",
+   "updated_at": "2026-12-04T09:59:19+09:00",
    "surge_days": 1
   },
   {
@@ -80,7 +147,7 @@
    "tv_ratio": 6.4,
    "above_ma20": true,
    "first_seen": "2026-12-04T04:29:20+09:00",
-   "updated_at": "2026-12-04T09:29:33+09:00",
+   "updated_at": "2026-12-04T09:59:19+09:00",
    "surge_days": 1
   },
   {
@@ -146,32 +213,6 @@
    "above_ma20": true,
    "first_seen": "2026-12-02T11:30:28+09:00",
    "updated_at": "2026-12-04T06:21:37+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "115500.KQ",
-   "name": "케이씨에스",
-   "market": "KOSDAQ",
-   "detected_date": "2026-12-03",
-   "close": 11850.0,
-   "vol_ratio": 3.9,
-   "tv_ratio": 4.5,
-   "above_ma20": true,
-   "first_seen": "2026-12-01T12:58:54+09:00",
-   "updated_at": "2026-12-03T10:29:10+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "115440.KQ",
-   "name": "우리넷",
-   "market": "KOSDAQ",
-   "detected_date": "2026-12-03",
-   "close": 11200.0,
-   "vol_ratio": 15.0,
-   "tv_ratio": 21.5,
-   "above_ma20": true,
-   "first_seen": "2026-12-03T14:29:12+09:00",
-   "updated_at": "2026-12-03T15:44:22+09:00",
    "surge_days": 1
   },
   {
