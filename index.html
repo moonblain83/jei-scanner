@@ -724,7 +724,7 @@
       var metrics = [
         {k:'피보밴드 '+r.band_label+'σ', v:price(r.band_value, mk), c:'c'},
         {k:'밴드 이격', v:signed(r.band_gap), c:(r.band_gap>-0.5?'g':'')},
-        {k:'돌파 목표 밴드', v:r.next_band_value!=null?price(r.next_band_value, mk):'—'},
+        {k:'목표 밴드', v:r.next_band_value!=null?price(r.next_band_value, mk):'—'},
         {k:'5일 최대 거래량', v:num(r.vol5_ratio,1)+'배'+(r.vol5_days_ago===0?' · 오늘':(r.vol5_days_ago!=null?' · '+r.vol5_days_ago+'일 전':''))},
         {k:'거래대금', v:tv(r.tv_unit, mk)},
         {k:'손절 −7%', v:price(r.stopPrice, mk), c:'r'}
@@ -760,7 +760,7 @@
         {k:'밴드 이격', v:signed(r.band_gap)},
         {k:'5일 최대 거래량', v:num(r.vol5_ratio,1)+'배'},
         {k:'거래대금', v:tv(r.tv_unit, mk)},
-        {k:'등략', v:signed(r.chg)},
+        {k:'등락', v:signed(r.chg)},
         {k:'시장', v:(mk==='KR'?(String(r.symbol||'').indexOf('.KQ')>=0?'코스닥':'코스피'):'미국')}
       ];
       return stockCard(r, 'fib', metrics, badges);
@@ -771,7 +771,7 @@
     $('#cFibNear').textContent = near.length;
     var uniq = {};
     c1.concat(c2).forEach(function(r){ uniq[r.symbol] = 1; });
-    $('#fibCount').textContent = c1.length + c2.length;
+    $('#fibCount').textContent = Object.keys(uniq).length;
     $('#nFib').textContent = Object.keys(uniq).length;
   }
 
