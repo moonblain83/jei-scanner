@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-07T10:30:00+09:00",
+ "updated_at": "2026-12-07T10:59:05+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
  "count": 87,
@@ -10,12 +10,12 @@
    "name": "라닉스",
    "market": "KOSDAQ",
    "detected_date": "2026-12-07",
-   "close": 2090.0,
-   "vol_ratio": 42.1,
-   "tv_ratio": 63.1,
+   "close": 2075.0,
+   "vol_ratio": 46.1,
+   "tv_ratio": 68.5,
    "above_ma20": true,
    "first_seen": "2026-12-07T10:24:21+09:00",
-   "updated_at": "2026-12-07T10:30:00+09:00",
+   "updated_at": "2026-12-07T10:59:05+09:00",
    "surge_days": 1
   },
   {
@@ -62,12 +62,12 @@
    "name": "한국전자인증",
    "market": "KOSDAQ",
    "detected_date": "2026-12-07",
-   "close": 4510.0,
-   "vol_ratio": 25.5,
-   "tv_ratio": 31.5,
+   "close": 4530.0,
+   "vol_ratio": 31.1,
+   "tv_ratio": 38.6,
    "above_ma20": true,
    "first_seen": "2026-12-04T23:58:56+09:00",
-   "updated_at": "2026-12-07T10:30:00+09:00",
+   "updated_at": "2026-12-07T10:59:05+09:00",
    "surge_days": 1
   },
   {
@@ -75,12 +75,12 @@
    "name": "폴라리스오피스",
    "market": "KOSDAQ",
    "detected_date": "2026-12-07",
-   "close": 3120.0,
-   "vol_ratio": 26.4,
-   "tv_ratio": 32.1,
+   "close": 3180.0,
+   "vol_ratio": 37.4,
+   "tv_ratio": 46.3,
    "above_ma20": true,
    "first_seen": "2026-12-07T10:24:21+09:00",
-   "updated_at": "2026-12-07T10:30:00+09:00",
+   "updated_at": "2026-12-07T10:59:05+09:00",
    "surge_days": 1
   },
   {
@@ -88,12 +88,12 @@
    "name": "에스넷",
    "market": "KOSDAQ",
    "detected_date": "2026-12-07",
-   "close": 3825.0,
-   "vol_ratio": 45.8,
-   "tv_ratio": 53.9,
+   "close": 3865.0,
+   "vol_ratio": 52.6,
+   "tv_ratio": 62.5,
    "above_ma20": true,
    "first_seen": "2026-12-07T10:24:21+09:00",
-   "updated_at": "2026-12-07T10:30:00+09:00",
+   "updated_at": "2026-12-07T10:59:05+09:00",
    "surge_days": 1
   },
   {
@@ -101,12 +101,12 @@
    "name": "한국정보통신",
    "market": "KOSDAQ",
    "detected_date": "2026-12-07",
-   "close": 9180.0,
-   "vol_ratio": 25.6,
-   "tv_ratio": 29.5,
+   "close": 8900.0,
+   "vol_ratio": 28.8,
+   "tv_ratio": 32.1,
    "above_ma20": true,
    "first_seen": "2026-12-07T09:59:14+09:00",
-   "updated_at": "2026-12-07T10:30:00+09:00",
+   "updated_at": "2026-12-07T10:59:05+09:00",
    "surge_days": 1
   },
   {
@@ -119,7 +119,7 @@
    "tv_ratio": 4.9,
    "above_ma20": true,
    "first_seen": "2026-12-05T05:59:04+09:00",
-   "updated_at": "2026-12-07T10:30:00+09:00",
+   "updated_at": "2026-12-07T10:59:05+09:00",
    "surge_days": 1
   },
   {
@@ -132,7 +132,7 @@
    "tv_ratio": 4.8,
    "above_ma20": false,
    "first_seen": "2026-12-05T05:59:04+09:00",
-   "updated_at": "2026-12-07T10:30:00+09:00",
+   "updated_at": "2026-12-07T10:59:05+09:00",
    "surge_days": 1
   },
   {
@@ -145,7 +145,7 @@
    "tv_ratio": 4.5,
    "above_ma20": true,
    "first_seen": "2026-12-05T04:29:04+09:00",
-   "updated_at": "2026-12-07T10:30:00+09:00",
+   "updated_at": "2026-12-07T10:59:05+09:00",
    "surge_days": 1
   },
   {
@@ -158,7 +158,7 @@
    "tv_ratio": 4.2,
    "above_ma20": true,
    "first_seen": "2026-12-05T05:59:04+09:00",
-   "updated_at": "2026-12-07T10:30:00+09:00",
+   "updated_at": "2026-12-07T10:59:05+09:00",
    "surge_days": 1
   },
   {
