@@ -30,7 +30,8 @@
     --safeT:env(safe-area-inset-top,0px); --safeB:env(safe-area-inset-bottom,0px);
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  html{-webkit-text-size-adjust:100%;scroll-padding-top:140px}
+  html{-webkit-text-size-adjust:100%;scroll-padding-top:140px;scrollbar-width:none}
+  html::-webkit-scrollbar{display:none}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","맑은 고딕","Malgun Gothic",system-ui,sans-serif;
     background:
@@ -884,7 +885,7 @@
     var h = '<article class="card rx ' + sig + ' chartable" data-sym="' + esc(it.symbol) + '" data-nm="' + esc(it.name) + '"'
       + ' data-px="' + (it.price != null ? esc(it.price) : '') + '" data-chg="' + (it.chg != null ? esc(it.chg) : '') + '"'
       + ' role="button" tabindex="0" title="' + esc(it.name) + ' 차트 보기">';
-    h += '<div class="rx-head"><span class="rx-flag">' + esc(it.flag || '🚦') + '</span>'
+    h += '<div class="rx-head"><span class="mkt ' + (it.market === 'US' ? 'us' : 'kr') + '">' + (it.market === 'US' ? 'US' : 'KR') + '</span>'
       + '<div style="min-width:0"><div class="rx-nm">' + esc(it.name) + '</div>'
       + '<div class="rx-sym">' + esc(it.symbol) + (it.date ? ' · ' + esc(it.date) : '') + '</div></div>'
       + '<span class="rx-sig ' + sig + '">' + esc(it.signalLabel || '중립') + '</span></div>';
@@ -903,7 +904,7 @@
       + (ent ? signed(ent.ret) + ' · ' + esc(String(ent.date || '').slice(5).replace('-', '/')) : '—') + '</span></div>'
       + '<div><span class="k">RSI(14)</span><span class="v ' + (it.rsi14 != null && it.rsi14 >= 70 ? 'a' : 'c') + '">' + num(it.rsi14, 1) + '</span></div>'
       + '</div>';
-    h += '<div class="rx-bd"><div class="rx-bh">Breadth · 구성 <b>' + num(b.n, 0) + '</b>종목이 20·60·200일선 위</div>'
+    h += '<div class="rx-bd"><div class="rx-bh">Breadth · 구성 <b>' + num(b.n, 0) + '</b>종목</div>'
       + rxBreadthRow('20일선', b.above20) + rxBreadthRow('60일선', b.above60) + rxBreadthRow('200일선', b.above200) + '</div>';
     var st = it.stats || {};
     h += '<div class="rx-wf"><div class="rx-wfh"><span>워크포워드 2023~2026</span>'
