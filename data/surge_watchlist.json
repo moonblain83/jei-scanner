@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-08T06:01:43+09:00",
+ "updated_at": "2026-12-08T06:19:53+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
  "count": 91,
@@ -10,12 +10,12 @@
    "name": "Modexus Solutions",
    "market": "US",
    "detected_date": "2026-12-07",
-   "close": 188.94,
-   "vol_ratio": 3.8,
-   "tv_ratio": 5.6,
+   "close": 189.06,
+   "vol_ratio": 4.0,
+   "tv_ratio": 5.9,
    "above_ma20": true,
    "first_seen": "2026-12-08T04:29:45+09:00",
-   "updated_at": "2026-12-08T06:01:43+09:00",
+   "updated_at": "2026-12-08T06:19:53+09:00",
    "surge_days": 1
   },
   {
@@ -28,7 +28,7 @@
    "tv_ratio": 4.3,
    "above_ma20": true,
    "first_seen": "2026-12-08T06:01:43+09:00",
-   "updated_at": "2026-12-08T06:01:43+09:00",
+   "updated_at": "2026-12-08T06:19:53+09:00",
    "surge_days": 1
   },
   {
@@ -41,7 +41,7 @@
    "tv_ratio": 3.3,
    "above_ma20": true,
    "first_seen": "2026-12-08T06:01:43+09:00",
-   "updated_at": "2026-12-08T06:01:43+09:00",
+   "updated_at": "2026-12-08T06:19:53+09:00",
    "surge_days": 1
   },
   {
@@ -67,7 +67,7 @@
    "tv_ratio": 35.9,
    "above_ma20": true,
    "first_seen": "2026-12-04T12:58:53+09:00",
-   "updated_at": "2026-12-08T06:01:43+09:00",
+   "updated_at": "2026-12-08T06:19:53+09:00",
    "surge_days": 1
   },
   {
@@ -106,7 +106,7 @@
    "tv_ratio": 5.5,
    "above_ma20": true,
    "first_seen": "2026-12-03T15:29:06+09:00",
-   "updated_at": "2026-12-08T06:01:43+09:00",
+   "updated_at": "2026-12-08T06:19:53+09:00",
    "surge_days": 1
   },
   {
@@ -119,7 +119,7 @@
    "tv_ratio": 38.8,
    "above_ma20": true,
    "first_seen": "2026-12-04T09:59:19+09:00",
-   "updated_at": "2026-12-08T06:01:43+09:00",
+   "updated_at": "2026-12-08T06:19:53+09:00",
    "surge_days": 1
   },
   {
@@ -132,7 +132,7 @@
    "tv_ratio": 31.5,
    "above_ma20": true,
    "first_seen": "2026-12-02T15:28:55+09:00",
-   "updated_at": "2026-12-08T06:01:43+09:00",
+   "updated_at": "2026-12-08T06:19:53+09:00",
    "surge_days": 1
   },
   {
@@ -145,7 +145,7 @@
    "tv_ratio": 215.3,
    "above_ma20": true,
    "first_seen": "2026-12-04T23:58:56+09:00",
-   "updated_at": "2026-12-08T06:01:43+09:00",
+   "updated_at": "2026-12-08T06:19:53+09:00",
    "surge_days": 1
   },
   {
@@ -184,7 +184,7 @@
    "tv_ratio": 71.9,
    "above_ma20": true,
    "first_seen": "2026-12-07T09:59:14+09:00",
-   "updated_at": "2026-12-08T06:01:43+09:00",
+   "updated_at": "2026-12-08T06:19:53+09:00",
    "surge_days": 1
   },
   {
@@ -210,7 +210,7 @@
    "tv_ratio": 3.5,
    "above_ma20": true,
    "first_seen": "2026-12-02T15:46:23+09:00",
-   "updated_at": "2026-12-08T06:01:43+09:00",
+   "updated_at": "2026-12-08T06:19:53+09:00",
    "surge_days": 1
   },
   {
