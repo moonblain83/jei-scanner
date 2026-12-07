@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-07T09:29:27+09:00",
+ "updated_at": "2026-12-07T09:59:38+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
- "count": 82,
+ "count": 84,
  "items": [
   {
    "symbol": "170790.KQ",
@@ -11,11 +11,24 @@
    "market": "KOSDAQ",
    "detected_date": "2026-12-07",
    "close": 16640.0,
-   "vol_ratio": 6.5,
-   "tv_ratio": 9.9,
+   "vol_ratio": 9.8,
+   "tv_ratio": 14.7,
    "above_ma20": true,
    "first_seen": "2026-12-07T09:29:27+09:00",
-   "updated_at": "2026-12-07T09:29:27+09:00",
+   "updated_at": "2026-12-07T09:59:38+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "136540.KQ",
+   "name": "윈스테크넷",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-07",
+   "close": 16200.0,
+   "vol_ratio": 5.4,
+   "tv_ratio": 6.8,
+   "above_ma20": true,
+   "first_seen": "2026-12-07T09:59:14+09:00",
+   "updated_at": "2026-12-07T09:59:38+09:00",
    "surge_days": 1
   },
   {
@@ -23,14 +36,39 @@
    "name": "한국정보인증",
    "market": "KOSDAQ",
    "detected_date": "2026-12-07",
-   "close": 9450.0,
-   "vol_ratio": 5.8,
-   "tv_ratio": 7.5,
+   "close": 10940.0,
+   "vol_ratio": 18.0,
+   "tv_ratio": 26.7,
    "above_ma20": true,
    "first_seen": "2026-12-04T09:59:19+09:00",
-   "updated_at": "2026-12-07T09:29:27+09:00",
-   "surge_days": 1,
-   "prev_detected_date": "2026-12-04"
+   "updated_at": "2026-12-07T09:59:38+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "041460.KQ",
+   "name": "한국전자인증",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-07",
+   "close": 4655.0,
+   "vol_ratio": 17.3,
+   "tv_ratio": 22.1,
+   "above_ma20": true,
+   "first_seen": "2026-12-04T23:58:56+09:00",
+   "updated_at": "2026-12-07T09:59:38+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "025770.KQ",
+   "name": "한국정보통신",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-07",
+   "close": 9580.0,
+   "vol_ratio": 16.6,
+   "tv_ratio": 19.9,
+   "above_ma20": true,
+   "first_seen": "2026-12-07T09:59:14+09:00",
+   "updated_at": "2026-12-07T09:59:38+09:00",
+   "surge_days": 1
   },
   {
    "symbol": "S",
@@ -42,7 +80,7 @@
    "tv_ratio": 4.9,
    "above_ma20": true,
    "first_seen": "2026-12-05T05:59:04+09:00",
-   "updated_at": "2026-12-07T09:29:27+09:00",
+   "updated_at": "2026-12-07T09:59:38+09:00",
    "surge_days": 1
   },
   {
@@ -51,11 +89,11 @@
    "market": "US",
    "detected_date": "2026-12-04",
    "close": 27.39,
-   "vol_ratio": 4.8,
-   "tv_ratio": 4.8,
+   "vol_ratio": 4.3,
+   "tv_ratio": 4.3,
    "above_ma20": false,
    "first_seen": "2026-12-05T05:59:04+09:00",
-   "updated_at": "2026-12-07T09:29:27+09:00",
+   "updated_at": "2026-12-07T09:59:38+09:00",
    "surge_days": 1
   },
   {
@@ -68,7 +106,7 @@
    "tv_ratio": 4.5,
    "above_ma20": true,
    "first_seen": "2026-12-05T04:29:04+09:00",
-   "updated_at": "2026-12-07T09:29:27+09:00",
+   "updated_at": "2026-12-07T09:59:38+09:00",
    "surge_days": 1
   },
   {
@@ -81,7 +119,7 @@
    "tv_ratio": 4.2,
    "above_ma20": true,
    "first_seen": "2026-12-05T05:59:04+09:00",
-   "updated_at": "2026-12-07T09:29:27+09:00",
+   "updated_at": "2026-12-07T09:59:38+09:00",
    "surge_days": 1
   },
   {
@@ -263,19 +301,6 @@
    "tv_ratio": 31.5,
    "above_ma20": true,
    "first_seen": "2026-12-02T15:28:55+09:00",
-   "updated_at": "2026-12-04T23:58:56+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "041460.KQ",
-   "name": "한국전자인증",
-   "market": "KOSDAQ",
-   "detected_date": "2026-12-04",
-   "close": 3700.0,
-   "vol_ratio": 180.7,
-   "tv_ratio": 215.3,
-   "above_ma20": true,
-   "first_seen": "2026-12-04T23:58:56+09:00",
    "updated_at": "2026-12-04T23:58:56+09:00",
    "surge_days": 1
   },
