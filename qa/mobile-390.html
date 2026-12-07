@@ -23,7 +23,7 @@
   if(w) root.setProperty('--w', w + 'px');
   if(h) root.setProperty('--h', h + 'px');
   var vm = q.match(/[?&]view=([a-z]+)/);
-  document.getElementById('m390').src = '../index.html?view=' + (vm ? vm[1] : 'regime');
+  document.getElementById('m390').src = '../index.html?view=' + (vm ? vm[1] : 'regime') + '&t=' + Date.now();
 })();
 </script>
 </body>
