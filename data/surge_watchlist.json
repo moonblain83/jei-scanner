@@ -1,10 +1,37 @@
 {
  "schema": 1,
- "updated_at": "2026-12-05T06:23:57+09:00",
+ "updated_at": "2026-12-07T09:29:27+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
- "count": 81,
+ "count": 82,
  "items": [
+  {
+   "symbol": "170790.KQ",
+   "name": "파이오링크",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-07",
+   "close": 16640.0,
+   "vol_ratio": 6.5,
+   "tv_ratio": 9.9,
+   "above_ma20": true,
+   "first_seen": "2026-12-07T09:29:27+09:00",
+   "updated_at": "2026-12-07T09:29:27+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "053300.KQ",
+   "name": "한국정보인증",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-07",
+   "close": 9450.0,
+   "vol_ratio": 5.8,
+   "tv_ratio": 7.5,
+   "above_ma20": true,
+   "first_seen": "2026-12-04T09:59:19+09:00",
+   "updated_at": "2026-12-07T09:29:27+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-04"
+  },
   {
    "symbol": "S",
    "name": "SentinelOne",
@@ -15,7 +42,7 @@
    "tv_ratio": 4.9,
    "above_ma20": true,
    "first_seen": "2026-12-05T05:59:04+09:00",
-   "updated_at": "2026-12-05T06:23:57+09:00",
+   "updated_at": "2026-12-07T09:29:27+09:00",
    "surge_days": 1
   },
   {
@@ -24,11 +51,11 @@
    "market": "US",
    "detected_date": "2026-12-04",
    "close": 27.39,
-   "vol_ratio": 4.3,
-   "tv_ratio": 4.3,
+   "vol_ratio": 4.8,
+   "tv_ratio": 4.8,
    "above_ma20": false,
    "first_seen": "2026-12-05T05:59:04+09:00",
-   "updated_at": "2026-12-05T06:23:57+09:00",
+   "updated_at": "2026-12-07T09:29:27+09:00",
    "surge_days": 1
   },
   {
@@ -38,10 +65,10 @@
    "detected_date": "2026-12-04",
    "close": 88.28,
    "vol_ratio": 3.9,
-   "tv_ratio": 4.4,
+   "tv_ratio": 4.5,
    "above_ma20": true,
    "first_seen": "2026-12-05T04:29:04+09:00",
-   "updated_at": "2026-12-05T06:23:57+09:00",
+   "updated_at": "2026-12-07T09:29:27+09:00",
    "surge_days": 1
   },
   {
@@ -50,11 +77,11 @@
    "market": "US",
    "detected_date": "2026-12-04",
    "close": 66.02,
-   "vol_ratio": 3.5,
+   "vol_ratio": 3.6,
    "tv_ratio": 4.2,
    "above_ma20": true,
    "first_seen": "2026-12-05T05:59:04+09:00",
-   "updated_at": "2026-12-05T06:23:57+09:00",
+   "updated_at": "2026-12-07T09:29:27+09:00",
    "surge_days": 1
   },
   {
@@ -224,19 +251,6 @@
    "above_ma20": true,
    "first_seen": "2026-12-04T09:59:19+09:00",
    "updated_at": "2026-12-05T06:23:57+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "053300.KQ",
-   "name": "한국정보인증",
-   "market": "KOSDAQ",
-   "detected_date": "2026-12-04",
-   "close": 8420.0,
-   "vol_ratio": 27.1,
-   "tv_ratio": 38.8,
-   "above_ma20": true,
-   "first_seen": "2026-12-04T09:59:19+09:00",
-   "updated_at": "2026-12-04T23:58:56+09:00",
    "surge_days": 1
   },
   {
