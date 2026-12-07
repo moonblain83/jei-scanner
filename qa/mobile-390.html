@@ -5,12 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>제이 스캐너 · 390x844 미리보기</title>
 <style>
+  :root{--w:390px;--h:844px}
   html,body{margin:0;padding:0;background:#05080f}
-  #m390{display:block;width:390px;height:844px;border:0;background:#0b1120}
+  #m390{display:block;width:var(--w);height:var(--h);border:0;background:#0b1120}
 </style>
 </head>
 <body>
-<!-- 모바일 뷰포트(390x844) 그대로 렌더해 확인하는 QA 페이지 · index.html?view=regime 로 바로 탭을 연다 -->
-<iframe id="m390" src="../index.html?view=regime" title="제이 스캐너 390x844 미리보기"></iframe>
+<!-- 모바일 뷰포트(390x844) 그대로 렌더해 확인하는 QA 페이지 · index.html?view=regime 로 바로 탭을 연다
+     ?h=1800 처럼 높이를 늘리면 전체 카드를 한 번에 볼 수 있다 -->
+<iframe id="m390" title="제이 스캐너 390x844 미리보기"></iframe>
+<script>
+(function(){
+  var q = location.search || '';
+  function p(k){ var m = q.match(new RegExp('[?&]' + k + '=([0-9]+)')); return m ? m[1] : null; }
+  var w = p('w'), h = p('h');
+  var root = document.documentElement.style;
+  if(w) root.setProperty('--w', w + 'px');
+  if(h) root.setProperty('--h', h + 'px');
+  var vm = q.match(/[?&]view=([a-z]+)/);
+  document.getElementById('m390').src = '../index.html?view=' + (vm ? vm[1] : 'regime');
+})();
+</script>
 </body>
 </html>
