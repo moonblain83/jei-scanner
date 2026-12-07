@@ -425,7 +425,7 @@
     <div class="sec"><h2>💰 조건2 · 밴드 근접 + 5일 수급 순매수</h2><span class="cnt" id="cFib2">0</span><span class="hint">외인+기관 5일 누적 &gt; 0</span></div>
     <div id="fibC2List"></div>
 
-    <div class="sec"><h2>📏 밴드 근접 · 조건 대기</h2><span class="cnt" id="cFibNear">0</span><span class="hint">일목·거래량·수급 미충족 포함</span></div>
+    <div class="sec"><h2>📏 밴드 근접 · 조건 대기</h2><span class="cnt" id="cFibNear">0</span><span class="hint">밴드만 근접 · 조건1·2 제외</span></div>
     <div id="fibNearList"></div>
     <p class="note"><b>피보 볼밴</b>은 20일 기준선(단순이평)에 표준편차의 <b>1.618 / 2.0 / 2.618배</b>를 더한 상단 밴드예요. 상단 밴드에 붙은 채 일목이 위를 가리키고 거래량이 실리면 추세 지속 자리로 봤습니다.<br><b>조건1</b> = 밴드 근접 + (전환선&gt;기준선 또는 종가&gt;구름 상단) + 최근 5봉 중 20일 평균 거래량 2배 이상 · <b>조건2</b> = 밴드 근접 + 외인·기관 5일 누적 순매수 &gt; 0.<br>수급은 <b>네이버 종목별 외인·기관 순매수</b> 기준이에요. 종목별 <b>프로그램 순매수</b>는 공개 API가 없어 쓰지 못했고, <b>미국 종목</b>은 수급 데이터가 없어 조건2에서 뺐습니다. 손절은 현재가 −7%로 표시합니다.</p>
   </section>
@@ -711,7 +711,11 @@
   }
   function renderFib(){
     var fib = (DATA && DATA.fibBB) || {};
-    var c1 = fibFilter(fib.cond1), c2 = fibFilter(fib.cond2), near = fibFilter(fib.near);
+    var c1 = fibFilter(fib.cond1), c2 = fibFilter(fib.cond2);
+    /* 조건1·2에 이미 올라간 종목은 '조건 대기'에서 뻐다 */
+    var shown = {};
+    c1.concat(c2).forEach(function(r){ shown[r.symbol] = 1; });
+    var near = fibFilter(fib.near).filter(function(r){ return !shown[r.symbol]; });
 
     $('#fibC1List').innerHTML = c1.map(function(r){
       var mk = fibMktOf(r);
@@ -765,8 +769,10 @@
     $('#cFib1').textContent = c1.length;
     $('#cFib2').textContent = c2.length;
     $('#cFibNear').textContent = near.length;
+    var uniq = {};
+    c1.concat(c2).forEach(function(r){ uniq[r.symbol] = 1; });
     $('#fibCount').textContent = c1.length + c2.length;
-    $('#nFib').textContent = c1.length + c2.length;
+    $('#nFib').textContent = Object.keys(uniq).length;
   }
 
   function surgeRows(){
