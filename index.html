@@ -357,6 +357,47 @@
   .fng-rule{margin-top:6px;padding-top:6px;border-top:1px dashed rgba(148,163,184,.22);font-size:9.5px;color:var(--tx3);font-weight:700;line-height:1.5}
   .fng-na{margin-top:8px;font-size:11px;color:var(--tx3);font-weight:700;line-height:1.5}
 
+  /* ── 🌊 글로벌 매크로 흐름 ── */
+  .mc{margin:9px 0 0;padding:12px 13px}
+  .mc-hd{display:flex;align-items:baseline;gap:6px}
+  .mc-t{font-size:11px;font-weight:800;color:var(--tx2);letter-spacing:-0.01em}
+  .mc-as{margin-left:auto;font-family:var(--num);font-size:9px;color:var(--tx3);font-weight:700}
+  .mc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:8px}
+  .mc-c{padding:6px 6px 5px;border-radius:9px;background:var(--bg2);border:1px solid var(--line);min-width:0}
+  .mc-n{display:block;font-size:8.5px;color:var(--tx3);font-weight:800;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mc-v{display:block;font-family:var(--num);font-size:12px;font-weight:800;letter-spacing:-0.02em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mc-d{display:block;font-family:var(--num);font-size:9px;font-weight:800;margin-top:1px;white-space:nowrap}
+  .mc-d.up{color:var(--green)} .mc-d.dn{color:var(--red)} .mc-d.flat{color:var(--tx3)}
+  .mc-ft{margin-top:7px;padding-top:7px;border-top:1px dashed rgba(148,163,184,.22);font-size:9px;color:var(--tx3);font-weight:700;line-height:1.5}
+  .mc-ft b{color:var(--tx2)}
+
+  /* ── 💧 연준 순유동성 체크 ── */
+  .lq{margin:9px 0 0;padding:12px 13px}
+  .lq-hd{display:flex;align-items:baseline;gap:6px}
+  .lq-t{font-size:11px;font-weight:800;color:var(--tx2);letter-spacing:-0.01em}
+  .lq-as{margin-left:auto;font-family:var(--num);font-size:9px;color:var(--tx3);font-weight:700}
+  .lq-top{display:flex;align-items:flex-end;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .lq-num{font-family:var(--num);font-size:24px;font-weight:800;letter-spacing:-0.035em;line-height:1.1;color:var(--tx)}
+  .lq-num i{font-style:normal;font-size:13px;margin-left:2px;color:var(--tx2);font-weight:800}
+  .lq-chg{font-family:var(--num);font-size:12px;font-weight:800;padding:3px 7px;border-radius:8px;letter-spacing:-0.02em;margin-bottom:3px}
+  .lq-chg.up{color:var(--green);background:var(--green-dim);border:1px solid rgba(52,211,153,.3)}
+  .lq-chg.dn{color:var(--red);background:var(--red-dim);border:1px solid rgba(248,113,113,.3)}
+  .lq-chg.flat{color:var(--tx3);background:rgba(148,163,184,.12);border:1px solid var(--line)}
+  .lq-chg em{font-style:normal;font-size:9px;color:var(--tx3);font-weight:800;margin-left:3px}
+  .lq-sub{font-size:9px;color:var(--tx3);font-weight:700;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}
+  .lq-c{padding:6px 7px;border-radius:9px;background:var(--bg2);border:1px solid var(--line);min-width:0}
+  .lq-n{display:block;font-size:8.5px;color:var(--tx3);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lq-v{display:block;font-family:var(--num);font-size:12px;font-weight:800;letter-spacing:-0.02em;margin-top:2px;white-space:nowrap}
+  .lq-u{font-style:normal;font-size:9px;font-weight:800;color:var(--tx3);margin-left:1px}
+  .lq-d{display:block;font-size:8.5px;font-weight:800;margin-top:1px;color:var(--tx3);white-space:nowrap}
+  .lq-d.up{color:var(--green)} .lq-d.dn{color:var(--red)}
+  .lq-spark{margin-top:8px;height:26px}
+  .lq-spark svg{display:block;width:100%;height:26px}
+  .lq-ft{margin-top:6px;padding-top:6px;border-top:1px dashed rgba(148,163,184,.22);font-size:9px;color:var(--tx3);font-weight:700;line-height:1.5}
+  .lq-ft b{color:var(--tx2)}
+  .lq-na{margin-top:8px;font-size:11px;color:var(--tx3);font-weight:700;line-height:1.5}
+
   /* ── 📊 수급 4숫자 ── */
   .f4{margin:8px 0;padding:10px 12px}
   .f4-h{display:flex;align-items:center;gap:6px;min-width:0}
@@ -525,6 +566,8 @@
   <section class="view" id="view-regime" role="tabpanel">
     <div id="regimeGuide" class="card rx-guide"></div>
     <div id="regimeSentiment"></div>
+    <div id="regimeMacro"></div>
+    <div id="regimeLiquidity"></div>
     <div class="sec"><h2>🚦 지수 신호등</h2><span class="cnt" id="cRegime">0</span><span class="hint">상승 확률 · 손절 · Breadth</span></div>
     <div id="regimeList"></div>
     <div class="sec"><h2>📊 수급 4숫자</h2><span class="cnt" id="cFlow4">0</span><span class="hint">공매도 비율 · DTC · 풋/콜 · IV Rank</span></div>
@@ -544,6 +587,13 @@
       적중률이 50% 근처면 방향 예측력이 약하다는 뜻이라 확률만 보지 말고 <b>60일선 추세·Breadth</b>와 같이 보세요.
       매수 신호는 <b>확률 58% 이상 + 60일선 위</b>, 매도 신호는 <b>확률 42% 이하 또는 60일선 아래·확률 50% 미만</b>일 때입니다.
       손절 기준은 매수 전환가(없으면 현재가)에서 <b>−3.5%</b>예요.
+    </p>
+    <p class="note">
+      <b>🌊 글로벌 매크로 흐름</b>은 원/달러·달러인덱스·금·은·WTI·구리·비트코인·미10년물의 <b>전일 대비</b>입니다.
+      원/달러와 달러인덱스가 오르면 <b>달러 강세(원화 약세)</b>, 미10년물은 금리 변화를 <b>bp</b>로 표시해요.
+      <b>💧 연준 순유동성</b>은 <b>Fed 자산(WALCL) − 재무부 TGA − ON RRP</b>로, 시장에 남는 달러 유동성의 크기예요.
+      지수가 좋아도 유동성이 줄면 상승이 버티기 어렵고, 줄어도 유동성이 늘면 반등이 빨라지는 걸 같이 보는 지표입니다.
+      WALCL은 주간(수요일)·TGA와 RRP는 일별 발표라서 각 구성의 최근값으로 계산하고 <b>기준일</b>을 함께 적었어요.
     </p>
   </section>
 
@@ -1031,6 +1081,94 @@
     }
     h += '<div class="fng-rule">교차 판정 규칙 — '+esc(ck.rule||'VIX가 완화/매수 구간이어도 F&G가 탐욕(56+)·극단탐욕(75+)이거나 판정이 엇갈리면 보수적(차단) 쪽 적용')+'</div></div>';
     h += '</div>';
+    box.innerHTML = h;
+  }
+
+  /* ── 🌊 글로벌 매크로 흐름 · 💧 연준 순유동성 ── */
+  function sparkLine(hist, tone){
+    if(!hist || hist.length < 2) return '';
+    var vals = hist.map(function(p){ return Number(p[1]); });
+    var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+    var span = (max - min) || 1, W = 100, H = 26, pts = [];
+    for(var i=0;i<vals.length;i++){
+      var y = H - ((vals[i]-min)/span)*H*0.82 - H*0.09;
+      pts.push((i/(vals.length-1)*W).toFixed(2)+','+y.toFixed(2));
+    }
+    var c = tone==='up' ? '#34d399' : (tone==='dn' ? '#f87171' : '#94a3b8');
+    return '<div class="lq-spark"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true">'
+      + '<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+c+'" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"></polyline>'
+      + '</svg></div>';
+  }
+  function renderMacro(){
+    var box = $('#regimeMacro');
+    if(!box) return;
+    var m = ((DATA && DATA.indexRegime) || {}).macro || {};
+    var items = m.items || [];
+    if(!items.length){ box.innerHTML = ''; return; }
+    var h = '<div class="card mc"><div class="mc-hd"><span class="mc-t">🌊 글로벌 매크로 흐름</span>'
+      + (m.date ? '<span class="mc-as">'+esc(String(m.date).slice(5).replace('-','/'))+' 기준</span>' : '') + '</div>'
+      + '<div class="mc-grid">';
+    items.forEach(function(it){
+      var v = '—', d = '—';
+      if(it.price != null){
+        if(it.key === 'ust10') v = num(it.price, 2) + '%';
+        else if(it.key === 'btc') v = '$' + num(it.price, 0);
+        else v = num(it.price, it.dec == null ? 2 : it.dec);
+        if(it.key === 'ust10' && it.bp != null) d = sdNum(it.bp, 1) + 'bp';
+        else if(it.chgPct != null) d = sdNum(it.chgPct, 2) + '%';
+      }
+      var c = it.chgPct == null ? 'flat' : (it.chgPct > 0 ? 'up' : (it.chgPct < 0 ? 'dn' : 'flat'));
+      h += '<div class="mc-c" title="' + esc(it.name + ' ' + (it.symbol || '')) + '">'
+        + '<span class="mc-n">' + esc(it.name) + '</span>'
+        + '<span class="mc-v">' + v + '</span>'
+        + '<span class="mc-d ' + c + '">' + d + '</span></div>';
+    });
+    h += '</div><div class="mc-ft">전일 대비 · 원/달러·달러인덱스는 <b>오르면 달러 강세</b> · 미10년물은 금리 변화(bp)</div></div>';
+    box.innerHTML = h;
+  }
+  function renderLiquidity(){
+    var box = $('#regimeLiquidity');
+    if(!box) return;
+    var l = ((DATA && DATA.indexRegime) || {}).liquidity || {};
+    var head = '<div class="lq-hd"><span class="lq-t">💧 연준 순유동성 체크</span>'
+      + (l.asOf ? '<span class="lq-as">기준 ' + esc(String(l.asOf).slice(5).replace('-','/')) + '</span>' : '') + '</div>';
+    if(l.net == null){
+      box.innerHTML = '<div class="card lq">' + head
+        + '<div class="lq-na">조회 실패 · <b>미확인</b> — 연준·재무부·뉴욕연은 응답이 없어 숫자를 지어내지 않았습니다. 다음 갱신에서 다시 시도합니다.</div></div>';
+      return;
+    }
+    function bchg(v){
+      if(v == null) return '—';
+      var n = Number(v);
+      var dec = Math.abs(n) < 10 ? 2 : 1;
+      return sdNum(n, dec) + 'B';
+    }
+    var chgCls = l.chg == null ? 'flat' : (l.chg > 0 ? 'up' : (l.chg < 0 ? 'dn' : 'flat'));
+    var h = '<div class="card lq">' + head;
+    h += '<div class="lq-top"><div class="lq-num">' + num(l.net, 1) + '<i>B</i></div>'
+      + '<div class="lq-chg ' + chgCls + '">' + bchg(l.chg) + '<em>직전 대비</em></div></div>';
+    var sub = [];
+    if(l.chg4w != null) sub.push('4주 전 대비 ' + bchg(l.chg4w));
+    sub.push('Fed 자산 − TGA − ON RRP');
+    h += '<div class="lq-sub">' + esc(sub.join(' · ')) + '</div>';
+    h += '<div class="lq-grid">';
+    (l.components || []).forEach(function(c){
+      var cc = c.chg == null ? '' : (c.chg > 0 ? 'up' : (c.chg < 0 ? 'dn' : ''));
+      h += '<div class="lq-c"><span class="lq-n">' + esc(c.name) + '</span>'
+        + '<span class="lq-v">' + (c.value == null ? '—' : num(c.value, Math.abs(c.value) < 10 ? 2 : 1) + '<i class="lq-u">B</i>') + '</span>'
+        + '<span class="lq-d ' + cc + '">' + (c.date ? esc(String(c.date).slice(5).replace('-','/')) : '—')
+        + (c.chg != null ? ' ' + bchg(c.chg) : '') + '</span></div>';
+    });
+    h += '</div>';
+    var hist = l.hist || [];
+    if(hist.length > 1){
+      var tone = hist[hist.length-1][1] >= hist[0][1] ? 'up' : 'dn';
+      h += sparkLine(hist, tone);
+    }
+    var ft = ['순유동성이 <b>늘면</b> 위험자산에 우호적, <b>줄면</b> 역풍'];
+    if(l.hy && l.hy.value != null) ft.push('HY 스프레드 ' + num(l.hy.value, 2) + '%p');
+    if(l.source) ft.push('출처 ' + l.source);
+    h += '<div class="lq-ft">' + ft.join(' · ') + '</div></div>';
     box.innerHTML = h;
   }
 
@@ -2103,7 +2241,7 @@
   }
 
   function renderAll(){
-    renderVcp(); renderRegime(); renderSentiment(); renderFlow4(); renderFib(); renderSurge(); renderAlerts(); renderBook(); setMeta();
+    renderVcp(); renderRegime(); renderSentiment(); renderMacro(); renderLiquidity(); renderFlow4(); renderFib(); renderSurge(); renderAlerts(); renderBook(); setMeta();
   }
 
   function boot(){
