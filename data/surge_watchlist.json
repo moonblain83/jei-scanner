@@ -1,10 +1,36 @@
 {
  "schema": 1,
- "updated_at": "2026-12-08T21:42:11+09:00",
+ "updated_at": "2026-12-09T04:29:36+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
- "count": 101,
+ "count": 103,
  "items": [
+  {
+   "symbol": "SAIL",
+   "name": "SailPoint",
+   "market": "US",
+   "detected_date": "2026-12-08",
+   "close": 26.28,
+   "vol_ratio": 3.2,
+   "tv_ratio": 3.7,
+   "above_ma20": true,
+   "first_seen": "2026-12-09T04:29:36+09:00",
+   "updated_at": "2026-12-09T04:29:36+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "MANU",
+   "name": "Manchester",
+   "market": "US",
+   "detected_date": "2026-12-08",
+   "close": 25.06,
+   "vol_ratio": 10.6,
+   "tv_ratio": 12.4,
+   "above_ma20": true,
+   "first_seen": "2026-12-09T04:29:36+09:00",
+   "updated_at": "2026-12-09T04:29:36+09:00",
+   "surge_days": 1
+  },
   {
    "symbol": "347890.KQ",
    "name": "엠엑스온",
@@ -17,6 +43,20 @@
    "first_seen": "2026-12-08T13:29:12+09:00",
    "updated_at": "2026-12-08T21:42:11+09:00",
    "surge_days": 1
+  },
+  {
+   "symbol": "317120.KQ",
+   "name": "라닉스",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-08",
+   "close": 1969.0,
+   "vol_ratio": 69.6,
+   "tv_ratio": 98.2,
+   "above_ma20": true,
+   "first_seen": "2026-12-07T10:24:21+09:00",
+   "updated_at": "2026-12-09T04:29:36+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-07"
   },
   {
    "symbol": "304100.KQ",
@@ -127,12 +167,12 @@
    "name": "한국정보인증",
    "market": "KOSDAQ",
    "detected_date": "2026-12-08",
-   "close": 11000.0,
-   "vol_ratio": 11.3,
-   "tv_ratio": 13.1,
+   "close": 10940.0,
+   "vol_ratio": 26.7,
+   "tv_ratio": 39.6,
    "above_ma20": true,
    "first_seen": "2026-12-04T09:59:19+09:00",
-   "updated_at": "2026-12-08T13:29:12+09:00",
+   "updated_at": "2026-12-09T04:29:36+09:00",
    "surge_days": 1
   },
   {
@@ -171,7 +211,7 @@
    "tv_ratio": 75.1,
    "above_ma20": true,
    "first_seen": "2026-12-04T23:58:56+09:00",
-   "updated_at": "2026-12-08T09:05:30+09:00",
+   "updated_at": "2026-12-09T04:29:36+09:00",
    "surge_days": 1
   },
   {
@@ -184,7 +224,7 @@
    "tv_ratio": 89.0,
    "above_ma20": true,
    "first_seen": "2026-12-07T10:24:21+09:00",
-   "updated_at": "2026-12-08T09:05:30+09:00",
+   "updated_at": "2026-12-09T04:29:36+09:00",
    "surge_days": 1
   },
   {
@@ -205,12 +245,12 @@
    "name": "에스넷",
    "market": "KOSDAQ",
    "detected_date": "2026-12-08",
-   "close": 4350.0,
-   "vol_ratio": 30.8,
-   "tv_ratio": 35.8,
+   "close": 3880.0,
+   "vol_ratio": 70.3,
+   "tv_ratio": 83.9,
    "above_ma20": true,
    "first_seen": "2026-12-07T10:24:21+09:00",
-   "updated_at": "2026-12-08T21:42:11+09:00",
+   "updated_at": "2026-12-09T04:29:36+09:00",
    "surge_days": 1
   },
   {
@@ -249,7 +289,7 @@
    "tv_ratio": 8.4,
    "above_ma20": true,
    "first_seen": "2026-12-02T15:46:23+09:00",
-   "updated_at": "2026-12-08T09:05:30+09:00",
+   "updated_at": "2026-12-09T04:29:36+09:00",
    "surge_days": 1
   },
   {
@@ -328,19 +368,6 @@
    "above_ma20": false,
    "first_seen": "2026-12-08T10:29:41+09:00",
    "updated_at": "2026-12-08T10:59:22+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "317120.KQ",
-   "name": "라닉스",
-   "market": "KOSDAQ",
-   "detected_date": "2026-12-07",
-   "close": 1970.0,
-   "vol_ratio": 65.5,
-   "tv_ratio": 92.5,
-   "above_ma20": true,
-   "first_seen": "2026-12-07T10:24:21+09:00",
-   "updated_at": "2026-12-07T15:47:13+09:00",
    "surge_days": 1
   },
   {
