@@ -1,10 +1,127 @@
 {
  "schema": 1,
- "updated_at": "2026-12-08T06:19:53+09:00",
+ "updated_at": "2026-12-08T09:05:30+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
  "count": 91,
  "items": [
+  {
+   "symbol": "232830.KQ",
+   "name": "아이티센피엔에스",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-08",
+   "close": 3560.0,
+   "vol_ratio": 25.0,
+   "tv_ratio": 35.9,
+   "above_ma20": true,
+   "first_seen": "2026-12-04T12:58:53+09:00",
+   "updated_at": "2026-12-08T09:03:29+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "064400.KS",
+   "name": "LG씨엔에스",
+   "market": "KOSPI",
+   "detected_date": "2026-12-08",
+   "close": 86000.0,
+   "vol_ratio": 3.8,
+   "tv_ratio": 4.1,
+   "above_ma20": true,
+   "first_seen": "2026-12-03T15:29:06+09:00",
+   "updated_at": "2026-12-08T09:05:30+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "053300.KQ",
+   "name": "한국정보인증",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-08",
+   "close": 10940.0,
+   "vol_ratio": 26.7,
+   "tv_ratio": 39.6,
+   "above_ma20": true,
+   "first_seen": "2026-12-04T09:59:19+09:00",
+   "updated_at": "2026-12-08T09:05:30+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "047310.KQ",
+   "name": "파워로직스",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-08",
+   "close": 3690.0,
+   "vol_ratio": 23.6,
+   "tv_ratio": 31.5,
+   "above_ma20": true,
+   "first_seen": "2026-12-02T15:28:55+09:00",
+   "updated_at": "2026-12-08T09:03:29+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "041460.KQ",
+   "name": "한국전자인증",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-08",
+   "close": 4735.0,
+   "vol_ratio": 57.8,
+   "tv_ratio": 75.1,
+   "above_ma20": true,
+   "first_seen": "2026-12-04T23:58:56+09:00",
+   "updated_at": "2026-12-08T09:05:30+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "041020.KQ",
+   "name": "폴라리스오피스",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-08",
+   "close": 3245.0,
+   "vol_ratio": 70.4,
+   "tv_ratio": 89.0,
+   "above_ma20": true,
+   "first_seen": "2026-12-07T10:24:21+09:00",
+   "updated_at": "2026-12-08T09:05:30+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "025770.KQ",
+   "name": "한국정보통신",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-08",
+   "close": 9590.0,
+   "vol_ratio": 68.6,
+   "tv_ratio": 82.6,
+   "above_ma20": true,
+   "first_seen": "2026-12-07T09:59:14+09:00",
+   "updated_at": "2026-12-08T09:05:30+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "013990.KQ",
+   "name": "아가방컴퍼니",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-08",
+   "close": 5660.0,
+   "vol_ratio": 101.3,
+   "tv_ratio": 117.1,
+   "above_ma20": true,
+   "first_seen": "2026-12-07T15:29:45+09:00",
+   "updated_at": "2026-12-08T09:05:30+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "012030.KS",
+   "name": "DB",
+   "market": "KOSPI",
+   "detected_date": "2026-12-08",
+   "close": 2655.0,
+   "vol_ratio": 7.8,
+   "tv_ratio": 8.4,
+   "above_ma20": true,
+   "first_seen": "2026-12-02T15:46:23+09:00",
+   "updated_at": "2026-12-08T09:05:30+09:00",
+   "surge_days": 1
+  },
   {
    "symbol": "MOD",
    "name": "Modexus Solutions",
@@ -15,7 +132,7 @@
    "tv_ratio": 5.9,
    "above_ma20": true,
    "first_seen": "2026-12-08T04:29:45+09:00",
-   "updated_at": "2026-12-08T06:19:53+09:00",
+   "updated_at": "2026-12-08T09:05:30+09:00",
    "surge_days": 1
   },
   {
@@ -28,7 +145,7 @@
    "tv_ratio": 4.3,
    "above_ma20": true,
    "first_seen": "2026-12-08T06:01:43+09:00",
-   "updated_at": "2026-12-08T06:19:53+09:00",
+   "updated_at": "2026-12-08T09:05:30+09:00",
    "surge_days": 1
   },
   {
@@ -41,7 +158,7 @@
    "tv_ratio": 3.3,
    "above_ma20": true,
    "first_seen": "2026-12-08T06:01:43+09:00",
-   "updated_at": "2026-12-08T06:19:53+09:00",
+   "updated_at": "2026-12-08T09:05:30+09:00",
    "surge_days": 1
   },
   {
@@ -55,19 +172,6 @@
    "above_ma20": true,
    "first_seen": "2026-12-07T10:24:21+09:00",
    "updated_at": "2026-12-07T15:47:13+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "232830.KQ",
-   "name": "아이티센피엔에스",
-   "market": "KOSDAQ",
-   "detected_date": "2026-12-07",
-   "close": 3560.0,
-   "vol_ratio": 25.0,
-   "tv_ratio": 35.9,
-   "above_ma20": true,
-   "first_seen": "2026-12-04T12:58:53+09:00",
-   "updated_at": "2026-12-08T06:19:53+09:00",
    "surge_days": 1
   },
   {
@@ -97,71 +201,6 @@
    "surge_days": 1
   },
   {
-   "symbol": "064400.KS",
-   "name": "LG씨엔에스",
-   "market": "KOSPI",
-   "detected_date": "2026-12-07",
-   "close": 85000.0,
-   "vol_ratio": 5.0,
-   "tv_ratio": 5.5,
-   "above_ma20": true,
-   "first_seen": "2026-12-03T15:29:06+09:00",
-   "updated_at": "2026-12-08T06:19:53+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "053300.KQ",
-   "name": "한국정보인증",
-   "market": "KOSDAQ",
-   "detected_date": "2026-12-07",
-   "close": 8420.0,
-   "vol_ratio": 27.1,
-   "tv_ratio": 38.8,
-   "above_ma20": true,
-   "first_seen": "2026-12-04T09:59:19+09:00",
-   "updated_at": "2026-12-08T06:19:53+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "047310.KQ",
-   "name": "파워로직스",
-   "market": "KOSDAQ",
-   "detected_date": "2026-12-07",
-   "close": 3690.0,
-   "vol_ratio": 23.6,
-   "tv_ratio": 31.5,
-   "above_ma20": true,
-   "first_seen": "2026-12-02T15:28:55+09:00",
-   "updated_at": "2026-12-08T06:19:53+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "041460.KQ",
-   "name": "한국전자인증",
-   "market": "KOSDAQ",
-   "detected_date": "2026-12-07",
-   "close": 3700.0,
-   "vol_ratio": 180.7,
-   "tv_ratio": 215.3,
-   "above_ma20": true,
-   "first_seen": "2026-12-04T23:58:56+09:00",
-   "updated_at": "2026-12-08T06:19:53+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "041020.KQ",
-   "name": "폴라리스오피스",
-   "market": "KOSDAQ",
-   "detected_date": "2026-12-07",
-   "close": 3220.0,
-   "vol_ratio": 56.8,
-   "tv_ratio": 71.3,
-   "above_ma20": true,
-   "first_seen": "2026-12-07T10:24:21+09:00",
-   "updated_at": "2026-12-07T15:47:13+09:00",
-   "surge_days": 1
-  },
-  {
    "symbol": "038680.KQ",
    "name": "에스넷",
    "market": "KOSDAQ",
@@ -172,45 +211,6 @@
    "above_ma20": true,
    "first_seen": "2026-12-07T10:24:21+09:00",
    "updated_at": "2026-12-07T15:47:13+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "025770.KQ",
-   "name": "한국정보통신",
-   "market": "KOSDAQ",
-   "detected_date": "2026-12-07",
-   "close": 8060.0,
-   "vol_ratio": 68.3,
-   "tv_ratio": 71.9,
-   "above_ma20": true,
-   "first_seen": "2026-12-07T09:59:14+09:00",
-   "updated_at": "2026-12-08T06:19:53+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "013990.KQ",
-   "name": "아가방컴퍼니",
-   "market": "KOSDAQ",
-   "detected_date": "2026-12-07",
-   "close": 5670.0,
-   "vol_ratio": 76.5,
-   "tv_ratio": 88.6,
-   "above_ma20": true,
-   "first_seen": "2026-12-07T15:29:45+09:00",
-   "updated_at": "2026-12-07T15:47:13+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "012030.KS",
-   "name": "DB",
-   "market": "KOSPI",
-   "detected_date": "2026-12-07",
-   "close": 2570.0,
-   "vol_ratio": 3.4,
-   "tv_ratio": 3.5,
-   "above_ma20": true,
-   "first_seen": "2026-12-02T15:46:23+09:00",
-   "updated_at": "2026-12-08T06:19:53+09:00",
    "surge_days": 1
   },
   {

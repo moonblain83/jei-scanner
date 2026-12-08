@@ -326,6 +326,54 @@
   .rx-y b{font-family:var(--num);font-size:11.5px;font-weight:800;letter-spacing:-0.02em}
   .rx-y em{display:block;font-style:normal;font-family:var(--num);font-size:8.5px;color:var(--tx3);font-weight:700;margin-top:1px}
 
+  /* ── 😱 CNN 공포탐욕 · VIX 교차 판정 ── */
+  .fng{margin:9px 0 0;padding:12px 13px}
+  .fng-hd{display:flex;align-items:baseline;gap:6px}
+  .fng-t{font-size:11px;font-weight:800;color:var(--tx2);letter-spacing:-0.01em}
+  .fng-as{margin-left:auto;font-family:var(--num);font-size:9px;color:var(--tx3);font-weight:700}
+  .fng-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:7px;margin-top:8px}
+  .fng-cell{padding:8px 9px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);min-width:0}
+  .fng-lab{font-size:9px;color:var(--tx3);font-weight:800;letter-spacing:.02em}
+  .fng-num{font-family:var(--num);font-size:19px;font-weight:800;letter-spacing:-0.03em;line-height:1.2}
+  .fng-zn{display:inline-block;margin-left:5px;font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:7px;vertical-align:2px;white-space:nowrap}
+  .fng-zn.fear{color:#fca5a5;background:rgba(248,113,113,.14);border:1px solid rgba(248,113,113,.3)}
+  .fng-zn.greed{color:#6ee7b7;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.3)}
+  .fng-zn.mid{color:var(--amber);background:var(--amber-dim);border:1px solid rgba(251,191,36,.3)}
+  .fng-d{font-size:9px;color:var(--tx3);font-weight:700;margin-top:3px;line-height:1.4}
+  .fng-d b{font-family:var(--num);font-weight:800;color:var(--tx2)}
+  .fng-bar{position:relative;height:9px;border-radius:99px;margin-top:11px;
+    background:linear-gradient(90deg,#b91c1c,#f87171 24%,#fbbf24 45%,#fbbf24 55%,#a3e635 56%,#34d399 74%,#059669)}
+  .fng-mk{position:absolute;top:-3.5px;width:3px;height:16px;border-radius:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+  .fng-scale{display:flex;justify-content:space-between;margin-top:4px;font-family:var(--num);font-size:8px;color:var(--tx3);font-weight:700}
+  .fng-spark{margin-top:7px;height:26px}
+  .fng-spark svg{display:block;width:100%;height:26px}
+  .fng-check{margin-top:10px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg2)}
+  .fng-check.block{border-color:rgba(248,113,113,.38);background:rgba(248,113,113,.07)}
+  .fng-check.pass{border-color:rgba(52,211,153,.32);background:rgba(52,211,153,.06)}
+  .fng-check.mid{border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.05)}
+  .fng-cv{font-size:12px;font-weight:800;letter-spacing:-0.02em}
+  .fng-cl{margin-top:4px;display:grid;gap:2px}
+  .fng-cl div{font-size:10px;color:var(--tx2);font-weight:600;line-height:1.45}
+  .fng-rule{margin-top:6px;padding-top:6px;border-top:1px dashed rgba(148,163,184,.22);font-size:9.5px;color:var(--tx3);font-weight:700;line-height:1.5}
+  .fng-na{margin-top:8px;font-size:11px;color:var(--tx3);font-weight:700;line-height:1.5}
+
+  /* ── 📊 수급 4숫자 ── */
+  .f4{margin:8px 0;padding:10px 12px}
+  .f4-h{display:flex;align-items:center;gap:6px;min-width:0}
+  .f4-sym{font-family:var(--num);font-size:14px;font-weight:800;letter-spacing:-0.02em;flex:none}
+  .f4-nm{font-size:10px;color:var(--tx3);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .f4-tag{margin-left:auto;flex:none;font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:7px;white-space:nowrap;letter-spacing:-0.02em}
+  .f4-tag.hit{color:#160a02;background:linear-gradient(135deg,#fbbf24,#f87171)}
+  .f4-tag.one{color:var(--amber);background:var(--amber-dim);border:1px solid rgba(251,191,36,.3)}
+  .f4-tag.off{color:var(--tx3);background:rgba(148,163,184,.12);border:1px solid var(--line)}
+  .f4-m{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:8px}
+  .f4-m>div{padding:5px 6px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);min-width:0}
+  .f4-m .k{display:block;font-size:8.5px;color:var(--tx3);font-weight:800;letter-spacing:.01em;white-space:nowrap}
+  .f4-m .v{font-family:var(--num);font-size:12px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap}
+  .f4-m .v.hit{color:var(--amber)}
+  .f4-m .v.na{color:var(--tx3);font-weight:700;font-size:11px}
+  .f4-note{margin-top:6px;font-size:9px;color:var(--tx3);font-weight:700;line-height:1.45}
+
   /* ── 종목 탭 → 차트 ── */
   .chartable{cursor:pointer}
   .chartable:active{transform:scale(.992)}
@@ -476,8 +524,19 @@
   <!-- ══ 1-2. 🚦 지수 신호등 (코스피 · 코스닥 · S&P500 · 나스닥) ══ -->
   <section class="view" id="view-regime" role="tabpanel">
     <div id="regimeGuide" class="card rx-guide"></div>
+    <div id="regimeSentiment"></div>
     <div class="sec"><h2>🚦 지수 신호등</h2><span class="cnt" id="cRegime">0</span><span class="hint">상승 확률 · 손절 · Breadth</span></div>
     <div id="regimeList"></div>
+    <div class="sec"><h2>📊 수급 4숫자</h2><span class="cnt" id="cFlow4">0</span><span class="hint">공매도 비율 · DTC · 풋/콜 · IV Rank</span></div>
+    <div id="flow4Body"></div>
+    <p class="note">
+      <b>수급 4숫자</b>는 급변일(당일 ±4% 이상)에 오른·내린 이유가 <b>실제 수요인지 기계적 수급인지</b> 가르는 네 숫자예요.
+      <b>① 공매도 비율</b>(발행주식 대비 숏 잔고) · <b>② Days to Cover</b>(일평균 거래량으로 숏을 되사는 데 걸리는 일) ·
+      <b>③ 풋/콜 비율</b>(옵션 거래량 기준, 거래량이 없으면 미결제약정) · <b>④ IV Rank</b>(ATM 내재변동성이 1년 실현변동성 범위에서 차지하는 위치) —
+      기준선은 <b>공매도 ≥10% · DTC ≥3 · P/C ≥1.2 또는 ≤0.5 · IV Rank ≥70%</b>이고,
+      <b>4개 중 2개 이상</b>이 걸리면 <b>‘기계적 수급 가중 (정리자 판정선)’</b>으로 표시합니다.
+      값이 회색 <b>미확인</b>인 항목은 그 소스에서 받지 못한 것이라 지어내지 않고 비워 둔 거예요.
+    </p>
     <p class="note">
       상승 확률은 2018년부터의 지수 일봉(5·20·60·120일선 이격, RSI, MACD, 변동성 비율, 거래량 변화, 52주 고점 이격 등)으로
       <b>10거래일 뒤 +1% 이상 상승</b>을 맞히는 로지스틱 회귀 모델의 확률이에요.
@@ -917,6 +976,112 @@
     h += '</div></div></article>';
     return h;
   }
+  /* ── 😱 CNN 공포탐욕지수 · VIX 교차 판정 ── */
+  function sdNum(v,d){
+    if(v==null||isNaN(v)) return '—';
+    var n = Number(v);
+    if(Math.abs(n) < 0.05) return '0.0';
+    return (n>0?'+':'−') + Math.abs(n).toFixed(d==null?1:d);
+  }
+  function zoneCls(z){ return (z==='탐욕'||z==='극단탐욕')?'greed':((z==='공포'||z==='극단공포')?'fear':'mid'); }
+  function fngLine(hist){
+    if(!hist || hist.length < 2) return '';
+    var n = hist.length, W = 100, H = 26, pts = [];
+    for(var i=0;i<n;i++){
+      var p = Number(hist[i][1]);
+      if(isNaN(p)) p = 50;
+      pts.push((i/(n-1)*W).toFixed(2)+','+(H-Math.max(0,Math.min(100,p))/100*H).toFixed(2));
+    }
+    return '<div class="fng-spark"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true">'
+      + '<line x1="0" y1="'+(H*0.5).toFixed(2)+'" x2="'+W+'" y2="'+(H*0.5).toFixed(2)+'" stroke="rgba(232,237,247,.16)" stroke-width="0.8"></line>'
+      + '<polyline points="'+pts.join(' ')+'" fill="none" stroke="#e8edf7" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"></polyline></svg></div>';
+  }
+  function renderSentiment(){
+    var box = $('#regimeSentiment');
+    if(!box) return;
+    var r = (DATA && DATA.indexRegime) || {};
+    var se = r.sentiment || {};
+    var f = se.fng || {}, v = se.vix || {}, ck = se.check || {};
+    var head = '<div class="fng-hd"><span class="fng-t">😱 CNN 공포탐욕지수</span>'
+      + (f.time ? '<span class="fng-as">'+esc(String(f.time).replace('T',' ').slice(0,16))+' UTC</span>' : '') + '</div>';
+    if(f.score == null){
+      box.innerHTML = '<div class="card fng">'+head
+        + '<div class="fng-na">조회 실패 · <b>미확인</b> — CNN 엔드포인트가 응답하지 않아 숫자를 지어내지 않았습니다. 다음 갱신에서 다시 시도합니다.</div></div>';
+      return;
+    }
+    var score = Math.max(0, Math.min(100, Number(f.score)));
+    var h = '';
+    h += '<div class="card fng">'+head;
+    h += '<div class="fng-grid">';
+    h += '<div class="fng-cell"><div class="fng-lab">공포탐욕지수 (0~100)</div>'
+      + '<div class="fng-num">'+num(score,0)+'<span class="fng-zn '+zoneCls(f.zone)+'">'+esc(f.zone||'—')+'</span></div>'
+      + '<div class="fng-d">전일 <b>'+(f.prevClose!=null?num(f.prevClose,0):'—')+'</b> ('+sdNum(f.chgClose)+') · 1주전 <b>'+(f.prevWeek!=null?num(f.prevWeek,0):'—')+'</b> ('+sdNum(f.chgWeek)+') · 1개월 <b>'+(f.prevMonth!=null?num(f.prevMonth,0):'—')+'</b> ('+sdNum(f.chgMonth)+')</div></div>';
+    var vz = (v.zone==='공포'||v.zone==='극단공포') ? 'fear' : ((v.zone==='완화'||v.zone==='안정') ? 'greed' : 'mid');
+    h += '<div class="fng-cell"><div class="fng-lab">VIX (변동성)</div>'
+      + '<div class="fng-num">'+(v.level!=null?num(v.level,2):'—')+'<span class="fng-zn '+vz+'">'+esc(v.zone||'미확인')+'</span></div>'
+      + '<div class="fng-d">전일 대비 <b>'+sdNum(v.chg,1)+'</b>'+(v.prevClose!=null?' · 전일 '+num(v.prevClose,2):'')+'</div></div>';
+    h += '</div>';
+    h += '<div class="fng-bar"><div class="fng-mk" style="left:calc('+score.toFixed(1)+'% - 1.5px)"></div></div>';
+    h += '<div class="fng-scale"><span>0 극단공포</span><span>25</span><span>45</span><span>56</span><span>75</span><span>100 극단탐욕</span></div>';
+    h += fngLine(f.hist);
+    var bcls = (ck.verdict==='차단') ? 'block' : (ck.verdict==='여유' ? 'pass' : 'mid');
+    h += '<div class="fng-check '+bcls+'"><div class="fng-cv">'+esc(ck.label||'⚪ 교차 판정 미확인')+'</div>';
+    if(ck.reasons && ck.reasons.length){
+      h += '<div class="fng-cl">'+ck.reasons.map(function(x){ return '<div>· '+esc(x)+'</div>'; }).join('')+'</div>';
+    }
+    h += '<div class="fng-rule">교차 판정 규칙 — '+esc(ck.rule||'VIX가 완화/매수 구간이어도 F&G가 탐욕(56+)·극단탐욕(75+)이거나 판정이 엇갈리면 보수적(차단) 쪽 적용')+'</div></div>';
+    h += '</div>';
+    box.innerHTML = h;
+  }
+
+  /* ── 📊 수급 4숫자 (공매도 비율 · DTC · 풋/콜 · IV Rank) ── */
+  function renderFlow4(){
+    var box = $('#flow4Body');
+    if(!box) return;
+    var d = (DATA && DATA.flow4) || {};
+    var rows = d.rows || [];
+    var cnt = $('#cFlow4');
+    if(!rows.length){
+      box.innerHTML = emptyBox('수급 4숫자를 불러오지 못했어요','다음 갱신에서 다시 시도합니다');
+      if(cnt) cnt.textContent = '0';
+      return;
+    }
+    function cell(k, txt, isHit){
+      var na = (txt === '미확인');
+      return '<div><span class="k">'+k+'</span><span class="v '+(na?'na':(isHit?'hit':''))+'"'+(isHit?' title="기준선 초과"':'')+'>'+txt+'</span></div>';
+    }
+    var surge = rows.filter(function(r){ return r.surgeDay; }).length;
+    var meta = '<div class="f4-note" style="margin:0 2px 7px">'+esc(d.asOf||'')+' · <b>'+rows.length+'</b>종목 · 기준 초과 <b>'+num(d.flagged||0,0)+'</b> · 급변일(±4%) <b>'+surge+'</b>종목</div>';
+    box.innerHTML = meta + rows.map(function(r){
+      var hit = {};
+      (r.flags||[]).forEach(function(x){ if(x.hit) hit[x.key] = 1; });
+      var tag = (r.hits >= 2) ? '<span class="f4-tag hit">'+esc(r.verdict)+'</span>'
+        : (r.hits === 1 ? '<span class="f4-tag one">1개 기준 초과</span>'
+        : '<span class="f4-tag off">'+esc(r.verdict||'평소 범위')+'</span>');
+      var m = '';
+      m += cell('공매도', r.shortFloat!=null ? num(r.shortFloat,2)+'%' : '미확인', hit.shortFloat);
+      m += cell('DTC', r.daysToCover!=null ? num(r.daysToCover,2)+'일' : '미확인', hit.daysToCover);
+      m += cell('풋/콜', r.pcRatio!=null ? num(r.pcRatio,2) : '미확인', hit.pcRatio);
+      m += cell('IV Rank', r.ivRank!=null ? num(r.ivRank,0)+'%' : '미확인', hit.ivRank);
+      var mk = r.symbol
+        ? ' data-sym="'+esc(r.symbol)+'" data-nm="'+esc(r.name||r.symbol)+'" data-px="'+(r.price!=null?esc(r.price):'')+'" data-chg="'+(r.chg!=null?esc(r.chg):'')+'" role="button" tabindex="0" title="'+esc(r.symbol)+' 차트 보기"'
+        : '';
+      var note = '';
+      if(r.hits >= 1 && r.ivRankBasis) note += '<div class="f4-note">IV Rank = '+esc(r.ivRankBasis)+'</div>';
+      if(r.missing && r.missing.length) note += '<div class="f4-note">미확인: '+esc(r.missing.join(', '))+'</div>';
+      return '<article class="card f4'+(r.symbol?' chartable':'')+'"'+mk+'>'
+        + '<div class="f4-h"><span class="f4-sym">'+esc(r.symbol)+'</span>'
+        + (r.name ? '<span class="f4-nm">'+esc(r.name)+'</span>' : '')
+        + '<span class="chg '+cls(r.chg)+'">'+signed(r.chg)+'</span>'
+        + (r.surgeDay ? '<span class="f4-tag one" style="margin-left:auto">⚡급변일</span>' : '')
+        + tag + '</div>'
+        + '<div class="f4-m">'+m+'</div>'
+        + note
+        + '</article>';
+    }).join('');
+    if(cnt) cnt.textContent = String(rows.length);
+  }
+
   function renderRegime(){
     var r = (DATA && DATA.indexRegime) || null;
     var list = (r && r.indices) || [];
@@ -1724,7 +1889,7 @@
   }
 
   function cmBind(){
-    ['#vcpList', '#regimeList', '#coilList', '#fibC1List', '#fibC2List', '#fibNearList', '#surgeList', '#preList', '#bigList', '#flowTopList', '#alertList', '#bookBody'].forEach(function(sel){
+    ['#vcpList', '#regimeList', '#coilList', '#fibC1List', '#fibC2List', '#fibNearList', '#surgeList', '#preList', '#bigList', '#flowTopList', '#flow4Body', '#alertList', '#bookBody'].forEach(function(sel){
       var box = $(sel);
       if(!box || typeof box.addEventListener !== 'function') return;
       box.addEventListener('click', function(ev){
@@ -1938,7 +2103,7 @@
   }
 
   function renderAll(){
-    renderVcp(); renderRegime(); renderFib(); renderSurge(); renderAlerts(); renderBook(); setMeta();
+    renderVcp(); renderRegime(); renderSentiment(); renderFlow4(); renderFib(); renderSurge(); renderAlerts(); renderBook(); setMeta();
   }
 
   function boot(){
@@ -1963,7 +2128,7 @@
     var el = $('#view-' + m[1]);
     if(el) setView(m[1]);
   }
-  function emptyData(){ return {vcp:{kr:[],us:[]}, coil:[], surgeKosdaq:[], surgeKospi:[], surgeUs:[], preSurge:{}, fibBB:{cond1:[],cond2:[],near:[]}, indexRegime:{indices:[], summary:{}}, alerts:[]}; }
+  function emptyData(){ return {vcp:{kr:[],us:[]}, coil:[], surgeKosdaq:[], surgeKospi:[], surgeUs:[], preSurge:{}, fibBB:{cond1:[],cond2:[],near:[]}, indexRegime:{indices:[], summary:{}}, flow4:{rows:[]}, alerts:[]}; }
 
   $('#refreshBtn').addEventListener('click', function(){
     var b = this;
