@@ -1,13 +1,14 @@
 {
  "schema": 1,
- "updated_at": "2026-12-08T21:38:52+09:00",
- "updated_label": "2026-12-08 21:38 KST",
+ "updated_at": "2026-12-08T21:42:10+09:00",
+ "updated_label": "2026-12-08 21:42 KST",
  "market_date": "2026-12-08",
  "us_market_date": "2026-12-07",
  "market_note": "한국장 12/08 종가 · 미국장 12/07 마감",
  "sources": [
   "네이버 금융 (종목·수급)",
-  "야후 파이낸스 (시세·지표)"
+  "야후 파이낸스 (시세·지표)",
+  "연준 H.4.1 · 재무부 DTS · 뉴욕연은 역레포 (순유동성)"
  ],
  "vcp": {
   "kr": [
@@ -2292,7 +2293,7 @@
   ]
  },
  "indexRegime": {
-  "asOf": "2026-12-08 21:38 KST",
+  "asOf": "2026-12-08 21:42 KST",
   "label": "10거래일 뒤 종가 수익률 ≥ +1%",
   "rule": {
    "buy": 0.58,
@@ -4054,9 +4055,9 @@
      "symbol": "KRW=X",
      "unit": "원",
      "dec": 1,
-     "price": 1319.41,
+     "price": 1319.52,
      "prev": 1315.91,
-     "chg": 3.5,
+     "chg": 3.61,
      "chgPct": 0.27,
      "bp": null,
      "date": "2026-12-08",
@@ -4068,9 +4069,9 @@
      "symbol": "DX-Y.NYB",
      "unit": "",
      "dec": 2,
-     "price": 104.928,
+     "price": 104.938,
      "prev": 104.64,
-     "chg": 0.288,
+     "chg": 0.298,
      "chgPct": 0.28,
      "bp": null,
      "date": "2026-12-08",
@@ -4082,10 +4083,10 @@
      "symbol": "GC=F",
      "unit": "$/oz",
      "dec": 1,
-     "price": 3798.2,
+     "price": 3794.6,
      "prev": 3784.8,
-     "chg": 13.4,
-     "chgPct": 0.35,
+     "chg": 9.8,
+     "chgPct": 0.26,
      "bp": null,
      "date": "2026-12-08",
      "source": "야후 파이낸스"
@@ -4096,10 +4097,10 @@
      "symbol": "SI=F",
      "unit": "$/oz",
      "dec": 2,
-     "price": 45.585,
+     "price": 45.49,
      "prev": 44.634,
-     "chg": 0.951,
-     "chgPct": 2.13,
+     "chg": 0.856,
+     "chgPct": 1.92,
      "bp": null,
      "date": "2026-12-08",
      "source": "야후 파이낸스"
@@ -4110,10 +4111,10 @@
      "symbol": "CL=F",
      "unit": "$/bbl",
      "dec": 2,
-     "price": 82.07,
+     "price": 82.12,
      "prev": 81.59,
-     "chg": 0.48,
-     "chgPct": 0.59,
+     "chg": 0.53,
+     "chgPct": 0.65,
      "bp": null,
      "date": "2026-12-08",
      "source": "야후 파이낸스"
@@ -4124,10 +4125,10 @@
      "symbol": "HG=F",
      "unit": "$/lb",
      "dec": 3,
-     "price": 5.599,
+     "price": 5.593,
      "prev": 5.469,
-     "chg": 0.13,
-     "chgPct": 2.38,
+     "chg": 0.124,
+     "chgPct": 2.27,
      "bp": null,
      "date": "2026-12-08",
      "source": "야후 파이낸스"
@@ -4138,10 +4139,10 @@
      "symbol": "BTC-USD",
      "unit": "$",
      "dec": 0,
-     "price": 47830.32,
+     "price": 47735.22,
      "prev": 47403.4336,
-     "chg": 426.8864,
-     "chgPct": 0.9,
+     "chg": 331.7864,
+     "chgPct": 0.7,
      "bp": null,
      "date": "2026-12-08",
      "source": "야후 파이낸스"
@@ -4251,7 +4252,7 @@
   }
  },
  "flow4": {
-  "asOf": "2026-12-08 21:38 KST",
+  "asOf": "2026-12-08 21:42 KST",
   "date": "2026-12-08",
   "rules": {
    "shortFloat": 10.0,
@@ -4273,9 +4274,9 @@
   "rows": [
    {
     "symbol": "PLTR",
-    "price": 179.33,
+    "price": 179.12,
     "prevClose": 177.56,
-    "chg": 1.0,
+    "chg": 0.88,
     "surgeDay": false,
     "shortFloat": 2.43,
     "daysToCover": 2.3,
@@ -4286,11 +4287,11 @@
     "callVolume": 91058,
     "putOI": 798584,
     "callOI": 818011,
-    "iv": 59.9,
+    "iv": 59.4,
     "ivExpiry": "2027-01-08",
     "ivStrike": 180.0,
     "ivBasis": "ATM 콜·풋 호가 중간값 블랙-숄즈 역산",
-    "ivRank": 42.5,
+    "ivRank": 41.9,
     "ivRankBasis": "ATM IV의 1년 실현변동성 범위(22.8~110.1%) 내 위치 · 중앙값 55.6%",
     "pcRatio": 0.59,
     "flags": [
@@ -4321,7 +4322,7 @@
      {
       "key": "ivRank",
       "label": "IV Rank",
-      "value": 42.5,
+      "value": 41.9,
       "unit": "%",
       "rule": "≥ 70%",
       "hit": false
@@ -4335,9 +4336,9 @@
    },
    {
     "symbol": "APH",
-    "price": 77.22,
+    "price": 77.42,
     "prevClose": 76.15,
-    "chg": 1.41,
+    "chg": 1.67,
     "surgeDay": false,
     "shortFloat": 1.08,
     "daysToCover": 1.93,
@@ -4395,9 +4396,9 @@
    },
    {
     "symbol": "PANW",
-    "price": 458.73,
+    "price": 459.31,
     "prevClose": 455.14,
-    "chg": 0.79,
+    "chg": 0.92,
     "surgeDay": false,
     "shortFloat": 2.46,
     "daysToCover": 2.86,
@@ -4408,11 +4409,11 @@
     "callVolume": 20319,
     "putOI": 215226,
     "callOI": 205573,
-    "iv": 59.0,
+    "iv": 58.4,
     "ivExpiry": "2027-01-08",
     "ivStrike": 460.0,
     "ivBasis": "ATM 콜·풋 호가 중간값 블랙-숄즈 역산",
-    "ivRank": 55.3,
+    "ivRank": 54.3,
     "ivRankBasis": "ATM IV의 1년 실현변동성 범위(24.8~86.7%) 내 위치 · 중앙값 52.0%",
     "pcRatio": 1.158,
     "flags": [
@@ -4443,7 +4444,7 @@
      {
       "key": "ivRank",
       "label": "IV Rank",
-      "value": 55.3,
+      "value": 54.3,
       "unit": "%",
       "rule": "≥ 70%",
       "hit": false
@@ -4457,9 +4458,9 @@
    },
    {
     "symbol": "GEV",
-    "price": 739.93,
+    "price": 739.21,
     "prevClose": 731.42,
-    "chg": 1.16,
+    "chg": 1.07,
     "surgeDay": false,
     "shortFloat": 3.61,
     "daysToCover": 2.94,
@@ -4577,9 +4578,9 @@
    },
    {
     "symbol": "MOD",
-    "price": 197.0,
+    "price": 197.18,
     "prevClose": 189.06,
-    "chg": 4.2,
+    "chg": 4.29,
     "surgeDay": true,
     "shortFloat": 7.4,
     "daysToCover": 1.85,
@@ -4590,11 +4591,11 @@
     "callVolume": 35887,
     "putOI": 24351,
     "callOI": 88205,
-    "iv": 95.8,
+    "iv": 95.4,
     "ivExpiry": "2027-01-15",
     "ivStrike": 195.0,
     "ivBasis": "ATM 콜·풋 호가 중간값 블랙-숄즈 역산",
-    "ivRank": 49.6,
+    "ivRank": 49.2,
     "ivRankBasis": "ATM IV의 1년 실현변동성 범위(41.2~151.3%) 내 위치 · 중앙값 70.7%",
     "pcRatio": 0.398,
     "flags": [
@@ -4625,7 +4626,7 @@
      {
       "key": "ivRank",
       "label": "IV Rank",
-      "value": 49.6,
+      "value": 49.2,
       "unit": "%",
       "rule": "≥ 70%",
       "hit": false
@@ -4701,9 +4702,9 @@
    },
    {
     "symbol": "RBLX",
-    "price": 64.3,
+    "price": 64.1,
     "prevClose": 64.5,
-    "chg": -0.31,
+    "chg": -0.62,
     "surgeDay": false,
     "shortFloat": 2.75,
     "daysToCover": 1.6,
@@ -4714,11 +4715,11 @@
     "callVolume": 34672,
     "putOI": 115956,
     "callOI": 163839,
-    "iv": 59.9,
+    "iv": 58.7,
     "ivExpiry": "2027-01-08",
     "ivStrike": 64.0,
     "ivBasis": "ATM 콜·풋 호가 중간값 블랙-숄즈 역산",
-    "ivRank": 29.6,
+    "ivRank": 28.2,
     "ivRankBasis": "ATM IV의 1년 실현변동성 범위(34.1~121.2%) 내 위치 · 중앙값 72.7%",
     "pcRatio": 0.828,
     "flags": [
@@ -4749,7 +4750,7 @@
      {
       "key": "ivRank",
       "label": "IV Rank",
-      "value": 29.6,
+      "value": 28.2,
       "unit": "%",
       "rule": "≥ 70%",
       "hit": false
@@ -4883,9 +4884,9 @@
    },
    {
     "symbol": "DHT",
-    "price": 22.62,
+    "price": 22.63,
     "prevClose": 22.91,
-    "chg": -1.27,
+    "chg": -1.22,
     "surgeDay": false,
     "shortFloat": 11.03,
     "daysToCover": 3.3,
@@ -4896,11 +4897,11 @@
     "callVolume": 1662,
     "putOI": 37287,
     "callOI": 61032,
-    "iv": 52.6,
+    "iv": 52.4,
     "ivExpiry": "2027-01-15",
     "ivStrike": 23.0,
     "ivBasis": "ATM 콜·풋 호가 중간값 블랙-숄즈 역산",
-    "ivRank": 74.4,
+    "ivRank": 73.9,
     "ivRankBasis": "ATM IV의 1년 실현변동성 범위(26.7~61.5%) 내 위치 · 중앙값 40.5%",
     "pcRatio": 0.306,
     "flags": [
@@ -4931,7 +4932,7 @@
      {
       "key": "ivRank",
       "label": "IV Rank",
-      "value": 74.4,
+      "value": 73.9,
       "unit": "%",
       "rule": "≥ 70%",
       "hit": true
