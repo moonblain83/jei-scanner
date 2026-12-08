@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-08T10:29:41+09:00",
+ "updated_at": "2026-12-08T10:59:22+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
- "count": 96,
+ "count": 97,
  "items": [
   {
    "symbol": "304100.KQ",
@@ -23,12 +23,12 @@
    "name": "휴네시온",
    "market": "KOSDAQ",
    "detected_date": "2026-12-08",
-   "close": 4010.0,
-   "vol_ratio": 24.5,
-   "tv_ratio": 33.0,
+   "close": 3900.0,
+   "vol_ratio": 25.7,
+   "tv_ratio": 33.6,
    "above_ma20": true,
    "first_seen": "2026-12-08T09:59:33+09:00",
-   "updated_at": "2026-12-08T10:29:41+09:00",
+   "updated_at": "2026-12-08T10:59:22+09:00",
    "surge_days": 1
   },
   {
@@ -62,12 +62,12 @@
    "name": "이글루",
    "market": "KOSDAQ",
    "detected_date": "2026-12-08",
-   "close": 10460.0,
-   "vol_ratio": 5.1,
-   "tv_ratio": 6.9,
+   "close": 11240.0,
+   "vol_ratio": 7.8,
+   "tv_ratio": 11.3,
    "above_ma20": true,
    "first_seen": "2026-12-08T09:59:33+09:00",
-   "updated_at": "2026-12-08T09:59:33+09:00",
+   "updated_at": "2026-12-08T10:59:22+09:00",
    "surge_days": 1
   },
   {
@@ -88,12 +88,12 @@
    "name": "한국정보인증",
    "market": "KOSDAQ",
    "detected_date": "2026-12-08",
-   "close": 11510.0,
-   "vol_ratio": 8.8,
-   "tv_ratio": 10.8,
+   "close": 11130.0,
+   "vol_ratio": 9.9,
+   "tv_ratio": 11.7,
    "above_ma20": true,
    "first_seen": "2026-12-04T09:59:19+09:00",
-   "updated_at": "2026-12-08T10:29:41+09:00",
+   "updated_at": "2026-12-08T10:59:22+09:00",
    "surge_days": 1
   },
   {
@@ -107,6 +107,19 @@
    "above_ma20": true,
    "first_seen": "2026-12-02T15:28:55+09:00",
    "updated_at": "2026-12-08T09:03:29+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "042000.KQ",
+   "name": "카페24",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-08",
+   "close": 21850.0,
+   "vol_ratio": 8.2,
+   "tv_ratio": 11.5,
+   "above_ma20": true,
+   "first_seen": "2026-12-08T10:59:22+09:00",
+   "updated_at": "2026-12-08T10:59:22+09:00",
    "surge_days": 1
   },
   {
@@ -140,12 +153,12 @@
    "name": "폴라리스AI",
    "market": "KOSDAQ",
    "detected_date": "2026-12-08",
-   "close": 5420.0,
-   "vol_ratio": 7.7,
-   "tv_ratio": 9.3,
+   "close": 5480.0,
+   "vol_ratio": 10.0,
+   "tv_ratio": 12.3,
    "above_ma20": true,
    "first_seen": "2026-12-08T09:59:33+09:00",
-   "updated_at": "2026-12-08T10:29:41+09:00",
+   "updated_at": "2026-12-08T10:59:22+09:00",
    "surge_days": 1
   },
   {
@@ -197,9 +210,8 @@
    "tv_ratio": 4.9,
    "above_ma20": true,
    "first_seen": "2026-12-05T05:59:04+09:00",
-   "updated_at": "2026-12-08T10:29:41+09:00",
-   "surge_days": 1,
-   "prev_detected_date": "2026-12-04"
+   "updated_at": "2026-12-08T10:59:22+09:00",
+   "surge_days": 1
   },
   {
    "symbol": "MOD",
@@ -250,7 +262,7 @@
    "tv_ratio": 7.4,
    "above_ma20": false,
    "first_seen": "2026-12-08T10:29:41+09:00",
-   "updated_at": "2026-12-08T10:29:41+09:00",
+   "updated_at": "2026-12-08T10:59:22+09:00",
    "surge_days": 1
   },
   {
