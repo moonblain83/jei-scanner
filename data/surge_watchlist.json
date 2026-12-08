@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-09T06:19:25+09:00",
+ "updated_at": "2026-12-09T08:39:56+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
  "count": 104,
@@ -15,7 +15,7 @@
    "tv_ratio": 5.1,
    "above_ma20": true,
    "first_seen": "2026-12-09T04:29:36+09:00",
-   "updated_at": "2026-12-09T06:19:25+09:00",
+   "updated_at": "2026-12-09T08:39:56+09:00",
    "surge_days": 1
   },
   {
@@ -24,11 +24,11 @@
    "market": "US",
    "detected_date": "2026-12-08",
    "close": 131.22,
-   "vol_ratio": 3.9,
-   "tv_ratio": 4.3,
+   "vol_ratio": 4.0,
+   "tv_ratio": 4.4,
    "above_ma20": true,
    "first_seen": "2026-12-09T05:59:18+09:00",
-   "updated_at": "2026-12-09T06:19:25+09:00",
+   "updated_at": "2026-12-09T08:39:56+09:00",
    "surge_days": 1
   },
   {
@@ -41,7 +41,7 @@
    "tv_ratio": 14.6,
    "above_ma20": true,
    "first_seen": "2026-12-09T04:29:36+09:00",
-   "updated_at": "2026-12-09T06:19:25+09:00",
+   "updated_at": "2026-12-09T08:39:56+09:00",
    "surge_days": 1
   },
   {

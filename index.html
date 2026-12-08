@@ -188,6 +188,22 @@
   }
   .pill.wait{color:var(--tx2);border-color:rgba(34,211,238,.22);background:rgba(34,211,238,.05)}
   .pill.wait b{font-family:var(--num);color:var(--cyan);font-weight:800}
+  /* 5분봉 3조건 필터 */
+  .m5row{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .m5b{
+    font-family:var(--num);font-size:10px;font-weight:800;padding:2.5px 6px;border-radius:6px;
+    color:var(--tx3);background:rgba(255,255,255,.045);border:1px solid var(--line);white-space:nowrap;
+  }
+  .m5b.s3{color:#04141a;background:linear-gradient(135deg,#34d399,#22d3ee);border-color:transparent;box-shadow:0 4px 12px -9px rgba(52,211,153,.95)}
+  .m5b.s2{color:var(--amber);border-color:rgba(251,191,36,.35);background:var(--amber-dim)}
+  .m5b.s1{color:var(--cyan);border-color:rgba(34,211,238,.30);background:var(--cyan-dim)}
+  .m5b.s0{color:var(--tx3);border-style:dashed}
+  .m5t{font-family:var(--num);font-size:10px;font-weight:700;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .m5s{font-size:9.5px;color:var(--tx3);font-weight:600;margin-top:4px;line-height:1.45;word-break:keep-all}
+  .m5s .ok{color:var(--green)}
+  .m5s .no{color:#8b94ab}
+  .m5s b{font-weight:800}
+  .m5s .m5w{color:var(--amber)}
   .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px;padding-top:9px;border-top:1px solid rgba(31,42,68,.8)}
   .m{text-align:left}
   .m .k{font-size:9.5px;color:var(--tx3);font-weight:700;letter-spacing:-0.01em;display:block}
@@ -775,6 +791,37 @@
     return '<span class="pill wait">⏳ 피벗 도달 · <b>물량 대기</b></span>';
   }
 
+  /* ── 5분봉 3조건 배지 (m5: 종목별 5분봉 필터 결과) ── */
+  function m5Tip(m){
+    var t = '5분봉 3조건 '+m.score+'/'+(m.total||3)
+      + '\n① 종가 > 당일 누적 VWAP : '+(m.c1_vwap?'충족':'미충족');
+    if(m.vwap_gap_pct!=null) t += ' ('+(m.vwap_gap_pct>0?'+':'')+num(m.vwap_gap_pct,2)+'%)';
+    t += '\n② EMA(9) > EMA(21) : '+(m.c2_ema?'충족':'미충족');
+    t += '\n③ 양봉 + 직전 10봉 평균 1.2배 : '+(m.c3_vol?'충족':'미충족');
+    if(m.vol_ratio!=null) t += ' ('+num(m.vol_ratio,2)+'배)';
+    if(m.bar_time) t += '\n기준 봉: '+m.bar_time;
+    if(m.whipsaw_warn) t += '\n장 시작 15분 이내 봉 — 초반 휩소 주의';
+    return t;
+  }
+  function m5Block(m){
+    if(!m || m.total==null || m.score==null || isNaN(Number(m.score))) return '';
+    var sc = Math.max(0, Math.min(3, Number(m.score)));
+    var lab = ['s0','s1','s2','s3'][sc];
+    var tip = esc(m5Tip(m));
+    var h = '<div class="m5row"><span class="m5b '+lab+'" title="'+tip+'">5분봉 '+sc+'/'+m.total+(sc===3?' ✅':'')+'</span>';
+    var ratio = '';
+    if(m.vwap_gap_pct!=null) ratio += 'VWAP '+(m.vwap_gap_pct>0?'+':'')+num(m.vwap_gap_pct,2)+'%';
+    if(m.vol_ratio!=null) ratio += (ratio?' · ':'')+'거래량 '+num(m.vol_ratio,2)+'x';
+    if(ratio) h += '<span class="m5t" title="'+tip+'">'+esc(ratio)+'</span>';
+    h += '</div>';
+    var ck = function(ok){ return '<span class="'+(ok?'ok':'no')+'">'+(ok?'✓':'✗')+'</span>'; };
+    var sub = '①VWAP '+ck(m.c1_vwap)+' ②EMA '+ck(m.c2_ema)+' ③양봉·1.2배 '+ck(m.c3_vol);
+    if(m.bar_time) sub += ' · '+esc(m.bar_time);
+    if(m.whipsaw_warn) sub += ' · <b class="m5w">초반 휩소 주의</b>';
+    h += '<div class="m5s">'+sub+'</div>';
+    return h;
+  }
+
   /* ── stock card ── */
   function stockCard(s, kind, metrics, badges){
     var mkt = s.market || (String(s.symbol||'').indexOf('K')>=0 ? 'KR' : 'US');
@@ -799,6 +846,7 @@
     if(badges && badges.length){
       h += '<div class="badges">'+badges.join('')+'</div>';
     }
+    h += m5Block(s.m5);
     if(metrics && metrics.length){
       h += '<div class="metrics">';
       metrics.forEach(function(m){
@@ -1310,7 +1358,7 @@
         {k:'등락', v:signed(r.change_pct)},
         {k:'시장', v:r.market||'KR'}
       ];
-      var o = {name:r.name, symbol:r.symbol||r.code, price:r.price, chg:r.change_pct, market:'KR'};
+      var o = {name:r.name, symbol:r.symbol||r.code, price:r.price, chg:r.change_pct, market:'KR', m5:r.m5};
       var cardHtml = stockCard(o, 'surge', metrics, badges);
       if(r.news && r.code !== '005930' && r.code !== '000660'){
         cardHtml = cardHtml.replace(/<\/div>$/, '<div class="sub" style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(148,163,184,0.12);color:#cbd5e1">📰 '+esc(r.news)+'</div></div>');
@@ -1343,7 +1391,7 @@
       {k:'시장', v:(mk==='KR'?(String(r.symbol||'').indexOf('.KQ')>=0?'코스닥':'코스피'):'미국')},
       {k:'등락', v:signed(r.chg)}
     ];
-    var o = {name:r.name, symbol:r.symbol, price:r.close, chg:r.chg, market:mk};
+    var o = {name:r.name, symbol:r.symbol, price:r.close, chg:r.chg, market:mk, m5:r.m5};
     return stockCard(o, kind==='surge'?'surge':'pre', metrics, badges);
   }
 
