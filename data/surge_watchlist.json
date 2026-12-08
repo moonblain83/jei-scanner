@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-08T10:59:22+09:00",
+ "updated_at": "2026-12-08T11:29:14+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
  "count": 97,
@@ -23,12 +23,12 @@
    "name": "휴네시온",
    "market": "KOSDAQ",
    "detected_date": "2026-12-08",
-   "close": 3900.0,
-   "vol_ratio": 25.7,
-   "tv_ratio": 33.6,
+   "close": 4060.0,
+   "vol_ratio": 27.3,
+   "tv_ratio": 37.1,
    "above_ma20": true,
    "first_seen": "2026-12-08T09:59:33+09:00",
-   "updated_at": "2026-12-08T10:59:22+09:00",
+   "updated_at": "2026-12-08T11:29:14+09:00",
    "surge_days": 1
   },
   {
@@ -62,12 +62,12 @@
    "name": "이글루",
    "market": "KOSDAQ",
    "detected_date": "2026-12-08",
-   "close": 11240.0,
-   "vol_ratio": 7.8,
-   "tv_ratio": 11.3,
+   "close": 11250.0,
+   "vol_ratio": 9.1,
+   "tv_ratio": 13.2,
    "above_ma20": true,
    "first_seen": "2026-12-08T09:59:33+09:00",
-   "updated_at": "2026-12-08T10:59:22+09:00",
+   "updated_at": "2026-12-08T11:29:14+09:00",
    "surge_days": 1
   },
   {
@@ -88,12 +88,12 @@
    "name": "한국정보인증",
    "market": "KOSDAQ",
    "detected_date": "2026-12-08",
-   "close": 11130.0,
-   "vol_ratio": 9.9,
-   "tv_ratio": 11.7,
+   "close": 11200.0,
+   "vol_ratio": 10.2,
+   "tv_ratio": 12.1,
    "above_ma20": true,
    "first_seen": "2026-12-04T09:59:19+09:00",
-   "updated_at": "2026-12-08T10:59:22+09:00",
+   "updated_at": "2026-12-08T11:29:14+09:00",
    "surge_days": 1
   },
   {
@@ -114,12 +114,12 @@
    "name": "카페24",
    "market": "KOSDAQ",
    "detected_date": "2026-12-08",
-   "close": 21850.0,
-   "vol_ratio": 8.2,
-   "tv_ratio": 11.5,
+   "close": 21700.0,
+   "vol_ratio": 9.0,
+   "tv_ratio": 12.4,
    "above_ma20": true,
    "first_seen": "2026-12-08T10:59:22+09:00",
-   "updated_at": "2026-12-08T10:59:22+09:00",
+   "updated_at": "2026-12-08T11:29:14+09:00",
    "surge_days": 1
   },
   {
@@ -153,12 +153,12 @@
    "name": "폴라리스AI",
    "market": "KOSDAQ",
    "detected_date": "2026-12-08",
-   "close": 5480.0,
-   "vol_ratio": 10.0,
-   "tv_ratio": 12.3,
+   "close": 5180.0,
+   "vol_ratio": 11.6,
+   "tv_ratio": 13.5,
    "above_ma20": true,
    "first_seen": "2026-12-08T09:59:33+09:00",
-   "updated_at": "2026-12-08T10:59:22+09:00",
+   "updated_at": "2026-12-08T11:29:14+09:00",
    "surge_days": 1
   },
   {
@@ -223,7 +223,7 @@
    "tv_ratio": 5.9,
    "above_ma20": true,
    "first_seen": "2026-12-08T04:29:45+09:00",
-   "updated_at": "2026-12-08T09:59:33+09:00",
+   "updated_at": "2026-12-08T11:29:14+09:00",
    "surge_days": 1
   },
   {
@@ -232,11 +232,11 @@
    "market": "US",
    "detected_date": "2026-12-07",
    "close": 91.09,
-   "vol_ratio": 4.0,
+   "vol_ratio": 4.1,
    "tv_ratio": 4.3,
    "above_ma20": true,
    "first_seen": "2026-12-08T06:01:43+09:00",
-   "updated_at": "2026-12-08T09:59:33+09:00",
+   "updated_at": "2026-12-08T11:29:14+09:00",
    "surge_days": 1
   },
   {
@@ -249,7 +249,7 @@
    "tv_ratio": 3.3,
    "above_ma20": true,
    "first_seen": "2026-12-08T06:01:43+09:00",
-   "updated_at": "2026-12-08T09:59:33+09:00",
+   "updated_at": "2026-12-08T11:29:14+09:00",
    "surge_days": 1
   },
   {
