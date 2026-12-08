@@ -1,10 +1,23 @@
 {
  "schema": 1,
- "updated_at": "2026-12-08T12:59:10+09:00",
+ "updated_at": "2026-12-08T13:29:12+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
- "count": 98,
+ "count": 100,
  "items": [
+  {
+   "symbol": "347890.KQ",
+   "name": "엠엑스온",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-08",
+   "close": 4030.0,
+   "vol_ratio": 244.2,
+   "tv_ratio": 286.9,
+   "above_ma20": true,
+   "first_seen": "2026-12-08T13:29:12+09:00",
+   "updated_at": "2026-12-08T13:29:12+09:00",
+   "surge_days": 1
+  },
   {
    "symbol": "304100.KQ",
    "name": "솔트룩스",
@@ -23,12 +36,12 @@
    "name": "휴네시온",
    "market": "KOSDAQ",
    "detected_date": "2026-12-08",
-   "close": 3970.0,
-   "vol_ratio": 30.4,
-   "tv_ratio": 40.4,
+   "close": 4005.0,
+   "vol_ratio": 30.8,
+   "tv_ratio": 41.4,
    "above_ma20": true,
    "first_seen": "2026-12-08T09:59:33+09:00",
-   "updated_at": "2026-12-08T12:59:10+09:00",
+   "updated_at": "2026-12-08T13:29:12+09:00",
    "surge_days": 1
   },
   {
@@ -84,16 +97,29 @@
    "surge_days": 1
   },
   {
+   "symbol": "058850.KS",
+   "name": "KTcs",
+   "market": "KOSPI",
+   "detected_date": "2026-12-08",
+   "close": 2740.0,
+   "vol_ratio": 28.7,
+   "tv_ratio": 34.5,
+   "above_ma20": true,
+   "first_seen": "2026-12-08T13:29:12+09:00",
+   "updated_at": "2026-12-08T13:29:12+09:00",
+   "surge_days": 1
+  },
+  {
    "symbol": "053300.KQ",
    "name": "한국정보인증",
    "market": "KOSDAQ",
    "detected_date": "2026-12-08",
-   "close": 10790.0,
-   "vol_ratio": 11.0,
-   "tv_ratio": 12.6,
+   "close": 11000.0,
+   "vol_ratio": 11.3,
+   "tv_ratio": 13.1,
    "above_ma20": true,
    "first_seen": "2026-12-04T09:59:19+09:00",
-   "updated_at": "2026-12-08T12:59:10+09:00",
+   "updated_at": "2026-12-08T13:29:12+09:00",
    "surge_days": 1
   },
   {
@@ -153,12 +179,12 @@
    "name": "폴라리스AI",
    "market": "KOSDAQ",
    "detected_date": "2026-12-08",
-   "close": 5240.0,
-   "vol_ratio": 12.3,
-   "tv_ratio": 14.4,
+   "close": 5340.0,
+   "vol_ratio": 12.7,
+   "tv_ratio": 15.2,
    "above_ma20": true,
    "first_seen": "2026-12-08T09:59:33+09:00",
-   "updated_at": "2026-12-08T12:59:10+09:00",
+   "updated_at": "2026-12-08T13:29:12+09:00",
    "surge_days": 1
   },
   {
@@ -205,12 +231,12 @@
    "name": "페스카로",
    "market": "KOSDAQ",
    "detected_date": "2026-12-08",
-   "close": 8320.0,
-   "vol_ratio": 20.3,
-   "tv_ratio": 24.6,
+   "close": 8460.0,
+   "vol_ratio": 20.9,
+   "tv_ratio": 25.7,
    "above_ma20": true,
    "first_seen": "2026-12-08T11:59:14+09:00",
-   "updated_at": "2026-12-08T12:59:10+09:00",
+   "updated_at": "2026-12-08T13:29:12+09:00",
    "surge_days": 1
   },
   {
@@ -236,7 +262,7 @@
    "tv_ratio": 5.9,
    "above_ma20": true,
    "first_seen": "2026-12-08T04:29:45+09:00",
-   "updated_at": "2026-12-08T12:59:10+09:00",
+   "updated_at": "2026-12-08T13:29:12+09:00",
    "surge_days": 1
   },
   {
@@ -249,7 +275,7 @@
    "tv_ratio": 4.3,
    "above_ma20": true,
    "first_seen": "2026-12-08T06:01:43+09:00",
-   "updated_at": "2026-12-08T12:59:10+09:00",
+   "updated_at": "2026-12-08T13:29:12+09:00",
    "surge_days": 1
   },
   {
@@ -262,7 +288,7 @@
    "tv_ratio": 3.3,
    "above_ma20": true,
    "first_seen": "2026-12-08T06:01:43+09:00",
-   "updated_at": "2026-12-08T12:59:10+09:00",
+   "updated_at": "2026-12-08T13:29:12+09:00",
    "surge_days": 1
   },
   {
