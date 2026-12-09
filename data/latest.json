@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updated_at": "2026-12-10T08:53:01+09:00",
- "updated_label": "2026-12-10 08:53 KST",
+ "updated_at": "2026-12-10T08:59:30+09:00",
+ "updated_label": "2026-12-10 08:59 KST",
  "market_date": "2026-12-09",
  "us_market_date": "2026-12-09",
  "market_note": "한국장 12/09 종가 · 미국장 12/09 마감",
@@ -582,7 +582,7 @@
    "2": 9,
    "3": 12
   },
-  "updated_at": "2026-12-10T08:53:01+09:00",
+  "updated_at": "2026-12-10T08:59:30+09:00",
   "session": {
    "KR": "09:00~15:30 KST",
    "US": "09:30~16:00 ET"
@@ -2675,7 +2675,7 @@
   ]
  },
  "indexRegime": {
-  "asOf": "2026-12-10 08:52 KST",
+  "asOf": "2026-12-10 08:59 KST",
   "label": "10거래일 뒤 종가 수익률 ≥ +1%",
   "rule": {
    "buy": 0.58,
@@ -4266,7 +4266,7 @@
     "score": 28.8,
     "zone": "공포",
     "rating": "fear",
-    "time": "2026-12-09T23:05:33+00:00",
+    "time": "2026-12-09T23:40:28+00:00",
     "prevClose": 30.7,
     "prevWeek": 43.2,
     "prevMonth": 31.5,
@@ -4406,7 +4406,7 @@
      "source": "CNN (market_volatility_vix)"
     },
     "source": "https://production.dataviz.cnn.io/index/fearandgreed/graphdata",
-    "cached": true
+    "cached": false
    },
    "vix": {
     "level": 20.73,
@@ -4437,10 +4437,10 @@
      "symbol": "KRW=X",
      "unit": "원",
      "dec": 1,
-     "price": 1317.73,
+     "price": 1317.87,
      "prev": 1311.71,
-     "chg": 6.02,
-     "chgPct": 0.46,
+     "chg": 6.16,
+     "chgPct": 0.47,
      "bp": null,
      "date": "2026-12-09",
      "source": "야후 파이낸스"
@@ -4465,10 +4465,10 @@
      "symbol": "GC=F",
      "unit": "$/oz",
      "dec": 1,
-     "price": 3862.4,
+     "price": 3860.1,
      "prev": 3797.1001,
-     "chg": 65.2999,
-     "chgPct": 1.72,
+     "chg": 62.9999,
+     "chgPct": 1.66,
      "bp": null,
      "date": "2026-12-09",
      "source": "야후 파이낸스"
@@ -4479,10 +4479,10 @@
      "symbol": "SI=F",
      "unit": "$/oz",
      "dec": 2,
-     "price": 47.21,
+     "price": 47.11,
      "prev": 44.924,
-     "chg": 2.286,
-     "chgPct": 5.09,
+     "chg": 2.186,
+     "chgPct": 4.87,
      "bp": null,
      "date": "2026-12-09",
      "source": "야후 파이낸스"
@@ -4493,10 +4493,10 @@
      "symbol": "CL=F",
      "unit": "$/bbl",
      "dec": 2,
-     "price": 82.35,
+     "price": 82.32,
      "prev": 82.29,
-     "chg": 0.06,
-     "chgPct": 0.07,
+     "chg": 0.03,
+     "chgPct": 0.04,
      "bp": null,
      "date": "2026-12-09",
      "source": "야후 파이낸스"
@@ -4507,10 +4507,10 @@
      "symbol": "HG=F",
      "unit": "$/lb",
      "dec": 3,
-     "price": 5.6885,
+     "price": 5.6835,
      "prev": 5.5025,
-     "chg": 0.186,
-     "chgPct": 3.38,
+     "chg": 0.181,
+     "chgPct": 3.29,
      "bp": null,
      "date": "2026-12-09",
      "source": "야후 파이낸스"
@@ -4521,10 +4521,10 @@
      "symbol": "BTC-USD",
      "unit": "$",
      "dec": 0,
-     "price": 50528.08,
+     "price": 50443.78,
      "prev": 47297.5195,
-     "chg": 3230.5605,
-     "chgPct": 6.83,
+     "chg": 3146.2605,
+     "chgPct": 6.65,
      "bp": null,
      "date": "2026-12-09",
      "source": "야후 파이낸스"
@@ -4638,7 +4638,7 @@
   }
  },
  "flow4": {
-  "asOf": "2026-12-10 08:53 KST",
+  "asOf": "2026-12-10 08:59 KST",
   "date": "2026-12-10",
   "rules": {
    "shortFloat": 10.0,
@@ -9619,8 +9619,8 @@
  },
  "alertBoard": {
   "schema": 1,
-  "updated_at": "2026-12-10T08:53:07+09:00",
-  "updated_label": "12/10 08:53 KST",
+  "updated_at": "2026-12-10T08:59:36+09:00",
+  "updated_label": "12/10 08:59 KST",
   "rules": {
    "dup": "2개 이상 전략 동시 포착",
    "m5": "최근 완성 5분봉 ①종가>당일 누적 VWAP ②EMA(9)>EMA(21) ③양봉+직전 10봉 평균 거래량 1.2배",
