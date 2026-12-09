@@ -2190,7 +2190,7 @@
   }
   function abGap(o){
     if(o.gap==null || isNaN(o.gap)) return '';
-    return '<span class="ab-gap">'+esc(o.gap_label||'')+'<b class="'+cls(o.gap)+'">'+(o.gap>0?'+':'')+num(o.gap,1)+'%</b></span>';
+    return '<span class="ab-gap">'+esc(o.gap_label||'')+'&nbsp;<b class="'+cls(o.gap)+'">'+(o.gap>0?'+':'')+num(o.gap,1)+'%</b></span>';
   }
   function abAttr(o){
     return ' data-sym="'+esc(o.symbol||'')+'" data-nm="'+esc(o.name)+'"'
