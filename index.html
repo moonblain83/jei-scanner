@@ -279,6 +279,18 @@
   .ab-watch .wd{font-size:9.5px;color:var(--tx3);font-weight:600;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .ab-watch .wp{font-family:var(--num);font-size:12px;font-weight:800;white-space:nowrap}
 
+  /* ── 🌱 세력 꿈틀이(관찰용) ── */
+  .wg{padding:10px 12px;margin:7px 0;cursor:pointer}
+  .wg:active{opacity:.9}
+  .wg-note{margin:7px 0 0;padding:10px 12px;font-size:10.5px;line-height:1.55;color:var(--tx2);font-weight:600;word-break:keep-all}
+  .wg-note b{color:var(--tx)}
+  .wg-note .ln{display:block;margin-top:4px;color:var(--tx3);font-size:9.5px}
+  .wg-note .lead{display:block;margin-top:6px;font-size:10px;font-weight:800;color:var(--green)}
+  .wg-wait{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+  .wg-w{display:inline-flex;align-items:center;gap:4px;padding:4px 7px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);font-size:10px;font-weight:700;color:var(--tx3)}
+  .wg-w b{font-family:var(--num);font-size:11px;font-weight:800;color:var(--cyan)}
+  .wg-w.stop b{color:var(--red)}
+
   /* 청백 · 일지 */
   .hero{position:relative;padding:15px;margin:10px 0 0;overflow:hidden}
   .hero::after{
@@ -708,6 +720,7 @@
   <!-- ══ 4. 🎯 매매 알림 (보유·목표가 · 오늘의 타점) ══ -->
   <section class="view" id="view-alerts" role="tabpanel">
     <div id="alertBoard"></div>
+    <div id="wiggleWatch"></div>
 
     <div class="sec" style="margin-top:16px"><h2>🔔 가동 중인 매매알림</h2><span class="cnt" id="cAlerts">0개 전략</span><span class="hint">탭하면 조건 펼침</span></div>
     <div id="alertList"></div>
@@ -2127,7 +2140,7 @@
   }
 
   function cmBind(){
-    ['#vcpList', '#regimeList', '#coilList', '#fibC1List', '#fibC2List', '#fibNearList', '#surgeList', '#preList', '#bigList', '#flowTopList', '#flow4Body', '#alertList', '#alertBoard', '#bookBody'].forEach(function(sel){
+    ['#vcpList', '#regimeList', '#coilList', '#fibC1List', '#fibC2List', '#fibNearList', '#surgeList', '#preList', '#bigList', '#flowTopList', '#flow4Body', '#alertList', '#alertBoard', '#wiggleWatch', '#bookBody'].forEach(function(sel){
       var box = $(sel);
       if(!box || typeof box.addEventListener !== 'function') return;
       box.addEventListener('click', function(ev){
@@ -2312,6 +2325,90 @@
     if(more) more.addEventListener('click', function(){ AB.more = !AB.more; renderAlertBoard(); });
   }
 
+  /* ── 🌱 세력 꿈틀이 (관찰용 · 20이평 눌림 대기) — 알림 없음 ── */
+  var WG = { filter:'all', more:false, cap:10 };
+
+  function wgPx(v, mkt){
+    if(v==null||isNaN(v)) return '—';
+    return mkt==='US' ? '$'+num(v,2) : num(Math.round(v),0)+'원';
+  }
+  function wgCard(x){
+    var mkt = x.market || 'KR';
+    var gap = x.ma20_gap_pct;
+    var tv = (mkt==='US') ? ('$'+num(x.tv5_musd,1)+'M') : (num(x.tv5_eok,1)+'억');
+    var line = '5봉 평균 '+num(x.vol5,0)+'주'
+      + (x.vol5_ratio!=null ? ' (20봉 평균 ×'+num(x.vol5_ratio,2)+')' : '')
+      + ' · 대금 '+tv+' · 2배 거래량 '+(x.vol_repeat||0)+'회'
+      + ' · 역배열 '+num(x.bear_days,0)+(x.bear_capped?'봉+':'봉');
+    return '<article class="card wg chartable"'+abAttr(x)+'>'
+      + '<div class="ab-top"><span class="mkt '+mkt.toLowerCase()+'">'+mkt+'</span>'
+      + '<div style="min-width:0;flex:1"><div class="ab-nm">'+esc(x.name)+'</div>'
+      + '<div class="ab-sub">'+esc(x.code||x.symbol||'')+' · 20/60 밀집 '+num(x.ma20_ma60_gap_pct,2)+'%</div></div>'
+      + '<div class="ab-px">'+wgPx(x.price, mkt)+abChg(x.chg)+'</div></div>'
+      + '<div class="wg-wait">'
+      + '<span class="wg-w">지정가 <b>'+wgPx(x.entry, mkt)+'</b></span>'
+      + '<span class="wg-w stop">손절 <b>'+wgPx(x.stop, mkt)+'</b></span>'
+      + '<span class="wg-w">20일선 <b>'+(gap>0?'+':'')+num(gap,2)+'%</b></span>'
+      + '</div>'
+      + '<div class="ab-badges">'+(x.near?'<span class="pill on">지정가 근접</span>':'')+abM5(x.m5)+'</div>'
+      + '<div class="ab-line">'+esc(line)+'</div>'
+      + '</article>';
+  }
+
+  function renderWiggle(){
+    var box = $('#wiggleWatch');
+    if(!box) return;
+    var w = (DATA && DATA.wiggle) || null;
+    var items = ((w && w.items) || []).filter(function(x){ return x && x.symbol; });
+    var h = '<div class="sec" style="margin-top:18px"><h2>🌱 세력 꿈틀이</h2>'
+      + '<span class="cnt">'+items.length+'</span><span class="hint">관찰용 · 자동 알림 없음</span></div>';
+    if(!items.length){
+      h += emptyBox('오늘은 세력 꿈틀이 조건에 걸린 종목이 없어요', (w && w.error) ? w.error : '스터디 11장 검색식 기준(종가 확정 후 갱신)');
+      box.innerHTML = h;
+      return;
+    }
+    var near = items.filter(function(x){ return x.near; }).length;
+    var rep = items.filter(function(x){ return (x.vol_repeat||0)>=2; }).length;
+    var bt = (w && w.backtest) || {};
+    h += '<div class="card wg-note">'
+      + '<b>'+esc((w && w.rule) || '')+'</b>'
+      + '<span class="ln">코스피·코스닥 상장 종목 '+num((w && w.universe)||0,0)+'개(+ 스캐너 미국 종목)를 마지막 일봉('+esc((w && w.as_of) || '—')+') 기준으로 훑었어요. 목록은 하루 1회 갱신돼요.</span>'
+      + '<span class="lead">20일선 눌림 지정가 · -7% 손절 관찰용 (자동 알림 없음)</span>'
+      + '<span class="ln">'+esc((w && w.plan) || '')+'</span>'
+      + (bt.pullback ? '<span class="ln">3년 백테스트 · '+esc(bt.pullback)+'</span>' : '')
+      + (bt.chase ? '<span class="ln">참고 · '+esc(bt.chase)+'</span>' : '')
+      + '</div>';
+    h += '<div class="ab-chips">'
+      + '<button class="ab-chip" data-w="all" aria-pressed="'+(WG.filter==='all')+'">전체 <b>'+items.length+'</b></button>'
+      + '<button class="ab-chip" data-w="near" aria-pressed="'+(WG.filter==='near')+'">지정가 3% 이내 <b>'+near+'</b></button>'
+      + '<button class="ab-chip" data-w="rep" aria-pressed="'+(WG.filter==='rep')+'">2배 거래량 2회+ <b>'+rep+'</b></button>'
+      + '</div>';
+    var rows = items.filter(function(x){
+      if(!inQ(x)) return false;
+      if(WG.filter==='near') return !!x.near;
+      if(WG.filter==='rep') return (x.vol_repeat||0)>=2;
+      return true;
+    });
+    var cap = (WG.filter==='all' && !WG.more) ? WG.cap : rows.length;
+    var shown = rows.slice(0, cap);
+    h += shown.map(wgCard).join('');
+    if(rows.length > shown.length){
+      h += '<button class="ab-more" id="wgMore">▼ 나머지 '+(rows.length-shown.length)+'개 더 보기</button>';
+    }else if(WG.filter==='all' && WG.more && rows.length > WG.cap){
+      h += '<button class="ab-more" id="wgMore">▲ 접기</button>';
+    }
+    h += '<p class="note">'+esc((w && w.note) || '관찰용 목록 · 자동 알림 없음')
+      + ' · 지정가는 매일 20일선으로 다시 계산돼요. 이 목록 때문에 30분 자동 갱신이 늦지 않도록 종목 일봉은 하루 1회만 새로 받아요.</p>';
+    box.innerHTML = h;
+    $$('#wiggleWatch .ab-chip').forEach(function(c){
+      c.addEventListener('click', function(){
+        WG.filter = c.getAttribute('data-w'); WG.more = false; renderWiggle();
+      });
+    });
+    var more = $('#wgMore');
+    if(more) more.addEventListener('click', function(){ WG.more = !WG.more; renderWiggle(); });
+  }
+
   function renderAlerts(){
     renderAlertBoard();
     var list = (DATA && DATA.alerts) || [];
@@ -2455,7 +2552,7 @@
   });
   $('#q').addEventListener('input', function(){
     state.q = this.value.trim();
-    renderVcp(); renderFib(); renderSurge(); renderAlerts();
+    renderVcp(); renderFib(); renderSurge(); renderAlerts(); renderWiggle();
   });
 
   /* ── 종목 탭 → 차트 모달 바인딩 ── */
@@ -2483,7 +2580,7 @@
   }
 
   function renderAll(){
-    renderVcp(); renderRegime(); renderSentiment(); renderMacro(); renderLiquidity(); renderFlow4(); renderFib(); renderSurge(); renderAlerts(); renderBook(); setMeta();
+    renderVcp(); renderRegime(); renderSentiment(); renderMacro(); renderLiquidity(); renderFlow4(); renderFib(); renderSurge(); renderAlerts(); renderWiggle(); renderBook(); setMeta();
   }
 
   function boot(){
@@ -2508,7 +2605,7 @@
     var el = $('#view-' + m[1]);
     if(el) setView(m[1]);
   }
-  function emptyData(){ return {vcp:{kr:[],us:[]}, coil:[], surgeKosdaq:[], surgeKospi:[], surgeUs:[], preSurge:{}, fibBB:{cond1:[],cond2:[],near:[]}, indexRegime:{indices:[], summary:{}}, flow4:{rows:[]}, alerts:[], alertBoard:{positions:[],signals:[],watch:[]}}; }
+  function emptyData(){ return {vcp:{kr:[],us:[]}, coil:[], surgeKosdaq:[], surgeKospi:[], surgeUs:[], preSurge:{}, fibBB:{cond1:[],cond2:[],near:[]}, indexRegime:{indices:[], summary:{}}, flow4:{rows:[]}, alerts:[], alertBoard:{positions:[],signals:[],watch:[]}, wiggle:{items:[], count:0}}; }
 
   $('#refreshBtn').addEventListener('click', function(){
     var b = this;
