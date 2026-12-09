@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-10T04:59:23+09:00",
+ "updated_at": "2026-12-10T05:29:37+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
  "count": 118,
@@ -10,12 +10,12 @@
    "name": "Navan",
    "market": "US",
    "detected_date": "2026-12-09",
-   "close": 33.51,
-   "vol_ratio": 3.3,
-   "tv_ratio": 4.1,
+   "close": 33.42,
+   "vol_ratio": 3.5,
+   "tv_ratio": 4.3,
    "above_ma20": true,
    "first_seen": "2026-12-10T04:29:39+09:00",
-   "updated_at": "2026-12-10T04:59:23+09:00",
+   "updated_at": "2026-12-10T05:29:37+09:00",
    "surge_days": 1
   },
   {
@@ -23,12 +23,12 @@
    "name": "Modexus Solutions",
    "market": "US",
    "detected_date": "2026-12-09",
-   "close": 251.97,
-   "vol_ratio": 8.6,
-   "tv_ratio": 14.5,
+   "close": 251.69,
+   "vol_ratio": 9.2,
+   "tv_ratio": 15.4,
    "above_ma20": true,
    "first_seen": "2026-12-08T04:29:45+09:00",
-   "updated_at": "2026-12-10T04:59:23+09:00",
+   "updated_at": "2026-12-10T05:29:37+09:00",
    "surge_days": 1
   },
   {
@@ -36,12 +36,12 @@
    "name": "MBX Biosciences",
    "market": "US",
    "detected_date": "2026-12-09",
-   "close": 79.09,
-   "vol_ratio": 11.3,
-   "tv_ratio": 15.9,
+   "close": 78.58,
+   "vol_ratio": 11.9,
+   "tv_ratio": 16.7,
    "above_ma20": true,
    "first_seen": "2026-12-10T04:29:39+09:00",
-   "updated_at": "2026-12-10T04:59:23+09:00",
+   "updated_at": "2026-12-10T05:29:37+09:00",
    "surge_days": 1
   },
   {
@@ -49,12 +49,12 @@
    "name": "Chewy",
    "market": "US",
    "detected_date": "2026-12-09",
-   "close": 25.73,
-   "vol_ratio": 5.2,
-   "tv_ratio": 6.5,
+   "close": 25.83,
+   "vol_ratio": 5.5,
+   "tv_ratio": 7.0,
    "above_ma20": true,
    "first_seen": "2026-12-10T04:29:39+09:00",
-   "updated_at": "2026-12-10T04:59:23+09:00",
+   "updated_at": "2026-12-10T05:29:37+09:00",
    "surge_days": 1
   },
   {
@@ -62,12 +62,12 @@
    "name": "AeroVironment",
    "market": "US",
    "detected_date": "2026-12-09",
-   "close": 141.6,
-   "vol_ratio": 5.8,
-   "tv_ratio": 8.1,
+   "close": 138.42,
+   "vol_ratio": 6.2,
+   "tv_ratio": 8.4,
    "above_ma20": true,
    "first_seen": "2026-12-10T04:29:39+09:00",
-   "updated_at": "2026-12-10T04:59:23+09:00",
+   "updated_at": "2026-12-10T05:29:37+09:00",
    "surge_days": 1
   },
   {
@@ -132,7 +132,7 @@
    "tv_ratio": 20.0,
    "above_ma20": true,
    "first_seen": "2026-12-07T09:59:14+09:00",
-   "updated_at": "2026-12-10T04:59:23+09:00",
+   "updated_at": "2026-12-10T05:29:37+09:00",
    "surge_days": 1
   },
   {
@@ -158,7 +158,7 @@
    "tv_ratio": 26.1,
    "above_ma20": true,
    "first_seen": "2026-12-08T15:29:17+09:00",
-   "updated_at": "2026-12-10T04:59:23+09:00",
+   "updated_at": "2026-12-10T05:29:37+09:00",
    "surge_days": 1
   },
   {
@@ -171,7 +171,7 @@
    "tv_ratio": 25.1,
    "above_ma20": true,
    "first_seen": "2026-12-08T09:59:33+09:00",
-   "updated_at": "2026-12-10T04:59:23+09:00",
+   "updated_at": "2026-12-10T05:29:37+09:00",
    "surge_days": 1
   },
   {
@@ -184,7 +184,7 @@
    "tv_ratio": 15.7,
    "above_ma20": true,
    "first_seen": "2026-12-04T09:59:19+09:00",
-   "updated_at": "2026-12-10T04:59:23+09:00",
+   "updated_at": "2026-12-10T05:29:37+09:00",
    "surge_days": 1
   },
   {
@@ -210,7 +210,7 @@
    "tv_ratio": 13.6,
    "above_ma20": true,
    "first_seen": "2026-12-08T10:59:22+09:00",
-   "updated_at": "2026-12-10T04:59:23+09:00",
+   "updated_at": "2026-12-10T05:29:37+09:00",
    "surge_days": 1
   },
   {
@@ -223,7 +223,7 @@
    "tv_ratio": 35.7,
    "above_ma20": true,
    "first_seen": "2026-12-07T10:24:21+09:00",
-   "updated_at": "2026-12-10T04:59:23+09:00",
+   "updated_at": "2026-12-10T05:29:37+09:00",
    "surge_days": 1
   },
   {
