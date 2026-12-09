@@ -236,6 +236,49 @@
   .chip .cc{font-family:var(--num);font-size:10px;font-weight:800;padding:1px 4px;border-radius:4px}
   .tap{font-size:11px;color:var(--tx3);margin-top:11px;font-weight:600}
 
+  /* ── 🎯 매매 알림 보드 ── */
+  .ab-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:9px;margin:10px 0 0}
+  .ab-s{padding:8px 3px;border-radius:11px;background:var(--bg2);border:1px solid var(--line);text-align:center}
+  .ab-s b{display:block;font-family:var(--num);font-size:17px;font-weight:800;letter-spacing:-0.04em;line-height:1.15}
+  .ab-s span{display:block;font-size:9px;font-weight:700;color:var(--tx3);margin-top:1px;white-space:nowrap;letter-spacing:-0.02em}
+  .ab-s.dup b{color:var(--violet)}
+  .ab-s.m3 b{color:var(--green)}
+  .ab-s.m2 b{color:var(--amber)}
+  .ab-s.pos b{color:var(--cyan)}
+  .ab-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:9px 0 1px}
+  .ab-chips::-webkit-scrollbar{display:none}
+  .ab-chip{
+    flex:none;display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:999px;
+    background:rgba(21,31,51,.8);border:1px solid var(--line);color:var(--tx2);
+    font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;
+  }
+  .ab-chip b{font-family:var(--num);font-size:10px;color:var(--tx3);font-weight:800}
+  .ab-chip[aria-pressed="true"]{color:#031018;background:linear-gradient(135deg,#22d3ee,#38e8c8);border-color:transparent}
+  .ab-chip[aria-pressed="true"] b{color:rgba(3,16,24,.62)}
+  .abp,.abg{padding:10px 12px;margin:7px 0;cursor:pointer}
+  .abp:active,.abg:active{opacity:.9}
+  .ab-top{display:flex;align-items:center;gap:7px}
+  .ab-nm{font-size:14.5px;font-weight:800;letter-spacing:-0.03em;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ab-sub{font-size:10px;color:var(--tx3);font-weight:600;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ab-px{margin-left:auto;text-align:right;font-family:var(--num);font-size:14px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+  .ab-px .chg{font-size:10px;padding:1px 4px}
+  .ab-bot{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:7px}
+  .ab-next{font-size:11px;font-weight:700;color:var(--tx);letter-spacing:-0.02em}
+  .ab-rule{font-size:9.5px;color:var(--tx3);font-weight:600;margin-top:4px;line-height:1.45;word-break:keep-all}
+  .ab-gap{font-size:9.5px;font-weight:700;color:var(--tx3);font-family:var(--num);white-space:nowrap}
+  .ab-gap b{font-weight:800;margin-left:2px}
+  .ab-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+  .ab-line{font-size:10.5px;color:var(--tx2);font-weight:600;margin-top:5px;line-height:1.45;word-break:keep-all}
+  .pill.star{color:#f0e6ff;background:rgba(167,139,250,.2);border-color:rgba(167,139,250,.5);font-weight:800}
+  .pill.red{color:var(--red);border-color:rgba(248,113,113,.32);background:var(--red-dim)}
+  .ab-more{width:100%;margin:9px 0 0;padding:10px;border-radius:11px;background:var(--card);border:1px dashed var(--line2);color:var(--tx2);font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
+  .ab-more:active{background:var(--card3)}
+  .ab-watch{display:grid;grid-template-columns:auto 1fr auto;gap:7px;align-items:center;padding:8px 12px;margin:6px 0}
+  .ab-watch .wl{font-size:9.5px;font-weight:800;padding:2px 5px;border-radius:5px;color:var(--amber);background:var(--amber-dim);border:1px solid rgba(251,191,36,.28);white-space:nowrap}
+  .ab-watch .wn{font-size:12.5px;font-weight:800;letter-spacing:-0.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ab-watch .wd{font-size:9.5px;color:var(--tx3);font-weight:600;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ab-watch .wp{font-family:var(--num);font-size:12px;font-weight:800;white-space:nowrap}
+
   /* 청백 · 일지 */
   .hero{position:relative;padding:15px;margin:10px 0 0;overflow:hidden}
   .hero::after{
@@ -546,9 +589,9 @@
   <div class="tabs" role="tablist" id="tabbar">
     <button class="tab" role="tab" data-view="vcp" aria-selected="true">🌀 변동성 압축 <span class="n" id="nVcp">0</span></button>
     <button class="tab" role="tab" data-view="regime" aria-selected="false">🚦 지수 신호등 <span class="n" id="nRegime">0</span></button>
+    <button class="tab" role="tab" data-view="alerts" aria-selected="false">🎯 매매 알림 <span class="n" id="nAlerts">0</span></button>
     <button class="tab" role="tab" data-view="fib" aria-selected="false">📐 피보볼밴 <span class="n" id="nFib">0</span></button>
     <button class="tab" role="tab" data-view="surge" aria-selected="false">🔥 거래량 급증 <span class="n" id="nSurge">0</span></button>
-    <button class="tab" role="tab" data-view="alerts" aria-selected="false">🔔 매매알림 <span class="n" id="nAlerts">0</span></button>
     <button class="tab" role="tab" data-view="book" aria-selected="false">💼 청백 · 일지</button>
   </div>
 </div>
@@ -662,11 +705,20 @@
     <p class="note"><b>PRE_SURGE</b>는 주가가 아직 조용한데 거래량만 먼저 실리는 자리예요. 급등 뒤 추격보다 <b>급등 전 선행 신호</b>를 잡는 쪽에 무게를 뒀습니다.</p>
   </section>
 
-  <!-- ══ 4. 매매알림 ══ -->
+  <!-- ══ 4. 🎯 매매 알림 (보유·목표가 · 오늘의 타점) ══ -->
   <section class="view" id="view-alerts" role="tabpanel">
-    <div class="sec" style="margin-top:12px"><h2>🔔 가동 중인 매매알림</h2><span class="cnt" id="cAlerts">0개 전략</span><span class="hint">탭하면 조건 펼침</span></div>
+    <div id="alertBoard"></div>
+
+    <div class="sec" style="margin-top:16px"><h2>🔔 가동 중인 매매알림</h2><span class="cnt" id="cAlerts">0개 전략</span><span class="hint">탭하면 조건 펼침</span></div>
     <div id="alertList"></div>
-    <p class="note">카드의 가격은 <b>마지막 시세</b>이고, 실제 신호 판정은 알림 스크립트의 조건(RSI·IBS·200일선)으로 따로 계산됩니다. 조건을 눌러 펼치면 종목과 기준을 한눈에 볼 수 있어요.</p>
+    <p class="note">
+      위 <b>📌 보유·목표가</b>는 알림 스크립트의 상태 파일(체결가·주수·목표가)과 마지막 시세로 계산했어요.
+      <b>🎯 오늘의 타점</b>은 스캐너가 이미 잡은 전략(VCP·저항선·급증·전조·피보볼밴)을 종목별로 합쳐
+      <b>⭐ 2개 이상 동시 포착</b>과 <b>5분봉 3/3·2/3</b>만 위에서부터 세운 목록입니다.
+      <b>🔔 관심군</b>은 IBS·RSI(2)·볼밴 하단·FVG 조건을 일봉 종가로 가볍게 다시 본 결과이고,
+      실제 알림 판정은 각 알림 스크립트(30분·15분 주기)가 따로 합니다.
+      카드의 가격은 <b>마지막 시세</b>라서 장 마감 뒤에는 종가로 보입니다.
+    </p>
   </section>
 
   <!-- ══ 5. 청백 · 매매일지 ══ -->
@@ -2075,7 +2127,7 @@
   }
 
   function cmBind(){
-    ['#vcpList', '#regimeList', '#coilList', '#fibC1List', '#fibC2List', '#fibNearList', '#surgeList', '#preList', '#bigList', '#flowTopList', '#flow4Body', '#alertList', '#bookBody'].forEach(function(sel){
+    ['#vcpList', '#regimeList', '#coilList', '#fibC1List', '#fibC2List', '#fibNearList', '#surgeList', '#preList', '#bigList', '#flowTopList', '#flow4Body', '#alertList', '#alertBoard', '#bookBody'].forEach(function(sel){
       var box = $(sel);
       if(!box || typeof box.addEventListener !== 'function') return;
       box.addEventListener('click', function(ev){
@@ -2120,7 +2172,148 @@
     }
   }
 
+  /* ── 🎯 매매 알림 보드 (?view=alerts) ── */
+  var AB = { filter:'all', more:false };
+
+  function abPill(text, tone){
+    var map = {amber:'warn', green:'on', red:'red', cyan:'cyan', violet:'violet'};
+    return '<span class="pill '+(map[tone]||'cyan')+'">'+esc(text)+'</span>';
+  }
+  function abM5(m){
+    if(!m || m.score==null || isNaN(Number(m.score))) return '';
+    var sc = Math.max(0, Math.min(3, Number(m.score)));
+    var lab = ['s0','s1','s2','s3'][sc];
+    return '<span class="m5b '+lab+'" title="'+esc(m5Tip(m))+'">5분봉 '+sc+'/3</span>';
+  }
+  function abChg(v){
+    return (v==null) ? '' : '<span class="chg '+cls(v)+'">'+signed(v,2)+'</span>';
+  }
+  function abGap(o){
+    if(o.gap==null || isNaN(o.gap)) return '';
+    return '<span class="ab-gap">'+esc(o.gap_label||'')+'<b class="'+cls(o.gap)+'">'+(o.gap>0?'+':'')+num(o.gap,1)+'%</b></span>';
+  }
+  function abAttr(o){
+    return ' data-sym="'+esc(o.symbol||'')+'" data-nm="'+esc(o.name)+'"'
+      + ' data-px="'+(o.price!=null?esc(o.price):'')+'" data-chg="'+(o.chg!=null?esc(o.chg):'')+'"'
+      + ' role="button" tabindex="0" title="'+esc(o.name)+' 차트 보기"';
+  }
+  function abPosCard(p){
+    var mkt = p.market || 'KR';
+    return '<article class="card abp chartable"'+abAttr(p)+'>'
+      + '<div class="ab-top"><span class="mkt '+mkt.toLowerCase()+'">'+mkt+'</span>'
+      + '<div style="min-width:0;flex:1"><div class="ab-nm">'+esc(p.name)+'</div>'
+      + '<div class="ab-sub">'+esc(p.sub||p.strategy||'')+'</div></div>'
+      + '<div class="ab-px">'+price(p.price, mkt)+abChg(p.chg)+'</div></div>'
+      + '<div class="ab-bot">'+abPill((p.badge&&p.badge.text)||'감시', (p.badge&&p.badge.tone)||'cyan')
+      + abGap(p)+abM5(p.m5)+'<span class="ab-next">'+esc(p.next||'')+'</span></div>'
+      + (p.rule?'<div class="ab-rule">'+esc(p.rule)+'</div>':'')
+      + '</article>';
+  }
+  var AB_ST = {vcp:'cyan', coil:'violet', surge:'red', pre:'warn', fib1:'warn', fib2:'warn'};
+  function abSigCard(s){
+    var mkt = s.market || 'KR';
+    var star = (s.dup>=2) ? '<span class="pill star">⭐ 중복 '+s.dup+'</span>' : '';
+    var st = (s.strategies||[]).map(function(x){
+      var t = AB_ST[x.key] || 'cyan';
+      return '<span class="pill '+t+'">'+esc(x.label)+'</span>';
+    }).join('');
+    var at = (s.alertTags||[]).map(function(x){ return '<span class="pill wait">🔔 '+esc(x.label)+'</span>'; }).join('');
+    return '<article class="card abg chartable"'+abAttr(s)+'>'
+      + '<div class="ab-top"><span class="mkt '+mkt.toLowerCase()+'">'+mkt+'</span>'
+      + '<div style="min-width:0;flex:1"><div class="ab-nm">'+esc(s.name)+'</div>'
+      + '<div class="ab-sub">'+esc(s.symbol||'')+'</div></div>'
+      + '<div class="ab-px">'+price(s.price, mkt)+abChg(s.chg)+'</div></div>'
+      + '<div class="ab-badges">'+star+st+at+abM5(s.m5)+'</div>'
+      + (s.line?'<div class="ab-line">'+esc(s.line)+'</div>':'')
+      + '</article>';
+  }
+  function abWatchRow(w){
+    var mkt = w.market || 'KR';
+    return '<article class="card ab-watch chartable"'+abAttr(w)+'>'
+      + '<span class="wl">'+esc(w.label)+'</span>'
+      + '<div style="min-width:0"><div class="wn">'+esc(w.name)+'</div><div class="wd">'+esc(w.detail||'')+'</div></div>'
+      + '<span class="wp">'+price(w.price, mkt)+'</span>'
+      + '</article>';
+  }
+  function abChip(id, label, n){
+    return '<button class="ab-chip" data-f="'+id+'" aria-pressed="'+(AB.filter===id)+'">'+label+' <b>'+n+'</b></button>';
+  }
+
+  function renderAlertBoard(){
+    var box = $('#alertBoard');
+    if(!box) return;
+    var b = (DATA && DATA.alertBoard) || null;
+    var posAll = (b && b.positions) || [], sigAll = (b && b.signals) || [], wAll = (b && b.watch) || [];
+    if(!posAll.length && !sigAll.length){
+      box.innerHTML = '<div class="sec" style="margin-top:12px"><h2>🎯 매매 알림</h2><span class="hint">보드 데이터 없음</span></div>'
+        + emptyBox('알림 보드를 아직 만들지 못했어요','data/latest.json의 alertBoard를 확인해 주세요');
+      return;
+    }
+    var pos = posAll.filter(inQ), sig = sigAll.filter(inQ), w = wAll.filter(inQ);
+    var nDup = sigAll.filter(function(x){ return (x.dup||0)>=2; }).length;
+    var n3 = sigAll.filter(function(x){ return x.m5_score===3; }).length;
+    var n2 = sigAll.filter(function(x){ return x.m5_score===2; }).length;
+    var f = AB.filter;
+    function keep(market){
+      if(f==='kr') return market==='KR';
+      if(f==='us') return market==='US';
+      return true;
+    }
+    var pRows = (f==='all'||f==='pos'||f==='kr'||f==='us') ? pos.filter(function(x){ return keep(x.market); }) : [];
+    var sRows = (f==='pos') ? [] : sig.filter(function(x){
+      if(!keep(x.market)) return false;
+      if(f==='dup') return (x.dup||0)>=2;
+      if(f==='m3') return x.m5_score===3;
+      return true;
+    });
+    var wRows = (f==='all'||f==='kr'||f==='us') ? w.filter(function(x){ return keep(x.market); }) : [];
+    var cap = (f==='all' && !AB.more) ? 12 : sRows.length;
+    var shown = sRows.slice(0, cap);
+
+    var h = '<div class="card ab-sum">'
+      + '<div class="ab-s dup"><b>'+nDup+'</b><span>⭐ 중복</span></div>'
+      + '<div class="ab-s m3"><b>'+n3+'</b><span>🟢 3/3</span></div>'
+      + '<div class="ab-s m2"><b>'+n2+'</b><span>🟡 2/3</span></div>'
+      + '<div class="ab-s pos"><b>'+posAll.length+'</b><span>📌 보유·목표</span></div>'
+      + '</div>';
+    h += '<div class="ab-chips">'
+      + abChip('all','전체', posAll.length+sigAll.length)
+      + abChip('dup','⭐ 중복', nDup) + abChip('m3','🟢 3/3', n3)
+      + abChip('pos','📌 보유·목표가', posAll.length)
+      + abChip('kr','🇰🇷 국장', posAll.concat(sigAll).filter(function(x){ return x.market==='KR'; }).length)
+      + abChip('us','🇺🇸 미장', posAll.concat(sigAll).filter(function(x){ return x.market==='US'; }).length)
+      + '</div>';
+
+    if(f!=='dup' && f!=='m3'){
+      h += '<div class="sec"><h2>📌 내 보유 · 목표가 감시</h2><span class="cnt">'+pRows.length+'</span><span class="hint">탭하면 차트</span></div>';
+      h += pRows.length ? pRows.map(abPosCard).join('') : emptyBox('해당 시장 보유·목표가가 없어요','');
+    }
+    if(f!=='pos'){
+      h += '<div class="sec"><h2>🎯 오늘의 전략 타점</h2><span class="cnt">'+sRows.length+'</span><span class="hint">⭐ 중복 → 5분봉 순</span></div>';
+      h += sRows.length ? shown.map(abSigCard).join('') : emptyBox('오늘 조건에 맞는 타점이 없어요','');
+      if(sRows.length > shown.length){
+        h += '<button class="ab-more" id="abMore">▼ 나머지 '+(sRows.length-shown.length)+'개 더 보기</button>';
+      }else if(f==='all' && AB.more && sRows.length>12){
+        h += '<button class="ab-more" id="abMore">▲ 접기</button>';
+      }
+    }
+    if(wRows.length){
+      h += '<div class="sec"><h2>🔔 관심군 조건 충족</h2><span class="cnt">'+wRows.length+'</span><span class="hint">일봉 종가 기준</span></div>';
+      h += wRows.map(abWatchRow).join('');
+    }
+    box.innerHTML = h;
+
+    $$('#alertBoard .ab-chip').forEach(function(c){
+      c.addEventListener('click', function(){
+        AB.filter = c.getAttribute('data-f'); AB.more = false; renderAlertBoard();
+      });
+    });
+    var more = $('#abMore');
+    if(more) more.addEventListener('click', function(){ AB.more = !AB.more; renderAlertBoard(); });
+  }
+
   function renderAlerts(){
+    renderAlertBoard();
     var list = (DATA && DATA.alerts) || [];
     var total = 0;
     $('#alertList').innerHTML = list.map(function(a, i){
@@ -2156,7 +2349,8 @@
       h.addEventListener('click', function(){ h.parentNode.classList.toggle('open'); });
     });
     $('#cAlerts').textContent = list.length + '개 전략';
-    $('#nAlerts').textContent = total;
+    var sigN = ((DATA && DATA.alertBoard && DATA.alertBoard.signals) || []).length;
+    $('#nAlerts').textContent = sigN;
   }
 
   function renderBook(){
@@ -2314,7 +2508,7 @@
     var el = $('#view-' + m[1]);
     if(el) setView(m[1]);
   }
-  function emptyData(){ return {vcp:{kr:[],us:[]}, coil:[], surgeKosdaq:[], surgeKospi:[], surgeUs:[], preSurge:{}, fibBB:{cond1:[],cond2:[],near:[]}, indexRegime:{indices:[], summary:{}}, flow4:{rows:[]}, alerts:[]}; }
+  function emptyData(){ return {vcp:{kr:[],us:[]}, coil:[], surgeKosdaq:[], surgeKospi:[], surgeUs:[], preSurge:{}, fibBB:{cond1:[],cond2:[],near:[]}, indexRegime:{indices:[], summary:{}}, flow4:{rows:[]}, alerts:[], alertBoard:{positions:[],signals:[],watch:[]}}; }
 
   $('#refreshBtn').addEventListener('click', function(){
     var b = this;
