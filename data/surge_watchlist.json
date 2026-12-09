@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-09T10:29:23+09:00",
+ "updated_at": "2026-12-09T10:59:33+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
- "count": 108,
+ "count": 109,
  "items": [
   {
    "symbol": "488280.KQ",
@@ -19,16 +19,29 @@
    "surge_days": 1
   },
   {
+   "symbol": "465480.KQ",
+   "name": "인스피언",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-09",
+   "close": 6300.0,
+   "vol_ratio": 22.1,
+   "tv_ratio": 25.9,
+   "above_ma20": true,
+   "first_seen": "2026-12-09T10:59:33+09:00",
+   "updated_at": "2026-12-09T10:59:33+09:00",
+   "surge_days": 1
+  },
+  {
    "symbol": "396470.KQ",
    "name": "워트",
    "market": "KOSDAQ",
    "detected_date": "2026-12-09",
-   "close": 7010.0,
-   "vol_ratio": 18.1,
-   "tv_ratio": 21.6,
+   "close": 7120.0,
+   "vol_ratio": 24.4,
+   "tv_ratio": 29.6,
    "above_ma20": true,
    "first_seen": "2026-12-09T09:59:14+09:00",
-   "updated_at": "2026-12-09T10:29:23+09:00",
+   "updated_at": "2026-12-09T10:59:33+09:00",
    "surge_days": 1
   },
   {
@@ -36,12 +49,12 @@
    "name": "이랜시스",
    "market": "KOSDAQ",
    "detected_date": "2026-12-09",
-   "close": 7230.0,
-   "vol_ratio": 10.3,
-   "tv_ratio": 13.7,
+   "close": 7140.0,
+   "vol_ratio": 15.7,
+   "tv_ratio": 20.6,
    "above_ma20": true,
    "first_seen": "2026-12-09T09:59:14+09:00",
-   "updated_at": "2026-12-09T10:29:23+09:00",
+   "updated_at": "2026-12-09T10:59:33+09:00",
    "surge_days": 1
   },
   {
@@ -49,12 +62,12 @@
    "name": "디아이씨",
    "market": "KOSPI",
    "detected_date": "2026-12-09",
-   "close": 5930.0,
-   "vol_ratio": 4.9,
-   "tv_ratio": 5.9,
+   "close": 5780.0,
+   "vol_ratio": 5.4,
+   "tv_ratio": 6.4,
    "above_ma20": true,
    "first_seen": "2026-12-08T15:29:17+09:00",
-   "updated_at": "2026-12-09T10:29:23+09:00",
+   "updated_at": "2026-12-09T10:59:33+09:00",
    "surge_days": 1
   },
   {
@@ -62,12 +75,12 @@
    "name": "케이엔솔",
    "market": "KOSDAQ",
    "detected_date": "2026-12-09",
-   "close": 9610.0,
-   "vol_ratio": 33.1,
-   "tv_ratio": 42.4,
+   "close": 9560.0,
+   "vol_ratio": 34.4,
+   "tv_ratio": 43.8,
    "above_ma20": true,
    "first_seen": "2026-12-09T10:29:23+09:00",
-   "updated_at": "2026-12-09T10:29:23+09:00",
+   "updated_at": "2026-12-09T10:59:33+09:00",
    "surge_days": 1
   },
   {
@@ -75,12 +88,12 @@
    "name": "한국정보통신",
    "market": "KOSDAQ",
    "detected_date": "2026-12-09",
-   "close": 11200.0,
-   "vol_ratio": 10.6,
-   "tv_ratio": 12.9,
+   "close": 11060.0,
+   "vol_ratio": 11.4,
+   "tv_ratio": 13.7,
    "above_ma20": true,
    "first_seen": "2026-12-07T09:59:14+09:00",
-   "updated_at": "2026-12-09T10:29:23+09:00",
+   "updated_at": "2026-12-09T10:59:33+09:00",
    "surge_days": 1
   },
   {
@@ -106,7 +119,7 @@
    "tv_ratio": 4.4,
    "above_ma20": true,
    "first_seen": "2026-12-09T05:59:18+09:00",
-   "updated_at": "2026-12-09T10:29:23+09:00",
+   "updated_at": "2026-12-09T10:59:33+09:00",
    "surge_days": 1
   },
   {
