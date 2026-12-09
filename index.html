@@ -285,6 +285,7 @@
   .wg-note{margin:7px 0 0;padding:10px 12px;font-size:10.5px;line-height:1.55;color:var(--tx2);font-weight:600;word-break:keep-all}
   .wg-note b{color:var(--tx)}
   .wg-note .ln{display:block;margin-top:4px;color:var(--tx3);font-size:9.5px}
+  .wg-note .rule{display:block;margin:0;color:var(--tx3);font-size:9.5px;font-weight:700;line-height:1.5}
   .wg-note .lead{display:block;margin-top:6px;font-size:10px;font-weight:800;color:var(--green)}
   .wg-wait{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
   .wg-w{display:inline-flex;align-items:center;gap:4px;padding:4px 7px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);font-size:10px;font-weight:700;color:var(--tx3)}
@@ -2371,7 +2372,7 @@
     var rep = items.filter(function(x){ return (x.vol_repeat||0)>=2; }).length;
     var bt = (w && w.backtest) || {};
     h += '<div class="card wg-note">'
-      + '<b>'+esc((w && w.rule) || '')+'</b>'
+      + '<span class="rule">'+esc((w && w.rule) || '')+'</span>'
       + '<span class="ln">코스피·코스닥 상장 종목 '+num((w && w.universe)||0,0)+'개(+ 스캐너 미국 종목)를 마지막 일봉('+esc((w && w.as_of) || '—')+') 기준으로 훑었어요. 목록은 하루 1회 갱신돼요.</span>'
       + '<span class="lead">20일선 눌림 지정가 · -7% 손절 관찰용 (자동 알림 없음)</span>'
       + '<span class="ln">'+esc((w && w.plan) || '')+'</span>'
