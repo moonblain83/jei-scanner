@@ -279,6 +279,36 @@
   .ab-watch .wd{font-size:9.5px;color:var(--tx3);font-weight:600;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .ab-watch .wp{font-family:var(--num);font-size:12px;font-weight:800;white-space:nowrap}
 
+  /* ── 🌟 오늘의 실전 픽 주문표 ── */
+  .op{
+    padding:11px 12px;margin:7px 0;cursor:pointer;
+    border-color:rgba(251,191,36,.3);
+    background:linear-gradient(180deg,rgba(251,191,36,.075),rgba(17,24,39,.55));
+  }
+  .op:active{opacity:.9}
+  .op-top{display:flex;align-items:center;gap:7px}
+  .op-rank{
+    flex:none;font-size:9.5px;font-weight:800;color:#fde68a;background:rgba(251,191,36,.16);
+    border:1px solid rgba(251,191,36,.42);border-radius:6px;padding:1px 5px;white-space:nowrap;
+  }
+  .op-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+  .op-c{padding:7px 8px;border-radius:9px;background:rgba(11,17,32,.72);border:1px solid var(--line);min-width:0}
+  .op-c .k{display:block;font-size:9px;font-weight:800;color:var(--tx3);letter-spacing:.02em}
+  .op-c b{display:block;font-family:var(--num);font-size:13.5px;font-weight:800;letter-spacing:-0.035em;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .op-c .s{display:block;font-size:9px;font-weight:700;color:var(--tx3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .op-c.entry b{color:var(--cyan)}
+  .op-c.stop b{color:var(--red)}
+  .op-c.tp b{color:var(--green)}
+  .op-c.qty b{color:var(--amber)}
+  .op-why{font-size:10px;color:var(--tx2);font-weight:600;margin-top:7px;line-height:1.5;word-break:keep-all}
+  .op-why .ln{display:block;color:var(--tx3);font-size:9.5px;margin-top:2px}
+  .op-empty{
+    padding:13px 12px;margin:7px 0;border-radius:12px;background:var(--card);
+    border:1px dashed var(--line2);text-align:center;font-size:12.5px;font-weight:800;color:var(--tx2);
+  }
+  .op-empty span{display:block;font-size:9.5px;font-weight:600;color:var(--tx3);margin-top:3px;line-height:1.55;word-break:keep-all}
+  .op-foot{font-size:9px;color:var(--tx3);font-weight:600;margin:5px 2px 0;line-height:1.5;word-break:keep-all}
+
   /* ── 🌱 세력 꿈틀이(관찰용) ── */
   .wg{padding:10px 12px;margin:7px 0;cursor:pointer}
   .wg:active{opacity:.9}
@@ -726,6 +756,10 @@
     <div class="sec" style="margin-top:16px"><h2>🔔 가동 중인 매매알림</h2><span class="cnt" id="cAlerts">0개 전략</span><span class="hint">탭하면 조건 펼침</span></div>
     <div id="alertList"></div>
     <p class="note">
+      <b>🌟 오늘의 실전 픽 주문표</b>는 위 타점 중 <b>⭐ 전략 중복 · 🟢 5분봉 3/3 → 🟡 5분봉 2/3 승률순</b>으로
+      최대 2종목만 골라 <b>1회 100만 원 기준</b> 매수가 · 손절가 · 익절 목표 · 수량을 적은 거예요.
+      매수가가 <b>돌파 지정가</b>면 그 가격을 넘을 때만 사는 주문이고, 손절·목표는 전략 기준을 실제 호가 단위로 맞췄어요.
+      이미 보유한 종목·목표가 대기 종목과 당일 <b>+15% 이상 추격</b>은 빼고, 조건에 맞는 후보가 없으면 억지로 채우지 않고 <b>해당 없음(관망)</b>으로 둡니다. 카드를 누르면 차트가 열려요.
       위 <b>📌 보유·목표가</b>는 알림 스크립트의 상태 파일(체결가·주수·목표가)과 마지막 시세로 계산했어요.
       <b>🎯 오늘의 타점</b>은 스캐너가 이미 잡은 전략(VCP·저항선·급증·전조·피보볼밴)을 종목별로 합쳐
       <b>⭐ 2개 이상 동시 포착</b>과 <b>5분봉 3/3·2/3</b>만 위에서부터 세운 목록입니다.
@@ -2253,6 +2287,45 @@
     return '<button class="ab-chip" data-f="'+id+'" aria-pressed="'+(AB.filter===id)+'">'+label+' <b>'+n+'</b></button>';
   }
 
+  /* ── 🌟 오늘의 실전 픽 주문표 (1회 100만 원) ── */
+  function opCard(p, i){
+    var mkt = p.market || 'KR';
+    var sp = (p.stop_pct!=null && !isNaN(p.stop_pct)) ? signed(p.stop_pct,1) : '';
+    var tp = (p.target_pct!=null && !isNaN(p.target_pct)) ? signed(p.target_pct,1) : '';
+    return '<article class="card op chartable"'+abAttr(p)+'>'
+      + '<div class="op-top"><span class="mkt '+mkt.toLowerCase()+'">'+mkt+'</span>'
+      + '<div style="min-width:0;flex:1"><div class="ab-nm">'+esc(p.name)+'</div>'
+      + '<div class="ab-sub">'+esc(p.symbol||'')+' · '+esc(p.strategy_label||'')+'</div></div>'
+      + '<span class="op-rank">'+(i+1)+'픽</span></div>'
+      + '<div class="op-grid">'
+      + '<div class="op-c entry"><span class="k">매수가</span><b>'+esc(p.entry_label||'—')+'</b><span class="s">'+esc(p.entry_note||'')+'</span></div>'
+      + '<div class="op-c stop"><span class="k">손절가</span><b>'+esc(p.stop_label||'—')+'</b><span class="s">'+esc(sp+(p.stop_note?' · '+p.stop_note:''))+'</span></div>'
+      + '<div class="op-c tp"><span class="k">익절 목표</span><b>'+esc(p.target_label||'—')+'</b><span class="s">'+esc(tp+(p.target_note?' · '+p.target_note:''))+'</span></div>'
+      + '<div class="op-c qty"><span class="k">100만 원 수량</span><b>'+esc(p.qty_label||'—')+'</b><span class="s">'+esc(p.amount_label||'')+'</span></div>'
+      + '</div>'
+      + (p.why||p.line ? '<div class="op-why">'+esc(p.why||'')
+          + (p.line?'<span class="ln">'+esc(p.line)+'</span>':'')+'</div>' : '')
+      + '</article>';
+  }
+  function renderOrderSheet(b){
+    var ob = (b && b.orderBoard) || null;
+    if(!ob) return '';
+    var picks = (ob.picks || []).filter(function(p){ return p && p.symbol; });
+    var h = '<div class="sec" style="margin-top:14px"><h2>🌟 오늘의 실전 픽 주문표</h2>'
+      + '<span class="cnt">'+(picks.length ? picks.length+'종목' : '관망')+'</span>'
+      + '<span class="hint">1회 100만 원 기준</span></div>';
+    if(!picks.length){
+      h += '<div class="op-empty">해당 없음 (관망)<span>'+esc(ob.empty_reason||'오늘은 조건을 통과한 최상위 후보가 없어요')+'</span></div>';
+    }else{
+      h += picks.map(opCard).join('');
+    }
+    var foot = ob.rule || '';
+    if(ob.fx_usdkrw) foot += ' · 환율 ' + num(ob.fx_usdkrw,2) + '원';
+    if(ob.as_of) foot += ' · 기준 ' + ob.as_of;
+    h += '<div class="op-foot">'+esc(foot)+'</div>';
+    return h;
+  }
+
   function renderAlertBoard(){
     var box = $('#alertBoard');
     if(!box) return;
@@ -2290,6 +2363,10 @@
       + '<div class="ab-s m2"><b>'+n2+'</b><span>🟡 2/3</span></div>'
       + '<div class="ab-s pos"><b>'+posAll.length+'</b><span>📌 보유·목표</span></div>'
       + '</div>';
+
+    /* 🌟 오늘의 실전 픽 주문표 — 요약 바 바로 아래, 보유·목표가 섹션 위 */
+    h += renderOrderSheet(b);
+
     h += '<div class="ab-chips">'
       + abChip('all','전체', posAll.length+sigAll.length)
       + abChip('dup','⭐ 중복', nDup) + abChip('m3','🟢 3/3', n3)

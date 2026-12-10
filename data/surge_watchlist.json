@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-10T15:29:25+09:00",
+ "updated_at": "2026-12-10T23:22:41+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
- "count": 125,
+ "count": 126,
  "items": [
   {
    "symbol": "950160.KQ",
@@ -23,12 +23,12 @@
    "name": "스톤브릿지벤처스",
    "market": "KOSDAQ",
    "detected_date": "2026-12-10",
-   "close": 5310.0,
-   "vol_ratio": 274.2,
-   "tv_ratio": 338.9,
+   "close": 5320.0,
+   "vol_ratio": 329.6,
+   "tv_ratio": 408.2,
    "above_ma20": true,
    "first_seen": "2026-12-10T14:29:20+09:00",
-   "updated_at": "2026-12-10T15:29:25+09:00",
+   "updated_at": "2026-12-10T23:22:41+09:00",
    "surge_days": 1
   },
   {
@@ -54,7 +54,7 @@
    "tv_ratio": 15.0,
    "above_ma20": true,
    "first_seen": "2026-12-10T10:29:23+09:00",
-   "updated_at": "2026-12-10T15:29:25+09:00",
+   "updated_at": "2026-12-10T23:19:19+09:00",
    "surge_days": 1
   },
   {
@@ -75,12 +75,12 @@
    "name": "에스넷",
    "market": "KOSDAQ",
    "detected_date": "2026-12-10",
-   "close": 4595.0,
-   "vol_ratio": 15.4,
-   "tv_ratio": 17.1,
+   "close": 4740.0,
+   "vol_ratio": 16.9,
+   "tv_ratio": 19.4,
    "above_ma20": true,
    "first_seen": "2026-12-07T10:24:21+09:00",
-   "updated_at": "2026-12-10T15:29:25+09:00",
+   "updated_at": "2026-12-10T23:22:41+09:00",
    "surge_days": 1
   },
   {
@@ -88,12 +88,25 @@
    "name": "한국정보통신",
    "market": "KOSDAQ",
    "detected_date": "2026-12-10",
-   "close": 11130.0,
-   "vol_ratio": 16.5,
-   "tv_ratio": 19.5,
+   "close": 11250.0,
+   "vol_ratio": 17.2,
+   "tv_ratio": 20.6,
    "above_ma20": true,
    "first_seen": "2026-12-07T09:59:14+09:00",
-   "updated_at": "2026-12-10T15:29:25+09:00",
+   "updated_at": "2026-12-10T23:22:41+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "025320.KQ",
+   "name": "시노펙스",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-10",
+   "close": 3330.0,
+   "vol_ratio": 17.6,
+   "tv_ratio": 17.3,
+   "above_ma20": false,
+   "first_seen": "2026-12-10T23:22:41+09:00",
+   "updated_at": "2026-12-10T23:22:41+09:00",
    "surge_days": 1
   },
   {
@@ -101,12 +114,12 @@
    "name": "아이티센엔텍",
    "market": "KOSDAQ",
    "detected_date": "2026-12-10",
-   "close": 10770.0,
-   "vol_ratio": 15.6,
-   "tv_ratio": 22.1,
+   "close": 10820.0,
+   "vol_ratio": 16.1,
+   "tv_ratio": 22.8,
    "above_ma20": true,
    "first_seen": "2026-12-10T09:59:20+09:00",
-   "updated_at": "2026-12-10T15:29:25+09:00",
+   "updated_at": "2026-12-10T23:22:41+09:00",
    "surge_days": 1
   },
   {
@@ -127,12 +140,12 @@
    "name": "깨끗한나라",
    "market": "KOSPI",
    "detected_date": "2026-12-10",
-   "close": 1728.0,
-   "vol_ratio": 6.7,
-   "tv_ratio": 7.7,
+   "close": 1765.0,
+   "vol_ratio": 7.0,
+   "tv_ratio": 8.1,
    "above_ma20": true,
    "first_seen": "2026-12-09T15:29:19+09:00",
-   "updated_at": "2026-12-10T15:29:25+09:00",
+   "updated_at": "2026-12-10T23:22:41+09:00",
    "surge_days": 1
   },
   {
@@ -140,12 +153,12 @@
    "name": "현대약품",
    "market": "KOSPI",
    "detected_date": "2026-12-10",
-   "close": 8090.0,
-   "vol_ratio": 8.4,
-   "tv_ratio": 8.6,
+   "close": 8180.0,
+   "vol_ratio": 8.8,
+   "tv_ratio": 9.1,
    "above_ma20": true,
    "first_seen": "2026-12-09T11:29:16+09:00",
-   "updated_at": "2026-12-10T15:29:25+09:00",
+   "updated_at": "2026-12-10T23:22:41+09:00",
    "surge_days": 1
   },
   {
@@ -153,12 +166,12 @@
    "name": "SK네트웍스",
    "market": "KOSPI",
    "detected_date": "2026-12-10",
-   "close": 5940.0,
-   "vol_ratio": 4.1,
-   "tv_ratio": 4.5,
+   "close": 5870.0,
+   "vol_ratio": 6.0,
+   "tv_ratio": 6.4,
    "above_ma20": true,
    "first_seen": "2026-12-10T14:29:20+09:00",
-   "updated_at": "2026-12-10T15:29:25+09:00",
+   "updated_at": "2026-12-10T23:22:41+09:00",
    "surge_days": 1
   },
   {
@@ -171,7 +184,7 @@
    "tv_ratio": 5.5,
    "above_ma20": true,
    "first_seen": "2026-12-10T04:29:39+09:00",
-   "updated_at": "2026-12-10T15:29:25+09:00",
+   "updated_at": "2026-12-10T23:22:41+09:00",
    "surge_days": 1
   },
   {
@@ -184,7 +197,7 @@
    "tv_ratio": 17.5,
    "above_ma20": true,
    "first_seen": "2026-12-08T04:29:45+09:00",
-   "updated_at": "2026-12-10T15:29:25+09:00",
+   "updated_at": "2026-12-10T23:22:41+09:00",
    "surge_days": 1
   },
   {
@@ -197,7 +210,7 @@
    "tv_ratio": 19.6,
    "above_ma20": true,
    "first_seen": "2026-12-10T04:29:39+09:00",
-   "updated_at": "2026-12-10T15:29:25+09:00",
+   "updated_at": "2026-12-10T23:22:41+09:00",
    "surge_days": 1
   },
   {
@@ -210,7 +223,7 @@
    "tv_ratio": 8.7,
    "above_ma20": true,
    "first_seen": "2026-12-10T04:29:39+09:00",
-   "updated_at": "2026-12-10T15:29:25+09:00",
+   "updated_at": "2026-12-10T23:22:41+09:00",
    "surge_days": 1
   },
   {
@@ -223,7 +236,7 @@
    "tv_ratio": 9.6,
    "above_ma20": true,
    "first_seen": "2026-12-10T04:29:39+09:00",
-   "updated_at": "2026-12-10T15:29:25+09:00",
+   "updated_at": "2026-12-10T23:22:41+09:00",
    "surge_days": 1
   },
   {
