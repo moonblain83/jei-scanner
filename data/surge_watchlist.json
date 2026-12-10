@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-11T05:36:47+09:00",
+ "updated_at": "2026-12-11T08:36:20+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
  "count": 129,
@@ -10,12 +10,12 @@
    "name": "Viking Therapeutics",
    "market": "US",
    "detected_date": "2026-12-10",
-   "close": 39.96,
-   "vol_ratio": 3.7,
-   "tv_ratio": 4.9,
+   "close": 40.39,
+   "vol_ratio": 4.5,
+   "tv_ratio": 6.0,
    "above_ma20": true,
    "first_seen": "2026-12-11T05:36:47+09:00",
-   "updated_at": "2026-12-11T05:36:47+09:00",
+   "updated_at": "2026-12-11T08:36:20+09:00",
    "surge_days": 1
   },
   {
@@ -23,12 +23,12 @@
    "name": "Planet Labs PBC",
    "market": "US",
    "detected_date": "2026-12-10",
-   "close": 12.35,
-   "vol_ratio": 3.1,
-   "tv_ratio": 3.3,
+   "close": 12.36,
+   "vol_ratio": 5.0,
+   "tv_ratio": 5.2,
    "above_ma20": true,
    "first_seen": "2026-12-11T05:36:47+09:00",
-   "updated_at": "2026-12-11T05:36:47+09:00",
+   "updated_at": "2026-12-11T08:36:20+09:00",
    "surge_days": 1
   },
   {
@@ -36,12 +36,12 @@
    "name": "Group 1 Automotive",
    "market": "US",
    "detected_date": "2026-12-10",
-   "close": 250.51,
-   "vol_ratio": 3.2,
-   "tv_ratio": 3.2,
+   "close": 251.56,
+   "vol_ratio": 3.8,
+   "tv_ratio": 3.8,
    "above_ma20": false,
    "first_seen": "2026-12-11T05:36:47+09:00",
-   "updated_at": "2026-12-11T05:36:47+09:00",
+   "updated_at": "2026-12-11T08:36:20+09:00",
    "surge_days": 1
   },
   {
