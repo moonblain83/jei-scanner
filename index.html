@@ -2399,7 +2399,7 @@
       h += '<button class="ab-more" id="wgMore">▲ 접기</button>';
     }
     h += '<p class="note">'+esc((w && w.note) || '관찰용 목록 · 자동 알림 없음')
-      + ' · 지정가는 매일 20일선으로 다시 계산돼요. 이 목록 때문에 30분 자동 갱신이 늦지 않도록 종목 일봉은 하루 1회만 새로 받아요.</p>';
+      + ' · 지정가는 매일 20일선으로 다시 계산돼요. 거래대금은 종가×거래량 근사, 역배열 봉 수는 최근 220봉 기준이라 최대 105봉+(그 이상은 105봉+로 표시)이에요. 이 목록 때문에 30분 자동 갱신이 늦지 않도록 종목 일봉은 하루 1회만 새로 받아요.</p>';
     box.innerHTML = h;
     $$('#wiggleWatch .ab-chip').forEach(function(c){
       c.addEventListener('click', function(){

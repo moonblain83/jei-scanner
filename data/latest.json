@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "updated_at": "2026-12-10T08:59:30+09:00",
- "updated_label": "2026-12-10 08:59 KST",
- "market_date": "2026-12-09",
+ "updated_at": "2026-12-10T09:00:49+09:00",
+ "updated_label": "2026-12-10 09:00 KST",
+ "market_date": "2026-12-10",
  "us_market_date": "2026-12-09",
- "market_note": "한국장 12/09 종가 · 미국장 12/09 마감",
+ "market_note": "한국장 12/10 종가 · 미국장 12/09 마감",
  "sources": [
   "네이버 금융 (종목·수급)",
   "야후 파이낸스 (시세·지표)",
@@ -127,6 +127,45 @@
      "avg_vol10": 6087.9,
      "ema9": 31023.29,
      "ema21": 31063.33
+    }
+   },
+   {
+    "type": "VCP_SQUEEZE",
+    "symbol": "000100.KS",
+    "name": "유한양행",
+    "price": 79200.0,
+    "chg": 0.38,
+    "bbw_pct": 10.4,
+    "bbw_rank": 14.0,
+    "range_ratio": 0.79,
+    "vol_dry": 0.97,
+    "today_vol_ratio": 0.98,
+    "dist_high20": -6.2,
+    "above_200": false,
+    "above_50": true,
+    "tv_unit": 178.0,
+    "pivot_basis": "20일 고점",
+    "pivot": 84400,
+    "pivotGapPct": 6.57,
+    "stopPrice": 78492,
+    "breakout": false,
+    "ma200_gap_pct": -5.2,
+    "m5": {
+     "score": 3,
+     "total": 3,
+     "c1_vwap": true,
+     "c2_ema": true,
+     "c3_vol": true,
+     "vwap_gap_pct": 0.42,
+     "vol_ratio": 1.99,
+     "bar_time": "12/09 14:55 KST",
+     "whipsaw_warn": false,
+     "close": 79100.0,
+     "vwap": 78771.4,
+     "vol": 6081,
+     "avg_vol10": 3055.1,
+     "ema9": 78954.25,
+     "ema21": 78950.7
     }
    },
    {
@@ -573,16 +612,16 @@
  },
  "intraday5m": {
   "rule": "최근 완성 5분봉 ①종가>당일 누적 VWAP ②EMA(9)>EMA(21) ③양봉+직전 10봉 평균 거래량 1.2배",
-  "count": 42,
-  "ok": 42,
+  "count": 43,
+  "ok": 43,
   "failed": [],
   "scored": {
    "0": 12,
    "1": 9,
    "2": 9,
-   "3": 12
+   "3": 13
   },
-  "updated_at": "2026-12-10T08:59:30+09:00",
+  "updated_at": "2026-12-10T09:00:48+09:00",
   "session": {
    "KR": "09:00~15:30 KST",
    "US": "09:30~16:00 ET"
@@ -634,7 +673,9 @@
     "rise_count": 0,
     "total_count": 0,
     "matched_top": [],
-    "leaders": []
+    "leaders": [
+     "메카로(+1.9%)"
+    ]
    },
    {
     "no": 16,
@@ -2675,7 +2716,7 @@
   ]
  },
  "indexRegime": {
-  "asOf": "2026-12-10 08:59 KST",
+  "asOf": "2026-12-10 09:00 KST",
   "label": "10거래일 뒤 종가 수익률 ≥ +1%",
   "rule": {
    "buy": 0.58,
@@ -4406,7 +4447,7 @@
      "source": "CNN (market_volatility_vix)"
     },
     "source": "https://production.dataviz.cnn.io/index/fearandgreed/graphdata",
-    "cached": false
+    "cached": true
    },
    "vix": {
     "level": 20.73,
@@ -4437,12 +4478,12 @@
      "symbol": "KRW=X",
      "unit": "원",
      "dec": 1,
-     "price": 1317.87,
+     "price": 1317.68,
      "prev": 1311.71,
-     "chg": 6.16,
-     "chgPct": 0.47,
+     "chg": 5.97,
+     "chgPct": 0.46,
      "bp": null,
-     "date": "2026-12-09",
+     "date": "2026-12-10",
      "source": "야후 파이낸스"
     },
     {
@@ -4465,10 +4506,10 @@
      "symbol": "GC=F",
      "unit": "$/oz",
      "dec": 1,
-     "price": 3860.1,
+     "price": 3857.1,
      "prev": 3797.1001,
-     "chg": 62.9999,
-     "chgPct": 1.66,
+     "chg": 59.9999,
+     "chgPct": 1.58,
      "bp": null,
      "date": "2026-12-09",
      "source": "야후 파이낸스"
@@ -4479,10 +4520,10 @@
      "symbol": "SI=F",
      "unit": "$/oz",
      "dec": 2,
-     "price": 47.11,
+     "price": 47.06,
      "prev": 44.924,
-     "chg": 2.186,
-     "chgPct": 4.87,
+     "chg": 2.136,
+     "chgPct": 4.75,
      "bp": null,
      "date": "2026-12-09",
      "source": "야후 파이낸스"
@@ -4493,10 +4534,10 @@
      "symbol": "CL=F",
      "unit": "$/bbl",
      "dec": 2,
-     "price": 82.32,
+     "price": 82.3,
      "prev": 82.29,
-     "chg": 0.03,
-     "chgPct": 0.04,
+     "chg": 0.01,
+     "chgPct": 0.01,
      "bp": null,
      "date": "2026-12-09",
      "source": "야후 파이낸스"
@@ -4521,12 +4562,12 @@
      "symbol": "BTC-USD",
      "unit": "$",
      "dec": 0,
-     "price": 50443.78,
+     "price": 50410.75,
      "prev": 47297.5195,
-     "chg": 3146.2605,
-     "chgPct": 6.65,
+     "chg": 3113.2305,
+     "chgPct": 6.58,
      "bp": null,
-     "date": "2026-12-09",
+     "date": "2026-12-10",
      "source": "야후 파이낸스"
     },
     {
@@ -4545,7 +4586,7 @@
     }
    ],
    "missing": [],
-   "date": "2026-12-09",
+   "date": "2026-12-10",
    "source": "야후 파이낸스"
   },
   "liquidity": {
@@ -4638,7 +4679,7 @@
   }
  },
  "flow4": {
-  "asOf": "2026-12-10 08:59 KST",
+  "asOf": "2026-12-10 09:00 KST",
   "date": "2026-12-10",
   "rules": {
    "shortFloat": 10.0,
@@ -9619,8 +9660,8 @@
  },
  "alertBoard": {
   "schema": 1,
-  "updated_at": "2026-12-10T08:59:36+09:00",
-  "updated_label": "12/10 08:59 KST",
+  "updated_at": "2026-12-10T09:00:55+09:00",
+  "updated_label": "12/10 09:00 KST",
   "rules": {
    "dup": "2개 이상 전략 동시 포착",
    "m5": "최근 완성 5분봉 ①종가>당일 누적 VWAP ②EMA(9)>EMA(21) ③양봉+직전 10봉 평균 거래량 1.2배",
@@ -9628,7 +9669,7 @@
   },
   "summary": {
    "dup": 6,
-   "m5_3": 10,
+   "m5_3": 11,
    "m5_2": 7,
    "positions": 6,
    "watch": 4
@@ -10088,6 +10129,40 @@
     "dup": 2,
     "m5_score": 0,
     "line": "밴드 +0.1% · 일목 OK · 5일 거래량 2.31배"
+   },
+   {
+    "symbol": "000100.KS",
+    "name": "유한양행",
+    "market": "KR",
+    "price": 79200.0,
+    "chg": 0.38,
+    "strategies": [
+     {
+      "key": "vcp",
+      "label": "VCP"
+     }
+    ],
+    "alertTags": [],
+    "m5": {
+     "score": 3,
+     "total": 3,
+     "c1_vwap": true,
+     "c2_ema": true,
+     "c3_vol": true,
+     "vwap_gap_pct": 0.42,
+     "vol_ratio": 1.99,
+     "bar_time": "12/09 14:55 KST",
+     "whipsaw_warn": false,
+     "close": 79100.0,
+     "vwap": 78771.4,
+     "vol": 6081,
+     "avg_vol10": 3055.1,
+     "ema9": 78954.25,
+     "ema21": 78950.7
+    },
+    "dup": 1,
+    "m5_score": 3,
+    "line": "피벗 84,400원 · +6.6% · 볼밴폭 10.4%"
    },
    {
     "symbol": "047050.KS",
