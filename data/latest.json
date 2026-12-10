@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "updated_at": "2026-12-10T23:25:50+09:00",
- "updated_label": "2026-12-10 23:25 KST",
+ "updated_at": "2026-12-10T23:36:37+09:00",
+ "updated_label": "2026-12-10 23:36 KST",
  "market_date": "2026-12-10",
- "us_market_date": "2026-12-09",
- "market_note": "한국장 12/10 종가 · 미국장 12/09 마감",
+ "us_market_date": "2026-12-10",
+ "market_note": "한국장 12/10 종가 · 미국장 12/10 마감",
  "sources": [
   "네이버 금융 (종목·수급)",
   "야후 파이낸스 (시세·지표)",
@@ -135,39 +135,78 @@
     "type": "VCP_SQUEEZE",
     "symbol": "AAPL",
     "name": "Apple",
-    "price": 352.27,
-    "chg": -0.5,
-    "bbw_pct": 4.3,
+    "price": 350.59,
+    "chg": -0.48,
+    "bbw_pct": 4.2,
     "bbw_rank": 4.0,
-    "range_ratio": 0.96,
+    "range_ratio": 0.93,
     "vol_dry": 0.81,
-    "today_vol_ratio": 0.77,
-    "dist_high20": -2.4,
+    "today_vol_ratio": 0.05,
+    "dist_high20": -2.8,
     "above_200": true,
     "above_50": true,
-    "tv_unit": 11139.7,
+    "tv_unit": 658.8,
     "pivot_basis": "20일 고점",
     "pivot": 360.83,
-    "pivotGapPct": 2.43,
+    "pivotGapPct": 2.92,
     "stopPrice": 335.57,
     "breakout": false,
-    "ma200_gap_pct": 14.3,
+    "ma200_gap_pct": 13.7,
     "m5": {
      "score": 3,
      "total": 3,
      "c1_vwap": true,
      "c2_ema": true,
      "c3_vol": true,
-     "vwap_gap_pct": 0.36,
-     "vol_ratio": 5.36,
-     "bar_time": "12/09 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 352.4,
-     "vwap": 351.1263,
-     "vol": 1827461,
-     "avg_vol10": 340989.8,
-     "ema9": 350.5546,
-     "ema21": 350.139
+     "vwap_gap_pct": 0.23,
+     "vol_ratio": 3.6,
+     "bar_time": "12/10 09:30 EST",
+     "whipsaw_warn": true,
+     "close": 350.19,
+     "vwap": 349.3967,
+     "vol": 1788032,
+     "avg_vol10": 496416.5,
+     "ema9": 350.4817,
+     "ema21": 350.1437
+    }
+   },
+   {
+    "type": "VCP_SQUEEZE",
+    "symbol": "LLY",
+    "name": "Eli Lilly",
+    "price": 1399.12,
+    "chg": -0.61,
+    "bbw_pct": 7.4,
+    "bbw_rank": 14.0,
+    "range_ratio": 0.81,
+    "vol_dry": 0.91,
+    "today_vol_ratio": 0.04,
+    "dist_high20": -5.2,
+    "above_200": true,
+    "above_50": true,
+    "tv_unit": 171.5,
+    "pivot_basis": "20일 고점",
+    "pivot": 1475.25,
+    "pivotGapPct": 5.44,
+    "stopPrice": 1371.98,
+    "breakout": false,
+    "ma200_gap_pct": 22.6,
+    "m5": {
+     "score": 1,
+     "total": 3,
+     "c1_vwap": false,
+     "c2_ema": false,
+     "c3_vol": true,
+     "vwap_gap_pct": -0.04,
+     "vol_ratio": 3.23,
+     "bar_time": "12/10 09:30 EST",
+     "whipsaw_warn": true,
+     "close": 1402.26,
+     "vwap": 1402.82,
+     "vol": 117257,
+     "avg_vol10": 36332.5,
+     "ema9": 1409.61,
+     "ema21": 1410.84
     }
    }
   ]
@@ -422,17 +461,17 @@
    "type": "RESISTANCE_COIL",
    "symbol": "AAPL",
    "name": "Apple",
-   "price": 352.27,
-   "chg": -0.5,
+   "price": 350.59,
+   "chg": -0.48,
    "resist_label": "60일고점",
    "resist_val": 360.83,
-   "gap_pct": -2.37,
+   "gap_pct": -2.84,
    "swing5_pct": 2.37,
-   "today_vol_ratio": 0.77,
-   "tv_unit": 11139.7,
+   "today_vol_ratio": 0.05,
+   "tv_unit": 658.8,
    "pivot_basis": "60일 고점",
    "pivot": 360.83,
-   "pivotGapPct": 2.43,
+   "pivotGapPct": 2.92,
    "stopPrice": 335.57,
    "breakout": false,
    "m5": {
@@ -441,34 +480,34 @@
     "c1_vwap": true,
     "c2_ema": true,
     "c3_vol": true,
-    "vwap_gap_pct": 0.36,
-    "vol_ratio": 5.36,
-    "bar_time": "12/09 15:55 EST",
-    "whipsaw_warn": false,
-    "close": 352.4,
-    "vwap": 351.1263,
-    "vol": 1827461,
-    "avg_vol10": 340989.8,
-    "ema9": 350.5546,
-    "ema21": 350.139
+    "vwap_gap_pct": 0.23,
+    "vol_ratio": 3.6,
+    "bar_time": "12/10 09:30 EST",
+    "whipsaw_warn": true,
+    "close": 350.19,
+    "vwap": 349.3967,
+    "vol": 1788032,
+    "avg_vol10": 496416.5,
+    "ema9": 350.4817,
+    "ema21": 350.1437
    }
   },
   {
    "type": "RESISTANCE_COIL",
    "symbol": "SPY",
    "name": "SPDR S&P 500",
-   "price": 724.75,
-   "chg": 0.05,
+   "price": 722.02,
+   "chg": -0.38,
    "resist_label": "200일선",
-   "resist_val": 735.21,
-   "gap_pct": -1.42,
-   "swing5_pct": 2.5,
-   "today_vol_ratio": 0.81,
-   "tv_unit": 33590.7,
+   "resist_val": 735.35,
+   "gap_pct": -1.81,
+   "swing5_pct": 0.96,
+   "today_vol_ratio": 0.09,
+   "tv_unit": 3555.8,
    "pivot_basis": "200일선",
-   "pivot": 735.21,
-   "pivotGapPct": 1.44,
-   "stopPrice": 683.75,
+   "pivot": 735.35,
+   "pivotGapPct": 1.85,
+   "stopPrice": 683.88,
    "breakout": false,
    "m5": {
     "score": 3,
@@ -476,16 +515,16 @@
     "c1_vwap": true,
     "c2_ema": true,
     "c3_vol": true,
-    "vwap_gap_pct": 0.33,
-    "vol_ratio": 3.01,
-    "bar_time": "12/09 15:55 EST",
-    "whipsaw_warn": false,
-    "close": 724.63,
-    "vwap": 722.2789,
-    "vol": 2807413,
-    "avg_vol10": 932484.2,
-    "ema9": 720.7873,
-    "ema21": 720.2722
+    "vwap_gap_pct": 0.07,
+    "vol_ratio": 4.04,
+    "bar_time": "12/10 09:30 EST",
+    "whipsaw_warn": true,
+    "close": 721.02,
+    "vwap": 720.4917,
+    "vol": 4702954,
+    "avg_vol10": 1164815.7,
+    "ema9": 720.8338,
+    "ema21": 720.3401
    }
   }
  ],
@@ -495,9 +534,9 @@
    "name": "스톤브릿지벤처스",
    "close": 5320.0,
    "chg": 18.35,
-   "vol_ratio": 332.2,
-   "tv_ratio": 411.4,
-   "tv_unit": 323.0,
+   "vol_ratio": 329.6,
+   "tv_ratio": 408.2,
+   "tv_unit": 321.0,
    "above_ma20": true,
    "m5": {
     "score": 1,
@@ -709,143 +748,7 @@
    }
   }
  ],
- "surgeUs": [
-  {
-   "symbol": "MBX",
-   "name": "MBX Biosciences",
-   "close": 80.38,
-   "chg": 64.07,
-   "vol_ratio": 13.6,
-   "tv_ratio": 19.6,
-   "tv_unit": 623.5,
-   "above_ma20": true,
-   "m5": {
-    "score": 3,
-    "total": 3,
-    "c1_vwap": true,
-    "c2_ema": true,
-    "c3_vol": true,
-    "vwap_gap_pct": 7.54,
-    "vol_ratio": 3.13,
-    "bar_time": "12/09 15:55 EST",
-    "whipsaw_warn": false,
-    "close": 80.33,
-    "vwap": 74.6951,
-    "vol": 251383,
-    "avg_vol10": 80245.7,
-    "ema9": 79.6361,
-    "ema21": 78.8994
-   }
-  },
-  {
-   "symbol": "MOD",
-   "name": "Modexus Solutions",
-   "close": 251.0,
-   "chg": 22.7,
-   "vol_ratio": 10.5,
-   "tv_ratio": 17.5,
-   "tv_unit": 7758.2,
-   "above_ma20": true,
-   "m5": {
-    "score": 0,
-    "total": 3,
-    "c1_vwap": false,
-    "c2_ema": false,
-    "c3_vol": false,
-    "vwap_gap_pct": -0.47,
-    "vol_ratio": 3.73,
-    "bar_time": "12/09 15:55 EST",
-    "whipsaw_warn": false,
-    "close": 251.155,
-    "vwap": 252.3435,
-    "vol": 1033985,
-    "avg_vol10": 277457.1,
-    "ema9": 251.6509,
-    "ema21": 251.7656
-   }
-  },
-  {
-   "symbol": "AVAV",
-   "name": "AeroVironment",
-   "close": 140.05,
-   "chg": 33.84,
-   "vol_ratio": 7.0,
-   "tv_ratio": 9.6,
-   "tv_unit": 1212.3,
-   "above_ma20": true,
-   "m5": {
-    "score": 3,
-    "total": 3,
-    "c1_vwap": true,
-    "c2_ema": true,
-    "c3_vol": true,
-    "vwap_gap_pct": 3.78,
-    "vol_ratio": 2.86,
-    "bar_time": "12/09 15:55 EST",
-    "whipsaw_warn": false,
-    "close": 140.06,
-    "vwap": 134.9643,
-    "vol": 230021,
-    "avg_vol10": 80518.9,
-    "ema9": 139.4359,
-    "ema21": 139.1171
-   }
-  },
-  {
-   "symbol": "CHWY",
-   "name": "Chewy",
-   "close": 26.38,
-   "chg": 28.25,
-   "vol_ratio": 6.8,
-   "tv_ratio": 8.7,
-   "tv_unit": 1287.6,
-   "above_ma20": true,
-   "m5": {
-    "score": 3,
-    "total": 3,
-    "c1_vwap": true,
-    "c2_ema": true,
-    "c3_vol": true,
-    "vwap_gap_pct": 1.09,
-    "vol_ratio": 4.46,
-    "bar_time": "12/09 15:55 EST",
-    "whipsaw_warn": false,
-    "close": 26.39,
-    "vwap": 26.1064,
-    "vol": 2139234,
-    "avg_vol10": 479986.5,
-    "ema9": 26.1156,
-    "ema21": 26.1043
-   }
-  },
-  {
-   "symbol": "NAVN",
-   "name": "Navan",
-   "close": 33.84,
-   "chg": 17.7,
-   "vol_ratio": 4.4,
-   "tv_ratio": 5.5,
-   "tv_unit": 421.9,
-   "above_ma20": true,
-   "m5": {
-    "score": 1,
-    "total": 3,
-    "c1_vwap": false,
-    "c2_ema": false,
-    "c3_vol": true,
-    "vwap_gap_pct": -0.51,
-    "vol_ratio": 6.54,
-    "bar_time": "12/09 15:55 EST",
-    "whipsaw_warn": false,
-    "close": 33.82,
-    "vwap": 33.992,
-    "vol": 807637,
-    "avg_vol10": 123491.6,
-    "ema9": 33.6507,
-    "ema21": 33.6602
-   }
-  }
- ],
+ "surgeUs": [],
  "preSurge": {
   "KOSDAQ": [
    {
@@ -853,9 +756,9 @@
     "name": "큐렉소",
     "close": 7220.0,
     "chg": -1.77,
-    "vol_ratio": 15.2,
-    "tv_ratio": 15.8,
-    "tv_unit": 262.0,
+    "vol_ratio": 12.7,
+    "tv_ratio": 13.2,
+    "tv_unit": 218.0,
     "above_ma20": true,
     "m5": {
      "score": 2,
@@ -880,9 +783,9 @@
     "name": "카페24",
     "close": 22500.0,
     "chg": 0.9,
-    "vol_ratio": 8.6,
-    "tv_ratio": 10.3,
-    "tv_unit": 1018.0,
+    "vol_ratio": 7.5,
+    "tv_ratio": 9.0,
+    "tv_unit": 885.0,
     "above_ma20": true,
     "m5": {
      "score": 0,
@@ -900,33 +803,6 @@
      "avg_vol10": 30119.3,
      "ema9": 22176.79,
      "ema21": 22197.55
-    }
-   },
-   {
-    "symbol": "049480.KQ",
-    "name": "오픈베이스",
-    "close": 2665.0,
-    "chg": 2.11,
-    "vol_ratio": 5.1,
-    "tv_ratio": 5.5,
-    "tv_unit": 237.0,
-    "above_ma20": true,
-    "m5": {
-     "score": 0,
-     "total": 3,
-     "c1_vwap": false,
-     "c2_ema": false,
-     "c3_vol": false,
-     "vwap_gap_pct": -2.31,
-     "vol_ratio": 0.74,
-     "bar_time": "12/10 14:55 KST",
-     "whipsaw_warn": false,
-     "close": 2670.0,
-     "vwap": 2733.24,
-     "vol": 33047,
-     "avg_vol10": 44880.6,
-     "ema9": 2667.12,
-     "ema21": 2685.29
     }
    },
    {
@@ -957,13 +833,40 @@
     }
    },
    {
+    "symbol": "049480.KQ",
+    "name": "오픈베이스",
+    "close": 2665.0,
+    "chg": 2.11,
+    "vol_ratio": 5.0,
+    "tv_ratio": 5.5,
+    "tv_unit": 237.0,
+    "above_ma20": true,
+    "m5": {
+     "score": 0,
+     "total": 3,
+     "c1_vwap": false,
+     "c2_ema": false,
+     "c3_vol": false,
+     "vwap_gap_pct": -2.31,
+     "vol_ratio": 0.74,
+     "bar_time": "12/10 14:55 KST",
+     "whipsaw_warn": false,
+     "close": 2670.0,
+     "vwap": 2733.24,
+     "vol": 33047,
+     "avg_vol10": 44880.6,
+     "ema9": 2667.12,
+     "ema21": 2685.29
+    }
+   },
+   {
     "symbol": "264850.KQ",
     "name": "이랜시스",
     "close": 7150.0,
     "chg": -0.56,
     "vol_ratio": 4.2,
     "tv_ratio": 4.6,
-    "tv_unit": 467.0,
+    "tv_unit": 463.0,
     "above_ma20": true,
     "m5": {
      "score": 1,
@@ -1098,16 +1001,16 @@
  },
  "intraday5m": {
   "rule": "최근 완성 5분봉 ①종가>당일 누적 VWAP ②EMA(9)>EMA(21) ③양봉+직전 10봉 평균 거래량 1.2배",
-  "count": 66,
-  "ok": 66,
+  "count": 60,
+  "ok": 60,
   "failed": [],
   "scored": {
-   "0": 19,
-   "1": 13,
+   "0": 21,
+   "1": 12,
    "2": 18,
-   "3": 16
+   "3": 9
   },
-  "updated_at": "2026-12-10T23:25:50+09:00",
+  "updated_at": "2026-12-10T23:36:37+09:00",
   "session": {
    "KR": "09:00~15:30 KST",
    "US": "09:30~16:00 ET"
@@ -1813,9 +1716,9 @@
  "fibBB": {
   "scanned": {
    "kr": 283,
-   "us": 94
+   "us": 42
   },
-  "universe": 117,
+  "universe": 106,
   "rule": {
    "band": "20일 기준선 ± k×표준편차 (k=1.618 / 2.0 / 2.618)",
    "near": "가까운 상단 밴드 -3.5% ~ +1.5%",
@@ -1824,54 +1727,6 @@
    "supply": "외인+기관 5일 누적 순매수 > 0 (프로그램 순매수는 미제공)"
   },
   "cond1": [
-   {
-    "symbol": "PANW",
-    "name": "Palo Alto",
-    "code": null,
-    "market": "US",
-    "price": 455.87,
-    "chg": -3.23,
-    "basis": 379.79,
-    "band_label": "1.618",
-    "band_value": 467.41,
-    "band_gap": -2.47,
-    "next_band_label": "1.618",
-    "next_band_value": 467.41,
-    "std_pct": 14.26,
-    "stopPrice": 423.96,
-    "tv_unit": 3660.1,
-    "vol5_ratio": 2.39,
-    "vol5_days_ago": 4,
-    "vol5_ok": true,
-    "ichi": {
-     "conv": 409.9,
-     "base": 391.26,
-     "cloud_top": 378.37,
-     "above_conv": true,
-     "above_cloud": true
-    },
-    "ichi_ok": true,
-    "cond1": true,
-    "supply": null,
-    "cond2": false,
-    "m5": {
-     "score": 1,
-     "total": 3,
-     "c1_vwap": false,
-     "c2_ema": false,
-     "c3_vol": true,
-     "vwap_gap_pct": -0.59,
-     "vol_ratio": 3.95,
-     "bar_time": "12/09 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 455.89,
-     "vwap": 458.5986,
-     "vol": 306980,
-     "avg_vol10": 77671.5,
-     "ema9": 455.0263,
-     "ema21": 455.9396
-    }
-   },
    {
     "symbol": "064400.KS",
     "name": "LG씨엔에스",
@@ -2215,54 +2070,6 @@
     }
    },
    {
-    "symbol": "SNPS",
-    "name": "Synopsys",
-    "code": null,
-    "market": "US",
-    "price": 457.33,
-    "chg": 8.94,
-    "basis": 429.25,
-    "band_label": "1.618",
-    "band_value": 460.33,
-    "band_gap": -0.65,
-    "next_band_label": "1.618",
-    "next_band_value": 460.33,
-    "std_pct": 4.47,
-    "stopPrice": 425.32,
-    "tv_unit": 793.9,
-    "vol5_ratio": 2.66,
-    "vol5_days_ago": 0,
-    "vol5_ok": true,
-    "ichi": {
-     "conv": 429.56,
-     "base": 429.52,
-     "cloud_top": 456.2,
-     "above_conv": true,
-     "above_cloud": true
-    },
-    "ichi_ok": true,
-    "cond1": true,
-    "supply": null,
-    "cond2": false,
-    "m5": {
-     "score": 3,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": true,
-     "c3_vol": true,
-     "vwap_gap_pct": 1.64,
-     "vol_ratio": 4.77,
-     "bar_time": "12/09 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 457.32,
-     "vwap": 449.9397,
-     "vol": 314940,
-     "avg_vol10": 65958.7,
-     "ema9": 454.5094,
-     "ema21": 453.3128
-    }
-   },
-   {
     "symbol": "437730.KQ",
     "name": "삼현",
     "code": "437730",
@@ -2277,8 +2084,8 @@
     "next_band_value": null,
     "std_pct": 14.51,
     "stopPrice": 77469,
-    "tv_unit": 752.0,
-    "vol5_ratio": 5.13,
+    "tv_unit": 749.0,
+    "vol5_ratio": 5.05,
     "vol5_days_ago": 0,
     "vol5_ok": true,
     "ichi": {
@@ -2317,54 +2124,6 @@
      "avg_vol10": 30173.5,
      "ema9": 83011.14,
      "ema21": 82310.07
-    }
-   },
-   {
-    "symbol": "RKT",
-    "name": "Rocket Companies",
-    "code": null,
-    "market": "US",
-    "price": 15.43,
-    "chg": 1.11,
-    "basis": 14.45,
-    "band_label": "1.618",
-    "band_value": 15.7,
-    "band_gap": -1.74,
-    "next_band_label": "1.618",
-    "next_band_value": 15.7,
-    "std_pct": 5.36,
-    "stopPrice": 14.35,
-    "tv_unit": 741.0,
-    "vol5_ratio": 6.86,
-    "vol5_days_ago": 4,
-    "vol5_ok": true,
-    "ichi": {
-     "conv": 15.18,
-     "base": 14.57,
-     "cloud_top": 12.36,
-     "above_conv": true,
-     "above_cloud": true
-    },
-    "ichi_ok": true,
-    "cond1": true,
-    "supply": null,
-    "cond2": false,
-    "m5": {
-     "score": 3,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": true,
-     "c3_vol": true,
-     "vwap_gap_pct": 1.37,
-     "vol_ratio": 5.31,
-     "bar_time": "12/09 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 15.445,
-     "vwap": 15.2361,
-     "vol": 2804564,
-     "avg_vol10": 527771.0,
-     "ema9": 15.3264,
-     "ema21": 15.237
     }
    },
    {
@@ -2479,6 +2238,177 @@
      "avg_vol10": 2147.8,
      "ema9": 287139.94,
      "ema21": 287426.61
+    }
+   },
+   {
+    "symbol": "316140.KS",
+    "name": "우리금융지주",
+    "code": "316140",
+    "market": "KR",
+    "price": 32650.0,
+    "chg": -2.39,
+    "basis": 31885,
+    "band_label": "1.618",
+    "band_value": 33143,
+    "band_gap": -1.49,
+    "next_band_label": "1.618",
+    "next_band_value": 33143,
+    "std_pct": 2.44,
+    "stopPrice": 30364,
+    "tv_unit": 569.0,
+    "vol5_ratio": 2.02,
+    "vol5_days_ago": 0,
+    "vol5_ok": true,
+    "ichi": {
+     "conv": 32375,
+     "base": 31975,
+     "cloud_top": 32825,
+     "above_conv": true,
+     "above_cloud": false
+    },
+    "ichi_ok": true,
+    "cond1": true,
+    "supply": {
+     "bizdate": "20261210",
+     "f5_eok": 159.1,
+     "o5_eok": 4.3,
+     "sum5_eok": 163.4,
+     "pos_days": 4,
+     "consec_days": 0,
+     "both_days": 1,
+     "net_days": 5
+    },
+    "cond2": true,
+    "m5": {
+     "score": 0,
+     "total": 3,
+     "c1_vwap": false,
+     "c2_ema": false,
+     "c3_vol": false,
+     "vwap_gap_pct": -0.32,
+     "vol_ratio": 0.79,
+     "bar_time": "12/10 14:55 KST",
+     "whipsaw_warn": false,
+     "close": 32750.0,
+     "vwap": 32854.27,
+     "vol": 30245,
+     "avg_vol10": 38241.0,
+     "ema9": 32718.88,
+     "ema21": 32729.97
+    }
+   },
+   {
+    "symbol": "443670.KQ",
+    "name": "에스피소프트",
+    "code": "443670",
+    "market": "KR",
+    "price": 8970.0,
+    "chg": -4.57,
+    "basis": 5849,
+    "band_label": "2.0",
+    "band_value": 9255,
+    "band_gap": -3.08,
+    "next_band_label": "2.0",
+    "next_band_value": 9255,
+    "std_pct": 29.12,
+    "stopPrice": 8342,
+    "tv_unit": 496.0,
+    "vol5_ratio": 6.92,
+    "vol5_days_ago": 2,
+    "vol5_ok": true,
+    "ichi": {
+     "conv": 7508,
+     "base": 7080,
+     "cloud_top": 4670,
+     "above_conv": true,
+     "above_cloud": true
+    },
+    "ichi_ok": true,
+    "cond1": true,
+    "supply": {
+     "bizdate": "20261210",
+     "f5_eok": -34.1,
+     "o5_eok": -3.6,
+     "sum5_eok": -37.7,
+     "pos_days": 1,
+     "consec_days": 0,
+     "both_days": 1,
+     "net_days": 5
+    },
+    "cond2": false,
+    "m5": {
+     "score": 0,
+     "total": 3,
+     "c1_vwap": false,
+     "c2_ema": false,
+     "c3_vol": false,
+     "vwap_gap_pct": -1.73,
+     "vol_ratio": 0.48,
+     "bar_time": "12/10 14:55 KST",
+     "whipsaw_warn": false,
+     "close": 8950.0,
+     "vwap": 9107.69,
+     "vol": 13241,
+     "avg_vol10": 27807.3,
+     "ema9": 8974.68,
+     "ema21": 9002.0
+    }
+   },
+   {
+    "symbol": "058610.KQ",
+    "name": "에스피지",
+    "code": "058610",
+    "market": "KR",
+    "price": 109200.0,
+    "chg": 6.64,
+    "basis": 88445,
+    "band_label": "1.618",
+    "band_value": 108640,
+    "band_gap": 0.52,
+    "next_band_label": "2.0",
+    "next_band_value": 113408,
+    "std_pct": 14.11,
+    "stopPrice": 101556,
+    "tv_unit": 486.0,
+    "vol5_ratio": 2.6,
+    "vol5_days_ago": 0,
+    "vol5_ok": true,
+    "ichi": {
+     "conv": 102100,
+     "base": 89750,
+     "cloud_top": 92300,
+     "above_conv": true,
+     "above_cloud": true
+    },
+    "ichi_ok": true,
+    "cond1": true,
+    "supply": {
+     "bizdate": "20261210",
+     "f5_eok": 14.0,
+     "o5_eok": 7.8,
+     "sum5_eok": 21.8,
+     "pos_days": 2,
+     "consec_days": 2,
+     "both_days": 1,
+     "net_days": 5
+    },
+    "cond2": true,
+    "m5": {
+     "score": 0,
+     "total": 3,
+     "c1_vwap": false,
+     "c2_ema": false,
+     "c3_vol": false,
+     "vwap_gap_pct": -0.78,
+     "vol_ratio": 1.01,
+     "bar_time": "12/10 14:55 KST",
+     "whipsaw_warn": false,
+     "close": 110000.0,
+     "vwap": 110860.07,
+     "vol": 5969,
+     "avg_vol10": 5900.7,
+     "ema9": 109609.82,
+     "ema21": 109626.2
     }
    }
   ],
@@ -3184,8 +3114,8 @@
     "next_band_value": null,
     "std_pct": 14.51,
     "stopPrice": 77469,
-    "tv_unit": 752.0,
-    "vol5_ratio": 5.13,
+    "tv_unit": 749.0,
+    "vol5_ratio": 5.05,
     "vol5_days_ago": 0,
     "vol5_ok": true,
     "ichi": {
@@ -3398,6 +3328,54 @@
     }
    },
    {
+    "symbol": "VAC",
+    "name": "Marriott Vacations Wo…",
+    "code": null,
+    "market": "US",
+    "price": 124.68,
+    "chg": 3.33,
+    "basis": 112.66,
+    "band_label": "2.618",
+    "band_value": 124.6,
+    "band_gap": 0.07,
+    "next_band_label": null,
+    "next_band_value": null,
+    "std_pct": 4.05,
+    "stopPrice": 115.95,
+    "tv_unit": 42.0,
+    "vol5_ratio": 3.4,
+    "vol5_days_ago": 1,
+    "vol5_ok": true,
+    "ichi": {
+     "conv": 116.49,
+     "base": 114.05,
+     "cloud_top": 112.21,
+     "above_conv": true,
+     "above_cloud": true
+    },
+    "ichi_ok": true,
+    "cond1": true,
+    "supply": null,
+    "cond2": false,
+    "m5": {
+     "score": 2,
+     "total": 3,
+     "c1_vwap": true,
+     "c2_ema": true,
+     "c3_vol": false,
+     "vwap_gap_pct": 0.15,
+     "vol_ratio": 0.43,
+     "bar_time": "12/10 09:30 EST",
+     "whipsaw_warn": true,
+     "close": 125.21,
+     "vwap": 125.0283,
+     "vol": 11586,
+     "avg_vol10": 27200.6,
+     "ema9": 120.8132,
+     "ema21": 119.6604
+    }
+   },
+   {
     "symbol": "028260.KS",
     "name": "삼성물산",
     "code": "028260",
@@ -3512,102 +3490,6 @@
     }
    },
    {
-    "symbol": "FTAI",
-    "name": "FTAI Aviation",
-    "code": null,
-    "market": "US",
-    "price": 189.14,
-    "chg": 8.06,
-    "basis": 173.02,
-    "band_label": "1.618",
-    "band_value": 189.35,
-    "band_gap": -0.11,
-    "next_band_label": "1.618",
-    "next_band_value": 189.35,
-    "std_pct": 5.83,
-    "stopPrice": 175.9,
-    "tv_unit": 257.9,
-    "vol5_ratio": 1.62,
-    "vol5_days_ago": 0,
-    "vol5_ok": false,
-    "ichi": {
-     "conv": 175.54,
-     "base": 176.07,
-     "cloud_top": 178.84,
-     "above_conv": false,
-     "above_cloud": true
-    },
-    "ichi_ok": true,
-    "cond1": false,
-    "supply": null,
-    "cond2": false,
-    "m5": {
-     "score": 3,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": true,
-     "c3_vol": true,
-     "vwap_gap_pct": 1.61,
-     "vol_ratio": 2.9,
-     "bar_time": "12/09 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 189.33,
-     "vwap": 186.3338,
-     "vol": 157536,
-     "avg_vol10": 54320.3,
-     "ema9": 187.828,
-     "ema21": 186.7863
-    }
-   },
-   {
-    "symbol": "V",
-    "name": "Visa",
-    "code": null,
-    "market": "US",
-    "price": 439.72,
-    "chg": 0.51,
-    "basis": 423.66,
-    "band_label": "1.618",
-    "band_value": 440.34,
-    "band_gap": -0.14,
-    "next_band_label": "1.618",
-    "next_band_value": 440.34,
-    "std_pct": 2.43,
-    "stopPrice": 408.94,
-    "tv_unit": 2698.7,
-    "vol5_ratio": 0.95,
-    "vol5_days_ago": 0,
-    "vol5_ok": false,
-    "ichi": {
-     "conv": 432.25,
-     "base": 421.49,
-     "cloud_top": 401.08,
-     "above_conv": true,
-     "above_cloud": true
-    },
-    "ichi_ok": true,
-    "cond1": false,
-    "supply": null,
-    "cond2": false,
-    "m5": {
-     "score": 3,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": true,
-     "c3_vol": true,
-     "vwap_gap_pct": 0.08,
-     "vol_ratio": 6.55,
-     "bar_time": "12/09 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 439.78,
-     "vwap": 439.4441,
-     "vol": 432959,
-     "avg_vol10": 66136.1,
-     "ema9": 439.6423,
-     "ema21": 439.5228
-    }
-   },
-   {
     "symbol": "004310.KS",
     "name": "현대약품",
     "code": "004310",
@@ -3662,102 +3544,6 @@
      "avg_vol10": 49520.9,
      "ema9": 8195.15,
      "ema21": 8237.99
-    }
-   },
-   {
-    "symbol": "PLTR",
-    "name": "Palantir",
-    "code": null,
-    "market": "US",
-    "price": 188.41,
-    "chg": 2.16,
-    "basis": 169.1,
-    "band_label": "1.618",
-    "band_value": 188.11,
-    "band_gap": 0.16,
-    "next_band_label": "2.0",
-    "next_band_value": 192.6,
-    "std_pct": 6.95,
-    "stopPrice": 175.22,
-    "tv_unit": 3305.1,
-    "vol5_ratio": 0.86,
-    "vol5_days_ago": 0,
-    "vol5_ok": false,
-    "ichi": {
-     "conv": 177.08,
-     "base": 165.82,
-     "cloud_top": 192.96,
-     "above_conv": true,
-     "above_cloud": false
-    },
-    "ichi_ok": true,
-    "cond1": false,
-    "supply": null,
-    "cond2": false,
-    "m5": {
-     "score": 2,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": true,
-     "c3_vol": false,
-     "vwap_gap_pct": 0.68,
-     "vol_ratio": 4.2,
-     "bar_time": "12/09 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 188.48,
-     "vwap": 187.2155,
-     "vol": 890246,
-     "avg_vol10": 211869.0,
-     "ema9": 187.5234,
-     "ema21": 187.3922
-    }
-   },
-   {
-    "symbol": "CIFR",
-    "name": "Cipher Digital",
-    "code": null,
-    "market": "US",
-    "price": 7.55,
-    "chg": 14.74,
-    "basis": 6.55,
-    "band_label": "1.618",
-    "band_value": 7.54,
-    "band_gap": 0.17,
-    "next_band_label": "2.0",
-    "next_band_value": 7.77,
-    "std_pct": 9.3,
-    "stopPrice": 7.02,
-    "tv_unit": 317.5,
-    "vol5_ratio": 1.3,
-    "vol5_days_ago": 0,
-    "vol5_ok": false,
-    "ichi": {
-     "conv": 6.49,
-     "base": 6.52,
-     "cloud_top": 13.18,
-     "above_conv": false,
-     "above_cloud": false
-    },
-    "ichi_ok": false,
-    "cond1": false,
-    "supply": null,
-    "cond2": false,
-    "m5": {
-     "score": 3,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": true,
-     "c3_vol": true,
-     "vwap_gap_pct": 6.75,
-     "vol_ratio": 3.82,
-     "bar_time": "12/09 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 7.575,
-     "vwap": 7.0961,
-     "vol": 5380395,
-     "avg_vol10": 1406642.6,
-     "ema9": 7.3533,
-     "ema21": 7.2102
     }
    },
    {
@@ -3816,11 +3602,173 @@
      "ema9": 334528.17,
      "ema21": 333068.83
     }
+   },
+   {
+    "symbol": "055550.KS",
+    "name": "신한지주",
+    "code": "055550",
+    "market": "KR",
+    "price": 91500.0,
+    "chg": -1.29,
+    "basis": 87455,
+    "band_label": "1.618",
+    "band_value": 91713,
+    "band_gap": -0.23,
+    "next_band_label": "1.618",
+    "next_band_value": 91713,
+    "std_pct": 3.01,
+    "stopPrice": 85095,
+    "tv_unit": 836.0,
+    "vol5_ratio": 2.72,
+    "vol5_days_ago": 0,
+    "vol5_ok": true,
+    "ichi": {
+     "conv": 88800,
+     "base": 87650,
+     "cloud_top": 99350,
+     "above_conv": true,
+     "above_cloud": false
+    },
+    "ichi_ok": true,
+    "cond1": true,
+    "supply": {
+     "bizdate": "20261210",
+     "f5_eok": -255.2,
+     "o5_eok": 446.3,
+     "sum5_eok": 191.1,
+     "pos_days": 4,
+     "consec_days": 0,
+     "both_days": 1,
+     "net_days": 5
+    },
+    "cond2": true,
+    "m5": {
+     "score": 2,
+     "total": 3,
+     "c1_vwap": true,
+     "c2_ema": true,
+     "c3_vol": false,
+     "vwap_gap_pct": 0.59,
+     "vol_ratio": 0.87,
+     "bar_time": "12/10 14:55 KST",
+     "whipsaw_warn": false,
+     "close": 92100.0,
+     "vwap": 91561.28,
+     "vol": 11582,
+     "avg_vol10": 13321.6,
+     "ema9": 91935.2,
+     "ema21": 91829.68
+    }
+   },
+   {
+    "symbol": "086280.KS",
+    "name": "현대글로비스",
+    "code": "086280",
+    "market": "KR",
+    "price": 221000.0,
+    "chg": -0.45,
+    "basis": 206490,
+    "band_label": "2.0",
+    "band_value": 220447,
+    "band_gap": 0.25,
+    "next_band_label": "2.618",
+    "next_band_value": 224760,
+    "std_pct": 3.38,
+    "stopPrice": 205530,
+    "tv_unit": 247.0,
+    "vol5_ratio": 2.31,
+    "vol5_days_ago": 1,
+    "vol5_ok": true,
+    "ichi": {
+     "conv": 213250,
+     "base": 206800,
+     "cloud_top": 194400,
+     "above_conv": true,
+     "above_cloud": true
+    },
+    "ichi_ok": true,
+    "cond1": true,
+    "supply": {
+     "bizdate": "20261210",
+     "f5_eok": 177.4,
+     "o5_eok": 140.8,
+     "sum5_eok": 318.2,
+     "pos_days": 5,
+     "consec_days": 5,
+     "both_days": 2,
+     "net_days": 5
+    },
+    "cond2": true,
+    "m5": {
+     "score": 0,
+     "total": 3,
+     "c1_vwap": false,
+     "c2_ema": false,
+     "c3_vol": false,
+     "vwap_gap_pct": -0.09,
+     "vol_ratio": 0.85,
+     "bar_time": "12/10 14:55 KST",
+     "whipsaw_warn": false,
+     "close": 221000.0,
+     "vwap": 221189.88,
+     "vol": 1446,
+     "avg_vol10": 1703.6,
+     "ema9": 220670.07,
+     "ema21": 220747.79
+    }
+   },
+   {
+    "symbol": "PLTR",
+    "name": "Palantir",
+    "code": null,
+    "market": "US",
+    "price": 189.83,
+    "chg": 0.75,
+    "basis": 169.97,
+    "band_label": "1.618",
+    "band_value": 190.33,
+    "band_gap": -0.26,
+    "next_band_label": "1.618",
+    "next_band_value": 190.33,
+    "std_pct": 7.4,
+    "stopPrice": 176.54,
+    "tv_unit": 3178.9,
+    "vol5_ratio": 0.86,
+    "vol5_days_ago": 1,
+    "vol5_ok": false,
+    "ichi": {
+     "conv": 179.2,
+     "base": 166.2,
+     "cloud_top": 188.75,
+     "above_conv": true,
+     "above_cloud": true
+    },
+    "ichi_ok": true,
+    "cond1": false,
+    "supply": null,
+    "cond2": false,
+    "m5": {
+     "score": 3,
+     "total": 3,
+     "c1_vwap": true,
+     "c2_ema": true,
+     "c3_vol": true,
+     "vwap_gap_pct": 0.39,
+     "vol_ratio": 4.39,
+     "bar_time": "12/10 09:30 EST",
+     "whipsaw_warn": true,
+     "close": 189.5642,
+     "vwap": 188.8214,
+     "vol": 1247675,
+     "avg_vol10": 284149.8,
+     "ema9": 187.9316,
+     "ema21": 187.5896
+    }
    }
   ]
  },
  "indexRegime": {
-  "asOf": "2026-12-10 23:25 KST",
+  "asOf": "2026-12-10 23:36 KST",
   "label": "10거래일 뒤 종가 수익률 ≥ +1%",
   "rule": {
    "buy": 0.58,
@@ -4624,36 +4572,31 @@
     "market": "US",
     "flag": "🇺🇸",
     "cur": "USD",
-    "date": "2026-12-09",
-    "price": 7258.07,
-    "chg": 0.01,
-    "prob": 65.5,
-    "prob5": 48.5,
+    "date": "2026-12-10",
+    "price": 7233.73,
+    "chg": -0.34,
+    "prob": 58.5,
+    "prob5": 51.7,
     "signal": "neutral",
     "signalLabel": "중립",
     "signalNote": "반등 후보 · 60일선 확인 전",
-    "stopPrice": 7004.04,
+    "stopPrice": 6980.55,
     "stopPct": -3.5,
     "entry": {
      "date": "2026-11-19",
      "price": 7175.830078125,
-     "ret": 1.15,
-     "days": 13,
+     "ret": 0.81,
+     "days": 14,
      "stopPrice": 6924.676025390625
     },
-    "ma20": 7322.49,
-    "ma60": 7559.44,
-    "ma200": 7372.76,
-    "gap20": -0.88,
-    "gap60": -3.99,
-    "gap200": -1.56,
-    "rsi14": 43.6,
+    "ma20": 7303.21,
+    "ma60": 7554.14,
+    "ma200": 7374.2,
+    "gap20": -0.95,
+    "gap60": -4.24,
+    "gap200": -1.9,
+    "rsi14": 42.5,
     "hist": [
-     [
-      "2026-09-16",
-      56.4,
-      7551.81
-     ],
      [
       "2026-09-17",
       48.2,
@@ -4948,6 +4891,11 @@
       "2026-12-09",
       65.5,
       7258.07
+     ],
+     [
+      "2026-12-10",
+      58.5,
+      7233.73
      ]
     ],
     "stats": {
@@ -5018,36 +4966,31 @@
     "market": "US",
     "flag": "🇺🇸",
     "cur": "USD",
-    "date": "2026-12-09",
-    "price": 24063.38,
-    "chg": 0.16,
-    "prob": 62.9,
-    "prob5": 51.9,
+    "date": "2026-12-10",
+    "price": 24058.92,
+    "chg": -0.02,
+    "prob": 56.8,
+    "prob5": 57.3,
     "signal": "neutral",
     "signalLabel": "중립",
     "signalNote": "반등 후보 · 60일선 확인 전",
-    "stopPrice": 23221.16,
+    "stopPrice": 23216.86,
     "stopPct": -3.5,
     "entry": {
      "date": "2026-09-03",
      "price": 26584.060546875,
-     "ret": -9.48,
-     "days": 67,
+     "ret": -9.5,
+     "days": 68,
      "stopPrice": 25653.618427734375
     },
-    "ma20": 24305.78,
-    "ma60": 25731.43,
-    "ma200": 25239.5,
-    "gap20": -1.0,
-    "gap60": -6.48,
-    "gap200": -4.66,
+    "ma20": 24235.41,
+    "ma60": 25699.44,
+    "ma200": 25244.04,
+    "gap20": -0.73,
+    "gap60": -6.38,
+    "gap200": -4.69,
     "rsi14": 44.1,
     "hist": [
-     [
-      "2026-09-16",
-      52.4,
-      25978.43
-     ],
      [
       "2026-09-17",
       58.8,
@@ -5342,6 +5285,11 @@
       "2026-12-09",
       62.9,
       24063.38
+     ],
+     [
+      "2026-12-10",
+      56.8,
+      24058.92
      ]
     ],
     "stats": {
@@ -5582,10 +5530,10 @@
      "symbol": "KRW=X",
      "unit": "원",
      "dec": 1,
-     "price": 1322.98,
+     "price": 1323.99,
      "prev": 1317.26,
-     "chg": 5.72,
-     "chgPct": 0.43,
+     "chg": 6.73,
+     "chgPct": 0.51,
      "bp": null,
      "date": "2026-12-10",
      "source": "야후 파이낸스"
@@ -5596,10 +5544,10 @@
      "symbol": "DX-Y.NYB",
      "unit": "",
      "dec": 2,
-     "price": 105.131,
+     "price": 105.05,
      "prev": 104.65,
-     "chg": 0.481,
-     "chgPct": 0.46,
+     "chg": 0.4,
+     "chgPct": 0.38,
      "bp": null,
      "date": "2026-12-10",
      "source": "야후 파이낸스"
@@ -5610,10 +5558,10 @@
      "symbol": "GC=F",
      "unit": "$/oz",
      "dec": 1,
-     "price": 3795.6,
+     "price": 3806.7,
      "prev": 3801.8,
-     "chg": -6.2,
-     "chgPct": -0.16,
+     "chg": 4.9,
+     "chgPct": 0.13,
      "bp": null,
      "date": "2026-12-10",
      "source": "야후 파이낸스"
@@ -5624,10 +5572,10 @@
      "symbol": "SI=F",
      "unit": "$/oz",
      "dec": 2,
-     "price": 45.335,
+     "price": 45.515,
      "prev": 45.467,
-     "chg": -0.132,
-     "chgPct": -0.29,
+     "chg": 0.048,
+     "chgPct": 0.11,
      "bp": null,
      "date": "2026-12-10",
      "source": "야후 파이낸스"
@@ -5638,10 +5586,10 @@
      "symbol": "CL=F",
      "unit": "$/bbl",
      "dec": 2,
-     "price": 82.73,
+     "price": 82.74,
      "prev": 82.01,
-     "chg": 0.72,
-     "chgPct": 0.88,
+     "chg": 0.73,
+     "chgPct": 0.89,
      "bp": null,
      "date": "2026-12-10",
      "source": "야후 파이낸스"
@@ -5652,10 +5600,10 @@
      "symbol": "HG=F",
      "unit": "$/lb",
      "dec": 3,
-     "price": 5.5925,
+     "price": 5.606,
      "prev": 5.5785,
-     "chg": 0.014,
-     "chgPct": 0.25,
+     "chg": 0.0275,
+     "chgPct": 0.49,
      "bp": null,
      "date": "2026-12-10",
      "source": "야후 파이낸스"
@@ -5666,10 +5614,10 @@
      "symbol": "BTC-USD",
      "unit": "$",
      "dec": 0,
-     "price": 48334.53,
+     "price": 48195.27,
      "prev": 50420.1289,
-     "chg": -2085.5989,
-     "chgPct": -4.14,
+     "chg": -2224.8589,
+     "chgPct": -4.41,
      "bp": null,
      "date": "2026-12-10",
      "source": "야후 파이낸스"
@@ -5680,11 +5628,11 @@
      "symbol": "^TNX",
      "unit": "%",
      "dec": 2,
-     "price": 4.961,
+     "price": 4.951,
      "prev": 4.937,
-     "chg": 0.024,
-     "chgPct": 0.49,
-     "bp": 2.4,
+     "chg": 0.014,
+     "chgPct": 0.28,
+     "bp": 1.4,
      "date": "2026-12-10",
      "source": "야후 파이낸스"
     }
@@ -5772,10 +5720,10 @@
    "level": "defensive",
    "label": "🔴 관망",
    "text": "200일선 위 비율 평균 34% — 단타·스윙은 현금 비중 늘리고 관망",
-   "sub": "200일선 위 비율 평균 34% · 평균 상승 확률 70%",
+   "sub": "200일선 위 비율 평균 34% · 평균 상승 확률 67%",
    "buys": 0,
    "sells": 0,
-   "avgProb": 69.9,
+   "avgProb": 66.7,
    "sentiment": {
     "verdict": "중립",
     "label": "🟡 중립",
@@ -5787,7 +5735,7 @@
   }
  },
  "flow4": {
-  "asOf": "2026-12-10 23:25 KST",
+  "asOf": "2026-12-10 23:36 KST",
   "date": "2026-12-10",
   "rules": {
    "shortFloat": 10.0,
@@ -5804,31 +5752,31 @@
    "나스닥 옵션 체인 (P/C·IV)",
    "야후 파이낸스 (실현변동성)"
   ],
-  "count": 13,
-  "flagged": 4,
+  "count": 5,
+  "flagged": 0,
   "rows": [
    {
     "symbol": "PLTR",
-    "price": 185.85,
+    "price": 189.98,
     "prevClose": 188.41,
-    "chg": -1.36,
+    "chg": 0.84,
     "surgeDay": false,
     "shortFloat": 2.38,
     "daysToCover": 2.27,
     "shortInterest": "52.66M",
-    "pcVolume": 1.178,
+    "pcVolume": 1.165,
     "pcOI": 1.029,
-    "putVolume": 324,
-    "callVolume": 275,
+    "putVolume": 375,
+    "callVolume": 322,
     "putOI": 943749,
     "callOI": 917466,
-    "iv": 52.7,
+    "iv": 51.4,
     "ivExpiry": "2027-01-08",
-    "ivStrike": 185.0,
+    "ivStrike": 190.0,
     "ivBasis": "ATM 콜·풋 호가 중간값 블랙-숄즈 역산",
-    "ivRank": 34.2,
-    "ivRankBasis": "ATM IV의 1년 실현변동성 범위(22.8~110.1%) 내 위치 · 중앙값 55.7%",
-    "pcRatio": 1.178,
+    "ivRank": 32.8,
+    "ivRankBasis": "ATM IV의 1년 실현변동성 범위(22.8~110.1%) 내 위치 · 중앙값 55.8%",
+    "pcRatio": 1.165,
     "flags": [
      {
       "key": "shortFloat",
@@ -5849,7 +5797,7 @@
      {
       "key": "pcRatio",
       "label": "풋/콜",
-      "value": 1.178,
+      "value": 1.165,
       "unit": "",
       "rule": "≥ 1.2 또는 ≤ 0.5",
       "hit": false
@@ -5857,7 +5805,7 @@
      {
       "key": "ivRank",
       "label": "IV Rank",
-      "value": 34.2,
+      "value": 32.8,
       "unit": "%",
       "rule": "≥ 70%",
       "hit": false
@@ -5871,9 +5819,9 @@
    },
    {
     "symbol": "APH",
-    "price": 76.0,
+    "price": 76.75,
     "prevClose": 77.32,
-    "chg": -1.71,
+    "chg": -0.73,
     "surgeDay": false,
     "shortFloat": 1.1,
     "daysToCover": 1.96,
@@ -5931,9 +5879,9 @@
    },
    {
     "symbol": "PANW",
-    "price": 453.01,
+    "price": 458.02,
     "prevClose": 455.87,
-    "chg": -0.63,
+    "chg": 0.47,
     "surgeDay": false,
     "shortFloat": 2.91,
     "daysToCover": 3.33,
@@ -5991,9 +5939,9 @@
    },
    {
     "symbol": "GEV",
-    "price": 716.67,
+    "price": 715.95,
     "prevClose": 741.49,
-    "chg": -3.35,
+    "chg": -3.44,
     "surgeDay": false,
     "shortFloat": 4.03,
     "daysToCover": 3.23,
@@ -6051,9 +5999,9 @@
    },
    {
     "symbol": "LLY",
-    "price": 1405.82,
+    "price": 1399.76,
     "prevClose": 1407.69,
-    "chg": -0.13,
+    "chg": -0.56,
     "surgeDay": false,
     "shortFloat": 0.93,
     "daysToCover": 2.92,
@@ -6108,522 +6056,9 @@
     ],
     "verdict": "1개 기준 초과",
     "name": "일라이릴리"
-   },
-   {
-    "symbol": "MBX",
-    "price": 79.75,
-    "prevClose": 80.38,
-    "chg": -0.78,
-    "surgeDay": false,
-    "shortFloat": 11.32,
-    "daysToCover": 5.23,
-    "shortInterest": "3.56M",
-    "pcVolume": null,
-    "pcOI": 0.607,
-    "putVolume": 0,
-    "callVolume": 0,
-    "putOI": 3742,
-    "callOI": 6168,
-    "iv": null,
-    "ivRank": null,
-    "pcRatio": 0.607,
-    "flags": [
-     {
-      "key": "shortFloat",
-      "label": "공매도 비율",
-      "value": 11.32,
-      "unit": "%",
-      "rule": "≥ 10%",
-      "hit": true
-     },
-     {
-      "key": "daysToCover",
-      "label": "Days to Cover",
-      "value": 5.23,
-      "unit": "일",
-      "rule": "≥ 3",
-      "hit": true
-     },
-     {
-      "key": "pcRatio",
-      "label": "풋/콜",
-      "value": 0.607,
-      "unit": "",
-      "rule": "≥ 1.2 또는 ≤ 0.5",
-      "hit": false
-     },
-     {
-      "key": "ivRank",
-      "label": "IV Rank",
-      "value": null,
-      "unit": "%",
-      "rule": "≥ 70%",
-      "hit": false
-     }
-    ],
-    "hits": 2,
-    "known": 3,
-    "missing": [
-     "IV Rank"
-    ],
-    "verdict": "기계적 수급 가중 (정리자 판정선)",
-    "name": "MBX Biosciences"
-   },
-   {
-    "symbol": "AVAV",
-    "price": 140.1,
-    "prevClose": 140.05,
-    "chg": 0.04,
-    "surgeDay": false,
-    "shortFloat": 14.99,
-    "daysToCover": 3.34,
-    "shortInterest": "5.71M",
-    "pcVolume": null,
-    "pcOI": 0.422,
-    "putVolume": 0,
-    "callVolume": 0,
-    "putOI": 27910,
-    "callOI": 66121,
-    "iv": null,
-    "ivRank": null,
-    "pcRatio": 0.422,
-    "flags": [
-     {
-      "key": "shortFloat",
-      "label": "공매도 비율",
-      "value": 14.99,
-      "unit": "%",
-      "rule": "≥ 10%",
-      "hit": true
-     },
-     {
-      "key": "daysToCover",
-      "label": "Days to Cover",
-      "value": 3.34,
-      "unit": "일",
-      "rule": "≥ 3",
-      "hit": true
-     },
-     {
-      "key": "pcRatio",
-      "label": "풋/콜",
-      "value": 0.422,
-      "unit": "",
-      "rule": "≥ 1.2 또는 ≤ 0.5",
-      "hit": true
-     },
-     {
-      "key": "ivRank",
-      "label": "IV Rank",
-      "value": null,
-      "unit": "%",
-      "rule": "≥ 70%",
-      "hit": false
-     }
-    ],
-    "hits": 3,
-    "known": 3,
-    "missing": [
-     "IV Rank"
-    ],
-    "verdict": "기계적 수급 가중 (정리자 판정선)",
-    "name": "AeroVironment"
-   },
-   {
-    "symbol": "CHWY",
-    "price": 26.47,
-    "prevClose": 26.38,
-    "chg": 0.34,
-    "surgeDay": false,
-    "shortFloat": 11.67,
-    "daysToCover": 2.93,
-    "shortInterest": "25.89M",
-    "pcVolume": null,
-    "pcOI": 0.93,
-    "putVolume": 0,
-    "callVolume": 0,
-    "putOI": 110003,
-    "callOI": 118291,
-    "iv": null,
-    "ivRank": null,
-    "pcRatio": 0.93,
-    "flags": [
-     {
-      "key": "shortFloat",
-      "label": "공매도 비율",
-      "value": 11.67,
-      "unit": "%",
-      "rule": "≥ 10%",
-      "hit": true
-     },
-     {
-      "key": "daysToCover",
-      "label": "Days to Cover",
-      "value": 2.93,
-      "unit": "일",
-      "rule": "≥ 3",
-      "hit": false
-     },
-     {
-      "key": "pcRatio",
-      "label": "풋/콜",
-      "value": 0.93,
-      "unit": "",
-      "rule": "≥ 1.2 또는 ≤ 0.5",
-      "hit": false
-     },
-     {
-      "key": "ivRank",
-      "label": "IV Rank",
-      "value": null,
-      "unit": "%",
-      "rule": "≥ 70%",
-      "hit": false
-     }
-    ],
-    "hits": 1,
-    "known": 3,
-    "missing": [
-     "IV Rank"
-    ],
-    "verdict": "1개 기준 초과",
-    "name": "Chewy"
-   },
-   {
-    "symbol": "MOD",
-    "price": 251.4,
-    "prevClose": 251.0,
-    "chg": 0.16,
-    "surgeDay": false,
-    "shortFloat": 6.39,
-    "daysToCover": 1.26,
-    "shortInterest": "3.32M",
-    "pcVolume": null,
-    "pcOI": 0.354,
-    "putVolume": 0,
-    "callVolume": 0,
-    "putOI": 49095,
-    "callOI": 138694,
-    "iv": null,
-    "ivRank": null,
-    "pcRatio": 0.354,
-    "flags": [
-     {
-      "key": "shortFloat",
-      "label": "공매도 비율",
-      "value": 6.39,
-      "unit": "%",
-      "rule": "≥ 10%",
-      "hit": false
-     },
-     {
-      "key": "daysToCover",
-      "label": "Days to Cover",
-      "value": 1.26,
-      "unit": "일",
-      "rule": "≥ 3",
-      "hit": false
-     },
-     {
-      "key": "pcRatio",
-      "label": "풋/콜",
-      "value": 0.354,
-      "unit": "",
-      "rule": "≥ 1.2 또는 ≤ 0.5",
-      "hit": true
-     },
-     {
-      "key": "ivRank",
-      "label": "IV Rank",
-      "value": null,
-      "unit": "%",
-      "rule": "≥ 70%",
-      "hit": false
-     }
-    ],
-    "hits": 1,
-    "known": 3,
-    "missing": [
-     "IV Rank"
-    ],
-    "verdict": "1개 기준 초과",
-    "name": "Modexus Solutions"
-   },
-   {
-    "symbol": "NAVN",
-    "price": 32.9,
-    "prevClose": 33.84,
-    "chg": -2.78,
-    "surgeDay": false,
-    "shortFloat": 8.47,
-    "daysToCover": 3.12,
-    "shortInterest": "10.68M",
-    "pcVolume": null,
-    "pcOI": 0.373,
-    "putVolume": 0,
-    "callVolume": 0,
-    "putOI": 5109,
-    "callOI": 13713,
-    "iv": null,
-    "ivRank": null,
-    "pcRatio": 0.373,
-    "flags": [
-     {
-      "key": "shortFloat",
-      "label": "공매도 비율",
-      "value": 8.47,
-      "unit": "%",
-      "rule": "≥ 10%",
-      "hit": false
-     },
-     {
-      "key": "daysToCover",
-      "label": "Days to Cover",
-      "value": 3.12,
-      "unit": "일",
-      "rule": "≥ 3",
-      "hit": true
-     },
-     {
-      "key": "pcRatio",
-      "label": "풋/콜",
-      "value": 0.373,
-      "unit": "",
-      "rule": "≥ 1.2 또는 ≤ 0.5",
-      "hit": true
-     },
-     {
-      "key": "ivRank",
-      "label": "IV Rank",
-      "value": null,
-      "unit": "%",
-      "rule": "≥ 70%",
-      "hit": false
-     }
-    ],
-    "hits": 2,
-    "known": 3,
-    "missing": [
-     "IV Rank"
-    ],
-    "verdict": "기계적 수급 가중 (정리자 판정선)",
-    "name": "Navan"
-   },
-   {
-    "symbol": "CIFR",
-    "price": 7.32,
-    "prevClose": 7.55,
-    "chg": -3.05,
-    "surgeDay": false,
-    "shortFloat": 24.94,
-    "daysToCover": 1.99,
-    "shortInterest": "94.46M",
-    "pcVolume": null,
-    "pcOI": 0.238,
-    "putVolume": 0,
-    "callVolume": 0,
-    "putOI": 274679,
-    "callOI": 1155242,
-    "iv": null,
-    "ivRank": null,
-    "pcRatio": 0.238,
-    "flags": [
-     {
-      "key": "shortFloat",
-      "label": "공매도 비율",
-      "value": 24.94,
-      "unit": "%",
-      "rule": "≥ 10%",
-      "hit": true
-     },
-     {
-      "key": "daysToCover",
-      "label": "Days to Cover",
-      "value": 1.99,
-      "unit": "일",
-      "rule": "≥ 3",
-      "hit": false
-     },
-     {
-      "key": "pcRatio",
-      "label": "풋/콜",
-      "value": 0.238,
-      "unit": "",
-      "rule": "≥ 1.2 또는 ≤ 0.5",
-      "hit": true
-     },
-     {
-      "key": "ivRank",
-      "label": "IV Rank",
-      "value": null,
-      "unit": "%",
-      "rule": "≥ 70%",
-      "hit": false
-     }
-    ],
-    "hits": 2,
-    "known": 3,
-    "missing": [
-     "IV Rank"
-    ],
-    "verdict": "기계적 수급 가중 (정리자 판정선)",
-    "name": "Cipher Digital"
-   },
-   {
-    "symbol": "SNPS",
-    "price": 451.44,
-    "prevClose": 457.33,
-    "chg": -1.29,
-    "surgeDay": false,
-    "shortFloat": 2.89,
-    "daysToCover": 2.45,
-    "shortInterest": "5.26M",
-    "pcVolume": null,
-    "pcOI": 0.608,
-    "putVolume": 0,
-    "callVolume": 0,
-    "putOI": 29471,
-    "callOI": 48446,
-    "iv": null,
-    "ivRank": null,
-    "pcRatio": 0.608,
-    "flags": [
-     {
-      "key": "shortFloat",
-      "label": "공매도 비율",
-      "value": 2.89,
-      "unit": "%",
-      "rule": "≥ 10%",
-      "hit": false
-     },
-     {
-      "key": "daysToCover",
-      "label": "Days to Cover",
-      "value": 2.45,
-      "unit": "일",
-      "rule": "≥ 3",
-      "hit": false
-     },
-     {
-      "key": "pcRatio",
-      "label": "풋/콜",
-      "value": 0.608,
-      "unit": "",
-      "rule": "≥ 1.2 또는 ≤ 0.5",
-      "hit": false
-     },
-     {
-      "key": "ivRank",
-      "label": "IV Rank",
-      "value": null,
-      "unit": "%",
-      "rule": "≥ 70%",
-      "hit": false
-     }
-    ],
-    "hits": 0,
-    "known": 3,
-    "missing": [
-     "IV Rank"
-    ],
-    "verdict": "평소 범위",
-    "name": "Synopsys"
-   },
-   {
-    "symbol": "FTAI",
-    "price": 186.84,
-    "prevClose": 189.14,
-    "chg": -1.22,
-    "surgeDay": false,
-    "shortFloat": 6.4,
-    "daysToCover": 3.73,
-    "shortInterest": "6.45M",
-    "pcVolume": null,
-    "pcOI": 0.564,
-    "putVolume": 0,
-    "callVolume": 0,
-    "putOI": 19173,
-    "callOI": 34002,
-    "iv": null,
-    "ivRank": null,
-    "pcRatio": 0.564,
-    "flags": [
-     {
-      "key": "shortFloat",
-      "label": "공매도 비율",
-      "value": 6.4,
-      "unit": "%",
-      "rule": "≥ 10%",
-      "hit": false
-     },
-     {
-      "key": "daysToCover",
-      "label": "Days to Cover",
-      "value": 3.73,
-      "unit": "일",
-      "rule": "≥ 3",
-      "hit": true
-     },
-     {
-      "key": "pcRatio",
-      "label": "풋/콜",
-      "value": 0.564,
-      "unit": "",
-      "rule": "≥ 1.2 또는 ≤ 0.5",
-      "hit": false
-     },
-     {
-      "key": "ivRank",
-      "label": "IV Rank",
-      "value": null,
-      "unit": "%",
-      "rule": "≥ 70%",
-      "hit": false
-     }
-    ],
-    "hits": 1,
-    "known": 3,
-    "missing": [
-     "IV Rank"
-    ],
-    "verdict": "1개 기준 초과",
-    "name": "FTAI Aviation"
    }
   ],
-  "scanMovers": [
-   {
-    "symbol": "MBX",
-    "chg": 64.07
-   },
-   {
-    "symbol": "AVAV",
-    "chg": 33.84
-   },
-   {
-    "symbol": "CHWY",
-    "chg": 28.25
-   },
-   {
-    "symbol": "MOD",
-    "chg": 22.7
-   },
-   {
-    "symbol": "NAVN",
-    "chg": 17.7
-   },
-   {
-    "symbol": "CIFR",
-    "chg": 14.74
-   },
-   {
-    "symbol": "SNPS",
-    "chg": 8.94
-   },
-   {
-    "symbol": "FTAI",
-    "chg": 8.06
-   }
-  ]
+  "scanMovers": []
  },
  "alerts": [
   {
@@ -6670,29 +6105,29 @@
       {
        "symbol": "USD",
        "name": "반도체 2배",
-       "price": 38.74,
-       "chg": 6.72,
+       "price": 39.14,
+       "chg": 1.03,
        "market": "US"
       },
       {
        "symbol": "SMH",
        "name": "반도체 1배",
-       "price": 435.76,
-       "chg": 3.04,
+       "price": 432.95,
+       "chg": -0.64,
        "market": "US"
       },
       {
        "symbol": "SSO",
        "name": "S&P500 2배",
-       "price": 61.32,
-       "chg": 0.07,
+       "price": 60.93,
+       "chg": -0.64,
        "market": "US"
       },
       {
        "symbol": "TSM",
        "name": "TSMC",
-       "price": 341.43,
-       "chg": 1.12,
+       "price": 336.54,
+       "chg": -1.43,
        "market": "US"
       }
      ],
@@ -6764,78 +6199,78 @@
       {
        "symbol": "SPY",
        "name": "SPY",
-       "price": 724.75,
-       "chg": 0.05,
+       "price": 722.29,
+       "chg": -0.34,
        "market": "US"
       },
       {
        "symbol": "QQQM",
        "name": "QQQM",
-       "price": 269.17,
-       "chg": 0.61,
+       "price": 268.95,
+       "chg": -0.08,
        "market": "US"
       },
       {
        "symbol": "USD",
        "name": "반도체 2배",
-       "price": 38.74,
-       "chg": 6.72,
+       "price": 39.14,
+       "chg": 1.03,
        "market": "US"
       },
       {
        "symbol": "UPRO",
        "name": "S&P500 3배",
-       "price": 119.99,
-       "chg": 0.05,
+       "price": 118.84,
+       "chg": -0.96,
        "market": "US"
       },
       {
        "symbol": "SSO",
        "name": "S&P500 2배",
-       "price": 61.32,
-       "chg": 0.07,
+       "price": 60.93,
+       "chg": -0.64,
        "market": "US"
       },
       {
        "symbol": "SMH",
        "name": "반도체 1배",
-       "price": 435.76,
-       "chg": 3.04,
+       "price": 432.95,
+       "chg": -0.64,
        "market": "US"
       },
       {
        "symbol": "NVDA",
        "name": "엔비디아",
-       "price": 132.82,
-       "chg": 2.28,
+       "price": 131.78,
+       "chg": -0.78,
        "market": "US"
       },
       {
        "symbol": "AMZN",
        "name": "아마존",
-       "price": 257.55,
-       "chg": -0.72,
+       "price": 256.27,
+       "chg": -0.5,
        "market": "US"
       },
       {
        "symbol": "NBIS",
        "name": "네비우스",
-       "price": 100.11,
-       "chg": 8.19,
+       "price": 96.65,
+       "chg": -3.46,
        "market": "US"
       },
       {
        "symbol": "QLD",
        "name": "나스닥 2배",
-       "price": 72.19,
-       "chg": 1.26,
+       "price": 72.03,
+       "chg": -0.22,
        "market": "US"
       },
       {
        "symbol": "IWM",
        "name": "러셀2000",
-       "price": 272.44,
-       "chg": 0.72,
+       "price": 269.44,
+       "chg": -1.1,
        "market": "US"
       }
      ]
@@ -6847,85 +6282,85 @@
       {
        "symbol": "CRWD",
        "name": "크라우드스트라이크",
-       "price": 246.37,
-       "chg": -4.22,
+       "price": 248.72,
+       "chg": 0.95,
        "market": "US"
       },
       {
        "symbol": "V",
        "name": "비자",
-       "price": 439.72,
-       "chg": 0.51,
+       "price": 437.01,
+       "chg": -0.62,
        "market": "US"
       },
       {
        "symbol": "AVGO",
        "name": "브로드컴",
-       "price": 316.37,
-       "chg": 1.39,
+       "price": 335.6,
+       "chg": 6.08,
        "market": "US"
       },
       {
        "symbol": "PLTR",
        "name": "팔란티어",
-       "price": 188.41,
-       "chg": 2.16,
+       "price": 189.75,
+       "chg": 0.71,
        "market": "US"
       },
       {
        "symbol": "GEV",
        "name": "GE버노바",
-       "price": 741.49,
-       "chg": 0.26,
+       "price": 717.03,
+       "chg": -3.3,
        "market": "US"
       },
       {
        "symbol": "KO",
        "name": "코카콜라",
-       "price": 96.08,
-       "chg": -1.0,
+       "price": 95.66,
+       "chg": -0.44,
        "market": "US"
       },
       {
        "symbol": "XOM",
        "name": "엑슨모빌",
-       "price": 163.31,
-       "chg": 0.35,
+       "price": 162.7,
+       "chg": -0.37,
        "market": "US"
       },
       {
        "symbol": "APH",
        "name": "암페놀",
-       "price": 77.32,
-       "chg": 0.48,
+       "price": 76.77,
+       "chg": -0.71,
        "market": "US"
       },
       {
        "symbol": "PANW",
        "name": "팔로알토",
-       "price": 455.87,
-       "chg": -3.23,
+       "price": 457.56,
+       "chg": 0.37,
        "market": "US"
       },
       {
        "symbol": "LLY",
        "name": "일라이릴리",
-       "price": 1407.69,
-       "chg": -1.15,
+       "price": 1399.76,
+       "chg": -0.56,
        "market": "US"
       },
       {
        "symbol": "WMT",
        "name": "월마트",
-       "price": 126.22,
-       "chg": -0.07,
+       "price": 125.36,
+       "chg": -0.68,
        "market": "US"
       },
       {
        "symbol": "CAH",
        "name": "카디널헬스",
-       "price": 267.46,
-       "chg": -0.72,
+       "price": 267.18,
+       "chg": -0.11,
        "market": "US"
       }
      ],
@@ -6949,22 +6384,22 @@
       {
        "symbol": "TQQQ",
        "name": "나스닥 3배",
-       "price": 49.12,
-       "chg": 1.93,
+       "price": 48.95,
+       "chg": -0.34,
        "market": "US"
       },
       {
        "symbol": "SOXL",
        "name": "반도체 3배",
-       "price": 36.05,
-       "chg": 10.41,
+       "price": 35.56,
+       "chg": -1.36,
        "market": "US"
       },
       {
        "symbol": "ARM",
        "name": "ARM",
-       "price": 161.14,
-       "chg": 5.03,
+       "price": 160.75,
+       "chg": -0.24,
        "market": "US"
       }
      ]
@@ -6976,43 +6411,43 @@
       {
        "symbol": "TQQQ",
        "name": "나스닥 3배",
-       "price": 49.12,
-       "chg": 1.93,
+       "price": 48.95,
+       "chg": -0.34,
        "market": "US"
       },
       {
        "symbol": "SOXL",
        "name": "반도체 3배",
-       "price": 36.05,
-       "chg": 10.41,
+       "price": 35.56,
+       "chg": -1.36,
        "market": "US"
       },
       {
        "symbol": "TECL",
        "name": "기술 3배",
-       "price": 111.54,
-       "chg": 2.41,
+       "price": 92.05,
+       "chg": -17.48,
        "market": "US"
       },
       {
        "symbol": "UPRO",
        "name": "S&P500 3배",
-       "price": 119.99,
-       "chg": 0.05,
+       "price": 118.84,
+       "chg": -0.96,
        "market": "US"
       },
       {
        "symbol": "NBIS",
        "name": "네비우스",
-       "price": 100.11,
-       "chg": 8.19,
+       "price": 96.65,
+       "chg": -3.46,
        "market": "US"
       },
       {
        "symbol": "CEG",
        "name": "컨스텔레이션",
-       "price": 242.32,
-       "chg": 0.92,
+       "price": 236.5,
+       "chg": -2.4,
        "market": "US"
       }
      ]
@@ -7098,15 +6533,15 @@
       {
        "symbol": "ARM",
        "name": "ARM",
-       "price": 161.14,
-       "chg": 5.03,
+       "price": 160.75,
+       "chg": -0.24,
        "market": "US"
       },
       {
        "symbol": "NBIS",
        "name": "네비우스",
-       "price": 100.11,
-       "chg": 8.19,
+       "price": 96.65,
+       "chg": -3.46,
        "market": "US"
       }
      ]
@@ -7162,8 +6597,8 @@
     "symbol": "PLTR",
     "shares": "33 + 32",
     "weight": 10,
-    "price": 188.41,
-    "chg": 2.16
+    "price": 189.78,
+    "chg": 0.73
    },
    {
     "team": "청",
@@ -7171,8 +6606,8 @@
     "symbol": "APH",
     "shares": "75 + 74",
     "weight": 10,
-    "price": 77.32,
-    "chg": 0.48
+    "price": 76.77,
+    "chg": -0.71
    },
    {
     "team": "청",
@@ -7180,8 +6615,8 @@
     "symbol": "PANW",
     "shares": "15 + 15",
     "weight": 10,
-    "price": 455.87,
-    "chg": -3.23
+    "price": 457.56,
+    "chg": 0.37
    },
    {
     "team": "청",
@@ -7189,8 +6624,8 @@
     "symbol": "GEV",
     "shares": "8 + 7",
     "weight": 10,
-    "price": 741.49,
-    "chg": 0.26
+    "price": 717.03,
+    "chg": -3.3
    },
    {
     "team": "청",
@@ -7198,8 +6633,8 @@
     "symbol": "LLY",
     "shares": "4 + 4",
     "weight": 10,
-    "price": 1407.69,
-    "chg": -1.15
+    "price": 1399.76,
+    "chg": -0.56
    },
    {
     "team": "백",
@@ -7207,8 +6642,8 @@
     "symbol": "SGOV",
     "shares": "56 + 55",
     "weight": 10,
-    "price": 100.49,
-    "chg": 0.0
+    "price": 100.5,
+    "chg": 0.01
    },
    {
     "team": "백",
@@ -7216,8 +6651,8 @@
     "symbol": "GLDM",
     "shares": "78 + 77",
     "weight": 10,
-    "price": 76.13,
-    "chg": 2.31
+    "price": 74.6,
+    "chg": -2.01
    },
    {
     "team": "백",
@@ -7225,8 +6660,8 @@
     "symbol": "XOM",
     "shares": "35 + 35",
     "weight": 10,
-    "price": 163.31,
-    "chg": 0.35
+    "price": 162.75,
+    "chg": -0.34
    },
    {
     "team": "백",
@@ -7234,8 +6669,8 @@
     "symbol": "WMT",
     "shares": "42 + 42",
     "weight": 10,
-    "price": 126.22,
-    "chg": -0.07
+    "price": 125.36,
+    "chg": -0.68
    },
    {
     "team": "백",
@@ -7243,8 +6678,8 @@
     "symbol": "CAH",
     "shares": "20 + 19",
     "weight": 10,
-    "price": 267.46,
-    "chg": -0.72
+    "price": 267.18,
+    "chg": -0.11
    }
   ]
  },
@@ -7291,13 +6726,13 @@
   },
   "as_of": "2026-12-10",
   "universe": 2441,
-  "count": 86,
+  "count": 85,
   "summary": {
-   "count": 86,
+   "count": 85,
    "near": 24,
    "vol_repeat": 51,
    "universe": 2441,
-   "us": 1
+   "us": 0
   },
   "items": [
    {
@@ -9821,46 +9256,6 @@
     }
    },
    {
-    "symbol": "FTAI",
-    "code": "FTAI",
-    "name": "FTAI",
-    "market": "US",
-    "date": "2026-12-09",
-    "price": 189.14,
-    "chg": 8.06,
-    "ma20": 173.02,
-    "ma20_gap_pct": 9.32,
-    "ma60": 174.18,
-    "ma115": 192.1,
-    "ma20_ma60_gap_pct": 0.67,
-    "vol5": 1306200,
-    "vol5_ratio": 0.9,
-    "vol_repeat": 0,
-    "bear_days": 2,
-    "bear_capped": false,
-    "entry": 173.02,
-    "stop": 160.91,
-    "near": false,
-    "tv5_musd": 232.6,
-    "m5": {
-     "score": 3,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": true,
-     "c3_vol": true,
-     "vwap_gap_pct": 1.61,
-     "vol_ratio": 2.9,
-     "bar_time": "12/09 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 189.33,
-     "vwap": 186.3338,
-     "vol": 157536,
-     "avg_vol10": 54320.3,
-     "ema9": 187.828,
-     "ema21": 186.7863
-    }
-   },
-   {
     "symbol": "035810.KQ",
     "code": "035810",
     "name": "이지홀딩스",
@@ -10744,8 +10139,8 @@
  },
  "alertBoard": {
   "schema": 1,
-  "updated_at": "2026-12-10T23:25:56+09:00",
-  "updated_label": "12/10 23:25 KST",
+  "updated_at": "2026-12-10T23:36:43+09:00",
+  "updated_label": "12/10 23:36 KST",
   "rules": {
    "dup": "2개 이상 전략 동시 포착",
    "m5": "최근 완성 5분봉 ①종가>당일 누적 VWAP ②EMA(9)>EMA(21) ③양봉+직전 10봉 평균 거래량 1.2배",
@@ -10753,10 +10148,10 @@
   },
   "summary": {
    "dup": 8,
-   "m5_3": 10,
+   "m5_3": 5,
    "m5_2": 13,
    "positions": 6,
-   "watch": 1
+   "watch": 6
   },
   "positions": [
    {
@@ -10803,10 +10198,10 @@
     "market": "US",
     "kind": "holding",
     "strategy": "리커버리 매수법",
-    "price": 276.22,
-    "chg": -1.18,
+    "price": 276.42,
+    "chg": 0.07,
     "entry": 263.85,
-    "gap": 4.69,
+    "gap": 4.76,
     "gap_label": "평단 대비",
     "sub": "9주 · 평단 $263.85",
     "rule": "2차 $237.47 (−10%) · 익절 $282.32 (+7%)",
@@ -10821,16 +10216,16 @@
      "c1_vwap": true,
      "c2_ema": true,
      "c3_vol": false,
-     "vwap_gap_pct": 0.18,
-     "vol_ratio": 4.73,
-     "bar_time": "12/09 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 276.24,
-     "vwap": 275.7464,
-     "vol": 122795,
-     "avg_vol10": 25979.1,
-     "ema9": 275.5161,
-     "ema21": 275.0406
+     "vwap_gap_pct": 0.33,
+     "vol_ratio": 0.14,
+     "bar_time": "12/10 09:30 EST",
+     "whipsaw_warn": true,
+     "close": 276.19,
+     "vwap": 275.2767,
+     "vol": 4809,
+     "avg_vol10": 35561.1,
+     "ema9": 275.6509,
+     "ema21": 275.1451
     }
    },
    {
@@ -10840,10 +10235,10 @@
     "market": "US",
     "kind": "mock",
     "strategy": "리커버리 매수법",
-    "price": 360.39,
-    "chg": 0.16,
+    "price": 359.18,
+    "chg": -0.34,
     "entry": 366.215,
-    "gap": -1.59,
+    "gap": -1.92,
     "gap_label": "평단 대비",
     "sub": "모의 0.0027주 · 평단 $366.21",
     "rule": "2차 $329.59 (−10%) · 익절 $391.85 (+7%)",
@@ -10853,21 +10248,21 @@
      "tone": "violet"
     },
     "m5": {
-     "score": 1,
+     "score": 2,
      "total": 3,
-     "c1_vwap": false,
+     "c1_vwap": true,
      "c2_ema": true,
      "c3_vol": false,
-     "vwap_gap_pct": -0.57,
-     "vol_ratio": 6.14,
-     "bar_time": "12/09 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 360.5,
-     "vwap": 362.5531,
-     "vol": 59915,
-     "avg_vol10": 9753.4,
-     "ema9": 360.1243,
-     "ema21": 359.7146
+     "vwap_gap_pct": 0.12,
+     "vol_ratio": 0.06,
+     "bar_time": "12/10 09:30 EST",
+     "whipsaw_warn": true,
+     "close": 361.8,
+     "vwap": 361.3683,
+     "vol": 836,
+     "avg_vol10": 14858.4,
+     "ema9": 360.4594,
+     "ema21": 359.9042
     }
    },
    {
@@ -10915,35 +10310,35 @@
     "market": "US",
     "kind": "target",
     "strategy": "목표가 알림",
-    "price": 161.14,
-    "chg": 5.03,
+    "price": 160.53,
+    "chg": -0.38,
     "entry": null,
     "target": 148.0,
-    "gap": -8.15,
+    "gap": -7.81,
     "gap_label": "목표까지",
     "sub": "목표 $148.00 · 미국장 15분 간격",
     "rule": "목표 $148.00 이하 도달 시 알림",
-    "next": "목표가 $148.00까지 -8.2%",
+    "next": "목표가 $148.00까지 -7.8%",
     "badge": {
      "text": "목표가 대기",
      "tone": "cyan"
     },
     "m5": {
-     "score": 3,
+     "score": 2,
      "total": 3,
-     "c1_vwap": true,
+     "c1_vwap": false,
      "c2_ema": true,
      "c3_vol": true,
-     "vwap_gap_pct": 2.17,
-     "vol_ratio": 7.12,
-     "bar_time": "12/09 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 161.24,
-     "vwap": 157.8114,
-     "vol": 396165,
-     "avg_vol10": 55661.8,
-     "ema9": 158.1742,
-     "ema21": 157.7582
+     "vwap_gap_pct": -0.16,
+     "vol_ratio": 2.9,
+     "bar_time": "12/10 09:30 EST",
+     "whipsaw_warn": true,
+     "close": 159.18,
+     "vwap": 159.4428,
+     "vol": 270977,
+     "avg_vol10": 93399.2,
+     "ema9": 158.3754,
+     "ema21": 157.8874
     }
    },
    {
@@ -10953,35 +10348,35 @@
     "market": "US",
     "kind": "target",
     "strategy": "목표가 알림",
-    "price": 100.11,
-    "chg": 8.19,
+    "price": 96.86,
+    "chg": -3.24,
     "entry": null,
     "target": 62.0,
-    "gap": -38.07,
+    "gap": -35.99,
     "gap_label": "목표까지",
     "sub": "목표 $62.00 · 미국장 15분 간격",
     "rule": "목표 $62.00 이하 도달 시 알림",
-    "next": "목표가 $62.00까지 -38.1%",
+    "next": "목표가 $62.00까지 -36.0%",
     "badge": {
      "text": "목표가 대기",
      "tone": "cyan"
     },
     "m5": {
-     "score": 3,
+     "score": 1,
      "total": 3,
-     "c1_vwap": true,
+     "c1_vwap": false,
      "c2_ema": true,
-     "c3_vol": true,
-     "vwap_gap_pct": 3.22,
-     "vol_ratio": 4.86,
-     "bar_time": "12/09 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 100.12,
-     "vwap": 96.9959,
-     "vol": 1473523,
-     "avg_vol10": 303306.3,
-     "ema9": 98.1023,
-     "ema21": 97.5677
+     "c3_vol": false,
+     "vwap_gap_pct": -0.69,
+     "vol_ratio": 7.81,
+     "bar_time": "12/10 09:30 EST",
+     "whipsaw_warn": true,
+     "close": 94.8309,
+     "vwap": 95.4903,
+     "vol": 3344387,
+     "avg_vol10": 428098.0,
+     "ema9": 97.448,
+     "ema21": 97.3189
     }
    }
   ],
@@ -11070,8 +10465,8 @@
     "symbol": "AAPL",
     "name": "Apple",
     "market": "US",
-    "price": 352.27,
-    "chg": -0.5,
+    "price": 350.59,
+    "chg": -0.48,
     "strategies": [
      {
       "key": "vcp",
@@ -11089,20 +10484,20 @@
      "c1_vwap": true,
      "c2_ema": true,
      "c3_vol": true,
-     "vwap_gap_pct": 0.36,
-     "vol_ratio": 5.36,
-     "bar_time": "12/09 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 352.4,
-     "vwap": 351.1263,
-     "vol": 1827461,
-     "avg_vol10": 340989.8,
-     "ema9": 350.5546,
-     "ema21": 350.139
+     "vwap_gap_pct": 0.23,
+     "vol_ratio": 3.6,
+     "bar_time": "12/10 09:30 EST",
+     "whipsaw_warn": true,
+     "close": 350.19,
+     "vwap": 349.3967,
+     "vol": 1788032,
+     "avg_vol10": 496416.5,
+     "ema9": 350.4817,
+     "ema21": 350.1437
     },
     "dup": 2,
     "m5_score": 3,
-    "line": "피벗 $360.83 · +2.4% · 볼밴폭 4.3% · 60일고점 -2.4% · 5봉폭 2.37%"
+    "line": "피벗 $360.83 · +2.9% · 볼밴폭 4.2% · 60일고점 -2.8% · 5봉폭 2.37%"
    },
    {
     "symbol": "003490.KS",
@@ -11363,181 +10758,11 @@
     "line": "피벗 32,750원 · +2.3% · 볼밴폭 9.8%"
    },
    {
-    "symbol": "AVAV",
-    "name": "AeroVironment",
-    "market": "US",
-    "price": 140.05,
-    "chg": 33.84,
-    "strategies": [
-     {
-      "key": "surge",
-      "label": "급증"
-     }
-    ],
-    "alertTags": [],
-    "m5": {
-     "score": 3,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": true,
-     "c3_vol": true,
-     "vwap_gap_pct": 3.78,
-     "vol_ratio": 2.86,
-     "bar_time": "12/09 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 140.06,
-     "vwap": 134.9643,
-     "vol": 230021,
-     "avg_vol10": 80518.9,
-     "ema9": 139.4359,
-     "ema21": 139.1171
-    },
-    "dup": 1,
-    "m5_score": 3,
-    "line": "거래량 7.0배 · 대금 9.6배"
-   },
-   {
-    "symbol": "CHWY",
-    "name": "Chewy",
-    "market": "US",
-    "price": 26.38,
-    "chg": 28.25,
-    "strategies": [
-     {
-      "key": "surge",
-      "label": "급증"
-     }
-    ],
-    "alertTags": [],
-    "m5": {
-     "score": 3,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": true,
-     "c3_vol": true,
-     "vwap_gap_pct": 1.09,
-     "vol_ratio": 4.46,
-     "bar_time": "12/09 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 26.39,
-     "vwap": 26.1064,
-     "vol": 2139234,
-     "avg_vol10": 479986.5,
-     "ema9": 26.1156,
-     "ema21": 26.1043
-    },
-    "dup": 1,
-    "m5_score": 3,
-    "line": "거래량 6.8배 · 대금 8.7배"
-   },
-   {
-    "symbol": "MBX",
-    "name": "MBX Biosciences",
-    "market": "US",
-    "price": 80.38,
-    "chg": 64.07,
-    "strategies": [
-     {
-      "key": "surge",
-      "label": "급증"
-     }
-    ],
-    "alertTags": [],
-    "m5": {
-     "score": 3,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": true,
-     "c3_vol": true,
-     "vwap_gap_pct": 7.54,
-     "vol_ratio": 3.13,
-     "bar_time": "12/09 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 80.33,
-     "vwap": 74.6951,
-     "vol": 251383,
-     "avg_vol10": 80245.7,
-     "ema9": 79.6361,
-     "ema21": 78.8994
-    },
-    "dup": 1,
-    "m5_score": 3,
-    "line": "거래량 13.6배 · 대금 19.6배"
-   },
-   {
-    "symbol": "RKT",
-    "name": "Rocket Companies",
-    "market": "US",
-    "price": 15.43,
-    "chg": 1.11,
-    "strategies": [
-     {
-      "key": "fib1",
-      "label": "피보①"
-     }
-    ],
-    "alertTags": [],
-    "m5": {
-     "score": 3,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": true,
-     "c3_vol": true,
-     "vwap_gap_pct": 1.37,
-     "vol_ratio": 5.31,
-     "bar_time": "12/09 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 15.445,
-     "vwap": 15.2361,
-     "vol": 2804564,
-     "avg_vol10": 527771.0,
-     "ema9": 15.3264,
-     "ema21": 15.237
-    },
-    "dup": 1,
-    "m5_score": 3,
-    "line": "밴드 -1.7% · 일목 OK · 5일 거래량 6.86배"
-   },
-   {
-    "symbol": "SNPS",
-    "name": "Synopsys",
-    "market": "US",
-    "price": 457.33,
-    "chg": 8.94,
-    "strategies": [
-     {
-      "key": "fib1",
-      "label": "피보①"
-     }
-    ],
-    "alertTags": [],
-    "m5": {
-     "score": 3,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": true,
-     "c3_vol": true,
-     "vwap_gap_pct": 1.64,
-     "vol_ratio": 4.77,
-     "bar_time": "12/09 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 457.32,
-     "vwap": 449.9397,
-     "vol": 314940,
-     "avg_vol10": 65958.7,
-     "ema9": 454.5094,
-     "ema21": 453.3128
-    },
-    "dup": 1,
-    "m5_score": 3,
-    "line": "밴드 -0.7% · 일목 OK · 5일 거래량 2.66배"
-   },
-   {
     "symbol": "SPY",
     "name": "SPDR S&P 500",
     "market": "US",
-    "price": 724.75,
-    "chg": 0.05,
+    "price": 722.02,
+    "chg": -0.38,
     "strategies": [
      {
       "key": "coil",
@@ -11551,20 +10776,20 @@
      "c1_vwap": true,
      "c2_ema": true,
      "c3_vol": true,
-     "vwap_gap_pct": 0.33,
-     "vol_ratio": 3.01,
-     "bar_time": "12/09 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 724.63,
-     "vwap": 722.2789,
-     "vol": 2807413,
-     "avg_vol10": 932484.2,
-     "ema9": 720.7873,
-     "ema21": 720.2722
+     "vwap_gap_pct": 0.07,
+     "vol_ratio": 4.04,
+     "bar_time": "12/10 09:30 EST",
+     "whipsaw_warn": true,
+     "close": 721.02,
+     "vwap": 720.4917,
+     "vol": 4702954,
+     "avg_vol10": 1164815.7,
+     "ema9": 720.8338,
+     "ema21": 720.3401
     },
     "dup": 1,
     "m5_score": 3,
-    "line": "200일선 -1.4% · 5봉폭 2.5%"
+    "line": "200일선 -1.8% · 5봉폭 0.96%"
    },
    {
     "symbol": "010130.KS",
@@ -11768,7 +10993,7 @@
     },
     "dup": 1,
     "m5_score": 2,
-    "line": "거래량 15.2배 선행 · 대금 15.8배"
+    "line": "거래량 12.7배 선행 · 대금 13.2배"
    },
    {
     "symbol": "086790.KS",
@@ -11904,18 +11129,68 @@
     },
     "dup": 1,
     "m5_score": 2,
-    "line": "밴드 +0.0% · 일목 OK · 5일 거래량 5.13배"
+    "line": "밴드 +0.0% · 일목 OK · 5일 거래량 5.05배"
    }
   ],
   "watch": [
+   {
+    "symbol": "AMZN",
+    "name": "아마존",
+    "market": "US",
+    "label": "RSI2",
+    "rule": "larry",
+    "detail": "RSI(2) 0.0 · 200일선 +3.2%",
+    "price": 256.44,
+    "m5": null
+   },
+   {
+    "symbol": "CAH",
+    "name": "카디널헬스",
+    "market": "US",
+    "label": "RSI2",
+    "rule": "larry",
+    "detail": "RSI(2) 0.0 · 200일선 +16.3%",
+    "price": 267.17,
+    "m5": null
+   },
+   {
+    "symbol": "KO",
+    "name": "코카콜라",
+    "market": "US",
+    "label": "RSI2",
+    "rule": "larry",
+    "detail": "RSI(2) 0.0 · 200일선 +12.6%",
+    "price": 95.67,
+    "m5": null
+   },
    {
     "symbol": "LLY",
     "name": "일라이릴리",
     "market": "US",
     "label": "RSI2",
     "rule": "larry",
-    "detail": "RSI(2) 0.0 · 200일선 +23.5%",
-    "price": 1407.69,
+    "detail": "RSI(2) 0.0 · 200일선 +22.6%",
+    "price": 1399.76,
+    "m5": null
+   },
+   {
+    "symbol": "PANW",
+    "name": "팔로알토",
+    "market": "US",
+    "label": "RSI2",
+    "rule": "larry",
+    "detail": "RSI(2) 7.3 · 200일선 +53.3%",
+    "price": 457.07,
+    "m5": null
+   },
+   {
+    "symbol": "WMT",
+    "name": "월마트",
+    "market": "US",
+    "label": "RSI2",
+    "rule": "larry",
+    "detail": "RSI(2) 0.0 · 200일선 +5.3%",
+    "price": 125.37,
     "m5": null
    }
   ],
@@ -11925,16 +11200,16 @@
    "max_picks": 2,
    "chase_pct": 15.0,
    "rule": "선별 ① ⭐ 전략 중복(2+)·🟢 5분봉 3/3 → ② 🟡 2/3 승률순(RSI2→IBS→볼밴하단→코스닥RSI30→VCP→FVG→첫 눌림목) · 보유·목표가 대기 종목과 당일 +15% 이상 추격은 제외 · 1회 100만 원 기준",
-   "fx_usdkrw": 1322.98,
+   "fx_usdkrw": 1323.99,
    "fx_source": "야후 파이낸스 KRW=X 2026-12-10",
-   "as_of": "2026-12-10 23:25 KST",
+   "as_of": "2026-12-10 23:36 KST",
    "picks": [
     {
      "symbol": "AAPL",
      "name": "Apple",
      "market": "US",
-     "price": 352.27,
-     "chg": -0.5,
+     "price": 350.59,
+     "chg": -0.48,
      "entry": 360.83,
      "entry_label": "$360.83",
      "entry_type": "돌파 지정가",
@@ -11949,12 +11224,12 @@
      "target_note": "",
      "qty": 2,
      "qty_label": "2주",
-     "amount_krw": 954742,
-     "amount_label": "954,742원 (환율 1,322.98)",
+     "amount_krw": 955471,
+     "amount_label": "955,471원 (환율 1,323.99)",
      "strategy_key": "vcp",
      "strategy_label": "VCP",
      "why": "⭐ 중복 2 · VCP·저항선 · 🟢 5분봉 3/3 · 돌파 지정가",
-     "line": "피벗 $360.83 · +2.4% · 볼밴폭 4.3% · 60일고점 -2.4% · 5봉폭 2.37%",
+     "line": "피벗 $360.83 · +2.9% · 볼밴폭 4.2% · 60일고점 -2.8% · 5봉폭 2.37%",
      "dup": 2,
      "m5_score": 3,
      "m5": {
@@ -11963,16 +11238,16 @@
       "c1_vwap": true,
       "c2_ema": true,
       "c3_vol": true,
-      "vwap_gap_pct": 0.36,
-      "vol_ratio": 5.36,
-      "bar_time": "12/09 15:55 EST",
-      "whipsaw_warn": false,
-      "close": 352.4,
-      "vwap": 351.1263,
-      "vol": 1827461,
-      "avg_vol10": 340989.8,
-      "ema9": 350.5546,
-      "ema21": 350.139
+      "vwap_gap_pct": 0.23,
+      "vol_ratio": 3.6,
+      "bar_time": "12/10 09:30 EST",
+      "whipsaw_warn": true,
+      "close": 350.19,
+      "vwap": 349.3967,
+      "vol": 1788032,
+      "avg_vol10": 496416.5,
+      "ema9": 350.4817,
+      "ema21": 350.1437
      },
      "rank": 1
     },
@@ -12026,21 +11301,6 @@
    ],
    "empty_reason": null,
    "excluded": [
-    {
-     "symbol": "AVAV",
-     "name": "AeroVironment",
-     "reason": "추격 과열 (당일 +33.8%)"
-    },
-    {
-     "symbol": "CHWY",
-     "name": "Chewy",
-     "reason": "추격 과열 (당일 +28.2%)"
-    },
-    {
-     "symbol": "MBX",
-     "name": "MBX Biosciences",
-     "reason": "추격 과열 (당일 +64.1%)"
-    },
     {
      "symbol": "437730.KQ",
      "name": "삼현",
