@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updated_at": "2026-12-11T17:20:47+09:00",
- "updated_label": "2026-12-11 17:20 KST",
+ "updated_at": "2026-12-11T20:36:37+09:00",
+ "updated_label": "2026-12-11 20:36 KST",
  "market_date": "2026-12-11",
  "us_market_date": "2026-12-10",
  "market_note": "한국장 12/11 종가 · 미국장 12/10 마감",
@@ -22,11 +22,11 @@
     "bbw_rank": 17.0,
     "range_ratio": 0.84,
     "vol_dry": 0.87,
-    "today_vol_ratio": 0.95,
+    "today_vol_ratio": 0.96,
     "dist_high20": -4.4,
     "above_200": true,
     "above_50": true,
-    "tv_unit": 1001.0,
+    "tv_unit": 1014.0,
     "pivot_basis": "20일 고점",
     "pivot": 227500,
     "pivotGapPct": 4.6,
@@ -101,9 +101,9 @@
    "name": "유비벨록스",
    "close": 4705.0,
    "chg": 12.43,
-   "vol_ratio": 72.3,
-   "tv_ratio": 80.4,
-   "tv_unit": 288.0,
+   "vol_ratio": 94.3,
+   "tv_ratio": 104.9,
+   "tv_unit": 376.0,
    "above_ma20": true,
    "m5": {
     "score": 1,
@@ -128,9 +128,9 @@
    "name": "제테마",
    "close": 4655.0,
    "chg": -29.89,
-   "vol_ratio": 45.7,
-   "tv_ratio": 35.0,
-   "tv_unit": 203.0,
+   "vol_ratio": 47.0,
+   "tv_ratio": 36.0,
+   "tv_unit": 209.0,
    "above_ma20": false,
    "m5": {
     "score": 3,
@@ -155,9 +155,9 @@
    "name": "자이언트스텝",
    "close": 2235.0,
    "chg": 12.09,
-   "vol_ratio": 19.8,
-   "tv_ratio": 30.2,
-   "tv_unit": 254.0,
+   "vol_ratio": 20.2,
+   "tv_ratio": 30.9,
+   "tv_unit": 259.0,
    "above_ma20": true,
    "m5": {
     "score": 1,
@@ -182,9 +182,9 @@
    "name": "NHN KCP",
    "close": 15200.0,
    "chg": 11.27,
-   "vol_ratio": 17.7,
-   "tv_ratio": 22.0,
-   "tv_unit": 724.0,
+   "vol_ratio": 17.8,
+   "tv_ratio": 22.2,
+   "tv_unit": 731.0,
    "above_ma20": true,
    "m5": {
     "score": 2,
@@ -209,9 +209,9 @@
    "name": "화신정공",
    "close": 3635.0,
    "chg": 19.57,
-   "vol_ratio": 16.3,
-   "tv_ratio": 21.8,
-   "tv_unit": 797.0,
+   "vol_ratio": 17.0,
+   "tv_ratio": 22.7,
+   "tv_unit": 831.0,
    "above_ma20": true,
    "m5": {
     "score": 1,
@@ -238,9 +238,9 @@
    "name": "다스코",
    "close": 2925.0,
    "chg": 6.75,
-   "vol_ratio": 17.3,
-   "tv_ratio": 18.7,
-   "tv_unit": 219.0,
+   "vol_ratio": 17.6,
+   "tv_ratio": 19.1,
+   "tv_unit": 223.0,
    "above_ma20": true,
    "m5": {
     "score": 0,
@@ -265,9 +265,9 @@
    "name": "현대약품",
    "close": 8220.0,
    "chg": 0.49,
-   "vol_ratio": 3.6,
-   "tv_ratio": 3.7,
-   "tv_unit": 575.0,
+   "vol_ratio": 3.7,
+   "tv_ratio": 3.8,
+   "tv_unit": 598.0,
    "above_ma20": true,
    "m5": {
     "score": 1,
@@ -293,8 +293,8 @@
    "close": 12375.0,
    "chg": -4.0,
    "vol_ratio": 3.4,
-   "tv_ratio": 3.3,
-   "tv_unit": 477.0,
+   "tv_ratio": 3.4,
+   "tv_unit": 483.0,
    "above_ma20": false,
    "m5": {
     "score": 0,
@@ -406,8 +406,8 @@
     "close": 19680.0,
     "chg": 2.93,
     "vol_ratio": 6.0,
-    "tv_ratio": 7.0,
-    "tv_unit": 422.0,
+    "tv_ratio": 7.1,
+    "tv_unit": 428.0,
     "above_ma20": true,
     "m5": {
      "score": 0,
@@ -432,9 +432,9 @@
     "name": "한국정보통신",
     "close": 11240.0,
     "chg": -0.09,
-    "vol_ratio": 5.8,
-    "tv_ratio": 6.3,
-    "tv_unit": 916.0,
+    "vol_ratio": 5.9,
+    "tv_ratio": 6.4,
+    "tv_unit": 933.0,
     "above_ma20": true,
     "m5": {
      "score": 0,
@@ -459,9 +459,9 @@
     "name": "한라캐스트",
     "close": 14850.0,
     "chg": 2.41,
-    "vol_ratio": 4.9,
-    "tv_ratio": 5.6,
-    "tv_unit": 1700.0,
+    "vol_ratio": 5.0,
+    "tv_ratio": 5.8,
+    "tv_unit": 1756.0,
     "above_ma20": true,
     "m5": {
      "score": 0,
@@ -487,8 +487,8 @@
     "close": 12100.0,
     "chg": 0.83,
     "vol_ratio": 3.4,
-    "tv_ratio": 3.8,
-    "tv_unit": 299.0,
+    "tv_ratio": 3.9,
+    "tv_unit": 304.0,
     "above_ma20": true,
     "m5": {
      "score": 1,
@@ -501,9 +501,9 @@
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 12100.0,
-     "vwap": 12418.29,
+     "vwap": 12418.31,
      "vol": 2856,
-     "avg_vol10": 7304.9,
+     "avg_vol10": 7297.1,
      "ema9": 12104.38,
      "ema21": 12077.45
     }
@@ -514,8 +514,8 @@
     "close": 4745.0,
     "chg": 0.11,
     "vol_ratio": 2.4,
-    "tv_ratio": 2.5,
-    "tv_unit": 159.0,
+    "tv_ratio": 2.6,
+    "tv_unit": 163.0,
     "above_ma20": true,
     "m5": {
      "score": 0,
@@ -528,9 +528,9 @@
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 4750.0,
-     "vwap": 4784.3,
+     "vwap": 4784.31,
      "vol": 8090,
-     "avg_vol10": 10409.0,
+     "avg_vol10": 10308.5,
      "ema9": 4755.0,
      "ema21": 4770.77
     }
@@ -542,9 +542,9 @@
     "name": "현대약품",
     "close": 8220.0,
     "chg": 0.49,
-    "vol_ratio": 3.6,
-    "tv_ratio": 3.7,
-    "tv_unit": 575.0,
+    "vol_ratio": 3.7,
+    "tv_ratio": 3.8,
+    "tv_unit": 598.0,
     "above_ma20": true,
     "m5": {
      "score": 1,
@@ -569,16 +569,16 @@
  },
  "intraday5m": {
   "rule": "최근 완성 5분봉 ①종가>당일 누적 VWAP ②EMA(9)>EMA(21) ③양봉+직전 10봉 평균 거래량 1.2배",
-  "count": 52,
-  "ok": 52,
+  "count": 50,
+  "ok": 50,
   "failed": [],
   "scored": {
    "0": 24,
    "1": 12,
-   "2": 11,
+   "2": 9,
    "3": 5
   },
-  "updated_at": "2026-12-11T17:20:47+09:00",
+  "updated_at": "2026-12-11T20:36:37+09:00",
   "session": {
    "KR": "09:00~15:30 KST",
    "US": "09:30~16:00 ET"
@@ -590,17 +590,17 @@
     "code": "0091L0",
     "name": "엔키화이트햇",
     "market": "KOSDAQ",
-    "price": 55500,
-    "change_pct": 236.36,
-    "trading_value_m": 1254157000000,
-    "trading_value_str": "1조 2,542억원",
+    "price": 55100,
+    "change_pct": 233.94,
+    "trading_value_m": 1307830000000,
+    "trading_value_str": "1조 3,078억원",
     "news": "",
     "supply": {
-     "bizdate": "",
-     "f_streak": 0,
-     "o_streak": 0,
-     "f_today": 0,
-     "o_today": 0,
+     "bizdate": "20261211",
+     "f_today": 57250,
+     "o_today": -974771,
+     "f_streak": 1,
+     "o_streak": -1,
      "turnaround": []
     },
     "symbol": "0091L0.KQ",
@@ -615,8 +615,8 @@
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 53300.0,
-     "vwap": 49270.46,
-     "vol": 318076,
+     "vwap": 49270.45,
+     "vol": 318025,
      "avg_vol10": 233506.6,
      "ema9": 51435.32,
      "ema21": 50456.97
@@ -626,18 +626,20 @@
     "code": "0035S0",
     "name": "빅웨이브로보틱스",
     "market": "KOSDAQ",
-    "price": 28300,
-    "change_pct": 5.99,
-    "trading_value_m": 226589000000,
-    "trading_value_str": "2,266억원",
+    "price": 28900,
+    "change_pct": 8.24,
+    "trading_value_m": 231867000000,
+    "trading_value_str": "2,319억원",
     "news": "",
     "supply": {
-     "bizdate": "20261210",
-     "f_today": -68523,
-     "o_today": -92593,
-     "f_streak": -2,
-     "o_streak": -1,
-     "turnaround": []
+     "bizdate": "20261211",
+     "f_today": -30692,
+     "o_today": 71023,
+     "f_streak": -3,
+     "o_streak": 1,
+     "turnaround": [
+      "기관 매수전환"
+     ]
     },
     "symbol": "0035S0.KQ",
     "m5": {
@@ -662,20 +664,19 @@
     "code": "125490",
     "name": "한라캐스트",
     "market": "KOSDAQ",
-    "price": 14770,
-    "change_pct": 1.86,
-    "trading_value_m": 172092000000,
-    "trading_value_str": "1,721억원",
+    "price": 14990,
+    "change_pct": 3.38,
+    "trading_value_m": 178024000000,
+    "trading_value_str": "1,780억원",
     "news": "“삼전닉스 다음이 이 종목?”…거래대금 3위 꿰찬 새내기주",
     "supply": {
-     "bizdate": "20261210",
-     "f_today": 471859,
-     "o_today": 54429,
-     "f_streak": 2,
-     "o_streak": 2,
+     "bizdate": "20261211",
+     "f_today": -525199,
+     "o_today": 133026,
+     "f_streak": -1,
+     "o_streak": 3,
      "turnaround": [
-      "외인 2일 연속순매수",
-      "기관 2일 연속순매수"
+      "기관 3일 연속순매수"
      ]
     },
     "symbol": "125490.KQ",
@@ -701,18 +702,20 @@
     "code": "448900",
     "name": "한국피아이엠",
     "market": "KOSDAQ",
-    "price": 84000,
-    "change_pct": 18.64,
-    "trading_value_m": 132432000000,
-    "trading_value_str": "1,324억원",
+    "price": 84500,
+    "change_pct": 19.35,
+    "trading_value_m": 136028000000,
+    "trading_value_str": "1,360억원",
     "news": "급락장에도 일부 로봇주는 웃었다…CES 기대감에 강세",
     "supply": {
-     "bizdate": "20261210",
-     "f_today": -18554,
-     "o_today": -37218,
-     "f_streak": -1,
-     "o_streak": -1,
-     "turnaround": []
+     "bizdate": "20261211",
+     "f_today": 7925,
+     "o_today": -17476,
+     "f_streak": 1,
+     "o_streak": -2,
+     "turnaround": [
+      "외인 매수전환"
+     ]
     },
     "symbol": "448900.KQ",
     "m5": {
@@ -734,6 +737,45 @@
     }
    },
    {
+    "code": "108490",
+    "name": "로보티즈",
+    "market": "KOSDAQ",
+    "price": 296000,
+    "change_pct": 4.96,
+    "trading_value_m": 127930000000,
+    "trading_value_str": "1,279억원",
+    "news": "AI 자금난 쇼크…'검은 금요일' 5천피 또 위태",
+    "supply": {
+     "bizdate": "20261211",
+     "f_today": 7882,
+     "o_today": 115096,
+     "f_streak": 1,
+     "o_streak": 1,
+     "turnaround": [
+      "외인 매수전환",
+      "기관 매수전환"
+     ]
+    },
+    "symbol": "108490.KQ",
+    "m5": {
+     "score": 0,
+     "total": 3,
+     "c1_vwap": false,
+     "c2_ema": false,
+     "c3_vol": false,
+     "vwap_gap_pct": -0.24,
+     "vol_ratio": 1.34,
+     "bar_time": "12/11 14:55 KST",
+     "whipsaw_warn": false,
+     "close": 291000.0,
+     "vwap": 291696.32,
+     "vol": 4535,
+     "avg_vol10": 3389.6,
+     "ema9": 292164.85,
+     "ema21": 292819.63
+    }
+   },
+   {
     "code": "053800",
     "name": "안랩",
     "market": "KOSDAQ",
@@ -743,13 +785,13 @@
     "trading_value_str": "1,217억원",
     "news": "\"해킹 대란에 보안株 들썩이는데\"…국내 보안 ETF는 왜 1개뿐일까",
     "supply": {
-     "bizdate": "20261210",
-     "f_today": 86731,
-     "o_today": -12260,
-     "f_streak": 1,
-     "o_streak": -1,
+     "bizdate": "20261211",
+     "f_today": -24049,
+     "o_today": 12284,
+     "f_streak": -1,
+     "o_streak": 1,
      "turnaround": [
-      "외인 매수전환"
+      "기관 매수전환"
      ]
     },
     "symbol": "053800.KQ",
@@ -772,58 +814,99 @@
     }
    },
    {
-    "code": "108490",
-    "name": "로보티즈",
+    "code": "277810",
+    "name": "레인보우로보틱스",
     "market": "KOSDAQ",
-    "price": 289000,
-    "change_pct": 2.48,
-    "trading_value_m": 121379000000,
-    "trading_value_str": "1,214억원",
-    "news": "갤럭시코퍼 최용호 대표, AI 리더 브랜드평판 5위…피지컬 AI 엔터테크...",
+    "price": 560000,
+    "change_pct": 1.82,
+    "trading_value_m": 119097000000,
+    "trading_value_str": "1,191억원",
+    "news": "AI 자금난 쇼크…'검은 금요일' 5천피 또 위태",
     "supply": {
-     "bizdate": "20261210",
-     "f_today": -4697,
-     "o_today": -62490,
-     "f_streak": -1,
-     "o_streak": -1,
-     "turnaround": []
+     "bizdate": "20261211",
+     "f_today": 253,
+     "o_today": 24013,
+     "f_streak": 3,
+     "o_streak": 1,
+     "turnaround": [
+      "외인 3일 연속순매수",
+      "기관 매수전환"
+     ]
     },
-    "symbol": "108490.KQ",
+    "symbol": "277810.KQ",
+    "m5": {
+     "score": 1,
+     "total": 3,
+     "c1_vwap": true,
+     "c2_ema": false,
+     "c3_vol": false,
+     "vwap_gap_pct": 0.54,
+     "vol_ratio": 1.13,
+     "bar_time": "12/11 14:55 KST",
+     "whipsaw_warn": false,
+     "close": 552000.0,
+     "vwap": 549012.47,
+     "vol": 1722,
+     "avg_vol10": 1525.4,
+     "ema9": 552519.65,
+     "ema21": 553252.74
+    }
+   },
+   {
+    "code": "058610",
+    "name": "에스피지",
+    "market": "KOSDAQ",
+    "price": 111500,
+    "change_pct": 2.11,
+    "trading_value_m": 100956000000,
+    "trading_value_str": "1,010억원",
+    "news": "급락장에도 일부 로봇주는 웃었다…CES 기대감에 강세",
+    "supply": {
+     "bizdate": "20261211",
+     "f_today": -75022,
+     "o_today": 25799,
+     "f_streak": -1,
+     "o_streak": 1,
+     "turnaround": [
+      "기관 매수전환"
+     ]
+    },
+    "symbol": "058610.KQ",
     "m5": {
      "score": 0,
      "total": 3,
      "c1_vwap": false,
      "c2_ema": false,
      "c3_vol": false,
-     "vwap_gap_pct": -0.24,
-     "vol_ratio": 1.34,
+     "vwap_gap_pct": -1.95,
+     "vol_ratio": 0.9,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
-     "close": 291000.0,
-     "vwap": 291696.32,
-     "vol": 4535,
-     "avg_vol10": 3389.6,
-     "ema9": 292164.85,
-     "ema21": 292819.63
+     "close": 109400.0,
+     "vwap": 111577.8,
+     "vol": 4760,
+     "avg_vol10": 5306.5,
+     "ema9": 109783.45,
+     "ema21": 110230.45
     }
    },
    {
     "code": "126640",
     "name": "화신정공",
     "market": "KOSDAQ",
-    "price": 3560,
-    "change_pct": 17.11,
-    "trading_value_m": 79118000000,
-    "trading_value_str": "791억원",
+    "price": 3610,
+    "change_pct": 18.75,
+    "trading_value_m": 82385000000,
+    "trading_value_str": "824억원",
     "news": "삼성전자 '19조' 빅딜에 車 부품주가 불기둥?…증권가 \"묻지마 투자 안...",
     "supply": {
-     "bizdate": "20261210",
-     "f_today": -106923,
-     "o_today": 10494,
-     "f_streak": -1,
-     "o_streak": 3,
+     "bizdate": "20261211",
+     "f_today": -1097299,
+     "o_today": 9160,
+     "f_streak": -2,
+     "o_streak": 4,
      "turnaround": [
-      "기관 3일 연속순매수"
+      "기관 4일 연속순매수"
      ]
     },
     "symbol": "126640.KQ",
@@ -846,61 +929,60 @@
     }
    },
    {
-    "code": "060250",
-    "name": "NHN KCP",
-    "market": "KOSDAQ",
-    "price": 15090,
-    "change_pct": 10.47,
-    "trading_value_m": 71385000000,
-    "trading_value_str": "714억원",
-    "news": "[특징주] 페이코 606만명 정보 유출⋯NHN 5%대↓",
+    "code": "003490",
+    "name": "대한항공",
+    "market": "KOSPI",
+    "price": 32100,
+    "change_pct": 0.94,
+    "trading_value_m": 81729000000,
+    "trading_value_str": "817억원",
+    "news": "조원태 한진그룹 회장, 한진칼 최대주주 되찾아",
     "supply": {
-     "bizdate": "20261210",
-     "f_today": 49807,
-     "o_today": 25450,
-     "f_streak": 5,
-     "o_streak": 1,
+     "bizdate": "20261211",
+     "f_today": 342005,
+     "o_today": -106898,
+     "f_streak": 2,
+     "o_streak": -3,
      "turnaround": [
-      "외인 5일 연속순매수",
-      "기관 매수전환"
+      "외인 2일 연속순매수"
      ]
     },
-    "symbol": "060250.KQ",
+    "symbol": "003490.KS",
     "m5": {
-     "score": 2,
+     "score": 0,
      "total": 3,
-     "c1_vwap": true,
-     "c2_ema": true,
+     "c1_vwap": false,
+     "c2_ema": false,
      "c3_vol": false,
-     "vwap_gap_pct": 0.5,
-     "vol_ratio": 0.63,
+     "vwap_gap_pct": -0.07,
+     "vol_ratio": 1.03,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
-     "close": 15120.0,
-     "vwap": 15044.82,
-     "vol": 44951,
-     "avg_vol10": 71209.1,
-     "ema9": 15264.73,
-     "ema21": 15210.21
+     "close": 31600.0,
+     "vwap": 31620.66,
+     "vol": 26580,
+     "avg_vol10": 25825.5,
+     "ema9": 31545.54,
+     "ema21": 31554.48
     }
    },
    {
     "code": "218410",
     "name": "RFHIC",
     "market": "KOSDAQ",
-    "price": 70400,
-    "change_pct": 4.14,
-    "trading_value_m": 70145000000,
-    "trading_value_str": "701억원",
+    "price": 71300,
+    "change_pct": 5.47,
+    "trading_value_m": 72957000000,
+    "trading_value_str": "730억원",
     "news": "[비전 페스트 2026]피지컬 AI·AIDC·6G 서비스로 그리는 AI 네이티브 ...",
     "supply": {
-     "bizdate": "20261210",
-     "f_today": 78750,
-     "o_today": -167250,
-     "f_streak": 1,
-     "o_streak": -2,
+     "bizdate": "20261211",
+     "f_today": -65700,
+     "o_today": 372188,
+     "f_streak": -1,
+     "o_streak": 1,
      "turnaround": [
-      "외인 매수전환"
+      "기관 매수전환"
      ]
     },
     "symbol": "218410.KQ",
@@ -923,21 +1005,61 @@
     }
    },
    {
+    "code": "060250",
+    "name": "NHN KCP",
+    "market": "KOSDAQ",
+    "price": 15110,
+    "change_pct": 10.61,
+    "trading_value_m": 72491000000,
+    "trading_value_str": "725억원",
+    "news": "[특징주] 페이코 606만명 정보 유출⋯NHN 5%대↓",
+    "supply": {
+     "bizdate": "20261211",
+     "f_today": -219726,
+     "o_today": 229759,
+     "f_streak": -1,
+     "o_streak": 2,
+     "turnaround": [
+      "기관 2일 연속순매수"
+     ]
+    },
+    "symbol": "060250.KQ",
+    "m5": {
+     "score": 2,
+     "total": 3,
+     "c1_vwap": true,
+     "c2_ema": true,
+     "c3_vol": false,
+     "vwap_gap_pct": 0.5,
+     "vol_ratio": 0.63,
+     "bar_time": "12/11 14:55 KST",
+     "whipsaw_warn": false,
+     "close": 15120.0,
+     "vwap": 15044.82,
+     "vol": 44951,
+     "avg_vol10": 71209.1,
+     "ema9": 15264.73,
+     "ema21": 15210.21
+    }
+   },
+   {
     "code": "468670",
     "name": "브릴스",
     "market": "KOSDAQ",
-    "price": 16680,
-    "change_pct": 29.1,
-    "trading_value_m": 66054000000,
-    "trading_value_str": "661억원",
+    "price": 16790,
+    "change_pct": 29.95,
+    "trading_value_m": 69079000000,
+    "trading_value_str": "691억원",
     "news": "",
     "supply": {
-     "bizdate": "20261210",
-     "f_today": -3540,
-     "o_today": -159,
-     "f_streak": -2,
-     "o_streak": -3,
-     "turnaround": []
+     "bizdate": "20261211",
+     "f_today": 141710,
+     "o_today": -201600,
+     "f_streak": 1,
+     "o_streak": -4,
+     "turnaround": [
+      "외인 매수전환"
+     ]
     },
     "symbol": "468670.KQ",
     "m5": {
@@ -959,22 +1081,60 @@
     }
    },
    {
+    "code": "004310",
+    "name": "현대약품",
+    "market": "KOSPI",
+    "price": 8190,
+    "change_pct": 0.12,
+    "trading_value_m": 59976000000,
+    "trading_value_str": "600억원",
+    "news": "현대약품, 임신중지약 허가…한미약품은 대표 교체 [주간 바이오리듬...",
+    "supply": {
+     "bizdate": "20261211",
+     "f_today": -58825,
+     "o_today": 173463,
+     "f_streak": -3,
+     "o_streak": 3,
+     "turnaround": [
+      "기관 3일 연속순매수"
+     ]
+    },
+    "symbol": "004310.KS",
+    "m5": {
+     "score": 1,
+     "total": 3,
+     "c1_vwap": false,
+     "c2_ema": true,
+     "c3_vol": false,
+     "vwap_gap_pct": -1.48,
+     "vol_ratio": 0.75,
+     "bar_time": "12/11 14:55 KST",
+     "whipsaw_warn": false,
+     "close": 8180.0,
+     "vwap": 8302.95,
+     "vol": 21723,
+     "avg_vol10": 29146.5,
+     "ema9": 8174.04,
+     "ema21": 8143.79
+    }
+   },
+   {
     "code": "304100",
     "name": "솔트룩스",
     "market": "KOSDAQ",
-    "price": 18740,
-    "change_pct": 15.61,
-    "trading_value_m": 54651000000,
-    "trading_value_str": "547억원",
-    "news": "급락장에도 일부 로봇주는 웃었다…CES 기대감에 강세",
+    "price": 18410,
+    "change_pct": 13.57,
+    "trading_value_m": 59201000000,
+    "trading_value_str": "592억원",
+    "news": "AI 자금난 쇼크…'검은 금요일' 5천피 또 위태",
     "supply": {
-     "bizdate": "20261210",
-     "f_today": 20046,
-     "o_today": -329,
-     "f_streak": 1,
-     "o_streak": -2,
+     "bizdate": "20261211",
+     "f_today": -90663,
+     "o_today": 165243,
+     "f_streak": -1,
+     "o_streak": 1,
      "turnaround": [
-      "외인 매수전환"
+      "기관 매수전환"
      ]
     },
     "symbol": "304100.KQ",
@@ -995,197 +1155,84 @@
      "ema9": 18055.53,
      "ema21": 18049.9
     }
-   },
-   {
-    "code": "036540",
-    "name": "SFA반도체",
-    "market": "KOSDAQ",
-    "price": 8270,
-    "change_pct": 0.12,
-    "trading_value_m": 52286000000,
-    "trading_value_str": "523억원",
-    "news": "삼전닉스, 첨단 패키징 강화…후공정업계는 '낙수효과'",
-    "supply": {
-     "bizdate": "20261210",
-     "f_today": 318985,
-     "o_today": -345816,
-     "f_streak": 3,
-     "o_streak": -5,
-     "turnaround": [
-      "외인 3일 연속순매수"
-     ]
-    },
-    "symbol": "036540.KQ",
-    "m5": {
-     "score": 2,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": true,
-     "c3_vol": false,
-     "vwap_gap_pct": 4.78,
-     "vol_ratio": 0.77,
-     "bar_time": "12/11 14:55 KST",
-     "whipsaw_warn": false,
-     "close": 8780.0,
-     "vwap": 8379.1,
-     "vol": 119693,
-     "avg_vol10": 154836.9,
-     "ema9": 8731.09,
-     "ema21": 8615.38
-    }
-   },
-   {
-    "code": "160190",
-    "name": "하이젠알앤엠",
-    "market": "KOSDAQ",
-    "price": 29900,
-    "change_pct": 18.18,
-    "trading_value_m": 51845000000,
-    "trading_value_str": "518억원",
-    "news": "반도체 흔들리자 '종목 장세' 기대…코스닥 중소형주 볕 드나",
-    "supply": {
-     "bizdate": "20261210",
-     "f_today": -23095,
-     "o_today": 1218,
-     "f_streak": -1,
-     "o_streak": 4,
-     "turnaround": [
-      "기관 4일 연속순매수"
-     ]
-    },
-    "symbol": "160190.KQ",
-    "m5": {
-     "score": 1,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": false,
-     "c3_vol": false,
-     "vwap_gap_pct": 1.35,
-     "vol_ratio": 0.86,
-     "bar_time": "12/11 14:55 KST",
-     "whipsaw_warn": false,
-     "close": 29775.0,
-     "vwap": 29377.57,
-     "vol": 7936,
-     "avg_vol10": 9243.4,
-     "ema9": 30028.51,
-     "ema21": 30207.28
-    }
-   },
-   {
-    "code": "347700",
-    "name": "스피어",
-    "market": "KOSDAQ",
-    "price": 24750,
-    "change_pct": 2.06,
-    "trading_value_m": 44231000000,
-    "trading_value_str": "442억원",
-    "news": "정기변경 앞둔 코스피200·코스닥150…대덕전자·대한광통신 편입 주목",
-    "supply": {
-     "bizdate": "20261210",
-     "f_today": -703107,
-     "o_today": 1767115,
-     "f_streak": -3,
-     "o_streak": 4,
-     "turnaround": [
-      "기관 4일 연속순매수"
-     ]
-    },
-    "symbol": "347700.KQ",
-    "m5": {
-     "score": 2,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": true,
-     "c3_vol": false,
-     "vwap_gap_pct": 0.43,
-     "vol_ratio": 1.75,
-     "bar_time": "12/11 14:55 KST",
-     "whipsaw_warn": false,
-     "close": 24900.0,
-     "vwap": 24793.52,
-     "vol": 15496,
-     "avg_vol10": 8859.2,
-     "ema9": 24749.54,
-     "ema21": 24600.51
-    }
-   },
-   {
-    "code": "348340",
-    "name": "뉴로메카",
-    "market": "KOSDAQ",
-    "price": 19480,
-    "change_pct": 1.88,
-    "trading_value_m": 43204000000,
-    "trading_value_str": "432억원",
-    "news": "\"CES 기대감\"…현대차·레인보우로보틱스 등 피지컬 AI주 동반 급등",
-    "supply": {
-     "bizdate": "20261210",
-     "f_today": 53753,
-     "o_today": 1873,
-     "f_streak": 2,
-     "o_streak": 1,
-     "turnaround": [
-      "외인 2일 연속순매수",
-      "기관 매수전환"
-     ]
-    },
-    "symbol": "348340.KQ",
-    "m5": {
-     "score": 0,
-     "total": 3,
-     "c1_vwap": false,
-     "c2_ema": false,
-     "c3_vol": false,
-     "vwap_gap_pct": -2.96,
-     "vol_ratio": 0.98,
-     "bar_time": "12/11 14:55 KST",
-     "whipsaw_warn": false,
-     "close": 19640.0,
-     "vwap": 20239.71,
-     "vol": 7109,
-     "avg_vol10": 7225.6,
-     "ema9": 19663.72,
-     "ema21": 19695.02
-    }
    }
   ],
   "top_themes": [
    {
+    "no": 166,
+    "name": "항공/저가 항공사(LCC)",
+    "change_pct": 1.56,
+    "rise_count": 5,
+    "total_count": 9,
+    "matched_top": [
+     "대한항공"
+    ],
+    "leaders": [
+     "제주항공(+10.6%)",
+     "진에어(+5.6%)",
+     "에어부산(+2.7%)"
+    ]
+   },
+   {
     "no": 521,
     "name": "애플페이",
-    "change_pct": 1.39,
-    "rise_count": 5,
+    "change_pct": 1.31,
+    "rise_count": 4,
     "total_count": 8,
     "matched_top": [
      "NHN KCP"
     ],
     "leaders": [
-     "NHN KCP(+10.5%)",
-     "엑스플러스(+2.5%)",
-     "KG이니시스(+1.3%)"
+     "NHN KCP(+10.6%)",
+     "엑스플러스(+3.1%)",
+     "KG이니시스(+1.5%)"
     ]
    },
    {
-    "no": 272,
-    "name": "전자결제(전자화폐)",
-    "change_pct": 0.3,
-    "rise_count": 6,
-    "total_count": 13,
+    "no": 587,
+    "name": "피지컬 AI/휴머노이드 로봇",
+    "change_pct": 0.76,
+    "rise_count": 20,
+    "total_count": 48,
     "matched_top": [
-     "NHN KCP"
+     "한국피아이엠",
+     "빅웨이브로보틱스",
+     "로보티즈",
+     "한라캐스트",
+     "레인보우로보틱스"
     ],
     "leaders": [
-     "NHN KCP(+10.5%)",
-     "쿠콘(+5.3%)",
-     "카페24(+1.3%)"
+     "인텔리빅스(+30.0%)",
+     "케이엔알시스템(+23.4%)",
+     "한국피아이엠(+19.4%)"
+    ]
+   },
+   {
+    "no": 505,
+    "name": "로봇(산업용/협동로봇 등)",
+    "change_pct": 0.66,
+    "rise_count": 35,
+    "total_count": 82,
+    "matched_top": [
+     "브릴스",
+     "한국피아이엠",
+     "빅웨이브로보틱스",
+     "로보티즈",
+     "한라캐스트",
+     "에스피지",
+     "레인보우로보틱스"
+    ],
+    "leaders": [
+     "브릴스(+29.9%)",
+     "케이엔알시스템(+23.4%)",
+     "하이젠알앤엠(+20.9%)"
     ]
    },
    {
     "no": 27,
     "name": "자동차부품",
-    "change_pct": -0.07,
-    "rise_count": 63,
+    "change_pct": 0.3,
+    "rise_count": 65,
     "total_count": 147,
     "matched_top": [
      "한국피아이엠",
@@ -1193,15 +1240,15 @@
      "한라캐스트"
     ],
     "leaders": [
-     "한국피아이엠(+18.6%)",
-     "화신정공(+17.1%)",
-     "평화산업(+8.8%)"
+     "한국피아이엠(+19.4%)",
+     "화신정공(+18.8%)",
+     "알멕(+9.4%)"
     ]
    },
    {
     "no": 55,
     "name": "보안주(정보)",
-    "change_pct": -0.08,
+    "change_pct": -0.02,
     "rise_count": 10,
     "total_count": 53,
     "matched_top": [
@@ -1209,59 +1256,35 @@
      "안랩"
     ],
     "leaders": [
-     "엔키화이트햇(+236.4%)",
-     "휴네시온(+7.6%)",
-     "파이오링크(+4.8%)"
+     "엔키화이트햇(+233.9%)",
+     "휴네시온(+8.0%)",
+     "파이오링크(+3.8%)"
     ]
    },
    {
     "no": 60,
     "name": "육계",
-    "change_pct": 0.66,
-    "rise_count": 2,
+    "change_pct": 1.01,
+    "rise_count": 4,
     "total_count": 9,
     "matched_top": [],
     "leaders": [
-     "푸드나무(+11.9%)",
-     "마니커에프앤지(+1.1%)",
-     "체리부로(+0.2%)"
+     "푸드나무(+10.6%)",
+     "마니커(+1.0%)",
+     "마니커에프앤지(+0.6%)"
     ]
    },
    {
     "no": 232,
     "name": "미디어(방송/신문)",
-    "change_pct": 0.56,
-    "rise_count": 5,
+    "change_pct": 0.73,
+    "rise_count": 6,
     "total_count": 12,
     "matched_top": [],
     "leaders": [
      "애니플러스(+12.1%)",
-     "YTN(+2.3%)",
+     "한국경제TV(+1.4%)",
      "티비씨(+0.8%)"
-    ]
-   },
-   {
-    "no": 45,
-    "name": "캐릭터상품",
-    "change_pct": 0.32,
-    "rise_count": 6,
-    "total_count": 9,
-    "matched_top": [],
-    "leaders": [
-     "블리츠웨이엔터테인먼트(+4.0%)",
-     "에피소드컴퍼니(+3.6%)",
-     "대원미디어(+2.5%)"
-    ]
-   },
-   {
-    "no": 580,
-    "name": "유심(USIM)",
-    "change_pct": 0.21,
-    "rise_count": 1,
-    "total_count": 5,
-    "matched_top": [],
-    "leaders": [
-     "유비벨록스(+17.3%)"
     ]
    }
   ]
@@ -1295,7 +1318,7 @@
     "next_band_value": 94001,
     "std_pct": 12.36,
     "stopPrice": 84723,
-    "tv_unit": 1589.0,
+    "tv_unit": 1593.0,
     "vol5_ratio": 3.78,
     "vol5_days_ago": 4,
     "vol5_ok": true,
@@ -1309,12 +1332,12 @@
     "ichi_ok": true,
     "cond1": true,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": -556.7,
-     "o5_eok": 1330.9,
-     "sum5_eok": 774.1,
+     "bizdate": "20261211",
+     "f5_eok": -374.8,
+     "o5_eok": 1094.0,
+     "sum5_eok": 719.2,
      "pos_days": 4,
-     "consec_days": 3,
+     "consec_days": 4,
      "both_days": 1,
      "net_days": 5
     },
@@ -1352,7 +1375,7 @@
     "next_band_value": 281035,
     "std_pct": 14.49,
     "stopPrice": 257610,
-    "tv_unit": 1228.0,
+    "tv_unit": 1231.0,
     "vol5_ratio": 3.86,
     "vol5_days_ago": 4,
     "vol5_ok": true,
@@ -1366,13 +1389,13 @@
     "ichi_ok": true,
     "cond1": true,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": -538.7,
-     "o5_eok": 2039.8,
-     "sum5_eok": 1501.1,
-     "pos_days": 5,
-     "consec_days": 5,
-     "both_days": 2,
+     "bizdate": "20261211",
+     "f5_eok": -745.4,
+     "o5_eok": 1900.5,
+     "sum5_eok": 1155.1,
+     "pos_days": 4,
+     "consec_days": 0,
+     "both_days": 1,
      "net_days": 5
     },
     "cond2": true,
@@ -1409,7 +1432,7 @@
     "next_band_value": 375347,
     "std_pct": 4.78,
     "stopPrice": 347820,
-    "tv_unit": 1088.0,
+    "tv_unit": 1091.0,
     "vol5_ratio": 2.97,
     "vol5_days_ago": 2,
     "vol5_ok": true,
@@ -1423,12 +1446,12 @@
     "ichi_ok": true,
     "cond1": true,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": -207.8,
-     "o5_eok": 342.8,
-     "sum5_eok": 135.1,
+     "bizdate": "20261211",
+     "f5_eok": -304.6,
+     "o5_eok": 320.4,
+     "sum5_eok": 15.8,
      "pos_days": 2,
-     "consec_days": 2,
+     "consec_days": 0,
      "both_days": 0,
      "net_days": 5
     },
@@ -1466,7 +1489,7 @@
     "next_band_value": 86500,
     "std_pct": 15.03,
     "stopPrice": 75702,
-    "tv_unit": 796.0,
+    "tv_unit": 799.0,
     "vol5_ratio": 5.05,
     "vol5_days_ago": 1,
     "vol5_ok": true,
@@ -1480,12 +1503,12 @@
     "ichi_ok": true,
     "cond1": true,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": 50.8,
-     "o5_eok": 105.7,
-     "sum5_eok": 156.5,
+     "bizdate": "20261211",
+     "f5_eok": -125.0,
+     "o5_eok": 325.6,
+     "sum5_eok": 200.7,
      "pos_days": 3,
-     "consec_days": 2,
+     "consec_days": 0,
      "both_days": 2,
      "net_days": 5
     },
@@ -1537,16 +1560,16 @@
     "ichi_ok": true,
     "cond1": true,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": -362.0,
-     "o5_eok": 400.2,
-     "sum5_eok": 38.2,
+     "bizdate": "20261211",
+     "f5_eok": -522.3,
+     "o5_eok": 435.3,
+     "sum5_eok": -87.0,
      "pos_days": 1,
      "consec_days": 0,
      "both_days": 0,
      "net_days": 5
     },
-    "cond2": true,
+    "cond2": false,
     "m5": {
      "score": 0,
      "total": 3,
@@ -1580,7 +1603,7 @@
     "next_band_value": 110715,
     "std_pct": 13.92,
     "stopPrice": 101556,
-    "tv_unit": 512.0,
+    "tv_unit": 514.0,
     "vol5_ratio": 2.6,
     "vol5_days_ago": 1,
     "vol5_ok": true,
@@ -1594,16 +1617,16 @@
     "ichi_ok": true,
     "cond1": true,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": 14.0,
-     "o5_eok": 7.8,
-     "sum5_eok": 21.8,
+     "bizdate": "20261211",
+     "f5_eok": -129.4,
+     "o5_eok": 121.8,
+     "sum5_eok": -7.6,
      "pos_days": 2,
-     "consec_days": 2,
+     "consec_days": 0,
      "both_days": 1,
      "net_days": 5
     },
-    "cond2": true,
+    "cond2": false,
     "m5": {
      "score": 0,
      "total": 3,
@@ -1637,7 +1660,7 @@
     "next_band_value": 15222,
     "std_pct": 14.47,
     "stopPrice": 13810,
-    "tv_unit": 381.0,
+    "tv_unit": 384.0,
     "vol5_ratio": 8.87,
     "vol5_days_ago": 1,
     "vol5_ok": true,
@@ -1651,12 +1674,12 @@
     "ichi_ok": true,
     "cond1": true,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": 112.4,
-     "o5_eok": -64.1,
-     "sum5_eok": 48.3,
+     "bizdate": "20261211",
+     "f5_eok": -4.0,
+     "o5_eok": 9.5,
+     "sum5_eok": 5.5,
      "pos_days": 3,
-     "consec_days": 2,
+     "consec_days": 0,
      "both_days": 2,
      "net_days": 5
     },
@@ -1694,7 +1717,7 @@
     "next_band_value": 155255,
     "std_pct": 12.75,
     "stopPrice": 143592,
-    "tv_unit": 352.0,
+    "tv_unit": 355.0,
     "vol5_ratio": 3.02,
     "vol5_days_ago": 3,
     "vol5_ok": true,
@@ -1708,16 +1731,16 @@
     "ichi_ok": true,
     "cond1": true,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": -1047.1,
-     "o5_eok": 1071.1,
-     "sum5_eok": 24.0,
-     "pos_days": 2,
+     "bizdate": "20261211",
+     "f5_eok": -1236.8,
+     "o5_eok": 1224.9,
+     "sum5_eok": -12.0,
+     "pos_days": 1,
      "consec_days": 0,
      "both_days": 0,
      "net_days": 5
     },
-    "cond2": true,
+    "cond2": false,
     "m5": {
      "score": 0,
      "total": 3,
@@ -1751,7 +1774,7 @@
     "next_band_value": 107130,
     "std_pct": 7.78,
     "stopPrice": 98394,
-    "tv_unit": 286.0,
+    "tv_unit": 287.0,
     "vol5_ratio": 2.98,
     "vol5_days_ago": 4,
     "vol5_ok": true,
@@ -1765,10 +1788,10 @@
     "ichi_ok": true,
     "cond1": true,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": -889.0,
-     "o5_eok": 1045.1,
-     "sum5_eok": 156.1,
+     "bizdate": "20261211",
+     "f5_eok": -911.6,
+     "o5_eok": 1054.8,
+     "sum5_eok": 143.2,
      "pos_days": 5,
      "consec_days": 5,
      "both_days": 0,
@@ -1808,9 +1831,9 @@
     "next_band_value": 218406,
     "std_pct": 3.43,
     "stopPrice": 198090,
-    "tv_unit": 260.0,
-    "vol5_ratio": 2.31,
-    "vol5_days_ago": 2,
+    "tv_unit": 264.0,
+    "vol5_ratio": 2.6,
+    "vol5_days_ago": 0,
     "vol5_ok": true,
     "ichi": {
      "conv": 213250,
@@ -1822,12 +1845,12 @@
     "ichi_ok": true,
     "cond1": true,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": 177.4,
-     "o5_eok": 140.8,
-     "sum5_eok": 318.2,
-     "pos_days": 5,
-     "consec_days": 5,
+     "bizdate": "20261211",
+     "f5_eok": 350.0,
+     "o5_eok": -82.2,
+     "sum5_eok": 267.8,
+     "pos_days": 4,
+     "consec_days": 0,
      "both_days": 2,
      "net_days": 5
     },
@@ -1865,7 +1888,7 @@
     "next_band_value": 4845,
     "std_pct": 22.17,
     "stopPrice": 4404,
-    "tv_unit": 223.0,
+    "tv_unit": 224.0,
     "vol5_ratio": 57.85,
     "vol5_days_ago": 4,
     "vol5_ok": true,
@@ -1879,12 +1902,12 @@
     "ichi_ok": true,
     "cond1": true,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": -14.7,
-     "o5_eok": 1.2,
-     "sum5_eok": -13.5,
+     "bizdate": "20261211",
+     "f5_eok": -10.6,
+     "o5_eok": 2.4,
+     "sum5_eok": -8.2,
      "pos_days": 1,
-     "consec_days": 1,
+     "consec_days": 0,
      "both_days": 1,
      "net_days": 5
     },
@@ -1936,13 +1959,13 @@
     "ichi_ok": true,
     "cond1": true,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": -229.8,
-     "o5_eok": 575.6,
-     "sum5_eok": 345.9,
+     "bizdate": "20261211",
+     "f5_eok": -346.8,
+     "o5_eok": 653.0,
+     "sum5_eok": 306.3,
      "pos_days": 5,
      "consec_days": 5,
-     "both_days": 4,
+     "both_days": 3,
      "net_days": 5
     },
     "cond2": true,
@@ -1981,7 +2004,7 @@
     "next_band_value": 281035,
     "std_pct": 14.49,
     "stopPrice": 257610,
-    "tv_unit": 1228.0,
+    "tv_unit": 1231.0,
     "vol5_ratio": 3.86,
     "vol5_days_ago": 4,
     "vol5_ok": true,
@@ -1995,13 +2018,13 @@
     "ichi_ok": true,
     "cond1": true,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": -538.7,
-     "o5_eok": 2039.8,
-     "sum5_eok": 1501.1,
-     "pos_days": 5,
-     "consec_days": 5,
-     "both_days": 2,
+     "bizdate": "20261211",
+     "f5_eok": -745.4,
+     "o5_eok": 1900.5,
+     "sum5_eok": 1155.1,
+     "pos_days": 4,
+     "consec_days": 0,
+     "both_days": 1,
      "net_days": 5
     },
     "cond2": true,
@@ -2052,13 +2075,13 @@
     "ichi_ok": true,
     "cond1": false,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": 395.5,
-     "o5_eok": 591.4,
-     "sum5_eok": 986.9,
+     "bizdate": "20261211",
+     "f5_eok": 467.6,
+     "o5_eok": 487.9,
+     "sum5_eok": 955.5,
      "pos_days": 5,
      "consec_days": 5,
-     "both_days": 2,
+     "both_days": 3,
      "net_days": 5
     },
     "cond2": true,
@@ -2095,7 +2118,7 @@
     "next_band_value": 94001,
     "std_pct": 12.36,
     "stopPrice": 84723,
-    "tv_unit": 1589.0,
+    "tv_unit": 1593.0,
     "vol5_ratio": 3.78,
     "vol5_days_ago": 4,
     "vol5_ok": true,
@@ -2109,12 +2132,12 @@
     "ichi_ok": true,
     "cond1": true,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": -556.7,
-     "o5_eok": 1330.9,
-     "sum5_eok": 774.1,
+     "bizdate": "20261211",
+     "f5_eok": -374.8,
+     "o5_eok": 1094.0,
+     "sum5_eok": 719.2,
      "pos_days": 4,
-     "consec_days": 3,
+     "consec_days": 4,
      "both_days": 1,
      "net_days": 5
     },
@@ -2152,7 +2175,7 @@
     "next_band_value": 24540,
     "std_pct": 4.33,
     "stopPrice": 22134,
-    "tv_unit": 268.0,
+    "tv_unit": 270.0,
     "vol5_ratio": 1.92,
     "vol5_days_ago": 4,
     "vol5_ok": false,
@@ -2166,13 +2189,13 @@
     "ichi_ok": true,
     "cond1": false,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": 676.9,
-     "o5_eok": 86.0,
-     "sum5_eok": 763.0,
-     "pos_days": 4,
-     "consec_days": 2,
-     "both_days": 3,
+     "bizdate": "20261211",
+     "f5_eok": 543.6,
+     "o5_eok": 91.2,
+     "sum5_eok": 634.8,
+     "pos_days": 3,
+     "consec_days": 0,
+     "both_days": 2,
      "net_days": 5
     },
     "cond2": true,
@@ -2209,7 +2232,7 @@
     "next_band_value": 224979,
     "std_pct": 2.45,
     "stopPrice": 202275,
-    "tv_unit": 1051.0,
+    "tv_unit": 1052.0,
     "vol5_ratio": 1.08,
     "vol5_days_ago": 1,
     "vol5_ok": false,
@@ -2223,10 +2246,10 @@
     "ichi_ok": true,
     "cond1": false,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": 1112.5,
-     "o5_eok": -389.4,
-     "sum5_eok": 723.0,
+     "bizdate": "20261211",
+     "f5_eok": 684.3,
+     "o5_eok": -110.4,
+     "sum5_eok": 573.9,
      "pos_days": 5,
      "consec_days": 5,
      "both_days": 2,
@@ -2266,7 +2289,7 @@
     "next_band_value": 334802,
     "std_pct": 3.95,
     "stopPrice": 306900,
-    "tv_unit": 2113.0,
+    "tv_unit": 2114.0,
     "vol5_ratio": 0.61,
     "vol5_days_ago": 3,
     "vol5_ok": false,
@@ -2280,12 +2303,12 @@
     "ichi_ok": true,
     "cond1": false,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": 160.8,
-     "o5_eok": 281.5,
-     "sum5_eok": 442.3,
-     "pos_days": 4,
-     "consec_days": 3,
+     "bizdate": "20261211",
+     "f5_eok": 205.7,
+     "o5_eok": 212.6,
+     "sum5_eok": 418.3,
+     "pos_days": 3,
+     "consec_days": 0,
      "both_days": 1,
      "net_days": 5
     },
@@ -2323,7 +2346,7 @@
     "next_band_value": 251691,
     "std_pct": 7.89,
     "stopPrice": 228780,
-    "tv_unit": 442.0,
+    "tv_unit": 446.0,
     "vol5_ratio": 1.67,
     "vol5_days_ago": 2,
     "vol5_ok": false,
@@ -2337,13 +2360,13 @@
     "ichi_ok": true,
     "cond1": false,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": -253.4,
-     "o5_eok": 685.5,
-     "sum5_eok": 432.1,
-     "pos_days": 5,
-     "consec_days": 5,
-     "both_days": 1,
+     "bizdate": "20261211",
+     "f5_eok": -337.5,
+     "o5_eok": 729.8,
+     "sum5_eok": 392.3,
+     "pos_days": 4,
+     "consec_days": 0,
+     "both_days": 0,
      "net_days": 5
     },
     "cond2": true,
@@ -2394,13 +2417,13 @@
     "ichi_ok": true,
     "cond1": true,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": -229.8,
-     "o5_eok": 575.6,
-     "sum5_eok": 345.9,
+     "bizdate": "20261211",
+     "f5_eok": -346.8,
+     "o5_eok": 653.0,
+     "sum5_eok": 306.3,
      "pos_days": 5,
      "consec_days": 5,
-     "both_days": 4,
+     "both_days": 3,
      "net_days": 5
     },
     "cond2": true,
@@ -2423,63 +2446,6 @@
     }
    },
    {
-    "symbol": "086280.KS",
-    "name": "현대글로비스",
-    "code": "086280",
-    "market": "KR",
-    "price": 213000.0,
-    "chg": -3.62,
-    "basis": 206915,
-    "band_label": "1.618",
-    "band_value": 218406,
-    "band_gap": -2.48,
-    "next_band_label": "1.618",
-    "next_band_value": 218406,
-    "std_pct": 3.43,
-    "stopPrice": 198090,
-    "tv_unit": 260.0,
-    "vol5_ratio": 2.31,
-    "vol5_days_ago": 2,
-    "vol5_ok": true,
-    "ichi": {
-     "conv": 213250,
-     "base": 206800,
-     "cloud_top": 194400,
-     "above_conv": true,
-     "above_cloud": true
-    },
-    "ichi_ok": true,
-    "cond1": true,
-    "supply": {
-     "bizdate": "20261210",
-     "f5_eok": 177.4,
-     "o5_eok": 140.8,
-     "sum5_eok": 318.2,
-     "pos_days": 5,
-     "consec_days": 5,
-     "both_days": 2,
-     "net_days": 5
-    },
-    "cond2": true,
-    "m5": {
-     "score": 0,
-     "total": 3,
-     "c1_vwap": false,
-     "c2_ema": false,
-     "c3_vol": false,
-     "vwap_gap_pct": -1.42,
-     "vol_ratio": 1.65,
-     "bar_time": "12/11 14:55 KST",
-     "whipsaw_warn": false,
-     "close": 213500.0,
-     "vwap": 216568.44,
-     "vol": 8890,
-     "avg_vol10": 5374.8,
-     "ema9": 214518.94,
-     "ema21": 215337.44
-    }
-   },
-   {
     "symbol": "003490.KS",
     "name": "대한항공",
     "code": "003490",
@@ -2494,8 +2460,8 @@
     "next_band_value": 32250,
     "std_pct": 2.04,
     "stopPrice": 29109,
-    "tv_unit": 631.0,
-    "vol5_ratio": 1.48,
+    "tv_unit": 634.0,
+    "vol5_ratio": 1.56,
     "vol5_days_ago": 0,
     "vol5_ok": false,
     "ichi": {
@@ -2508,12 +2474,12 @@
     "ichi_ok": true,
     "cond1": false,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": 221.2,
-     "o5_eok": 36.6,
-     "sum5_eok": 257.7,
+     "bizdate": "20261211",
+     "f5_eok": 270.3,
+     "o5_eok": 22.5,
+     "sum5_eok": 292.8,
      "pos_days": 3,
-     "consec_days": 1,
+     "consec_days": 2,
      "both_days": 1,
      "net_days": 5
     },
@@ -2537,6 +2503,120 @@
     }
    },
    {
+    "symbol": "086280.KS",
+    "name": "현대글로비스",
+    "code": "086280",
+    "market": "KR",
+    "price": 213000.0,
+    "chg": -3.62,
+    "basis": 206915,
+    "band_label": "1.618",
+    "band_value": 218406,
+    "band_gap": -2.48,
+    "next_band_label": "1.618",
+    "next_band_value": 218406,
+    "std_pct": 3.43,
+    "stopPrice": 198090,
+    "tv_unit": 264.0,
+    "vol5_ratio": 2.6,
+    "vol5_days_ago": 0,
+    "vol5_ok": true,
+    "ichi": {
+     "conv": 213250,
+     "base": 206800,
+     "cloud_top": 194400,
+     "above_conv": true,
+     "above_cloud": true
+    },
+    "ichi_ok": true,
+    "cond1": true,
+    "supply": {
+     "bizdate": "20261211",
+     "f5_eok": 350.0,
+     "o5_eok": -82.2,
+     "sum5_eok": 267.8,
+     "pos_days": 4,
+     "consec_days": 0,
+     "both_days": 2,
+     "net_days": 5
+    },
+    "cond2": true,
+    "m5": {
+     "score": 0,
+     "total": 3,
+     "c1_vwap": false,
+     "c2_ema": false,
+     "c3_vol": false,
+     "vwap_gap_pct": -1.42,
+     "vol_ratio": 1.65,
+     "bar_time": "12/11 14:55 KST",
+     "whipsaw_warn": false,
+     "close": 213500.0,
+     "vwap": 216568.44,
+     "vol": 8890,
+     "avg_vol10": 5374.8,
+     "ema9": 214518.94,
+     "ema21": 215337.44
+    }
+   },
+   {
+    "symbol": "053800.KQ",
+    "name": "안랩",
+    "code": "053800",
+    "market": "KR",
+    "price": 215000.0,
+    "chg": 0.7,
+    "basis": 158035,
+    "band_label": "1.618",
+    "band_value": 218571,
+    "band_gap": -1.63,
+    "next_band_label": "1.618",
+    "next_band_value": 218571,
+    "std_pct": 23.67,
+    "stopPrice": 199950,
+    "tv_unit": 1433.0,
+    "vol5_ratio": 1.77,
+    "vol5_days_ago": 4,
+    "vol5_ok": false,
+    "ichi": {
+     "conv": 193350,
+     "base": 158800,
+     "cloud_top": 106250,
+     "above_conv": true,
+     "above_cloud": true
+    },
+    "ichi_ok": true,
+    "cond1": false,
+    "supply": {
+     "bizdate": "20261211",
+     "f5_eok": 143.7,
+     "o5_eok": 65.5,
+     "sum5_eok": 209.1,
+     "pos_days": 3,
+     "consec_days": 0,
+     "both_days": 0,
+     "net_days": 5
+    },
+    "cond2": true,
+    "m5": {
+     "score": 2,
+     "total": 3,
+     "c1_vwap": true,
+     "c2_ema": true,
+     "c3_vol": false,
+     "vwap_gap_pct": 2.03,
+     "vol_ratio": 0.58,
+     "bar_time": "12/11 14:55 KST",
+     "whipsaw_warn": false,
+     "close": 222000.0,
+     "vwap": 217589.88,
+     "vol": 2475,
+     "avg_vol10": 4239.2,
+     "ema9": 222270.99,
+     "ema21": 221904.05
+    }
+   },
+   {
     "symbol": "437730.KQ",
     "name": "삼현",
     "code": "437730",
@@ -2551,7 +2631,7 @@
     "next_band_value": 86500,
     "std_pct": 15.03,
     "stopPrice": 75702,
-    "tv_unit": 796.0,
+    "tv_unit": 799.0,
     "vol5_ratio": 5.05,
     "vol5_days_ago": 1,
     "vol5_ok": true,
@@ -2565,12 +2645,12 @@
     "ichi_ok": true,
     "cond1": true,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": 50.8,
-     "o5_eok": 105.7,
-     "sum5_eok": 156.5,
+     "bizdate": "20261211",
+     "f5_eok": -125.0,
+     "o5_eok": 325.6,
+     "sum5_eok": 200.7,
      "pos_days": 3,
-     "consec_days": 2,
+     "consec_days": 0,
      "both_days": 2,
      "net_days": 5
     },
@@ -2591,63 +2671,6 @@
      "avg_vol10": 6268.2,
      "ema9": 81362.93,
      "ema21": 81602.98
-    }
-   },
-   {
-    "symbol": "003550.KS",
-    "name": "LG",
-    "code": "003550",
-    "market": "KR",
-    "price": 105800.0,
-    "chg": -1.67,
-    "basis": 95155,
-    "band_label": "1.618",
-    "band_value": 107130,
-    "band_gap": -1.24,
-    "next_band_label": "1.618",
-    "next_band_value": 107130,
-    "std_pct": 7.78,
-    "stopPrice": 98394,
-    "tv_unit": 286.0,
-    "vol5_ratio": 2.98,
-    "vol5_days_ago": 4,
-    "vol5_ok": true,
-    "ichi": {
-     "conv": 101600,
-     "base": 97100,
-     "cloud_top": 108750,
-     "above_conv": true,
-     "above_cloud": false
-    },
-    "ichi_ok": true,
-    "cond1": true,
-    "supply": {
-     "bizdate": "20261210",
-     "f5_eok": -889.0,
-     "o5_eok": 1045.1,
-     "sum5_eok": 156.1,
-     "pos_days": 5,
-     "consec_days": 5,
-     "both_days": 0,
-     "net_days": 5
-    },
-    "cond2": true,
-    "m5": {
-     "score": 0,
-     "total": 3,
-     "c1_vwap": false,
-     "c2_ema": false,
-     "c3_vol": false,
-     "vwap_gap_pct": -0.63,
-     "vol_ratio": 0.75,
-     "bar_time": "12/11 14:55 KST",
-     "whipsaw_warn": false,
-     "close": 106100.0,
-     "vwap": 106776.5,
-     "vol": 1920,
-     "avg_vol10": 2547.9,
-     "ema9": 106237.63,
-     "ema21": 106446.76
     }
    }
   ],
@@ -2715,7 +2738,7 @@
     "next_band_value": 375347,
     "std_pct": 4.78,
     "stopPrice": 347820,
-    "tv_unit": 1088.0,
+    "tv_unit": 1091.0,
     "vol5_ratio": 2.97,
     "vol5_days_ago": 2,
     "vol5_ok": true,
@@ -2729,12 +2752,12 @@
     "ichi_ok": true,
     "cond1": true,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": -207.8,
-     "o5_eok": 342.8,
-     "sum5_eok": 135.1,
+     "bizdate": "20261211",
+     "f5_eok": -304.6,
+     "o5_eok": 320.4,
+     "sum5_eok": 15.8,
      "pos_days": 2,
-     "consec_days": 2,
+     "consec_days": 0,
      "both_days": 0,
      "net_days": 5
     },
@@ -2834,12 +2857,12 @@
     "ichi_ok": true,
     "cond1": true,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": -18.0,
+     "bizdate": "20261211",
+     "f5_eok": -15.9,
      "o5_eok": 0.7,
-     "sum5_eok": -17.3,
+     "sum5_eok": -15.1,
      "pos_days": 2,
-     "consec_days": 1,
+     "consec_days": 2,
      "both_days": 0,
      "net_days": 5
     },
@@ -2855,9 +2878,9 @@
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 6815.0,
-     "vwap": 7060.91,
+     "vwap": 7060.93,
      "vol": 8258,
-     "avg_vol10": 16937.2,
+     "avg_vol10": 16907.1,
      "ema9": 6817.2,
      "ema21": 6853.89
     }
@@ -2891,13 +2914,13 @@
     "ichi_ok": true,
     "cond1": false,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": 395.5,
-     "o5_eok": 591.4,
-     "sum5_eok": 986.9,
+     "bizdate": "20261211",
+     "f5_eok": 467.6,
+     "o5_eok": 487.9,
+     "sum5_eok": 955.5,
      "pos_days": 5,
      "consec_days": 5,
-     "both_days": 2,
+     "both_days": 3,
      "net_days": 5
     },
     "cond2": true,
@@ -2982,7 +3005,7 @@
     "next_band_value": 155255,
     "std_pct": 12.75,
     "stopPrice": 143592,
-    "tv_unit": 352.0,
+    "tv_unit": 355.0,
     "vol5_ratio": 3.02,
     "vol5_days_ago": 3,
     "vol5_ok": true,
@@ -2996,16 +3019,16 @@
     "ichi_ok": true,
     "cond1": true,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": -1047.1,
-     "o5_eok": 1071.1,
-     "sum5_eok": 24.0,
-     "pos_days": 2,
+     "bizdate": "20261211",
+     "f5_eok": -1236.8,
+     "o5_eok": 1224.9,
+     "sum5_eok": -12.0,
+     "pos_days": 1,
      "consec_days": 0,
      "both_days": 0,
      "net_days": 5
     },
-    "cond2": true,
+    "cond2": false,
     "m5": {
      "score": 0,
      "total": 3,
@@ -3053,12 +3076,12 @@
     "ichi_ok": true,
     "cond1": true,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": -33.3,
-     "o5_eok": 24.8,
-     "sum5_eok": -8.5,
-     "pos_days": 4,
-     "consec_days": 3,
+     "bizdate": "20261211",
+     "f5_eok": -23.8,
+     "o5_eok": 1.2,
+     "sum5_eok": -22.6,
+     "pos_days": 3,
+     "consec_days": 0,
      "both_days": 2,
      "net_days": 5
     },
@@ -3074,9 +3097,9 @@
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 12100.0,
-     "vwap": 12418.29,
+     "vwap": 12418.31,
      "vol": 2856,
-     "avg_vol10": 7304.9,
+     "avg_vol10": 7297.1,
      "ema9": 12104.38,
      "ema21": 12077.45
     }
@@ -3110,12 +3133,12 @@
     "ichi_ok": true,
     "cond1": false,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": 48.2,
-     "o5_eok": 12.4,
-     "sum5_eok": 60.7,
+     "bizdate": "20261211",
+     "f5_eok": 86.0,
+     "o5_eok": -22.4,
+     "sum5_eok": 63.6,
      "pos_days": 4,
-     "consec_days": 0,
+     "consec_days": 1,
      "both_days": 1,
      "net_days": 5
     },
@@ -3154,7 +3177,7 @@
     "std_pct": 7.42,
     "stopPrice": 3846,
     "tv_unit": 63.0,
-    "vol5_ratio": 3.27,
+    "vol5_ratio": 3.36,
     "vol5_days_ago": 0,
     "vol5_ok": true,
     "ichi": {
@@ -3167,16 +3190,16 @@
     "ichi_ok": true,
     "cond1": true,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": 1.1,
+     "bizdate": "20261211",
+     "f5_eok": -13.7,
      "o5_eok": 0.0,
-     "sum5_eok": 1.1,
-     "pos_days": 2,
+     "sum5_eok": -13.7,
+     "pos_days": 1,
      "consec_days": 0,
      "both_days": 0,
      "net_days": 5
     },
-    "cond2": true,
+    "cond2": false,
     "m5": {
      "score": 2,
      "total": 3,
@@ -3224,10 +3247,10 @@
     "ichi_ok": true,
     "cond1": true,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": 21.1,
-     "o5_eok": 10.6,
-     "sum5_eok": 31.7,
+     "bizdate": "20261211",
+     "f5_eok": 24.3,
+     "o5_eok": -6.1,
+     "sum5_eok": 18.2,
      "pos_days": 3,
      "consec_days": 0,
      "both_days": 0,
@@ -3267,8 +3290,8 @@
     "next_band_value": 19837,
     "std_pct": 13.23,
     "stopPrice": 18302,
-    "tv_unit": 80.0,
-    "vol5_ratio": 5.96,
+    "tv_unit": 81.0,
+    "vol5_ratio": 6.04,
     "vol5_days_ago": 0,
     "vol5_ok": true,
     "ichi": {
@@ -3281,12 +3304,12 @@
     "ichi_ok": true,
     "cond1": true,
     "supply": {
-     "bizdate": "20261210",
-     "f5_eok": 13.0,
-     "o5_eok": -14.2,
-     "sum5_eok": -1.2,
+     "bizdate": "20261211",
+     "f5_eok": -13.8,
+     "o5_eok": -39.5,
+     "sum5_eok": -53.3,
      "pos_days": 2,
-     "consec_days": 1,
+     "consec_days": 0,
      "both_days": 1,
      "net_days": 5
     },
@@ -3312,7 +3335,7 @@
   ]
  },
  "indexRegime": {
-  "asOf": "2026-12-11 17:20 KST",
+  "asOf": "2026-12-11 20:36 KST",
   "label": "10거래일 뒤 종가 수익률 ≥ +1%",
   "rule": {
    "buy": 0.58,
@@ -3331,7 +3354,7 @@
     "date": "2026-12-11",
     "price": 5064.32,
     "chg": -5.36,
-    "prob": 66.1,
+    "prob": 65.6,
     "prob5": 58.6,
     "signal": "neutral",
     "signalLabel": "중립",
@@ -3650,7 +3673,7 @@
      ],
      [
       "2026-12-11",
-      66.1,
+      65.6,
       5064.32
      ]
     ],
@@ -4903,7 +4926,7 @@
     "score": 24.1,
     "zone": "공포",
     "rating": "extreme fear",
-    "time": "2026-12-11T01:00:00+00:00",
+    "time": "2026-12-11T11:17:46+00:00",
     "prevClose": 24.1,
     "prevWeek": 33.7,
     "prevMonth": 35.9,
@@ -5035,9 +5058,9 @@
      ]
     ],
     "vix": {
-     "level": 26.23,
+     "level": 25.59,
      "zone": "공포",
-     "prevClose": 26.23,
+     "prevClose": 25.59,
      "chg": 0.0,
      "date": "2026-12-11",
      "source": "CNN (market_volatility_vix)"
@@ -5046,9 +5069,9 @@
     "cached": false
    },
    "vix": {
-    "level": 26.23,
+    "level": 25.59,
     "zone": "공포",
-    "prevClose": 26.23,
+    "prevClose": 25.59,
     "chg": 0.0,
     "date": "2026-12-11",
     "source": "CNN (market_volatility_vix)"
@@ -5059,7 +5082,7 @@
     "stance": -1,
     "reasons": [
      "F&G 24 공포 → 역발상 매수 구간",
-     "VIX 26.23 공포 → 변동성 커 자제",
+     "VIX 25.59 공포 → 변동성 커 자제",
      "두 지표 판정 엇갈림 → 보수적(차단) 쪽 적용"
     ],
     "rule": "VIX가 완화/매수 구간이어도 F&G가 탐욕(56+)·극단탐욕(75+)이거나 VIX와 판정이 엇갈리면 보수적(차단) 쪽 적용",
@@ -5075,10 +5098,10 @@
      "symbol": "KRW=X",
      "unit": "원",
      "dec": 1,
-     "price": 1326.11,
+     "price": 1323.98,
      "prev": 1317.1,
-     "chg": 9.01,
-     "chgPct": 0.68,
+     "chg": 6.88,
+     "chgPct": 0.52,
      "bp": null,
      "date": "2026-12-11",
      "source": "야후 파이낸스"
@@ -5089,10 +5112,10 @@
      "symbol": "DX-Y.NYB",
      "unit": "",
      "dec": 2,
-     "price": 105.228,
+     "price": 105.129,
      "prev": 105.67,
-     "chg": -0.442,
-     "chgPct": -0.42,
+     "chg": -0.541,
+     "chgPct": -0.51,
      "bp": null,
      "date": "2026-12-11",
      "source": "야후 파이낸스"
@@ -5103,10 +5126,10 @@
      "symbol": "GC=F",
      "unit": "$/oz",
      "dec": 1,
-     "price": 3734.3,
+     "price": 3752.2,
      "prev": 3745.8,
-     "chg": -11.5,
-     "chgPct": -0.31,
+     "chg": 6.4,
+     "chgPct": 0.17,
      "bp": null,
      "date": "2026-12-11",
      "source": "야후 파이낸스"
@@ -5117,10 +5140,10 @@
      "symbol": "SI=F",
      "unit": "$/oz",
      "dec": 2,
-     "price": 43.565,
+     "price": 44.19,
      "prev": 43.903,
-     "chg": -0.338,
-     "chgPct": -0.77,
+     "chg": 0.287,
+     "chgPct": 0.65,
      "bp": null,
      "date": "2026-12-11",
      "source": "야후 파이낸스"
@@ -5131,10 +5154,10 @@
      "symbol": "CL=F",
      "unit": "$/bbl",
      "dec": 2,
-     "price": 78.14,
+     "price": 77.61,
      "prev": 81.91,
-     "chg": -3.77,
-     "chgPct": -4.6,
+     "chg": -4.3,
+     "chgPct": -5.25,
      "bp": null,
      "date": "2026-12-11",
      "source": "야후 파이낸스"
@@ -5145,10 +5168,10 @@
      "symbol": "HG=F",
      "unit": "$/lb",
      "dec": 3,
-     "price": 5.504,
+     "price": 5.54,
      "prev": 5.475,
-     "chg": 0.029,
-     "chgPct": 0.53,
+     "chg": 0.065,
+     "chgPct": 1.19,
      "bp": null,
      "date": "2026-12-11",
      "source": "야후 파이낸스"
@@ -5159,10 +5182,10 @@
      "symbol": "BTC-USD",
      "unit": "$",
      "dec": 0,
-     "price": 46289.21,
+     "price": 46892.23,
      "prev": 46876.6289,
-     "chg": -587.4189,
-     "chgPct": -1.25,
+     "chg": 15.6011,
+     "chgPct": 0.03,
      "bp": null,
      "date": "2026-12-11",
      "source": "야후 파이낸스"
@@ -5263,28 +5286,28 @@
    ],
    "source": "연준 H.4.1 · 재무부 DTS · 뉴욕연은 역레포",
    "fallback": true,
-   "cached": true
+   "cached": false
   },
   "summary": {
    "level": "defensive",
    "label": "🔴 관망",
    "text": "200일선 위 비율 평균 29% — 단타·스윙은 현금 비중 늘리고 관망 · F&G/VIX 교차 판정 차단",
-   "sub": "200일선 위 비율 평균 29% · 평균 상승 확률 69%",
+   "sub": "200일선 위 비율 평균 29% · 평균 상승 확률 68%",
    "buys": 0,
    "sells": 0,
-   "avgProb": 68.5,
+   "avgProb": 68.4,
    "sentiment": {
     "verdict": "차단",
     "label": "🔴 차단(보수)",
     "fng": 24.1,
     "fngZone": "공포",
-    "vix": 26.23,
+    "vix": 25.59,
     "vixZone": "공포"
    }
   }
  },
  "flow4": {
-  "asOf": "2026-12-11 17:20 KST",
+  "asOf": "2026-12-11 20:36 KST",
   "date": "2026-12-11",
   "rules": {
    "shortFloat": 10.0,
@@ -5306,10 +5329,10 @@
   "rows": [
    {
     "symbol": "PLTR",
-    "price": 180.87,
-    "prevClose": 188.41,
-    "chg": -4.0,
-    "surgeDay": true,
+    "price": 179.96,
+    "prevClose": 180.87,
+    "chg": -0.5,
+    "surgeDay": false,
     "shortFloat": 2.38,
     "daysToCover": 2.27,
     "shortInterest": "52.66M",
@@ -5319,11 +5342,11 @@
     "callVolume": 123807,
     "putOI": 943749,
     "callOI": 917466,
-    "iv": 54.5,
+    "iv": 54.8,
     "ivExpiry": "2027-01-08",
     "ivStrike": 180.0,
     "ivBasis": "ATM 콜·풋 호가 중간값 블랙-숄즈 역산",
-    "ivRank": 36.3,
+    "ivRank": 36.7,
     "ivRankBasis": "ATM IV의 1년 실현변동성 범위(22.8~110.1%) 내 위치 · 중앙값 55.8%",
     "pcRatio": 0.803,
     "flags": [
@@ -5354,7 +5377,7 @@
      {
       "key": "ivRank",
       "label": "IV Rank",
-      "value": 36.3,
+      "value": 36.7,
       "unit": "%",
       "rule": "≥ 70%",
       "hit": false
@@ -5368,10 +5391,10 @@
    },
    {
     "symbol": "APH",
-    "price": 73.26,
-    "prevClose": 77.32,
-    "chg": -5.25,
-    "surgeDay": true,
+    "price": 73.8,
+    "prevClose": 73.26,
+    "chg": 0.74,
+    "surgeDay": false,
     "shortFloat": 1.1,
     "daysToCover": 1.96,
     "shortInterest": "27.01M",
@@ -5381,11 +5404,11 @@
     "callVolume": 8187,
     "putOI": 112387,
     "callOI": 144245,
-    "iv": 53.1,
+    "iv": 54.0,
     "ivExpiry": "2027-01-08",
-    "ivStrike": 73.0,
+    "ivStrike": 74.0,
     "ivBasis": "ATM 콜·풋 호가 중간값 블랙-숄즈 역산",
-    "ivRank": 47.7,
+    "ivRank": 49.2,
     "ivRankBasis": "ATM IV의 1년 실현변동성 범위(24.9~84.0%) 내 위치 · 중앙값 45.5%",
     "pcRatio": 0.749,
     "flags": [
@@ -5416,7 +5439,7 @@
      {
       "key": "ivRank",
       "label": "IV Rank",
-      "value": 47.7,
+      "value": 49.2,
       "unit": "%",
       "rule": "≥ 70%",
       "hit": false
@@ -5430,12 +5453,12 @@
    },
    {
     "symbol": "PANW",
-    "price": 439.12,
-    "prevClose": 455.87,
-    "chg": -3.67,
+    "price": 441.5,
+    "prevClose": 439.12,
+    "chg": 0.54,
     "surgeDay": false,
     "shortFloat": 2.91,
-    "daysToCover": 3.33,
+    "daysToCover": 3.32,
     "shortInterest": "23.70M",
     "pcVolume": 0.865,
     "pcOI": 1.036,
@@ -5443,11 +5466,11 @@
     "callVolume": 33028,
     "putOI": 267706,
     "callOI": 258324,
-    "iv": 61.5,
+    "iv": 61.3,
     "ivExpiry": "2027-01-08",
     "ivStrike": 440.0,
     "ivBasis": "ATM 콜·풋 호가 중간값 블랙-숄즈 역산",
-    "ivRank": 59.3,
+    "ivRank": 59.0,
     "ivRankBasis": "ATM IV의 1년 실현변동성 범위(24.8~86.7%) 내 위치 · 중앙값 52.7%",
     "pcRatio": 0.865,
     "flags": [
@@ -5462,7 +5485,7 @@
      {
       "key": "daysToCover",
       "label": "Days to Cover",
-      "value": 3.33,
+      "value": 3.32,
       "unit": "일",
       "rule": "≥ 3",
       "hit": true
@@ -5478,7 +5501,7 @@
      {
       "key": "ivRank",
       "label": "IV Rank",
-      "value": 59.3,
+      "value": 59.0,
       "unit": "%",
       "rule": "≥ 70%",
       "hit": false
@@ -5492,12 +5515,12 @@
    },
    {
     "symbol": "GEV",
-    "price": 691.76,
-    "prevClose": 741.49,
-    "chg": -6.71,
-    "surgeDay": true,
+    "price": 692.27,
+    "prevClose": 691.76,
+    "chg": 0.07,
+    "surgeDay": false,
     "shortFloat": 4.03,
-    "daysToCover": 3.23,
+    "daysToCover": 3.19,
     "shortInterest": "10.64M",
     "pcVolume": 0.846,
     "pcOI": 0.981,
@@ -5505,11 +5528,11 @@
     "callVolume": 9282,
     "putOI": 100755,
     "callOI": 102698,
-    "iv": 60.2,
+    "iv": 60.1,
     "ivExpiry": "2027-01-08",
     "ivStrike": 690.0,
     "ivBasis": "ATM 콜·풋 호가 중간값 블랙-숄즈 역산",
-    "ivRank": 60.2,
+    "ivRank": 60.0,
     "ivRankBasis": "ATM IV의 1년 실현변동성 범위(28.8~81.0%) 내 위치 · 중앙값 50.0%",
     "pcRatio": 0.846,
     "flags": [
@@ -5524,7 +5547,7 @@
      {
       "key": "daysToCover",
       "label": "Days to Cover",
-      "value": 3.23,
+      "value": 3.19,
       "unit": "일",
       "rule": "≥ 3",
       "hit": true
@@ -5540,7 +5563,7 @@
      {
       "key": "ivRank",
       "label": "IV Rank",
-      "value": 60.2,
+      "value": 60.0,
       "unit": "%",
       "rule": "≥ 70%",
       "hit": false
@@ -5554,12 +5577,12 @@
    },
    {
     "symbol": "LLY",
-    "price": 1369.98,
-    "prevClose": 1407.69,
-    "chg": -2.68,
+    "price": 1372.0,
+    "prevClose": 1369.98,
+    "chg": 0.15,
     "surgeDay": false,
     "shortFloat": 0.93,
-    "daysToCover": 2.92,
+    "daysToCover": 2.9,
     "shortInterest": "7.91M",
     "pcVolume": 1.122,
     "pcOI": 1.573,
@@ -5567,11 +5590,11 @@
     "callVolume": 14155,
     "putOI": 144743,
     "callOI": 92017,
-    "iv": 32.8,
+    "iv": 32.7,
     "ivExpiry": "2027-01-08",
     "ivStrike": 1370.0,
     "ivBasis": "ATM 콜·풋 호가 중간값 블랙-숄즈 역산",
-    "ivRank": 37.9,
+    "ivRank": 37.7,
     "ivRankBasis": "ATM IV의 1년 실현변동성 범위(17.4~58.0%) 내 위치 · 중앙값 33.9%",
     "pcRatio": 1.122,
     "flags": [
@@ -5586,7 +5609,7 @@
      {
       "key": "daysToCover",
       "label": "Days to Cover",
-      "value": 2.92,
+      "value": 2.9,
       "unit": "일",
       "rule": "≥ 3",
       "hit": false
@@ -5602,7 +5625,7 @@
      {
       "key": "ivRank",
       "label": "IV Rank",
-      "value": 37.9,
+      "value": 37.7,
       "unit": "%",
       "rule": "≥ 70%",
       "hit": false
@@ -5616,12 +5639,12 @@
    },
    {
     "symbol": "VKTX",
-    "price": 40.39,
-    "prevClose": 34.95,
-    "chg": 15.57,
-    "surgeDay": true,
+    "price": 39.34,
+    "prevClose": 40.39,
+    "chg": -2.6,
+    "surgeDay": false,
     "shortFloat": 19.09,
-    "daysToCover": 4.15,
+    "daysToCover": 3.98,
     "shortInterest": "23.63M",
     "pcVolume": 0.143,
     "pcOI": 0.172,
@@ -5629,11 +5652,11 @@
     "callVolume": 78914,
     "putOI": 29940,
     "callOI": 174388,
-    "iv": 100.1,
+    "iv": 100.8,
     "ivExpiry": "2027-01-08",
-    "ivStrike": 40.0,
+    "ivStrike": 39.0,
     "ivBasis": "ATM 콜·풋 호가 중간값 블랙-숄즈 역산",
-    "ivRank": 63.1,
+    "ivRank": 63.8,
     "ivRankBasis": "ATM IV의 1년 실현변동성 범위(34.9~138.2%) 내 위치 · 중앙값 63.0%",
     "pcRatio": 0.143,
     "flags": [
@@ -5648,7 +5671,7 @@
      {
       "key": "daysToCover",
       "label": "Days to Cover",
-      "value": 4.15,
+      "value": 3.98,
       "unit": "일",
       "rule": "≥ 3",
       "hit": true
@@ -5664,7 +5687,7 @@
      {
       "key": "ivRank",
       "label": "IV Rank",
-      "value": 63.1,
+      "value": 63.8,
       "unit": "%",
       "rule": "≥ 70%",
       "hit": false
@@ -5678,12 +5701,12 @@
    },
    {
     "symbol": "FRHC",
-    "price": 189.17,
-    "prevClose": 179.19,
-    "chg": 5.57,
-    "surgeDay": true,
+    "price": 183.0,
+    "prevClose": 189.17,
+    "chg": -3.26,
+    "surgeDay": false,
     "shortFloat": 5.65,
-    "daysToCover": 7.57,
+    "daysToCover": 7.25,
     "shortInterest": "1.16M",
     "pcVolume": 0.947,
     "pcOI": 1.549,
@@ -5691,11 +5714,11 @@
     "callVolume": 2126,
     "putOI": 11431,
     "callOI": 7379,
-    "iv": 135.6,
+    "iv": 137.7,
     "ivExpiry": "2027-01-15",
-    "ivStrike": 190.0,
+    "ivStrike": 185.0,
     "ivBasis": "ATM 콜·풋 호가 중간값 블랙-숄즈 역산",
-    "ivRank": 93.4,
+    "ivRank": 95.2,
     "ivRankBasis": "ATM IV의 1년 실현변동성 범위(25.5~143.4%) 내 위치 · 중앙값 43.0%",
     "pcRatio": 0.947,
     "flags": [
@@ -5710,7 +5733,7 @@
      {
       "key": "daysToCover",
       "label": "Days to Cover",
-      "value": 7.57,
+      "value": 7.25,
       "unit": "일",
       "rule": "≥ 3",
       "hit": true
@@ -5726,7 +5749,7 @@
      {
       "key": "ivRank",
       "label": "IV Rank",
-      "value": 93.4,
+      "value": 95.2,
       "unit": "%",
       "rule": "≥ 70%",
       "hit": true
@@ -5741,11 +5764,11 @@
    {
     "symbol": "VSNT",
     "price": 37.72,
-    "prevClose": 35.78,
-    "chg": 5.42,
-    "surgeDay": true,
+    "prevClose": 37.72,
+    "chg": 0.0,
+    "surgeDay": false,
     "shortFloat": 4.28,
-    "daysToCover": 2.99,
+    "daysToCover": 2.96,
     "shortInterest": "5.79M",
     "pcVolume": 0.102,
     "pcOI": 0.357,
@@ -5772,7 +5795,7 @@
      {
       "key": "daysToCover",
       "label": "Days to Cover",
-      "value": 2.99,
+      "value": 2.96,
       "unit": "일",
       "rule": "≥ 3",
       "hit": false
@@ -5803,11 +5826,11 @@
    {
     "symbol": "GPI",
     "price": 251.56,
-    "prevClose": 239.25,
-    "chg": 5.15,
-    "surgeDay": true,
+    "prevClose": 251.56,
+    "chg": 0.0,
+    "surgeDay": false,
     "shortFloat": 12.55,
-    "daysToCover": 6.76,
+    "daysToCover": 6.6,
     "shortInterest": "1.46M",
     "pcVolume": 0.0,
     "pcOI": 1.639,
@@ -5834,7 +5857,7 @@
      {
       "key": "daysToCover",
       "label": "Days to Cover",
-      "value": 6.76,
+      "value": 6.6,
       "unit": "일",
       "rule": "≥ 3",
       "hit": true
@@ -5864,12 +5887,12 @@
    },
    {
     "symbol": "PL",
-    "price": 12.36,
-    "prevClose": 11.82,
-    "chg": 4.57,
+    "price": 10.91,
+    "prevClose": 12.36,
+    "chg": -11.73,
     "surgeDay": true,
     "shortFloat": 13.03,
-    "daysToCover": 4.22,
+    "daysToCover": 4.04,
     "shortInterest": "37.27M",
     "pcVolume": 0.638,
     "pcOI": 0.498,
@@ -5877,11 +5900,11 @@
     "callVolume": 23814,
     "putOI": 48709,
     "callOI": 97902,
-    "iv": 100.5,
+    "iv": 170.2,
     "ivExpiry": "2027-01-08",
-    "ivStrike": 12.5,
+    "ivStrike": 11.0,
     "ivBasis": "ATM 콜·풋 호가 중간값 블랙-숄즈 역산",
-    "ivRank": 57.5,
+    "ivRank": 100.0,
     "ivRankBasis": "ATM IV의 1년 실현변동성 범위(39.7~145.4%) 내 위치 · 중앙값 85.2%",
     "pcRatio": 0.638,
     "flags": [
@@ -5896,7 +5919,7 @@
      {
       "key": "daysToCover",
       "label": "Days to Cover",
-      "value": 4.22,
+      "value": 4.04,
       "unit": "일",
       "rule": "≥ 3",
       "hit": true
@@ -5912,13 +5935,13 @@
      {
       "key": "ivRank",
       "label": "IV Rank",
-      "value": 57.5,
+      "value": 100.0,
       "unit": "%",
       "rule": "≥ 70%",
-      "hit": false
+      "hit": true
      }
     ],
-    "hits": 2,
+    "hits": 3,
     "known": 4,
     "missing": [],
     "verdict": "기계적 수급 가중 (정리자 판정선)",
@@ -6260,9 +6283,9 @@
    "id": "recovery",
    "emoji": "🚨",
    "name": "리커버리 매수법 (4분할)",
-   "short": "15분 간격 · 미국장 23:30~06:00",
+   "short": "30분 간격 · 미국장 23:30~06:00",
    "count": 13,
-   "schedule": "15분 간격 · 한국장 상시 · 미국장 23:30~06:00 KST",
+   "schedule": "30분 간격 · 한국장 상시 · 미국장 23:30~06:00 KST",
    "condition": "안전형 <b>RSI(14) &lt; 30</b> · 적극형 <b>RSI &lt; 35</b> → 4분할 매수, 평단 대비 <b>+7%</b> 익절 (한국형은 <b>−7%</b> 추가매수 · <b>+5%</b> 익절)",
    "groups": [
     {
@@ -6411,7 +6434,7 @@
    "name": "목표가 · 지수 알림",
    "short": "ARM $148↓ · NBIS $62↓ · 한미 13만↓",
    "count": 4,
-   "schedule": "미국장 15분 간격 · 한국장 평일 09:00~15:35",
+   "schedule": "미국장 30분 간격 · 한국장 평일 09:00~15:35",
    "condition": "<b>ARM ≤ $148</b> · <b>NBIS ≤ $62</b> · <b>한미반도체 &lt; 130,000원</b> · <b>코스닥 RSI(14) ≤ 30</b> (1차) / ≤ 25 (2차) / ≤ 20 (3차) 분할 매수",
    "groups": [
     {
@@ -6461,21 +6484,26 @@
  "portfolio": {
   "name": "1위 신형(APH)",
   "team_label": "청 5 · 백 5",
-  "size_label": "1억 5,000만 원",
+  "size_label": "1억 선진입 (+5,000만 SGOV 실탄)",
   "ratio_label": "청 50 : 백 50",
   "rebalance": "분기 1회 · ±5%p 이탈 점검",
-  "status": "12월 2분할 진입 대기",
-  "holdings_note": "1차+2차 주수",
+  "status": "네 마녀 이후 2분할 대기",
+  "holdings_note": "1억 기준 1+2차 예상 주수",
   "tranches": [
    {
-    "date": "12/11 (금)",
+    "date": "12/19(토) → 12/21(월)",
     "label": "1차 진입 50%",
-    "amount": "약 7,500만 원 · FOMC·CPI 소화 후"
+    "amount": "약 5,000만 원 · 네 마녀 만기 소화 후"
    },
    {
-    "date": "12/19 (토)",
+    "date": "12/26(토) 중간 점검",
+    "label": "급락 여부 확인",
+    "amount": "-5% 이상 급락 시 12/28 조기 진입"
+   },
+   {
+    "date": "1/2(토) → 1/4(월)",
     "label": "2차 진입 50%",
-    "amount": "약 7,500만 원 + 자투리"
+    "amount": "약 5,000만 원 + 잔여 5천만 SGOV 대기"
    }
   ],
   "holdings": [
@@ -6483,7 +6511,7 @@
     "team": "청",
     "name": "팔란티어",
     "symbol": "PLTR",
-    "shares": "33 + 32",
+    "shares": "21 + 21",
     "weight": 10,
     "price": 180.87,
     "chg": -4.0
@@ -6492,7 +6520,7 @@
     "team": "청",
     "name": "암페놀",
     "symbol": "APH",
-    "shares": "75 + 74",
+    "shares": "52 + 52",
     "weight": 10,
     "price": 73.26,
     "chg": -5.25
@@ -6501,7 +6529,7 @@
     "team": "청",
     "name": "팔로알토",
     "symbol": "PANW",
-    "shares": "15 + 15",
+    "shares": "9 + 9",
     "weight": 10,
     "price": 439.12,
     "chg": -3.67
@@ -6510,7 +6538,7 @@
     "team": "청",
     "name": "GE버노바",
     "symbol": "GEV",
-    "shares": "8 + 7",
+    "shares": "5 + 5",
     "weight": 10,
     "price": 691.76,
     "chg": -6.71
@@ -6519,7 +6547,7 @@
     "team": "청",
     "name": "일라이릴리",
     "symbol": "LLY",
-    "shares": "4 + 4",
+    "shares": "3 + 3",
     "weight": 10,
     "price": 1369.98,
     "chg": -2.68
@@ -6528,7 +6556,7 @@
     "team": "백",
     "name": "미국채 0-3M",
     "symbol": "SGOV",
-    "shares": "56 + 55",
+    "shares": "38 + 38",
     "weight": 10,
     "price": 100.5,
     "chg": 0.01
@@ -6537,7 +6565,7 @@
     "team": "백",
     "name": "GLDM 금",
     "symbol": "GLDM",
-    "shares": "78 + 77",
+    "shares": "52 + 52",
     "weight": 10,
     "price": 73.01,
     "chg": -4.1
@@ -6546,7 +6574,7 @@
     "team": "백",
     "name": "엑슨모빌",
     "symbol": "XOM",
-    "shares": "35 + 35",
+    "shares": "23 + 23",
     "weight": 10,
     "price": 161.01,
     "chg": -1.41
@@ -6555,7 +6583,7 @@
     "team": "백",
     "name": "월마트",
     "symbol": "WMT",
-    "shares": "42 + 42",
+    "shares": "30 + 30",
     "weight": 10,
     "price": 124.62,
     "chg": -1.27
@@ -6564,7 +6592,7 @@
     "team": "백",
     "name": "카디널헬스",
     "symbol": "CAH",
-    "shares": "20 + 19",
+    "shares": "14 + 14",
     "weight": 10,
     "price": 267.83,
     "chg": 0.14
@@ -6651,14 +6679,14 @@
      "c1_vwap": false,
      "c2_ema": false,
      "c3_vol": false,
-     "vwap_gap_pct": -0.23,
+     "vwap_gap_pct": -0.24,
      "vol_ratio": 0.18,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 4945.0,
-     "vwap": 4956.5,
+     "vwap": 4956.65,
      "vol": 45,
-     "avg_vol10": 255.8,
+     "avg_vol10": 248.1,
      "ema9": 4950.07,
      "ema21": 4954.23
     }
@@ -6692,12 +6720,12 @@
      "c2_ema": false,
      "c3_vol": false,
      "vwap_gap_pct": -0.33,
-     "vol_ratio": 2.43,
+     "vol_ratio": 2.27,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 12820.0,
-     "vwap": 12862.34,
-     "vol": 238,
+     "vwap": 12862.43,
+     "vol": 222,
      "avg_vol10": 97.9,
      "ema9": 12822.6,
      "ema21": 12835.35
@@ -6732,13 +6760,13 @@
      "c2_ema": true,
      "c3_vol": false,
      "vwap_gap_pct": -0.33,
-     "vol_ratio": 0.57,
+     "vol_ratio": 0.34,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 8780.0,
-     "vwap": 8809.28,
-     "vol": 199,
-     "avg_vol10": 346.7,
+     "vwap": 8809.36,
+     "vol": 114,
+     "avg_vol10": 340.2,
      "ema9": 8769.65,
      "ema21": 8764.59
     }
@@ -6852,12 +6880,12 @@
      "c2_ema": false,
      "c3_vol": false,
      "vwap_gap_pct": -0.56,
-     "vol_ratio": 5.02,
+     "vol_ratio": 4.96,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 7210.0,
-     "vwap": 7250.66,
-     "vol": 595,
+     "vwap": 7250.68,
+     "vol": 588,
      "avg_vol10": 118.5,
      "ema9": 7222.91,
      "ema21": 7231.45
@@ -6938,9 +6966,9 @@
      "close": 6410.0,
      "vwap": 6425.76,
      "vol": 21,
-     "avg_vol10": 385.9,
-     "ema9": 6411.25,
-     "ema21": 6420.89
+     "avg_vol10": 387.1,
+     "ema9": 6407.56,
+     "ema21": 6420.16
     }
    },
    {
@@ -6978,7 +7006,7 @@
      "close": 2625.0,
      "vwap": 2633.33,
      "vol": 2468,
-     "avg_vol10": 1905.5,
+     "avg_vol10": 1903.9,
      "ema9": 2627.26,
      "ema21": 2629.62
     }
@@ -7012,13 +7040,13 @@
      "c2_ema": false,
      "c3_vol": false,
      "vwap_gap_pct": -0.21,
-     "vol_ratio": 0.35,
+     "vol_ratio": 0.36,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 6280.0,
      "vwap": 6292.97,
      "vol": 23,
-     "avg_vol10": 64.8,
+     "avg_vol10": 64.7,
      "ema9": 6296.94,
      "ema21": 6301.82
     }
@@ -7092,13 +7120,13 @@
      "c2_ema": false,
      "c3_vol": true,
      "vwap_gap_pct": -1.81,
-     "vol_ratio": 1.45,
+     "vol_ratio": 1.46,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 2680.0,
-     "vwap": 2729.37,
+     "vwap": 2729.44,
      "vol": 1109,
-     "avg_vol10": 767.4,
+     "avg_vol10": 762.0,
      "ema9": 2686.14,
      "ema21": 2690.71
     }
@@ -7131,14 +7159,14 @@
      "c1_vwap": false,
      "c2_ema": false,
      "c3_vol": false,
-     "vwap_gap_pct": -0.15,
-     "vol_ratio": 0.23,
+     "vwap_gap_pct": -0.16,
+     "vol_ratio": 0.22,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 8280.0,
-     "vwap": 8292.83,
-     "vol": 36,
-     "avg_vol10": 155.2,
+     "vwap": 8292.85,
+     "vol": 33,
+     "avg_vol10": 153.3,
      "ema9": 8274.85,
      "ema21": 8275.13
     }
@@ -7176,9 +7204,9 @@
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 2425.0,
-     "vwap": 2448.53,
+     "vwap": 2448.57,
      "vol": 17,
-     "avg_vol10": 934.8,
+     "avg_vol10": 928.4,
      "ema9": 2431.51,
      "ema21": 2438.24
     }
@@ -7211,16 +7239,16 @@
      "c1_vwap": true,
      "c2_ema": true,
      "c3_vol": false,
-     "vwap_gap_pct": 0.28,
-     "vol_ratio": 0.29,
+     "vwap_gap_pct": 0.29,
+     "vol_ratio": 0.25,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 992.0,
-     "vwap": 989.1854,
+     "vwap": 989.1804,
      "vol": 185,
-     "avg_vol10": 641.0,
-     "ema9": 992.3331,
-     "ema21": 991.4807
+     "avg_vol10": 748.2,
+     "ema9": 992.0564,
+     "ema21": 991.3047
     }
    },
    {
@@ -7291,14 +7319,14 @@
      "c1_vwap": false,
      "c2_ema": false,
      "c3_vol": false,
-     "vwap_gap_pct": -1.14,
-     "vol_ratio": 0.16,
+     "vwap_gap_pct": -1.15,
+     "vol_ratio": 0.15,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 3960.0,
-     "vwap": 4005.79,
-     "vol": 56,
-     "avg_vol10": 346.2,
+     "vwap": 4005.89,
+     "vol": 53,
+     "avg_vol10": 342.3,
      "ema9": 3965.18,
      "ema21": 3972.82
     }
@@ -7498,7 +7526,7 @@
      "close": 5130.0,
      "vwap": 5113.63,
      "vol": 16,
-     "avg_vol10": 70.0,
+     "avg_vol10": 69.7,
      "ema9": 5149.32,
      "ema21": 5149.87
     }
@@ -7526,21 +7554,21 @@
     "near": true,
     "tv5_eok": 1.73,
     "m5": {
-     "score": 1,
+     "score": 0,
      "total": 3,
-     "c1_vwap": true,
+     "c1_vwap": false,
      "c2_ema": false,
      "c3_vol": false,
-     "vwap_gap_pct": 0.17,
-     "vol_ratio": 0.03,
+     "vwap_gap_pct": -0.09,
+     "vol_ratio": 0.19,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 3060.0,
-     "vwap": 3054.91,
-     "vol": 75,
-     "avg_vol10": 2467.0,
-     "ema9": 3054.85,
-     "ema21": 3056.95
+     "vwap": 3062.65,
+     "vol": 70,
+     "avg_vol10": 374.7,
+     "ema9": 3054.21,
+     "ema21": 3056.8
     }
    },
    {
@@ -7658,7 +7686,7 @@
      "close": 10930.0,
      "vwap": 10931.25,
      "vol": 2,
-     "avg_vol10": 83.8,
+     "avg_vol10": 83.7,
      "ema9": 10925.91,
      "ema21": 10928.05
     }
@@ -7692,13 +7720,13 @@
      "c2_ema": false,
      "c3_vol": false,
      "vwap_gap_pct": -0.77,
-     "vol_ratio": 0.84,
+     "vol_ratio": 0.85,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 7770.0,
-     "vwap": 7830.26,
+     "vwap": 7830.32,
      "vol": 131,
-     "avg_vol10": 155.9,
+     "avg_vol10": 154.4,
      "ema9": 7796.42,
      "ema21": 7806.71
     }
@@ -7772,13 +7800,13 @@
      "c2_ema": false,
      "c3_vol": false,
      "vwap_gap_pct": 0.01,
-     "vol_ratio": 7.53,
+     "vol_ratio": 8.83,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 3900.0,
-     "vwap": 3899.58,
-     "vol": 1238,
-     "avg_vol10": 164.3,
+     "vwap": 3899.63,
+     "vol": 1234,
+     "avg_vol10": 139.7,
      "ema9": 3895.91,
      "ema21": 3896.32
     }
@@ -7852,13 +7880,13 @@
      "c2_ema": false,
      "c3_vol": false,
      "vwap_gap_pct": -1.27,
-     "vol_ratio": 0.28,
+     "vol_ratio": 0.29,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 13740.0,
-     "vwap": 13916.9,
+     "vwap": 13917.04,
      "vol": 30,
-     "avg_vol10": 106.0,
+     "avg_vol10": 104.7,
      "ema9": 13772.11,
      "ema21": 13812.65
     }
@@ -7896,9 +7924,9 @@
      "bar_time": "12/11 14:50 KST",
      "whipsaw_warn": false,
      "close": 25550.0,
-     "vwap": 25763.95,
+     "vwap": 25763.96,
      "vol": 5,
-     "avg_vol10": 79.2,
+     "avg_vol10": 79.1,
      "ema9": 25584.92,
      "ema21": 25602.91
     }
@@ -7932,13 +7960,13 @@
      "c2_ema": false,
      "c3_vol": false,
      "vwap_gap_pct": 0.4,
-     "vol_ratio": 0.8,
+     "vol_ratio": 0.81,
      "bar_time": "12/11 14:50 KST",
      "whipsaw_warn": false,
      "close": 14470.0,
-     "vwap": 14412.11,
+     "vwap": 14412.02,
      "vol": 35,
-     "avg_vol10": 43.5,
+     "avg_vol10": 43.2,
      "ema9": 14478.0,
      "ema21": 14482.48
     }
@@ -7971,14 +7999,14 @@
      "c1_vwap": false,
      "c2_ema": false,
      "c3_vol": false,
-     "vwap_gap_pct": -0.33,
-     "vol_ratio": 0.83,
+     "vwap_gap_pct": -0.34,
+     "vol_ratio": 0.96,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 981.0,
-     "vwap": 984.2828,
+     "vwap": 984.3034,
      "vol": 509,
-     "avg_vol10": 616.5,
+     "avg_vol10": 532.8,
      "ema9": 981.8598,
      "ema21": 982.626
     }
@@ -8092,15 +8120,15 @@
      "c2_ema": true,
      "c3_vol": false,
      "vwap_gap_pct": 0.57,
-     "vol_ratio": 0.4,
+     "vol_ratio": 0.41,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 2335.0,
-     "vwap": 2321.78,
+     "vwap": 2321.72,
      "vol": 200,
-     "avg_vol10": 500.7,
-     "ema9": 2337.42,
-     "ema21": 2335.54
+     "avg_vol10": 491.5,
+     "ema9": 2337.23,
+     "ema21": 2335.18
     }
    },
    {
@@ -8176,11 +8204,11 @@
      "bar_time": "12/11 14:50 KST",
      "whipsaw_warn": false,
      "close": 3990.0,
-     "vwap": 4040.48,
+     "vwap": 4040.49,
      "vol": 6,
-     "avg_vol10": 67.0,
-     "ema9": 3986.97,
-     "ema21": 3988.7
+     "avg_vol10": 66.4,
+     "ema9": 3987.21,
+     "ema21": 3989.03
     }
    },
    {
@@ -8256,9 +8284,9 @@
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 8060.0,
-     "vwap": 8040.5,
-     "vol": 166,
-     "avg_vol10": 239.6,
+     "vwap": 8040.41,
+     "vol": 157,
+     "avg_vol10": 227.8,
      "ema9": 8045.72,
      "ema21": 8045.27
     }
@@ -8298,7 +8326,7 @@
      "close": 4000.0,
      "vwap": 4020.2,
      "vol": 81,
-     "avg_vol10": 461.1,
+     "avg_vol10": 460.0,
      "ema9": 4001.16,
      "ema21": 4003.37
     }
@@ -8576,9 +8604,9 @@
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 21175.0,
-     "vwap": 21312.3,
+     "vwap": 21312.34,
      "vol": 8,
-     "avg_vol10": 53.7,
+     "avg_vol10": 53.5,
      "ema9": 21227.82,
      "ema21": 21266.25
     }
@@ -8611,16 +8639,16 @@
      "c1_vwap": true,
      "c2_ema": true,
      "c3_vol": false,
-     "vwap_gap_pct": 0.47,
-     "vol_ratio": 0.52,
+     "vwap_gap_pct": 0.48,
+     "vol_ratio": 0.16,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 6310.0,
-     "vwap": 6280.32,
-     "vol": 59,
-     "avg_vol10": 113.1,
-     "ema9": 6301.64,
-     "ema21": 6294.86
+     "vwap": 6280.17,
+     "vol": 39,
+     "avg_vol10": 238.3,
+     "ema9": 6301.55,
+     "ema21": 6294.25
     }
    },
    {
@@ -8652,12 +8680,12 @@
      "c2_ema": false,
      "c3_vol": false,
      "vwap_gap_pct": -0.31,
-     "vol_ratio": 1.03,
+     "vol_ratio": 0.86,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 4665.0,
-     "vwap": 4679.68,
-     "vol": 156,
+     "vwap": 4679.71,
+     "vol": 131,
      "avg_vol10": 152.0,
      "ema9": 4661.21,
      "ema21": 4664.73
@@ -8811,14 +8839,14 @@
      "c1_vwap": false,
      "c2_ema": false,
      "c3_vol": false,
-     "vwap_gap_pct": -1.23,
-     "vol_ratio": 0.04,
+     "vwap_gap_pct": -1.24,
+     "vol_ratio": 0.06,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 1278.0,
-     "vwap": 1293.93,
+     "vwap": 1294.0,
      "vol": 6,
-     "avg_vol10": 140.7,
+     "avg_vol10": 107.2,
      "ema9": 1278.34,
      "ema21": 1280.12
     }
@@ -8856,9 +8884,9 @@
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 20350.0,
-     "vwap": 20671.27,
+     "vwap": 20671.28,
      "vol": 2,
-     "avg_vol10": 842.9,
+     "avg_vol10": 842.7,
      "ema9": 20441.21,
      "ema21": 20514.5
     }
@@ -8932,12 +8960,12 @@
      "c2_ema": false,
      "c3_vol": false,
      "vwap_gap_pct": -2.14,
-     "vol_ratio": 0.76,
+     "vol_ratio": 0.75,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 2870.0,
-     "vwap": 2932.78,
-     "vol": 3887,
+     "vwap": 2932.8,
+     "vol": 3837,
      "avg_vol10": 5104.6,
      "ema9": 2892.33,
      "ema21": 2920.68
@@ -8976,9 +9004,9 @@
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 4780.0,
-     "vwap": 4855.32,
+     "vwap": 4855.33,
      "vol": 3549,
-     "avg_vol10": 3362.3,
+     "avg_vol10": 3355.5,
      "ema9": 4761.14,
      "ema21": 4753.02
     }
@@ -9052,12 +9080,12 @@
      "c2_ema": true,
      "c3_vol": false,
      "vwap_gap_pct": 0.76,
-     "vol_ratio": 0.6,
+     "vol_ratio": 0.53,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 3050.0,
-     "vwap": 3027.08,
-     "vol": 372,
+     "vwap": 3027.03,
+     "vol": 327,
      "avg_vol10": 620.7,
      "ema9": 3052.98,
      "ema21": 3046.66
@@ -9092,13 +9120,13 @@
      "c2_ema": false,
      "c3_vol": false,
      "vwap_gap_pct": -1.23,
-     "vol_ratio": 0.18,
+     "vol_ratio": 0.19,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 3415.0,
-     "vwap": 3457.56,
+     "vwap": 3457.57,
      "vol": 85,
-     "avg_vol10": 462.9,
+     "avg_vol10": 459.3,
      "ema9": 3422.37,
      "ema21": 3431.69
     }
@@ -9131,16 +9159,16 @@
      "c1_vwap": false,
      "c2_ema": false,
      "c3_vol": false,
-     "vwap_gap_pct": -0.64,
-     "vol_ratio": 0.01,
-     "bar_time": "12/11 14:55 KST",
+     "vwap_gap_pct": -0.83,
+     "vol_ratio": 0.04,
+     "bar_time": "12/11 14:50 KST",
      "whipsaw_warn": false,
-     "close": 2540.0,
-     "vwap": 2556.25,
-     "vol": 4,
-     "avg_vol10": 384.5,
-     "ema9": 2536.68,
-     "ema21": 2541.58
+     "close": 2535.0,
+     "vwap": 2556.27,
+     "vol": 18,
+     "avg_vol10": 481.8,
+     "ema9": 2535.85,
+     "ema21": 2541.74
     }
    },
    {
@@ -9212,12 +9240,12 @@
      "c2_ema": false,
      "c3_vol": false,
      "vwap_gap_pct": -0.33,
-     "vol_ratio": 2.04,
+     "vol_ratio": 0.03,
      "bar_time": "12/11 14:35 KST",
      "whipsaw_warn": false,
      "close": 3520.0,
-     "vwap": 3531.54,
-     "vol": 244,
+     "vwap": 3531.81,
+     "vol": 4,
      "avg_vol10": 119.5,
      "ema9": 3506.87,
      "ema21": 3509.24
@@ -9252,13 +9280,13 @@
      "c2_ema": false,
      "c3_vol": false,
      "vwap_gap_pct": 0.33,
-     "vol_ratio": 0.13,
+     "vol_ratio": 0.14,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 4050.0,
-     "vwap": 4036.85,
+     "vwap": 4036.7,
      "vol": 42,
-     "avg_vol10": 320.5,
+     "avg_vol10": 306.3,
      "ema9": 4061.22,
      "ema21": 4065.05
     }
@@ -9292,13 +9320,13 @@
      "c2_ema": false,
      "c3_vol": false,
      "vwap_gap_pct": 0.24,
-     "vol_ratio": 0.84,
+     "vol_ratio": 0.69,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 6240.0,
-     "vwap": 6225.1,
-     "vol": 142,
-     "avg_vol10": 169.7,
+     "vwap": 6225.01,
+     "vol": 115,
+     "avg_vol10": 167.4,
      "ema9": 6234.13,
      "ema21": 6235.31
     }
@@ -9372,13 +9400,13 @@
      "c2_ema": true,
      "c3_vol": true,
      "vwap_gap_pct": 0.54,
-     "vol_ratio": 1.21,
+     "vol_ratio": 1.22,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 19220.0,
-     "vwap": 19116.64,
+     "vwap": 19116.62,
      "vol": 258,
-     "avg_vol10": 212.8,
+     "avg_vol10": 212.3,
      "ema9": 19186.43,
      "ema21": 19177.76
     }
@@ -9412,15 +9440,15 @@
      "c2_ema": false,
      "c3_vol": true,
      "vwap_gap_pct": 0.72,
-     "vol_ratio": 1.94,
+     "vol_ratio": 1.59,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 7510.0,
      "vwap": 7455.97,
      "vol": 201,
-     "avg_vol10": 103.5,
-     "ema9": 7459.33,
-     "ema21": 7475.95
+     "avg_vol10": 126.2,
+     "ema9": 7460.66,
+     "ema21": 7478.91
     }
    },
    {
@@ -9532,13 +9560,13 @@
      "c2_ema": false,
      "c3_vol": false,
      "vwap_gap_pct": 0.32,
-     "vol_ratio": 0.44,
+     "vol_ratio": 0.46,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 3255.0,
-     "vwap": 3244.77,
+     "vwap": 3244.71,
      "vol": 164,
-     "avg_vol10": 370.4,
+     "avg_vol10": 352.8,
      "ema9": 3269.17,
      "ema21": 3273.04
     }
@@ -9572,13 +9600,13 @@
      "c2_ema": true,
      "c3_vol": false,
      "vwap_gap_pct": -0.11,
-     "vol_ratio": 1.12,
+     "vol_ratio": 1.13,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 4505.0,
-     "vwap": 4509.84,
+     "vwap": 4509.88,
      "vol": 3296,
-     "avg_vol10": 2952.3,
+     "avg_vol10": 2906.3,
      "ema9": 4490.03,
      "ema21": 4489.51
     }
@@ -9616,9 +9644,9 @@
      "bar_time": "12/11 14:50 KST",
      "whipsaw_warn": false,
      "close": 2500.0,
-     "vwap": 2524.77,
+     "vwap": 2524.78,
      "vol": 116,
-     "avg_vol10": 965.8,
+     "avg_vol10": 964.7,
      "ema9": 2498.81,
      "ema21": 2508.34
     }
@@ -9652,13 +9680,13 @@
      "c2_ema": false,
      "c3_vol": false,
      "vwap_gap_pct": 1.2,
-     "vol_ratio": 0.55,
+     "vol_ratio": 0.5,
      "bar_time": "12/11 14:55 KST",
      "whipsaw_warn": false,
      "close": 1882.0,
-     "vwap": 1859.65,
-     "vol": 81,
-     "avg_vol10": 146.1,
+     "vwap": 1859.63,
+     "vol": 72,
+     "avg_vol10": 143.7,
      "ema9": 1882.29,
      "ema21": 1882.88
     }
@@ -9667,17 +9695,17 @@
  },
  "alertBoard": {
   "schema": 1,
-  "updated_at": "2026-12-11T17:20:53+09:00",
-  "updated_label": "12/11 17:20 KST",
+  "updated_at": "2026-12-11T20:36:43+09:00",
+  "updated_label": "12/11 20:36 KST",
   "rules": {
    "dup": "2개 이상 전략 동시 포착",
    "m5": "최근 완성 5분봉 ①종가>당일 누적 VWAP ②EMA(9)>EMA(21) ③양봉+직전 10봉 평균 거래량 1.2배",
    "watch": "IBS · RSI(2) · 볼밴 하단 · FVG — 일봉 종가 기준 가벼운 조건 확인"
   },
   "summary": {
-   "dup": 9,
+   "dup": 8,
    "m5_3": 4,
-   "m5_2": 1,
+   "m5_2": 2,
    "positions": 6,
    "watch": 15
   },
@@ -9945,7 +9973,7 @@
     },
     "dup": 2,
     "m5_score": 1,
-    "line": "거래량 3.6배 · 대금 3.7배"
+    "line": "거래량 3.7배 · 대금 3.8배"
    },
    {
     "symbol": "047050.KS",
@@ -10026,45 +10054,7 @@
     },
     "dup": 2,
     "m5_score": 0,
-    "line": "피벗 227,500원 · +4.6% · 볼밴폭 9.8% · 밴드 -3.3% · 5일 수급 +723억"
-   },
-   {
-    "symbol": "003550.KS",
-    "name": "LG",
-    "market": "KR",
-    "price": 105800.0,
-    "chg": -1.67,
-    "strategies": [
-     {
-      "key": "fib1",
-      "label": "피보①"
-     },
-     {
-      "key": "fib2",
-      "label": "피보②"
-     }
-    ],
-    "alertTags": [],
-    "m5": {
-     "score": 0,
-     "total": 3,
-     "c1_vwap": false,
-     "c2_ema": false,
-     "c3_vol": false,
-     "vwap_gap_pct": -0.63,
-     "vol_ratio": 0.75,
-     "bar_time": "12/11 14:55 KST",
-     "whipsaw_warn": false,
-     "close": 106100.0,
-     "vwap": 106776.5,
-     "vol": 1920,
-     "avg_vol10": 2547.9,
-     "ema9": 106237.63,
-     "ema21": 106446.76
-    },
-    "dup": 2,
-    "m5_score": 0,
-    "line": "밴드 -1.2% · 일목 OK · 5일 거래량 2.98배"
+    "line": "피벗 227,500원 · +4.6% · 볼밴폭 9.8% · 밴드 -3.3% · 5일 수급 +574억"
    },
    {
     "symbol": "018260.KS",
@@ -10178,7 +10168,7 @@
     },
     "dup": 2,
     "m5_score": 0,
-    "line": "밴드 -2.5% · 일목 OK · 5일 거래량 2.31배"
+    "line": "밴드 -2.5% · 일목 OK · 5일 거래량 2.6배"
    },
    {
     "symbol": "125490.KQ",
@@ -10216,7 +10206,7 @@
     },
     "dup": 2,
     "m5_score": 0,
-    "line": "밴드 -2.5% · 일목 OK · 5일 거래량 8.87배 · 거래량 4.9배 선행 · 대금 5.6배"
+    "line": "밴드 -2.5% · 일목 OK · 5일 거래량 8.87배 · 거래량 5.0배 선행 · 대금 5.8배"
    },
    {
     "symbol": "437730.KQ",
@@ -10288,7 +10278,7 @@
     },
     "dup": 1,
     "m5_score": 3,
-    "line": "거래량 45.7배 · 대금 35.0배"
+    "line": "거래량 47.0배 · 대금 36.0배"
    },
    {
     "symbol": "GPI",
@@ -10393,6 +10383,40 @@
     "line": "거래량 4.5배 · 대금 6.0배"
    },
    {
+    "symbol": "053800.KQ",
+    "name": "안랩",
+    "market": "KR",
+    "price": 215000.0,
+    "chg": 0.7,
+    "strategies": [
+     {
+      "key": "fib2",
+      "label": "피보②"
+     }
+    ],
+    "alertTags": [],
+    "m5": {
+     "score": 2,
+     "total": 3,
+     "c1_vwap": true,
+     "c2_ema": true,
+     "c3_vol": false,
+     "vwap_gap_pct": 2.03,
+     "vol_ratio": 0.58,
+     "bar_time": "12/11 14:55 KST",
+     "whipsaw_warn": false,
+     "close": 222000.0,
+     "vwap": 217589.88,
+     "vol": 2475,
+     "avg_vol10": 4239.2,
+     "ema9": 222270.99,
+     "ema21": 221904.05
+    },
+    "dup": 1,
+    "m5_score": 2,
+    "line": "밴드 -1.6% · 5일 수급 +209억"
+   },
+   {
     "symbol": "060250.KQ",
     "name": "NHN KCP",
     "market": "KR",
@@ -10424,7 +10448,7 @@
     },
     "dup": 1,
     "m5_score": 2,
-    "line": "거래량 17.7배 · 대금 22.0배"
+    "line": "거래량 17.8배 · 대금 22.2배"
    }
   ],
   "watch": [
@@ -10601,9 +10625,9 @@
    "max_picks": 2,
    "chase_pct": 15.0,
    "rule": "선별 ① ⭐ 전략 중복(2+)·🟢 5분봉 3/3 → ② 🟡 2/3 승률순(RSI2→IBS→볼밴하단→코스닥RSI30→VCP→FVG→첫 눌림목) · 보유·목표가 대기 종목과 당일 +15% 이상 추격은 제외 · 1회 100만 원 기준",
-   "fx_usdkrw": 1326.11,
+   "fx_usdkrw": 1323.98,
    "fx_source": "야후 파이낸스 KRW=X 2026-12-11",
-   "as_of": "2026-12-11 17:20 KST",
+   "as_of": "2026-12-11 20:36 KST",
    "picks": [
     {
      "symbol": "SUN",
@@ -10625,8 +10649,8 @@
      "target_note": "",
      "qty": 11,
      "qty_label": "11주",
-     "amount_krw": 976905,
-     "amount_label": "976,905원 (환율 1,326.11)",
+     "amount_krw": 975336,
+     "amount_label": "975,336원 (환율 1,323.98)",
      "strategy_key": "vcp",
      "strategy_label": "VCP",
      "why": "VCP · 🟢 5분봉 3/3",
@@ -10677,7 +10701,7 @@
      "strategy_key": "surge",
      "strategy_label": "거래량 급증",
      "why": "급증 · 🟢 5분봉 3/3",
-     "line": "거래량 45.7배 · 대금 35.0배",
+     "line": "거래량 47.0배 · 대금 36.0배",
      "dup": 1,
      "m5_score": 3,
      "m5": {
