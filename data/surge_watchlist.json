@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-11T13:23:05+09:00",
+ "updated_at": "2026-12-11T15:06:43+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
- "count": 135,
+ "count": 137,
  "items": [
   {
    "symbol": "448900.KQ",
@@ -37,12 +37,25 @@
    "name": "자이언트스텝",
    "market": "KOSDAQ",
    "detected_date": "2026-12-11",
-   "close": 2410.0,
-   "vol_ratio": 16.0,
-   "tv_ratio": 26.3,
+   "close": 2290.0,
+   "vol_ratio": 18.3,
+   "tv_ratio": 28.6,
    "above_ma20": true,
    "first_seen": "2026-12-11T13:23:05+09:00",
-   "updated_at": "2026-12-11T13:23:05+09:00",
+   "updated_at": "2026-12-11T15:06:43+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "216080.KQ",
+   "name": "제테마",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-11",
+   "close": 4900.0,
+   "vol_ratio": 36.6,
+   "tv_ratio": 29.5,
+   "above_ma20": false,
+   "first_seen": "2026-12-11T15:06:43+09:00",
+   "updated_at": "2026-12-11T15:06:43+09:00",
    "surge_days": 1
   },
   {
@@ -50,12 +63,25 @@
    "name": "화신정공",
    "market": "KOSDAQ",
    "detected_date": "2026-12-11",
-   "close": 3605.0,
-   "vol_ratio": 13.7,
-   "tv_ratio": 18.1,
+   "close": 3570.0,
+   "vol_ratio": 15.5,
+   "tv_ratio": 20.3,
    "above_ma20": true,
    "first_seen": "2026-12-11T13:23:05+09:00",
-   "updated_at": "2026-12-11T13:23:05+09:00",
+   "updated_at": "2026-12-11T15:06:43+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "089850.KQ",
+   "name": "유비벨록스",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-11",
+   "close": 4865.0,
+   "vol_ratio": 59.8,
+   "tv_ratio": 68.8,
+   "above_ma20": true,
+   "first_seen": "2026-12-11T15:06:43+09:00",
+   "updated_at": "2026-12-11T15:06:43+09:00",
    "surge_days": 1
   },
   {
@@ -63,12 +89,12 @@
    "name": "NHN KCP",
    "market": "KOSDAQ",
    "detected_date": "2026-12-11",
-   "close": 14740.0,
-   "vol_ratio": 6.1,
-   "tv_ratio": 7.3,
+   "close": 15340.0,
+   "vol_ratio": 16.1,
+   "tv_ratio": 20.2,
    "above_ma20": true,
    "first_seen": "2026-12-11T13:23:05+09:00",
-   "updated_at": "2026-12-11T13:23:05+09:00",
+   "updated_at": "2026-12-11T15:06:43+09:00",
    "surge_days": 1
   },
   {
@@ -76,12 +102,12 @@
    "name": "다스코",
    "market": "KOSPI",
    "detected_date": "2026-12-11",
-   "close": 2935.0,
-   "vol_ratio": 14.4,
-   "tv_ratio": 15.7,
+   "close": 2830.0,
+   "vol_ratio": 16.3,
+   "tv_ratio": 17.1,
    "above_ma20": true,
    "first_seen": "2026-12-11T13:23:05+09:00",
-   "updated_at": "2026-12-11T13:23:05+09:00",
+   "updated_at": "2026-12-11T15:06:43+09:00",
    "surge_days": 1
   },
   {
@@ -98,6 +124,20 @@
    "surge_days": 1
   },
   {
+   "symbol": "004310.KS",
+   "name": "현대약품",
+   "market": "KOSPI",
+   "detected_date": "2026-12-11",
+   "close": 8170.0,
+   "vol_ratio": 3.3,
+   "tv_ratio": 3.4,
+   "above_ma20": true,
+   "first_seen": "2026-12-09T11:29:16+09:00",
+   "updated_at": "2026-12-11T15:06:43+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-10"
+  },
+  {
    "symbol": "VKTX",
    "name": "Viking Therapeutics",
    "market": "US",
@@ -107,7 +147,7 @@
    "tv_ratio": 6.0,
    "above_ma20": true,
    "first_seen": "2026-12-11T05:36:47+09:00",
-   "updated_at": "2026-12-11T13:23:05+09:00",
+   "updated_at": "2026-12-11T15:06:43+09:00",
    "surge_days": 1
   },
   {
@@ -120,7 +160,7 @@
    "tv_ratio": 5.3,
    "above_ma20": true,
    "first_seen": "2026-12-11T05:36:47+09:00",
-   "updated_at": "2026-12-11T13:23:05+09:00",
+   "updated_at": "2026-12-11T15:06:43+09:00",
    "surge_days": 1
   },
   {
@@ -133,7 +173,7 @@
    "tv_ratio": 3.8,
    "above_ma20": false,
    "first_seen": "2026-12-11T05:36:47+09:00",
-   "updated_at": "2026-12-11T13:23:05+09:00",
+   "updated_at": "2026-12-11T15:06:43+09:00",
    "surge_days": 1
   },
   {
@@ -304,19 +344,6 @@
    "tv_ratio": 5.0,
    "above_ma20": true,
    "first_seen": "2026-12-09T15:29:19+09:00",
-   "updated_at": "2026-12-11T05:36:47+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "004310.KS",
-   "name": "현대약품",
-   "market": "KOSPI",
-   "detected_date": "2026-12-10",
-   "close": 8380.0,
-   "vol_ratio": 57.8,
-   "tv_ratio": 76.6,
-   "above_ma20": true,
-   "first_seen": "2026-12-09T11:29:16+09:00",
    "updated_at": "2026-12-11T05:36:47+09:00",
    "surge_days": 1
   },
