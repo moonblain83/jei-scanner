@@ -1,10 +1,102 @@
 {
  "schema": 1,
- "updated_at": "2026-12-11T08:36:20+09:00",
+ "updated_at": "2026-12-11T13:23:05+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
- "count": 129,
+ "count": 135,
  "items": [
+  {
+   "symbol": "448900.KQ",
+   "name": "한국피아이엠",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-11",
+   "close": 86100.0,
+   "vol_ratio": 9.8,
+   "tv_ratio": 15.7,
+   "above_ma20": true,
+   "first_seen": "2026-12-11T13:23:05+09:00",
+   "updated_at": "2026-12-11T13:23:05+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "304100.KQ",
+   "name": "솔트룩스",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-11",
+   "close": 17780.0,
+   "vol_ratio": 8.4,
+   "tv_ratio": 9.7,
+   "above_ma20": true,
+   "first_seen": "2026-12-08T10:29:41+09:00",
+   "updated_at": "2026-12-11T13:23:05+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-08"
+  },
+  {
+   "symbol": "289220.KQ",
+   "name": "자이언트스텝",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-11",
+   "close": 2410.0,
+   "vol_ratio": 16.0,
+   "tv_ratio": 26.3,
+   "above_ma20": true,
+   "first_seen": "2026-12-11T13:23:05+09:00",
+   "updated_at": "2026-12-11T13:23:05+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "126640.KQ",
+   "name": "화신정공",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-11",
+   "close": 3605.0,
+   "vol_ratio": 13.7,
+   "tv_ratio": 18.1,
+   "above_ma20": true,
+   "first_seen": "2026-12-11T13:23:05+09:00",
+   "updated_at": "2026-12-11T13:23:05+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "060250.KQ",
+   "name": "NHN KCP",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-11",
+   "close": 14740.0,
+   "vol_ratio": 6.1,
+   "tv_ratio": 7.3,
+   "above_ma20": true,
+   "first_seen": "2026-12-11T13:23:05+09:00",
+   "updated_at": "2026-12-11T13:23:05+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "058730.KS",
+   "name": "다스코",
+   "market": "KOSPI",
+   "detected_date": "2026-12-11",
+   "close": 2935.0,
+   "vol_ratio": 14.4,
+   "tv_ratio": 15.7,
+   "above_ma20": true,
+   "first_seen": "2026-12-11T13:23:05+09:00",
+   "updated_at": "2026-12-11T13:23:05+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "010690.KS",
+   "name": "화신",
+   "market": "KOSPI",
+   "detected_date": "2026-12-11",
+   "close": 6990.0,
+   "vol_ratio": 11.6,
+   "tv_ratio": 13.0,
+   "above_ma20": true,
+   "first_seen": "2026-12-11T13:23:05+09:00",
+   "updated_at": "2026-12-11T13:23:05+09:00",
+   "surge_days": 1
+  },
   {
    "symbol": "VKTX",
    "name": "Viking Therapeutics",
@@ -15,7 +107,7 @@
    "tv_ratio": 6.0,
    "above_ma20": true,
    "first_seen": "2026-12-11T05:36:47+09:00",
-   "updated_at": "2026-12-11T08:36:20+09:00",
+   "updated_at": "2026-12-11T13:23:05+09:00",
    "surge_days": 1
   },
   {
@@ -24,11 +116,11 @@
    "market": "US",
    "detected_date": "2026-12-10",
    "close": 12.36,
-   "vol_ratio": 5.0,
-   "tv_ratio": 5.2,
+   "vol_ratio": 5.1,
+   "tv_ratio": 5.3,
    "above_ma20": true,
    "first_seen": "2026-12-11T05:36:47+09:00",
-   "updated_at": "2026-12-11T08:36:20+09:00",
+   "updated_at": "2026-12-11T13:23:05+09:00",
    "surge_days": 1
   },
   {
@@ -41,7 +133,7 @@
    "tv_ratio": 3.8,
    "above_ma20": false,
    "first_seen": "2026-12-11T05:36:47+09:00",
-   "updated_at": "2026-12-11T08:36:20+09:00",
+   "updated_at": "2026-12-11T13:23:05+09:00",
    "surge_days": 1
   },
   {
@@ -499,19 +591,6 @@
    "above_ma20": true,
    "first_seen": "2026-12-07T10:24:21+09:00",
    "updated_at": "2026-12-09T06:19:25+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "304100.KQ",
-   "name": "솔트룩스",
-   "market": "KOSDAQ",
-   "detected_date": "2026-12-08",
-   "close": 16520.0,
-   "vol_ratio": 28.2,
-   "tv_ratio": 39.3,
-   "above_ma20": true,
-   "first_seen": "2026-12-08T10:29:41+09:00",
-   "updated_at": "2026-12-08T21:42:11+09:00",
    "surge_days": 1
   },
   {
