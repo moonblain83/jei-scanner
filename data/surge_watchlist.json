@@ -1,10 +1,50 @@
 {
  "schema": 1,
- "updated_at": "2026-12-11T23:35:59+09:00",
+ "updated_at": "2026-12-12T05:39:20+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
- "count": 138,
+ "count": 141,
  "items": [
+  {
+   "symbol": "PL",
+   "name": "Planet Labs PBC",
+   "market": "US",
+   "detected_date": "2026-12-11",
+   "close": 11.73,
+   "vol_ratio": 3.5,
+   "tv_ratio": 3.4,
+   "above_ma20": true,
+   "first_seen": "2026-12-11T05:36:47+09:00",
+   "updated_at": "2026-12-12T05:39:20+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-10"
+  },
+  {
+   "symbol": "HBAN",
+   "name": "Huntington Bancshares…",
+   "market": "US",
+   "detected_date": "2026-12-11",
+   "close": 12.64,
+   "vol_ratio": 5.1,
+   "tv_ratio": 4.4,
+   "above_ma20": false,
+   "first_seen": "2026-12-12T05:39:20+09:00",
+   "updated_at": "2026-12-12T05:39:20+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "GME",
+   "name": "GameStop",
+   "market": "US",
+   "detected_date": "2026-12-11",
+   "close": 21.23,
+   "vol_ratio": 3.9,
+   "tv_ratio": 3.2,
+   "above_ma20": false,
+   "first_seen": "2026-12-12T05:39:20+09:00",
+   "updated_at": "2026-12-12T05:39:20+09:00",
+   "surge_days": 1
+  },
   {
    "symbol": "448900.KQ",
    "name": "한국피아이엠",
@@ -46,6 +86,19 @@
    "surge_days": 1
   },
   {
+   "symbol": "289080.KQ",
+   "name": "SV인베스트먼트",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-11",
+   "close": 2790.0,
+   "vol_ratio": 11.2,
+   "tv_ratio": 14.5,
+   "above_ma20": true,
+   "first_seen": "2026-12-12T05:39:20+09:00",
+   "updated_at": "2026-12-12T05:39:20+09:00",
+   "surge_days": 1
+  },
+  {
    "symbol": "216080.KQ",
    "name": "제테마",
    "market": "KOSDAQ",
@@ -57,6 +110,20 @@
    "first_seen": "2026-12-11T15:06:43+09:00",
    "updated_at": "2026-12-11T23:35:59+09:00",
    "surge_days": 1
+  },
+  {
+   "symbol": "212560.KQ",
+   "name": "네오오토",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-11",
+   "close": 13720.0,
+   "vol_ratio": 12.4,
+   "tv_ratio": 15.6,
+   "above_ma20": true,
+   "first_seen": "2026-12-10T09:59:20+09:00",
+   "updated_at": "2026-12-12T05:39:20+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-10"
   },
   {
    "symbol": "126640.KQ",
@@ -85,6 +152,20 @@
    "surge_days": 1
   },
   {
+   "symbol": "067290.KQ",
+   "name": "JW신약",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-11",
+   "close": 2455.0,
+   "vol_ratio": 14.3,
+   "tv_ratio": 15.5,
+   "above_ma20": true,
+   "first_seen": "2026-12-10T10:29:23+09:00",
+   "updated_at": "2026-12-12T05:39:20+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-10"
+  },
+  {
    "symbol": "060250.KQ",
    "name": "NHN KCP",
    "market": "KOSDAQ",
@@ -111,6 +192,34 @@
    "surge_days": 1
   },
   {
+   "symbol": "038680.KQ",
+   "name": "에스넷",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-11",
+   "close": 4740.0,
+   "vol_ratio": 16.9,
+   "tv_ratio": 19.4,
+   "above_ma20": true,
+   "first_seen": "2026-12-07T10:24:21+09:00",
+   "updated_at": "2026-12-12T05:39:20+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-10"
+  },
+  {
+   "symbol": "025770.KQ",
+   "name": "한국정보통신",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-11",
+   "close": 11250.0,
+   "vol_ratio": 17.2,
+   "tv_ratio": 20.6,
+   "above_ma20": true,
+   "first_seen": "2026-12-07T09:59:14+09:00",
+   "updated_at": "2026-12-12T05:39:20+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-10"
+  },
+  {
    "symbol": "010690.KS",
    "name": "화신",
    "market": "KOSPI",
@@ -133,20 +242,34 @@
    "tv_ratio": 3.3,
    "above_ma20": false,
    "first_seen": "2026-12-11T17:20:54+09:00",
-   "updated_at": "2026-12-11T23:35:59+09:00",
+   "updated_at": "2026-12-12T05:39:20+09:00",
    "surge_days": 1
+  },
+  {
+   "symbol": "004540.KS",
+   "name": "깨끗한나라",
+   "market": "KOSPI",
+   "detected_date": "2026-12-11",
+   "close": 1765.0,
+   "vol_ratio": 7.0,
+   "tv_ratio": 8.1,
+   "above_ma20": true,
+   "first_seen": "2026-12-09T15:29:19+09:00",
+   "updated_at": "2026-12-12T05:39:20+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-10"
   },
   {
    "symbol": "004310.KS",
    "name": "현대약품",
    "market": "KOSPI",
    "detected_date": "2026-12-11",
-   "close": 8220.0,
-   "vol_ratio": 3.7,
-   "tv_ratio": 3.8,
+   "close": 8180.0,
+   "vol_ratio": 8.8,
+   "tv_ratio": 9.1,
    "above_ma20": true,
    "first_seen": "2026-12-09T11:29:16+09:00",
-   "updated_at": "2026-12-11T23:35:59+09:00",
+   "updated_at": "2026-12-12T05:39:20+09:00",
    "surge_days": 1
   },
   {
@@ -157,19 +280,6 @@
    "close": 40.39,
    "vol_ratio": 4.5,
    "tv_ratio": 6.0,
-   "above_ma20": true,
-   "first_seen": "2026-12-11T05:36:47+09:00",
-   "updated_at": "2026-12-11T20:36:43+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "PL",
-   "name": "Planet Labs PBC",
-   "market": "US",
-   "detected_date": "2026-12-10",
-   "close": 12.36,
-   "vol_ratio": 5.1,
-   "tv_ratio": 5.3,
    "above_ma20": true,
    "first_seen": "2026-12-11T05:36:47+09:00",
    "updated_at": "2026-12-11T20:36:43+09:00",
@@ -243,32 +353,6 @@
    "prev_detected_date": "2026-12-09"
   },
   {
-   "symbol": "212560.KQ",
-   "name": "네오오토",
-   "market": "KOSDAQ",
-   "detected_date": "2026-12-10",
-   "close": 13570.0,
-   "vol_ratio": 9.2,
-   "tv_ratio": 11.4,
-   "above_ma20": true,
-   "first_seen": "2026-12-10T09:59:20+09:00",
-   "updated_at": "2026-12-10T13:59:24+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "067290.KQ",
-   "name": "JW신약",
-   "market": "KOSDAQ",
-   "detected_date": "2026-12-10",
-   "close": 2440.0,
-   "vol_ratio": 13.9,
-   "tv_ratio": 15.0,
-   "above_ma20": true,
-   "first_seen": "2026-12-10T10:29:23+09:00",
-   "updated_at": "2026-12-10T23:19:19+09:00",
-   "surge_days": 1
-  },
-  {
    "symbol": "047560.KQ",
    "name": "이스트소프트",
    "market": "KOSDAQ",
@@ -279,32 +363,6 @@
    "above_ma20": true,
    "first_seen": "2026-12-10T10:59:24+09:00",
    "updated_at": "2026-12-10T12:59:29+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "038680.KQ",
-   "name": "에스넷",
-   "market": "KOSDAQ",
-   "detected_date": "2026-12-10",
-   "close": 4740.0,
-   "vol_ratio": 17.0,
-   "tv_ratio": 19.5,
-   "above_ma20": true,
-   "first_seen": "2026-12-07T10:24:21+09:00",
-   "updated_at": "2026-12-10T23:36:44+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "025770.KQ",
-   "name": "한국정보통신",
-   "market": "KOSDAQ",
-   "detected_date": "2026-12-10",
-   "close": 9640.0,
-   "vol_ratio": 18.9,
-   "tv_ratio": 19.8,
-   "above_ma20": true,
-   "first_seen": "2026-12-07T09:59:14+09:00",
-   "updated_at": "2026-12-11T05:36:47+09:00",
    "surge_days": 1
   },
   {
@@ -344,19 +402,6 @@
    "above_ma20": true,
    "first_seen": "2026-12-09T14:29:14+09:00",
    "updated_at": "2026-12-10T14:29:20+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "004540.KS",
-   "name": "깨끗한나라",
-   "market": "KOSPI",
-   "detected_date": "2026-12-10",
-   "close": 1717.0,
-   "vol_ratio": 4.2,
-   "tv_ratio": 5.0,
-   "above_ma20": true,
-   "first_seen": "2026-12-09T15:29:19+09:00",
-   "updated_at": "2026-12-11T05:36:47+09:00",
    "surge_days": 1
   },
   {
