@@ -2957,7 +2957,7 @@
     var hero = $('#homeHero');
     if(hero){
       hero.innerHTML = '<div class="card hero2">'
-        + (r.asOf ? '<span class="asof">' + esc(String(r.asOf).slice(2).replace(/-/g, '/')) + '</span>' : '')
+        + (r.asOf ? '<span class="asof">' + esc(String(r.asOf).slice(0, 10).replace(/-/g, '.')) + '</span>' : '')
         + '<div class="lab">오늘의 시장</div>'
         + '<div class="big">' + esc(sm.label || '데이터 없음') + '</div>'
         + '<div class="txt">' + esc(sm.text || '지수 신호를 불러오는 중이에요.') + '</div>'
