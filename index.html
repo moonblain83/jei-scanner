@@ -2513,7 +2513,7 @@
     var mkt = x.market || 'KR';
     var stack = x.stack ? '<span class="pill on">정배열 ✓</span>' : '<span class="pill warn">정배열 X</span>';
     var vr = (x.vol_ratio!=null) ? '×'+num(x.vol_ratio_x,1)+' <span style="color:var(--tx3);font-weight:600">(5일 평균 '+num(x.vol_ratio,0)+'%)</span>' : '—';
-    var stackLine = '5>20>60>120 '+num(x.ma5,0)+' / '+num(x.ma20,0)+' / '+num(x.ma60,0)+' / '+num(x.ma120,0);
+    var stackLine = '정배열 5>20>60>120 · '+ldPx(x.ma5,mkt)+' / '+ldPx(x.ma20,mkt)+' / '+ldPx(x.ma60,mkt)+' / '+ldPx(x.ma120,mkt);
     return '<article class="card ld chartable"'+abAttr(x)+'>'
       + '<div class="ab-top"><span class="mkt '+mkt.toLowerCase()+'">'+mkt+'</span>'
       + '<div style="min-width:0;flex:1"><div class="ab-nm">'+esc(x.name)+'</div>'
@@ -2540,8 +2540,8 @@
     h += '<div class="card wg-note">'
       + '<span class="rule">'+esc((w && w.rule) || '')+'</span>'
       + '<span class="ln">코스피·코스닥 상장 종목 '+num((w && w.universe)||0,0)+'개(+ 스캐너 미국 종목)를 마지막 일봉('+esc((w && w.as_of) || '—')+') 기준으로 훑었어요.</span>'
-      + '<span class="lead">'+(items.length ? '⚡ 당일 추격 금지 · 익일 장초 눌림 시 5분봉 지지(🟢 3/3) 확인 후 진입' : '당일 추격 금지 · 익일 장초 눌림 시 5분봉 지지(🟢 3/3) 확인')+'</span>'
-      + '<span class="ln">'+esc((w && w.plan) || '')+(w && w.overheat ? ' · +15% 이상 급등 '+num(w.overheat,0)+'종목은 추격 과열로 뺐어요' : '')+'</span>'
+      + '<span class="lead">⚡ '+(items.length ? '' : '오늘은 0종목 · ')+'당일 추격 금지 → 익일 장초 눌림에서 5분봉 지지(🟢 3/3) 확인 후 진입, 손절 필수</span>'
+      + ((w && w.overheat) ? '<span class="ln">+15% 이상 급등 '+num(w.overheat,0)+'종목은 추격 과열로 뺐어요.</span>' : '')
       + '</div>';
     if(!items.length){
       h += emptyBox('오늘은 일간 대장 조건 4개를 모두 채운 종목이 없어요', (w && w.error) ? w.error : '정배열 + 거래량 500% + 양봉 + 5~15% 상승이 겹치는 날은 드물어요(보통 하루 0~4종목)');
