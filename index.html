@@ -322,6 +322,20 @@
   .wg-w b{font-family:var(--num);font-size:11px;font-weight:800;color:var(--cyan)}
   .wg-w.stop b{color:var(--red)}
 
+  /* ── 👑 일간 대장(관찰용) ── */
+  .ld{padding:10px 12px;margin:7px 0;cursor:pointer}
+  .ld:active{opacity:.9}
+  .ld-stack{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+  .ld-s{display:inline-flex;align-items:center;gap:4px;padding:4px 7px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);font-size:10px;font-weight:700;color:var(--tx3)}
+  .ld-s b{font-family:var(--num);font-size:11px;font-weight:800;color:var(--cyan)}
+  .ld-s.up b{color:var(--green)}
+  .ld-miss{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+  .ld-miss span{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:6px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.3);color:var(--amber)}
+  .ld-sub{margin:14px 0 2px;display:flex;align-items:center;gap:6px}
+  .ld-sub h3{font-size:13px;font-weight:800;letter-spacing:-0.02em}
+  .ld-sub .cnt{font-family:var(--num);font-size:11px;font-weight:800;color:var(--tx3)}
+  .ld-sub .hint{font-size:10px;font-weight:700;color:var(--tx3)}
+
   /* 청백 · 일지 */
   .hero{position:relative;padding:15px;margin:10px 0 0;overflow:hidden}
   .hero::after{
@@ -751,6 +765,7 @@
   <!-- ══ 4. 🎯 매매 알림 (보유·목표가 · 오늘의 타점) ══ -->
   <section class="view" id="view-alerts" role="tabpanel">
     <div id="alertBoard"></div>
+    <div id="leaderWatch"></div>
     <div id="wiggleWatch"></div>
 
     <div class="sec" style="margin-top:16px"><h2>🔔 가동 중인 매매알림</h2><span class="cnt" id="cAlerts">0개 전략</span><span class="hint">탭하면 조건 펼침</span></div>
@@ -2175,7 +2190,7 @@
   }
 
   function cmBind(){
-    ['#vcpList', '#regimeList', '#coilList', '#fibC1List', '#fibC2List', '#fibNearList', '#surgeList', '#preList', '#bigList', '#flowTopList', '#flow4Body', '#alertList', '#alertBoard', '#wiggleWatch', '#bookBody'].forEach(function(sel){
+    ['#vcpList', '#regimeList', '#coilList', '#fibC1List', '#fibC2List', '#fibNearList', '#surgeList', '#preList', '#bigList', '#flowTopList', '#flow4Body', '#alertList', '#alertBoard', '#leaderWatch', '#wiggleWatch', '#bookBody'].forEach(function(sel){
       var box = $(sel);
       if(!box || typeof box.addEventListener !== 'function') return;
       box.addEventListener('click', function(ev){
@@ -2487,6 +2502,72 @@
     if(more) more.addEventListener('click', function(){ WG.more = !WG.more; renderWiggle(); });
   }
 
+  /* ── 👑 일간 대장 (관찰용 · 당일 추격 금지 → 익일 눌림) — 알림 없음 ── */
+  var LD = { more:false, cap:10 };
+
+  function ldPx(v, mkt){
+    if(v==null||isNaN(v)) return '—';
+    return mkt==='US' ? '$'+num(v,2) : num(Math.round(v),0)+'원';
+  }
+  function ldCard(x){
+    var mkt = x.market || 'KR';
+    var stack = x.stack ? '<span class="pill on">정배열 ✓</span>' : '<span class="pill warn">정배열 X</span>';
+    var vr = (x.vol_ratio!=null) ? '×'+num(x.vol_ratio_x,1)+' <span style="color:var(--tx3);font-weight:600">(5일 평균 '+num(x.vol_ratio,0)+'%)</span>' : '—';
+    var stackLine = '5>20>60>120 '+num(x.ma5,0)+' / '+num(x.ma20,0)+' / '+num(x.ma60,0)+' / '+num(x.ma120,0);
+    return '<article class="card ld chartable"'+abAttr(x)+'>'
+      + '<div class="ab-top"><span class="mkt '+mkt.toLowerCase()+'">'+mkt+'</span>'
+      + '<div style="min-width:0;flex:1"><div class="ab-nm">'+esc(x.name)+'</div>'
+      + '<div class="ab-sub">'+esc(x.code||x.symbol||'')+' · 기준 '+esc(x.date||'—')+'</div></div>'
+      + '<div class="ab-px">'+ldPx(x.price, mkt)+abChg(x.chg)+'</div></div>'
+      + '<div class="ld-stack">'
+      + '<span class="ld-s up">거래량 <b>'+vr+'</b></span>'
+      + '<span class="ld-s">종가 5이평 <b>'+(x.ma5_gap_pct>0?'+':'')+num(x.ma5_gap_pct,2)+'%</b></span>'
+      + '</div>'
+      + '<div class="ab-badges">'+stack+abM5(x.m5)+'</div>'
+      + '<div class="ab-line">'+stackLine+'</div>'
+      + ((x.miss&&x.miss.length)?'<div class="ld-miss">'+x.miss.map(function(k,i){return '<span>미충족 '+esc((x.missLabel||'').split(' · ')[i]||k)+'</span>';}).join('')+'</div>':'')
+      + '</article>';
+  }
+
+  function renderLeader(){
+    var box = $('#leaderWatch');
+    if(!box) return;
+    var w = (DATA && DATA.leader) || null;
+    var items = ((w && w.items) || []).filter(function(x){ return x && x.symbol; });
+    var near = ((w && w.near) || []).filter(function(x){ return x && x.symbol; });
+    var h = '<div class="sec" style="margin-top:18px"><h2>👑 일간 대장</h2>'
+      + '<span class="cnt">'+items.length+'</span><span class="hint">관찰용 · 당일 추격 금지</span></div>';
+    h += '<div class="card wg-note">'
+      + '<span class="rule">'+esc((w && w.rule) || '')+'</span>'
+      + '<span class="ln">코스피·코스닥 상장 종목 '+num((w && w.universe)||0,0)+'개(+ 스캐너 미국 종목)를 마지막 일봉('+esc((w && w.as_of) || '—')+') 기준으로 훑었어요.</span>'
+      + '<span class="lead">'+(items.length ? '⚡ 당일 추격 금지 · 익일 장초 눌림 시 5분봉 지지(🟢 3/3) 확인 후 진입' : '당일 추격 금지 · 익일 장초 눌림 시 5분봉 지지(🟢 3/3) 확인')+'</span>'
+      + '<span class="ln">'+esc((w && w.plan) || '')+(w && w.overheat ? ' · +15% 이상 급등 '+num(w.overheat,0)+'종목은 추격 과열로 뺐어요' : '')+'</span>'
+      + '</div>';
+    if(!items.length){
+      h += emptyBox('오늘은 일간 대장 조건 4개를 모두 채운 종목이 없어요', (w && w.error) ? w.error : '정배열 + 거래량 500% + 양봉 + 5~15% 상승이 겹치는 날은 드물어요(보통 하루 0~4종목)');
+    }else{
+      var rows = items.filter(inQ);
+      h += rows.map(ldCard).join('');
+    }
+    // 조건 3개만 맞춘 근접 종목 — 대장이 아니라 참고용으로만 보여준다
+    var nrows = near.filter(inQ);
+    if(nrows.length){
+      h += '<div class="ld-sub"><h3>👑 근접 (조건 3/4)</h3><span class="cnt">'+nrows.length+'</span><span class="hint">대장 아님 · 참고만</span></div>';
+      var shown = nrows.slice(0, LD.more ? nrows.length : LD.cap);
+      h += shown.map(ldCard).join('');
+      if(nrows.length > shown.length){
+        h += '<button class="ab-more" id="ldMore">▼ 근접 '+(nrows.length-shown.length)+'개 더 보기</button>';
+      }else if(LD.more && nrows.length > LD.cap){
+        h += '<button class="ab-more" id="ldMore">▲ 접기</button>';
+      }
+    }
+    h += '<p class="note">'+esc((w && w.note) || '관찰용 목록 · 자동 알림 없음')
+      + ' · 조건은 스터디 8장 \'일간 대장 검색기\' 기준이고, 목록은 세력 꿈틀이와 같은 일봉 캐시를 써서 하루 1회만 새로 받아요. 대장은 \'사는 자리\'가 아니라 <b>다음 날 볼 녀석을 추리는 도구</b>예요 — 장초에 5분봉 지지가 확인되지 않으면 건너뜁니다.</p>';
+    box.innerHTML = h;
+    var more = $('#ldMore');
+    if(more) more.addEventListener('click', function(){ LD.more = !LD.more; renderLeader(); });
+  }
+
   function renderAlerts(){
     renderAlertBoard();
     var list = (DATA && DATA.alerts) || [];
@@ -2630,7 +2711,7 @@
   });
   $('#q').addEventListener('input', function(){
     state.q = this.value.trim();
-    renderVcp(); renderFib(); renderSurge(); renderAlerts(); renderWiggle();
+    renderVcp(); renderFib(); renderSurge(); renderAlerts(); renderLeader(); renderWiggle();
   });
 
   /* ── 종목 탭 → 차트 모달 바인딩 ── */
@@ -2658,7 +2739,7 @@
   }
 
   function renderAll(){
-    renderVcp(); renderRegime(); renderSentiment(); renderMacro(); renderLiquidity(); renderFlow4(); renderFib(); renderSurge(); renderAlerts(); renderWiggle(); renderBook(); setMeta();
+    renderVcp(); renderRegime(); renderSentiment(); renderMacro(); renderLiquidity(); renderFlow4(); renderFib(); renderSurge(); renderAlerts(); renderLeader(); renderWiggle(); renderBook(); setMeta();
   }
 
   function boot(){
@@ -2683,7 +2764,7 @@
     var el = $('#view-' + m[1]);
     if(el) setView(m[1]);
   }
-  function emptyData(){ return {vcp:{kr:[],us:[]}, coil:[], surgeKosdaq:[], surgeKospi:[], surgeUs:[], preSurge:{}, fibBB:{cond1:[],cond2:[],near:[]}, indexRegime:{indices:[], summary:{}}, flow4:{rows:[]}, alerts:[], alertBoard:{positions:[],signals:[],watch:[]}, wiggle:{items:[], count:0}}; }
+  function emptyData(){ return {vcp:{kr:[],us:[]}, coil:[], surgeKosdaq:[], surgeKospi:[], surgeUs:[], preSurge:{}, fibBB:{cond1:[],cond2:[],near:[]}, indexRegime:{indices:[], summary:{}}, flow4:{rows:[]}, alerts:[], alertBoard:{positions:[],signals:[],watch:[]}, leader:{items:[], near:[], count:0}, wiggle:{items:[], count:0}}; }
 
   $('#refreshBtn').addEventListener('click', function(){
     var b = this;
