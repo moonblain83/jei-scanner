@@ -10015,13 +10015,13 @@
   ],
   "vol_ratio_min": 500.0,
   "as_of": "2026-12-11",
-  "universe": 2563,
+  "universe": 2604,
   "count": 0,
   "nearCount": 24,
   "summary": {
    "count": 0,
    "near": 24,
-   "universe": 2563,
+   "universe": 2604,
    "kr": 0,
    "us": 0,
    "usUniverse": 41
@@ -15806,8 +15806,8 @@
  },
  "alertBoard": {
   "schema": 1,
-  "updated_at": "2026-12-13T01:15:34+09:00",
-  "updated_label": "12/13 01:15 KST",
+  "updated_at": "2026-12-13T01:17:08+09:00",
+  "updated_label": "12/13 01:17 KST",
   "rules": {
    "dup": "2개 이상 전략 동시 포착",
    "m5": "최근 완성 5분봉 ①종가>당일 누적 VWAP ②EMA(9)>EMA(21) ③양봉+직전 10봉 평균 거래량 1.2배",
@@ -16798,7 +16798,7 @@
  },
  "signalLedger": {
   "schema": 1,
-  "updated_at": "2026-12-13 01:15",
+  "updated_at": "2026-12-13 01:17",
   "rule": {
    "target": 5.0,
    "target2": 7.0,
@@ -16808,14 +16808,14 @@
   },
   "summary": {
    "n": 2195,
-   "win": 1136,
-   "loss": 223,
+   "win": 1135,
+   "loss": 233,
    "expired": 253,
-   "open": 583,
-   "closed": 1612,
-   "hitRate": 83.6,
-   "avgRet": 2.07,
-   "hit7": 70.5
+   "open": 574,
+   "closed": 1621,
+   "hitRate": 83.0,
+   "avgRet": 1.98,
+   "hit7": 70.0
   },
   "strategies": [
    {
@@ -16823,45 +16823,45 @@
     "name": "변동성 압축",
     "emoji": "🌀",
     "rule": "볼밴폭 60일 하위 25% + 박스·거래량 수축 + 50·200일선 위, 등락 −2.5~+4.5%",
-    "n": 104,
+    "n": 108,
     "win": 31,
-    "loss": 9,
-    "expired": 23,
+    "loss": 11,
+    "expired": 25,
     "open": 41,
-    "hitRate": 77.5,
-    "avgRet": 1.07,
-    "closed": 63,
-    "hit7": 49.2
+    "hitRate": 73.8,
+    "avgRet": 0.69,
+    "closed": 67,
+    "hit7": 46.3
    },
    {
     "key": "coil",
     "name": "저항선 밀착",
     "emoji": "🧲",
     "rule": "120·200일선 위 + 60일 고점 −3.5% 이내",
-    "n": 162,
+    "n": 168,
     "win": 24,
-    "loss": 22,
-    "expired": 49,
+    "loss": 24,
+    "expired": 53,
     "open": 67,
-    "hitRate": 52.2,
-    "avgRet": -1.92,
-    "closed": 95,
-    "hit7": 25.3
+    "hitRate": 50.0,
+    "avgRet": -2.08,
+    "closed": 101,
+    "hit7": 23.8
    },
    {
     "key": "surge",
     "name": "거래량 급증",
     "emoji": "🔥",
     "rule": "거래량·거래대금 20일 평균 3배 이상",
-    "n": 191,
-    "win": 111,
+    "n": 193,
+    "win": 113,
     "loss": 15,
     "expired": 6,
     "open": 59,
-    "hitRate": 88.1,
-    "avgRet": 3.07,
-    "closed": 132,
-    "hit7": 84.1
+    "hitRate": 88.3,
+    "avgRet": 3.1,
+    "closed": 134,
+    "hit7": 84.3
    },
    {
     "key": "pre",
@@ -16883,14 +16883,14 @@
     "name": "피보볼밴①",
     "emoji": "📐",
     "rule": "상단 피보밴 −3.5~+1.5% 이내 + 5일 거래량 20일 평균 2배",
-    "n": 584,
-    "win": 296,
+    "n": 585,
+    "win": 297,
     "loss": 42,
     "expired": 50,
     "open": 196,
     "hitRate": 87.6,
     "avgRet": 2.69,
-    "closed": 388,
+    "closed": 389,
     "hit7": 76.3
    },
    {
@@ -16898,31 +16898,18 @@
     "name": "리커버리",
     "emoji": "🩹",
     "rule": "RSI(2) 10 이하 또는 IBS 0.2 이하(과매도 반등 자리)",
-    "n": 1012,
-    "win": 600,
-    "loss": 130,
-    "expired": 111,
-    "open": 171,
-    "hitRate": 82.2,
-    "avgRet": 2.01,
-    "closed": 841,
-    "hit7": 71.3
+    "n": 999,
+    "win": 596,
+    "loss": 136,
+    "expired": 105,
+    "open": 162,
+    "hitRate": 81.4,
+    "avgRet": 1.91,
+    "closed": 837,
+    "hit7": 71.2
    }
   ],
   "recent": [
-   {
-    "date": "2026-12-11",
-    "symbol": "^KS11",
-    "strategy": "recovery",
-    "entry": 5064.32,
-    "status": "open",
-    "exit_pct": 0.0,
-    "days": 0,
-    "hit7": false,
-    "best_pct": null,
-    "market": "US",
-    "source": "backfill"
-   },
    {
     "date": "2026-12-11",
     "symbol": "XOM",
@@ -17221,11 +17208,24 @@
     "best_pct": null,
     "market": "US",
     "source": "backfill"
+   },
+   {
+    "date": "2026-12-11",
+    "symbol": "HBAN",
+    "strategy": "recovery",
+    "entry": 12.64,
+    "status": "open",
+    "exit_pct": 0.0,
+    "days": 0,
+    "hit7": false,
+    "best_pct": null,
+    "market": "US",
+    "source": "backfill"
    }
   ],
   "counts": {
    "total": 2200,
-   "backfilled": 572,
+   "backfilled": 564,
    "live": 0
   }
  }

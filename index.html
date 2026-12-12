@@ -2928,7 +2928,7 @@
           + '<span style="min-width:0"><span class="nm2">' + esc(nameOf(r.symbol)) + '</span>'
           + '<span class="st">' + emoji + ' ' + esc(SNAME[r.strategy] || r.strategy || '') + ' · ' + st.t + '</span></span>'
           + '<span class="rt ' + st.c + '">' + (r.status === 'open' ? '진행' : (r.exit_pct != null ? signed(r.exit_pct, 1) : '—'))
-          + '<small>' + (r.source === 'live' ? '오늘 신호' : '과거 재채점') + '</small></span></div>';
+          + '<small>' + (r.source === 'live' ? '오늘 신호' : '') + '</small></span></div>';
       });
       h += '</div>';
     }
