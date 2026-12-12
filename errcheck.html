@@ -635,7 +635,7 @@ window.addEventListener('unhandledrejection', function(e){
   .cm-src a{color:var(--ink4);text-decoration:none;border-bottom:1px dotted rgba(139,150,173,.5)}
   .cm-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 18px 2px;flex:none}
   .cm-acts.three{grid-template-columns:repeat(3,1fr)}
-  .cm-acts.three .cm-act{font-size:11.5px;padding:11px 4px;gap:3px}
+  .cm-acts.three .cm-act{font-size:11.5px;padding:12px 3px;gap:2px;letter-spacing:-0.03em;white-space:nowrap}
   .cm-act{
     display:flex;align-items:center;justify-content:center;gap:5px;padding:13px 8px;border-radius:14px;
     font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-0.02em;text-decoration:none;
@@ -662,12 +662,12 @@ window.addEventListener('unhandledrejection', function(e){
   .ps .bar{height:5px;border-radius:99px;background:#EEF1F5;margin-top:8px;overflow:hidden}
   .ps .bar i{display:block;height:100%;border-radius:99px;background:var(--cyan)}
   .ps .bar i.warn{background:var(--amber)} .ps .bar i.bad{background:var(--red)}
-  .match{display:grid;grid-template-columns:auto 1fr auto;gap:9px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}
+  .match{display:grid;grid-template-columns:54px 1fr auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}
   .match:last-child{border-bottom:0}
   .match .md{font-family:var(--num);font-size:11px;font-weight:800;color:var(--ink2)}
   .match .mc{font-family:var(--num);font-size:10px;color:var(--ink4);font-weight:700}
   .match .mr{display:flex;gap:8px;font-family:var(--num);font-size:11px;font-weight:800}
-  .match .mr span{min-width:38px;text-align:right}
+  .match .mr span{min-width:40px;text-align:right}
   .ind-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:2px}
   .ind{background:var(--card);border-radius:13px;padding:11px;box-shadow:var(--shadow)}
   .ind .k{font-size:10px;font-weight:800;color:var(--ink3)}
@@ -19033,7 +19033,7 @@ window.addEventListener('unhandledrejection', function(e){
   function naverUsLabel(sym){
     var meta = (chartData() && CHARTS.meta) || {};
     var e = meta[sym] || {};
-    return e.nv ? '네이버 증권(해외)' : '네이버 해외주식 검색';
+    return e.nv ? '네이버 증권' : '네이버 해외주식 검색';
   }
 
   /* ── 순수 계산: 리샘플 · 단순이평 · 일목균형표 (테스트 훅으로 노출) ── */
@@ -19230,15 +19230,15 @@ window.addEventListener('unhandledrejection', function(e){
     var tvUrl = 'https://www.tradingview.com/chart/?symbol=' + encodeURIComponent(t.tv);
     if(t.mkt === 'KR'){
       return cmAct(t.naver, t.naverLabel || '네이버 증권 열기', true, '📊')
-           + cmAct(tvUrl, '트레이딩뷰 열기', false, '📈');
+           + cmAct(tvUrl, '트레이딩뷰', false, '📈');
     }
     if(t.ex === 'IDX'){
-      return cmAct(tvUrl, '트레이딩뷰 열기', true, '📈')
-           + cmAct(t.yahoo, '야후 파이낸스 열기', false, '💵');
+      return cmAct(tvUrl, '트레이딩뷰', true, '📈')
+           + cmAct(t.yahoo, '야후 파이낸스', false, '💵');
     }
     return cmAct(naverUsUrl(t.code), naverUsLabel(t.code), false, '📊')
-         + cmAct(tvUrl, '트레이딩뷰 열기', true, '📈')
-         + cmAct(t.yahoo, '야후 파이낸스 열기', false, '💵');
+         + cmAct(tvUrl, '트레이딩뷰', true, '📈')
+         + cmAct(t.yahoo, '야후 파이낸스', false, '💵');
   }
 
   /* ── 데이터·라이브러리 로딩 ── */
@@ -19476,8 +19476,8 @@ window.addEventListener('unhandledrejection', function(e){
       gaps0.slice(0, 3).forEach(function(g){
         if(!chart.addCustomSeries) return;
         try{
-          var band = chart.addCustomSeries(makeBandView(g.dir === 'up' ? 'rgba(49,130,246,.13)' : 'rgba(124,92,255,.12)'),
-            {priceLineVisible: false, lastValueVisible: false, color: 'rgba(49,130,246,.13)'});
+          var band = chart.addCustomSeries(makeBandView(g.dir === 'up' ? 'rgba(49,130,246,.17)' : 'rgba(124,92,255,.15)'),
+            {priceLineVisible: false, lastValueVisible: false, color: 'rgba(49,130,246,.18)'});
           var data0 = [], started0 = false;
           for(var k0 = 0; k0 < bars.length; k0++){
             if(!started0 && bars[k0].t >= g.start) started0 = true;
@@ -20577,13 +20577,13 @@ window.addEventListener('unhandledrejection', function(e){
         + (base.up != null ? num(base.up, 0) + '% · 평균 ' + signed(base.avg, 1) : '—') + '</p>';
       ph += '<div class="card" style="padding:4px 16px;margin-top:10px">';
       (s.matches || []).forEach(function(m){
-        ph += '<div class="match"><div><div class="md">' + esc(String(m.date || '').slice(2).replace(/-/g, '/')) + '</div>'
-          + '<div class="mc">상관 ' + num(m.corr, 2) + '</div></div>'
-          + '<div class="mr">'
+        ph += '<div class="match"><span class="md">' + esc(String(m.date || '').slice(2).replace(/-/g, '/')) + '</span>'
+          + '<span class="mc">상관 ' + num(m.corr, 2) + '</span>'
+          + '<span class="mr">'
           + '<span style="color:' + ((m.r5 || 0) >= 0 ? 'var(--pos)' : 'var(--neg)') + '">' + (m.r5 != null ? signed(m.r5, 1) : '—') + '</span>'
           + '<span style="color:' + ((m.r20 || 0) >= 0 ? 'var(--pos)' : 'var(--neg)') + '">' + (m.r20 != null ? signed(m.r20, 1) : '—') + '</span>'
           + '<span style="color:' + ((m.r60 || 0) >= 0 ? 'var(--pos)' : 'var(--neg)') + '">' + (m.r60 != null ? signed(m.r60, 1) : '—') + '</span>'
-          + '</div></div>';
+          + '</span></div>';
       });
       ph += '</div><p class="note" style="margin:8px 4px 0">오른쪽부터 5일 · 20일 · 60일 뒤 실제 수익률 — 과거가 미래를 보장하진 않아요.</p>';
     }
@@ -20670,7 +20670,11 @@ window.addEventListener('unhandledrejection', function(e){
                leader:'stocks', alerts:'alerts', flow:'flow', book:'book', stocks:'stocks'};
   function setSub(s){
     state.sub = s;
-    $$('#stockSub button').forEach(function(b){ b.setAttribute('aria-selected', String(b.getAttribute('data-sub')===s)); });
+    $$('#stockSub button').forEach(function(b){
+      var on = (b.getAttribute('data-sub')===s);
+      b.setAttribute('aria-selected', String(on));
+      if(on && b.scrollIntoView){ try{ b.scrollIntoView({block:'nearest', inline:'center'}); }catch(e){} }
+    });
     $$('.subpane').forEach(function(p){ p.classList.toggle('on', p.getAttribute('data-sub')===s); });
   }
   function setView(v, sub){
