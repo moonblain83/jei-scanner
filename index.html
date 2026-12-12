@@ -700,7 +700,7 @@
       <div id="regimeSentiment"></div>
       <div id="regimeMacro"></div>
       <div id="regimeLiquidity"></div>
-      <div class="sec"><h2>🚦 지수 신호등</h2><span class="cnt" id="cRegime">0</span><span class="cnt" id="nRegime">0</span><span class="hint">상승 확률 · Breadth</span></div>
+      <div class="sec"><h2>🚦 지수 신호등</h2><span class="cnt" id="cRegime">0</span><span class="hint">상승 확률 · Breadth</span></div>
       <div id="marketNote" class="hidden"></div>
       <div id="regimeList"></div>
       <div class="sec"><h2>📊 수급 4숫자</h2><span class="cnt" id="cFlow4">0</span><span class="hint">공매도 · DTC · P/C · IV</span></div>
@@ -1468,7 +1468,8 @@
     }
     $('#regimeList').innerHTML = list.map(regimeCard).join('') || emptyBox('지수 데이터가 없어요', '잠시 후 새로고침해 주세요');
     $('#cRegime').textContent = list.length;
-    $('#nRegime').textContent = ((s.buys != null) ? s.buys : list.filter(function(x){ return x.signal === 'buy'; }).length) + '/' + list.length;
+    var nr = $('#nRegime');
+    if(nr) nr.textContent = '매수 ' + ((s.buys != null) ? s.buys : list.filter(function(x){ return x.signal === 'buy'; }).length);
   }
 
   function surgeRows(){
