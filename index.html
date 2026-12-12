@@ -147,6 +147,9 @@
   /* ── 한눈에: 히어로 ── */
   .hero2{padding:20px 18px;margin:2px 0 0;position:relative;overflow:hidden}
   .hero2 .lab{font-size:12px;font-weight:800;color:var(--cyan)}
+  .hero2 .hem{font-size:16px;vertical-align:3px;margin-right:7px}
+  .hero2 .hsub{font-size:11.5px;color:var(--ink3);font-weight:600;margin-top:7px}
+  #regimeGuide{display:none}
   .hero2 .big{font-size:24px;font-weight:800;letter-spacing:-0.045em;line-height:1.2;margin-top:6px}
   .hero2 .txt{font-size:13.5px;color:var(--ink2);font-weight:600;margin-top:8px;line-height:1.55;word-break:keep-all}
   .hero2 .asof{position:absolute;right:16px;top:18px;font-family:var(--num);font-size:10.5px;color:var(--ink4);font-weight:700}
@@ -2959,11 +2962,15 @@
 
     var hero = $('#homeHero');
     if(hero){
+      var rawLab = String(sm.label || '데이터 없음');
+      var emo = (rawLab.match(/^[^\uAC00-\uD7A3A-Za-z0-9]+/) || [''])[0];
+      var labTxt = rawLab.slice(emo.length).trim() || rawLab;
       hero.innerHTML = '<div class="card hero2">'
         + (r.asOf ? '<span class="asof">' + esc(String(r.asOf).slice(0, 10).replace(/-/g, '.')) + '</span>' : '')
         + '<div class="lab">오늘의 시장</div>'
-        + '<div class="big">' + esc(sm.label || '데이터 없음') + '</div>'
+        + '<div class="big">' + (emo ? '<span class="hem">' + esc(emo.trim()) + '</span>' : '') + esc(labTxt) + '</div>'
         + '<div class="txt">' + esc(sm.text || '지수 신호를 불러오는 중이에요.') + '</div>'
+        + (sm.sub ? '<div class="hsub">' + esc(sm.sub) + '</div>' : '')
         + '<div class="kpis">'
         + kpi('코스피 상승확률', (ks && ks.prob != null) ? num(ks.prob, 0) + '%' : '—',
               ks ? (ks.signalLabel || '') : '미확인',

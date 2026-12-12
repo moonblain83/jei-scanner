@@ -9057,24 +9057,7 @@
     "entry": 106.57,
     "stop": 99.11,
     "near": false,
-    "tv5_musd": 390.3,
-    "m5": {
-     "score": 3,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": true,
-     "c3_vol": true,
-     "vwap_gap_pct": 1.09,
-     "vol_ratio": 9.21,
-     "bar_time": "12/11 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 113.2,
-     "vwap": 111.9772,
-     "vol": 777455,
-     "avg_vol10": 84432.1,
-     "ema9": 112.2833,
-     "ema21": 112.1828
-    }
+    "tv5_musd": 390.3
    },
    {
     "symbol": "001720.KS",
@@ -9657,24 +9640,7 @@
     "entry": 48.12,
     "stop": 44.75,
     "near": false,
-    "tv5_musd": 24.2,
-    "m5": {
-     "score": 2,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": true,
-     "c3_vol": false,
-     "vwap_gap_pct": 0.96,
-     "vol_ratio": 5.14,
-     "bar_time": "12/11 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 53.58,
-     "vwap": 53.0718,
-     "vol": 69537,
-     "avg_vol10": 13530.7,
-     "ema9": 53.6097,
-     "ema21": 53.5794
-    }
+    "tv5_musd": 24.2
    },
    {
     "symbol": "044340.KQ",
@@ -10049,13 +10015,13 @@
   ],
   "vol_ratio_min": 500.0,
   "as_of": "2026-12-11",
-  "universe": 2481,
+  "universe": 2522,
   "count": 0,
   "nearCount": 24,
   "summary": {
    "count": 0,
    "near": 24,
-   "universe": 2481,
+   "universe": 2522,
    "kr": 0,
    "us": 0,
    "usUniverse": 41
@@ -10207,24 +10173,7 @@
      "②"
     ],
     "missLabel": "거래량",
-    "near": true,
-    "m5": {
-     "score": 0,
-     "total": 3,
-     "c1_vwap": false,
-     "c2_ema": false,
-     "c3_vol": false,
-     "vwap_gap_pct": -1.18,
-     "vol_ratio": 6.71,
-     "bar_time": "12/11 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 9.16,
-     "vwap": 9.2693,
-     "vol": 449203,
-     "avg_vol10": 66967.1,
-     "ema9": 9.2677,
-     "ema21": 9.3192
-    }
+    "near": true
    },
    {
     "symbol": "394800.KQ",
@@ -10289,24 +10238,7 @@
      "②"
     ],
     "missLabel": "거래량",
-    "near": true,
-    "m5": {
-     "score": 3,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": true,
-     "c3_vol": true,
-     "vwap_gap_pct": 2.06,
-     "vol_ratio": 7.0,
-     "bar_time": "12/11 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 32.16,
-     "vwap": 31.5104,
-     "vol": 260444,
-     "avg_vol10": 37201.2,
-     "ema9": 31.8678,
-     "ema21": 31.7484
-    }
+    "near": true
    },
    {
     "symbol": "089590.KS",
@@ -15874,8 +15806,8 @@
  },
  "alertBoard": {
   "schema": 1,
-  "updated_at": "2026-12-13T01:12:39+09:00",
-  "updated_label": "12/13 01:12 KST",
+  "updated_at": "2026-12-13T01:14:09+09:00",
+  "updated_label": "12/13 01:14 KST",
   "rules": {
    "dup": "2개 이상 전략 동시 포착",
    "m5": "최근 완성 5분봉 ①종가>당일 누적 VWAP ②EMA(9)>EMA(21) ③양봉+직전 10봉 평균 거래량 1.2배",
@@ -16866,7 +16798,7 @@
  },
  "signalLedger": {
   "schema": 1,
-  "updated_at": "2026-12-13 01:12",
+  "updated_at": "2026-12-13 01:14",
   "rule": {
    "target": 5.0,
    "target2": 7.0,
