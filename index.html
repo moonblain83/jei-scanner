@@ -2970,7 +2970,7 @@
         + '<div class="lab">오늘의 시장</div>'
         + '<div class="big">' + (emo ? '<span class="hem">' + esc(emo.trim()) + '</span>' : '') + esc(labTxt) + '</div>'
         + '<div class="txt">' + esc(sm.text || '지수 신호를 불러오는 중이에요.') + '</div>'
-        + (sm.sub ? '<div class="hsub">' + esc(sm.sub) + '</div>' : '')
+        + (sm.sub && String(sm.sub).slice(0, 12) !== String(sm.text || '').slice(0, 12) ? '<div class="hsub">' + esc(sm.sub) + '</div>' : '')
         + '<div class="kpis">'
         + kpi('코스피 상승확률', (ks && ks.prob != null) ? num(ks.prob, 0) + '%' : '—',
               ks ? (ks.signalLabel || '') : '미확인',
