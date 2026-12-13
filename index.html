@@ -3625,8 +3625,8 @@
     h += '<div class="mw-hd"><span class="t">내 원금이 실제로 번 비율</span>'
       + '<span class="as">' + esc(span) + ' · ' + num(m.days || 0, 0) + '일</span></div>';
     h += '<div class="mw-main"><div class="mw-big ' + tone + '">'
-      + (pct != null ? signed(pct, 2) : '—') + '<small>%</small></div>'
-      + '<div class="mw-side"><b>단순 ' + (bk.simplePct != null ? signed(bk.simplePct, 2) + '%' : '—') + '</b>'
+      + (pct != null ? ((pct > 0 ? '+' : '') + num(pct, 2)) : '—') + '<small>%</small></div>'
+      + '<div class="mw-side"><b>단순 ' + (bk.simplePct != null ? signed(bk.simplePct, 2) : '—') + '</b>'
       + '<span>누적 매수 ' + num(bk.purchased, 0) + '원 대비</span></div></div>';
     h += '<div class="mw-rows">'
       + pctCell('실현 손익', (rl.pnl != null ? (rl.pnl >= 0 ? '+' : '') + num(rl.pnl, 0) + '원' : '—'), (rl.pnl || 0) >= 0 ? 'up' : 'dn')
@@ -3634,7 +3634,7 @@
       + pctCell('순투입', (m.net != null ? num(m.net, 0) + '원' : '—'), '')
       + '</div>';
     if(m.annualPct != null){
-      h += '<div class="mw-ann">연환산 ' + signed(m.annualPct, 1) + '% <em>· 기간이 짧아 과장돼요(참고만)</em></div>';
+      h += '<div class="mw-ann">연환산 ' + signed(m.annualPct, 1) + ' <em>· 기간이 짧아 과장돼요(참고만)</em></div>';
     }
     if(bk.why) h += '<div class="mw-why">' + esc(bk.why) + '</div>';
     h += '</div>';
