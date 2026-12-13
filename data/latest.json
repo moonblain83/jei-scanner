@@ -10043,16 +10043,16 @@
   ],
   "vol_ratio_min": 500.0,
   "as_of": "2026-12-11",
-  "universe": 3480,
+  "universe": 3580,
   "count": 0,
   "nearCount": 24,
   "summary": {
    "count": 0,
    "near": 24,
-   "universe": 3480,
+   "universe": 3580,
    "kr": 0,
    "us": 0,
-   "usUniverse": 49
+   "usUniverse": 50
   },
   "items": [],
   "near": [
@@ -15834,8 +15834,8 @@
  },
  "alertBoard": {
   "schema": 1,
-  "updated_at": "2026-12-13T17:36:13+09:00",
-  "updated_label": "12/13 17:36 KST",
+  "updated_at": "2026-12-14T00:44:43+09:00",
+  "updated_label": "12/14 00:44 KST",
   "rules": {
    "dup": "2개 이상 전략 동시 포착",
    "m5": "최근 완성 5분봉 ①종가>당일 누적 VWAP ②EMA(9)>EMA(21) ③양봉+직전 10봉 평균 거래량 1.2배",
@@ -16712,7 +16712,7 @@
  },
  "signalLedger": {
   "schema": 1,
-  "updated_at": "2026-12-13 17:36",
+  "updated_at": "2026-12-14 00:44",
   "rule": {
    "target": 5.0,
    "target2": 7.0,
@@ -16722,14 +16722,14 @@
   },
   "summary": {
    "n": 2195,
-   "win": 1136,
+   "win": 1137,
    "loss": 156,
-   "expired": 185,
-   "open": 718,
-   "closed": 1477,
+   "expired": 183,
+   "open": 719,
+   "closed": 1476,
    "hitRate": 87.9,
    "avgRet": 2.76,
-   "hit7": 76.9
+   "hit7": 77.0
   },
   "strategies": [
    {
@@ -16813,14 +16813,14 @@
     "emoji": "🩹",
     "rule": "RSI(2) 10 이하 또는 IBS 0.2 이하(과매도 반등 자리)",
     "n": 998,
-    "win": 605,
+    "win": 606,
     "loss": 81,
-    "expired": 79,
-    "open": 233,
+    "expired": 77,
+    "open": 234,
     "hitRate": 88.2,
     "avgRet": 2.9,
-    "closed": 765,
-    "hit7": 79.1
+    "closed": 764,
+    "hit7": 79.3
    }
   ],
   "recent": [
@@ -17139,7 +17139,7 @@
   ],
   "counts": {
    "total": 2200,
-   "backfilled": 972,
+   "backfilled": 938,
    "live": 0
   }
  },
@@ -17455,27 +17455,129 @@
      "fromLow": 24.63,
      "bars": 252
     }
+   },
+   {
+    "symbol": "ETN",
+    "name": "이튼",
+    "role": "배전·변압",
+    "why": "AI 데이터센터 배전·전력망 병목",
+    "market": "US",
+    "price": 320.37,
+    "chg": 0.14,
+    "date": "2026-12-11",
+    "bottom": {
+     "score": 84,
+     "label": "바닥 신호 강함",
+     "zone": "바닥권",
+     "pos52w": 11.0,
+     "parts": [
+      {
+       "key": "pos",
+       "name": "52주 가격 위치",
+       "max": 25,
+       "score": 25,
+       "note": "1년 범위 하위 11%",
+       "detail": {
+        "pos": 11.0,
+        "high": 478.0,
+        "low": 301.43
+       }
+      },
+      {
+       "key": "rsi",
+       "name": "RSI 과매도",
+       "max": 25,
+       "score": 18,
+       "note": "RSI 40.7 · 약세",
+       "detail": {
+        "rsi14": 40.7
+       }
+      },
+      {
+       "key": "ma120",
+       "name": "120일선 이격도",
+       "max": 20,
+       "score": 20,
+       "note": "120일선 아래 19.2%",
+       "detail": {
+        "gap": -19.18
+       }
+      },
+      {
+       "key": "rebound",
+       "name": "단기 반등 신호",
+       "max": 15,
+       "score": 12,
+       "note": "20일 저점 +6.3% · 5일선 아래",
+       "detail": {
+        "rebound20": 6.28,
+        "aboveMa5": false
+       }
+      },
+      {
+       "key": "fear",
+       "name": "시장 공포 지수",
+       "max": 15,
+       "score": 9,
+       "note": "F&G 24(공포) · VIX 23.2",
+       "detail": {
+        "fng": 24.5,
+        "vix": 23.25
+       }
+      }
+     ],
+     "partial": false,
+     "shortRebound": {
+      "on": true,
+      "label": "단기 반등 있음",
+      "desc": "20일 저점 +6.3% · 5일선 아래"
+     },
+     "rule": "52주 위치 25 + RSI 과매도 25 + 120일선 이격 20 + 단기 반등 15 + 시장 심리 15 = 100점"
+    },
+    "value": {
+     "per": 32.0,
+     "forwardPer": 19.46,
+     "pbr": 5.93,
+     "roe": 19.55,
+     "source": "야후 파이낸스",
+     "asOf": "2026-12-14"
+    },
+    "rs": {
+     "r60": -21.76,
+     "bench": -7.48,
+     "benchName": "S&P500",
+     "benchKey": "^GSPC",
+     "diff": -14.28
+    },
+    "pos": {
+     "pct": 11.0,
+     "low": 301.43,
+     "high": 478.0,
+     "fromHigh": -32.98,
+     "fromLow": 6.28,
+     "bars": 252
+    }
    }
   ]
  },
  "book": {
   "schema": 1,
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-14",
   "fx": 1323.7,
   "fxSource": "야후 파이낸스 KRW=X 2026-12-12",
   "method": "수정 디츠법(Modified Dietz) — 현금 투입 시점·규모로 가중한 금액가중수익률(MWR)",
   "why": "분할매수·단타로 돈이 들어오는 시점과 크기가 달라서 단순 합산 수익률은 착시가 생겨요. MWR은 실제로 넣은 돈과 묶여 있던 기간으로 나눠 '내 원금이 실제로 번 비율'을 보여줍니다.",
   "mwr": {
    "start": "2026-11-24",
-   "end": "2026-12-13",
-   "days": 19,
+   "end": "2026-12-14",
+   "days": 20,
    "contributed": 19437228,
    "withdrawn": 7234659,
    "net": 12202569,
    "emv": 11833369,
    "gain": -369200,
-   "weighted": 6375274,
-   "pct": -5.79,
+   "weighted": 6666638,
+   "pct": -5.54,
    "annualPct": null
   },
   "simplePct": -1.9,
