@@ -2858,12 +2858,17 @@
   function bsMini(sym){
     var b = bsOf(sym);
     if(!b || b.score == null) return '';
-    return '<span class="bsg2 ' + bsTone(b.score) + '" title="바닥권 지표 점수 ' + b.score + '/100">바닥 '
+    return ' <span class="bsg2 ' + bsTone(b.score) + '" title="바닥권 지표 점수 ' + b.score + '/100">바닥 '
       + b.score + '</span>';
   }
   function vPer(v){ return (v == null || isNaN(v)) ? '—' : (v > 0 ? num(v, 2) + '배' : '적자'); }
   function vPbr(v){ return (v == null || isNaN(v)) ? '—' : (v > 0 ? num(v, 2) + '배' : '—'); }
-  function vRoe(v){ return (v == null || isNaN(v)) ? '—' : signed(v, 1) + '%'; }
+  function vRoe(v){ return (v == null || isNaN(v)) ? '—' : signed(v, 1); }
+  function signedP(v, d){
+    if(v == null || isNaN(v)) return '—';
+    var n = Number(v);
+    return (n > 0 ? '+' : '') + num(n, d == null ? 1 : d) + '%p';
+  }
 
   /* 3줄 쉬운 요약 말풍선 */
   function bsSay(it){
@@ -2889,7 +2894,7 @@
     if(cx.fng != null) mood.push('F&G ' + num(cx.fng, 0) + (cx.fngZone ? '(' + esc(cx.fngZone) + ')' : ''));
     if(cx.vix != null) mood.push('VIX ' + num(cx.vix, 1));
     if(rs.diff != null){
-      L3 = esc(rs.benchName || '시장') + '보다 60일 ' + signed(rs.diff, 1) + '%p '
+      L3 = esc(rs.benchName || '시장') + '보다 60일 ' + signedP(rs.diff, 1) + ' '
         + (rs.diff >= 0 ? '강함' : '약함');
     }else if(rs.r60 != null){
       L3 = '60일 수익률 ' + signed(rs.r60, 1) + '%';
@@ -2934,7 +2939,7 @@
     var d = rs.diff;
     h += '<div class="bs-sec">시장 대비 60일 상대강도</div>';
     h += '<div class="bs-rs"><b class="' + (d == null ? '' : (d >= 0 ? 'up' : 'dn')) + '">'
-      + (d != null ? signed(d, 1) + '%p' : '—') + '</b>'
+      + (d != null ? signedP(d, 1) : '—') + '</b>'
       + '<span class="s">' + (rs.r60 != null ? '종목 60일 ' + signed(rs.r60, 1) + '%' : '')
       + (rs.bench != null ? ' · ' + esc(rs.benchName || '') + ' ' + signed(rs.bench, 1) + '%' : '') + '</span>'
       + '<span class="t">' + (d == null ? '비교 기준 없음' : (d >= 0 ? '시장보다 강함' : '시장보다 약함')) + '</span></div>';
