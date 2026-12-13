@@ -306,6 +306,10 @@
   .vp-c .s{display:block;font-size:9.5px;font-weight:700;color:var(--ink3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-0.02em}
   .vp-c.entry b{color:var(--cyan)} .vp-c.stop b{color:var(--red)} .vp-c.vol b{color:var(--violet)}
 
+  /* 🚀 급등 전조 진입 타점 */
+  .ps{padding:14px 16px;margin:9px 0;cursor:pointer}
+  .ps .vp-c.entry b{color:var(--green)}
+
   /* 실전 픽 주문표 */
   .op{padding:15px 16px;margin:9px 0;cursor:pointer;background:linear-gradient(180deg,#FFFDF5,#fff 62%)}
   .op-top{display:flex;align-items:center;gap:8px}
@@ -839,6 +843,7 @@
   <!-- ══ 2. 매매알림 ══ -->
   <section class="view" id="view-alerts" data-tab="alerts">
     <div id="volumePullback"></div>
+    <div id="preSurgeEntries"></div>
     <div id="ledgerPanel"></div>
     <div id="alertBoard"></div>
     <div id="williamWatch"></div>
@@ -2414,7 +2419,7 @@
   }
 
   function cmBind(){
-    ['#vcpList', '#regimeList', '#coilList', '#fibC1List', '#fibC2List', '#fibNearList', '#surgeList', '#preList', '#bigList', '#flowTopList', '#flow4Body', '#flowThemeList', '#alertList', '#alertBoard', '#volumePullback', '#leaderWatch', '#wiggleWatch', '#bookBody', '#homeTop', '#homeScan', '#ledgerPanel', '#bigMoneyBody'].forEach(function(sel){
+    ['#vcpList', '#regimeList', '#coilList', '#fibC1List', '#fibC2List', '#fibNearList', '#surgeList', '#preList', '#bigList', '#flowTopList', '#flow4Body', '#flowThemeList', '#alertList', '#alertBoard', '#volumePullback', '#preSurgeEntries', '#leaderWatch', '#wiggleWatch', '#bookBody', '#homeTop', '#homeScan', '#ledgerPanel', '#bigMoneyBody'].forEach(function(sel){
       var box = $(sel);
       if(!box || typeof box.addEventListener !== 'function') return;
       box.addEventListener('click', function(ev){
@@ -2723,6 +2728,103 @@
     if(more) more.addEventListener('click', function(){ VP.more = !VP.more; renderVolumePullback(); });
   }
 
+  /* ── 🚀 급등 전조 진입 타점 — data/intel.json 의 pre_surge_entries ── */
+  var PSE = { moreReady:false, moreWatch:false, cap:8 };
+
+  function psPx(v, mkt){
+    if(v==null||isNaN(v)) return '—';
+    return mkt==='US' ? '$'+num(v,2) : num(Math.round(v),0)+'원';
+  }
+  function psCard(x){
+    var mkt = x.market || 'KR';
+    var ready = x.status === 'ready';
+    var refKind = x.ref_kind || (x.entry_type === 'ma20_bounce' ? 'ma20' : 'pivot');
+    var refLabel = refKind === 'pivot' ? '타점 피벗' : '타점 20일선';
+    var refPx = (x.ref_price != null) ? x.ref_price : (refKind === 'pivot' ? x.pivot : x.ma20);
+    var other = (refKind === 'pivot') ? ('20일선 '+psPx(x.ma20, mkt)) : ('피벗 '+psPx(x.pivot, mkt));
+    var sub = esc(x.symbol||'') + ' · 유니버스 수렴 '
+      + (x.range20_pct!=null ? num(x.range20_pct,1)+'%' : '—')
+      + (x.days_since_breakout ? ' · 돌파 D+'+num(x.days_since_breakout,0) : '');
+    var badge = x.entry_type === 'pivot_breakout' ? 'rocket'
+      : (x.entry_type === 'ma20_bounce' ? 'on' : 'warn');
+    return '<article class="card ps chartable"'
+      + ' data-sym="'+esc(x.symbol||'')+'" data-nm="'+esc(x.name)+'"'
+      + ' data-px="'+(x.price!=null?esc(x.price):'')+'" data-chg="'+(x.chg!=null?esc(x.chg):'')+'"'
+      + ' role="button" tabindex="0" title="'+esc(x.name)+' 차트 보기">'
+      + '<div class="ab-top"><span class="mkt '+mkt.toLowerCase()+'">'+mkt+'</span>'
+      + '<div style="min-width:0;flex:1"><div class="ab-nm">'+esc(x.name)+'</div>'
+      + '<div class="ab-sub">'+sub+bsMini(x.symbol)+'</div></div>'
+      + '<div class="ab-px">'+price(x.price, mkt)+abChg(x.chg)+'</div></div>'
+      + '<div class="vp-grid">'
+      + '<div class="vp-c entry"><span class="k">'+refLabel+'</span><b>'+psPx(refPx, mkt)+'</b>'
+      + '<span class="s">'+(x.to_ref_pct!=null ? '기준가 대비 '+signed(-x.to_ref_pct,1) : other)+'</span></div>'
+      + '<div class="vp-c stop"><span class="k">손절선</span><b>'+psPx(x.stop_price, mkt)+'</b>'
+      + '<span class="s">'+(x.stop_gap_pct!=null ? '여유 '+signed(x.stop_gap_pct,1) : other)+'</span></div>'
+      + '<div class="vp-c vol"><span class="k">거래량 20일 대비</span><b>'+(x.vol_ratio!=null?'×'+num(x.vol_ratio,2):'—')+'</b>'
+      + '<span class="s">20일 평균 대비</span></div>'
+      + '</div>'
+      + '<div class="ab-badges">'
+      + '<span class="pill '+badge+'">'+esc(x.entry_label||'')+'</span>'
+      + (ready?'<span class="pill on">🎯 타점 도달</span>' : '<span class="pill wait">⏳ 수렴 대기</span>')
+      + (x.vcp?'<span class="pill cyan">VCP 후보</span>':'')
+      + (x.days_since_breakout ? '<span class="pill violet">돌파 후 지지 D+'+num(x.days_since_breakout,0)+'</span>' : '')
+      + (x.stop_gap_pct!=null && x.stop_gap_pct < 2 ? '<span class="pill red">손절 바짝</span>' : '')
+      + '</div></article>';
+  }
+  function psMore(id, n, dir){
+    return '<button class="ab-more" id="'+id+'">'+(dir==='open'?'▼ 나머지 '+n+'개 더 보기':'▲ 접기')+'</button>';
+  }
+  function renderPreSurgeEntries(){
+    var box = $('#preSurgeEntries');
+    if(!box) return;
+    var ps = (intelData() || {}).pre_surge_entries || null;
+    var head = '<div class="sec" style="margin-top:18px"><h2>🚀 급등 전조 진입 타점</h2>';
+    if(!ps){
+      if(!intelData()){
+        box.innerHTML = head + '<span class="hint">불러오는 중…</span></div>';
+        intelEnsure(renderPreSurgeEntries);
+        return;
+      }
+      box.innerHTML = head + '<span class="cnt">0</span><span class="hint">피벗 돌파 · 20일선 반등</span></div>'
+        + emptyBox('현재 조건에 맞는 급등 전조 진입 타점이 없어요', 'VCP·급등 전조로 수렴한 종목이 피벗을 뚫거나 20일선에서 반등하면 여기에 뜹니다');
+      return;
+    }
+    var readyAll = (ps.ready||[]).filter(function(x){ return x && x.symbol; });
+    var watchAll = (ps.watching||[]).filter(function(x){ return x && x.symbol; });
+    var ready = readyAll.filter(inQ), watching = watchAll.filter(inQ);
+    head += '<span class="cnt">'+(ready.length+watching.length)+'</span><span class="hint">타점 '+ready.length+' · 수렴 대기 '+watching.length+'</span></div>';
+    head += '<div class="card wg-note"><span class="rule">'+esc(ps.rule||'')+'</span>'
+      + '<span class="ln">'+esc(ps.note||'')+(ps.updated_at?' · 기준 '+esc(ps.updated_at):'')+' · 유니버스 '+num(ps.scanned,0)+'종목</span></div>';
+    if(!ready.length && !watching.length){
+      box.innerHTML = head + emptyBox('현재 조건에 맞는 급등 전조 진입 타점이 없어요', '피벗 돌파·20일선 반등 조건을 채운 수렴 종목이 없어요');
+      return;
+    }
+    var h = head;
+    h += '<div class="sec" style="margin-top:14px"><h2>🎯 타점 도달</h2><span class="cnt">'+ready.length+'</span><span class="hint">피벗 돌파 · 20일선 반등</span></div>';
+    if(ready.length){
+      var rShown = ready.slice(0, PSE.moreReady ? ready.length : PSE.cap);
+      h += rShown.map(psCard).join('');
+      if(ready.length > rShown.length) h += psMore('psMoreReady', ready.length-rShown.length, 'open');
+      else if(PSE.moreReady && ready.length > PSE.cap) h += psMore('psMoreReady', 0, 'close');
+    }else{
+      h += emptyBox('아직 타점에 닿은 종목이 없어요', '아래 수렴 대기에서 피벗을 뚫거나 20일선에서 반등하면 올라옵니다');
+    }
+    h += '<div class="sec" style="margin-top:14px"><h2>⏳ 수렴 대기</h2><span class="cnt">'+watching.length+'</span><span class="hint">피벗 −3% 이내 · 20일선 접근</span></div>';
+    if(watching.length){
+      var wShown = watching.slice(0, PSE.moreWatch ? watching.length : PSE.cap);
+      h += wShown.map(psCard).join('');
+      if(watching.length > wShown.length) h += psMore('psMoreWatch', watching.length-wShown.length, 'open');
+      else if(PSE.moreWatch && watching.length > PSE.cap) h += psMore('psMoreWatch', 0, 'close');
+    }else{
+      h += emptyBox('수렴 대기 종목이 없어요', '');
+    }
+    box.innerHTML = h;
+    var mr = $('#psMoreReady');
+    if(mr) mr.addEventListener('click', function(){ PSE.moreReady = !PSE.moreReady; renderPreSurgeEntries(); });
+    var mw = $('#psMoreWatch');
+    if(mw) mw.addEventListener('click', function(){ PSE.moreWatch = !PSE.moreWatch; renderPreSurgeEntries(); });
+  }
+
   /* ── 🌱 세력 꿈틀이 (관찰용 · 20이평 눌림 대기) — 알림 없음 ── */
   var WG = { filter:'all', more:false, cap:10 };
 
@@ -2875,6 +2977,7 @@
 
   function renderAlerts(){
     renderVolumePullback();
+    renderPreSurgeEntries();
     renderAlertBoard();
     var list = (DATA && DATA.alerts) || [];
     var total = 0;
