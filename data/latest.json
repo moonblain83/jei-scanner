@@ -10015,13 +10015,13 @@
   ],
   "vol_ratio_min": 500.0,
   "as_of": "2026-12-11",
-  "universe": 2771,
+  "universe": 2815,
   "count": 0,
   "nearCount": 24,
   "summary": {
    "count": 0,
    "near": 24,
-   "universe": 2771,
+   "universe": 2815,
    "kr": 0,
    "us": 0,
    "usUniverse": 44
@@ -15806,8 +15806,8 @@
  },
  "alertBoard": {
   "schema": 1,
-  "updated_at": "2026-12-13T11:02:42+09:00",
-  "updated_label": "12/13 11:02 KST",
+  "updated_at": "2026-12-13T11:13:38+09:00",
+  "updated_label": "12/13 11:13 KST",
   "rules": {
    "dup": "2개 이상 전략 동시 포착",
    "m5": "최근 완성 5분봉 ①종가>당일 누적 VWAP ②EMA(9)>EMA(21) ③양봉+직전 10봉 평균 거래량 1.2배",
@@ -16798,7 +16798,7 @@
  },
  "signalLedger": {
   "schema": 1,
-  "updated_at": "2026-12-13 11:02",
+  "updated_at": "2026-12-13 11:13",
   "rule": {
    "target": 5.0,
    "target2": 7.0,
@@ -17555,31 +17555,31 @@
    "start": "2026-11-24",
    "end": "2026-12-13",
    "days": 19,
-   "contributed": 16293904,
-   "withdrawn": 4028433,
-   "net": 12265471,
+   "contributed": 19437228,
+   "withdrawn": 7234659,
+   "net": 12202569,
    "emv": 11833369,
-   "gain": -432102,
-   "weighted": 4892952,
-   "pct": -8.83,
-   "annualPct": -83.1
+   "gain": -369200,
+   "weighted": 6375274,
+   "pct": -5.79,
+   "annualPct": null
   },
-  "simplePct": -2.65,
-  "purchased": 16293904,
+  "simplePct": -1.9,
+  "purchased": 19437228,
   "realized": {
-   "pnl": 281108,
-   "n": 4,
+   "pnl": 344010,
+   "n": 5,
    "mwr": {
     "start": "2026-11-24",
-    "end": "2026-11-28",
-    "days": 4,
-    "contributed": 3747325,
-    "withdrawn": 4028433,
-    "net": -281108,
+    "end": "2026-12-11",
+    "days": 17,
+    "contributed": 6890649,
+    "withdrawn": 7234659,
+    "net": -344010,
     "emv": 0,
-    "gain": 281108,
-    "weighted": 956597,
-    "pct": 29.39,
+    "gain": 344010,
+    "weighted": 1674230,
+    "pct": 20.55,
     "annualPct": null
    },
    "trades": [
@@ -17592,6 +17592,7 @@
      "date": "2026-11-26",
      "cost": 770494,
      "proceeds": 829067,
+     "journal": true,
      "pnl_krw": 58573,
      "pnl_pct": 7.6
     },
@@ -17604,6 +17605,7 @@
      "date": "2026-11-26",
      "cost": 510568,
      "proceeds": 549816,
+     "journal": true,
      "pnl_krw": 39248,
      "pnl_pct": 7.68
     },
@@ -17616,6 +17618,7 @@
      "date": "2026-11-28",
      "cost": 1083063,
      "proceeds": 1166375,
+     "journal": true,
      "pnl_krw": 83312,
      "pnl_pct": 7.69
     },
@@ -17628,10 +17631,26 @@
      "date": "2026-11-28",
      "cost": 1383200,
      "proceeds": 1483175,
+     "journal": true,
      "pnl_krw": 99975,
      "pnl_pct": 7.21
+    },
+    {
+     "id": "20261202-VEEV-01",
+     "symbol": "VEEV",
+     "name": "VEEV",
+     "strategy": "리커버리 적극형",
+     "label": "12/02 $263.85×9주 → 12/11 $269.13×9주",
+     "date": "2026-12-11",
+     "cost": 3143324,
+     "proceeds": 3206226,
+     "journal": false,
+     "pnl_krw": 62902,
+     "pnl_pct": 2.0
     }
-   ]
+   ],
+   "outsideJournal": 1,
+   "note": "일지(journal.json)에는 아직 VEEV 12/11 전량 매도가 올라오지 않아, 장부 실현에는 체결 기록으로 확인된 1건을 더했습니다."
   },
   "holding": [
    {
@@ -17696,7 +17715,7 @@
    "pnl": -713209,
    "pct": -5.68
   },
-  "totalPnl": -432101,
+  "totalPnl": -369199,
   "pending": {
    "label": "청백 1억 분할",
    "status": "12/21 1차 진입 대기",
@@ -17758,28 +17777,40 @@
     "kind": "sell"
    },
    {
+    "date": "2026-12-02",
+    "amount": 3143324,
+    "label": "VEEV 매수",
+    "kind": "buy"
+   },
+   {
     "date": "2026-12-04",
     "amount": 9439832,
     "label": "삼성전자 매수",
-    "kind": "buy"
+    "kind": "open"
    },
    {
     "date": "2026-12-09",
     "amount": 1092168,
     "label": "삼성전자 매수",
-    "kind": "buy"
+    "kind": "open"
+   },
+   {
+    "date": "2026-12-11",
+    "amount": -3206226,
+    "label": "VEEV 매도",
+    "kind": "sell"
    },
    {
     "date": "2026-12-11",
     "amount": 1004688,
     "label": "TECL 매수",
-    "kind": "buy"
+    "kind": "open"
    },
    {
     "date": "2026-12-11",
     "amount": 1009890,
     "label": "UPRO 매수",
-    "kind": "buy"
+    "kind": "open"
    }
   ]
  },

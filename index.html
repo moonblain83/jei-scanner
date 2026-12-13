@@ -2903,7 +2903,8 @@
       if(rm && rm.pct != null){
         h += '<div class="mw-ann" style="margin:0 4px 8px">실현 구간 MWR <b style="color:var(--pos)">'+signed(rm.pct,2)+'</b>'
           + ' · '+num(rm.days,0)+'일('+esc(String(rm.start||'').slice(5).replace('-','/'))+'~'+esc(String(rm.end||'').slice(5).replace('-','/'))+')'
-          + ' · 단순 합산 '+(j.pnl_krw>=0?'+':'')+num(j.pnl_krw,0)+'원</div>';
+          + ' · 합산 '+(bk.realized.pnl>=0?'+':'')+num(bk.realized.pnl,0)+'원'
+          + ((bk.realized.outsideJournal||0)>0 ? ' <em style="color:var(--ink4)">(일지 외 VEEV '+bk.realized.outsideJournal+'건 포함)</em>' : '')+'</div>';
       }
       h += '<div class="card" style="padding:12px 13px">';
       h += '<div class="jsum"><span class="rec">'+esc(j.record||'')+' · 누적</span><span class="pnl" style="color:'+(j.pnl_krw>=0?'var(--red)':'var(--cyan)')+'">'+ (j.pnl_krw>=0?'+':'') + num(j.pnl_krw,0)+'원</span></div>';
@@ -2919,6 +2920,9 @@
       if(j.note) h += '<p class="note">'+j.note+'</p>';
     }
     /* 🗓️ 청백 1억 분할은 아직 현금흐름이 없다 — MWR 대기 상태로 구분 */
+    if(bk && bk.realized && bk.realized.note && bk.realized.outsideJournal){
+      h += '<p class="note">'+esc(bk.realized.note)+'</p>';
+    }
     if(bk && bk.pending){
       h += '<p class="note" style="margin-top:12px">🗓️ <b>'+esc(bk.pending.label)+'</b> — '+esc(bk.pending.status)
         + ' · '+esc(bk.pending.note)+'</p>';
@@ -3635,6 +3639,8 @@
       + '</div>';
     if(m.annualPct != null){
       h += '<div class="mw-ann">연환산 ' + signed(m.annualPct, 1) + ' <em>· 기간이 짧아 과장돼요(참고만)</em></div>';
+    }else if(m.days != null){
+      h += '<div class="mw-ann">연환산은 생략 <em>· 기간이 ' + num(m.days, 0) + '일로 짧아 기간 수익률로 보세요</em></div>';
     }
     if(bk.why) h += '<div class="mw-why">' + esc(bk.why) + '</div>';
     h += '</div>';
