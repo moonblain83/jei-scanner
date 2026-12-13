@@ -106,6 +106,24 @@
   - 규칙: **S&P500(SPY) 고점 대비 −20% 이하 AND CNN 공포탐욕 20 이하**가 동시에 와야 SGOV 비상금 투입, −30% 이하면 2차
   - 현재 낙폭·공포탐욕·부족분(%p)까지 표시 → `🔒 잠금 유지(미충족)` 또는 `🔓 1차/2차 투입 조건 충족`
 
+## 🔥 거래량 급증 → 눌림목 (D0~D+5) — `intel.json` → `volume_pullback` (2026-12-13)
+
+`클’s` 단톡방에서 승인한 'D0 거래량 급증 → D+1~5 눌림목 타점' 추적입니다. `?view=alerts` **맨 위**
+`🔥 거래량 급증 → 눌림목` 섹션에 `ready`(🎯 타점 도달) / `watching`(⏳ 눌림 대기)로 나뉘어 뜨고,
+카드를 탭하면 기존 종목 상세(차트·자리)가 열립니다. 티클(`@moon_tickle_bot`)도 `data/intel.json`의
+`volume_pullback`을 그대로 읽어 즉시 알림에 쓸 수 있습니다.
+
+- **D0 조건** — `vol_ratio ≥ 3.0`(당일 거래량 ≥ 직전 20거래일 평균 × 3) · 양봉(`close > open`) ·
+  등락률 `+15%` 미만 · 윗꼬리 `(high − max(open, close)) / (high − low) ≤ 0.45`
+- **추적** — 최근 **1~5거래일 전** D0 중 이후 종가가 D0 저가를 한 번도 깨지 않은 가장 최근 것 하나
+  (오늘 D0는 눌림이 아니므로 제외 → `days_since_d0` 1~5)
+- **타점(`status: "ready"`)** — 현재 거래량 ≤ D0 거래량 × 0.6 **AND** (현재가 ≤ 몸통 50% × 1.02 **OR** 현재가 ≤ 5일선 × 1.02) **AND** 현재가 ≥ D0 저가
+- **필드** — `symbol · name · market · status · d0_date · d0_open · d0_high · d0_low(손절선) · d0_close · d0_body50(= (시가+종가)/2) · d0_vol_ratio · price · ma5 · vol_ratio_d0 · days_since_d0` + 표시용 `chg · d0_chg · stop_gap_pct · vol_dry · near`
+- **섹션 최상위** — `schema · updated_at · as_of(일봉 기준일) · rule · note · params · scanned · counts{ready,watching,total} · ready[] · watching[]`
+- 계산은 `scripts/scanner_intel.py`의 `build_volume_pullback(charts, names)` → `publish_scanner_pages.py`
+  `main()`이 매 갱신마다(`--skip-scan` 포함) 다시 만들어 `intel.json`에 싣습니다. 유니버스는 `charts.json`
+  전체(스캔 포착 + 관찰 목록 + 윌리엄 3종, 2026-12-13 기준 198종목 계산).
+
 ## 구조
 
 ```
@@ -113,6 +131,8 @@ index.html            앱 (데이터를 fetch해서 렌더)
 qa/mobile-390.html    390x844 모바일 뷰포트 QA 페이지(앱을 iframe으로 띄움)
 data/latest.json      마지막 스캔 결과 (자동 갱신 대상 · `indexRegime` 포함)
 data/charts.json      종목별 최근 400거래일 일봉 OHLCV (차트 팝업용, 약 1.1MB)
+data/intel.json       종목 인텔(지지·저항·FVG·닮은 과거·바닥 점수·밸류·60일 RS) + volume_pullback(거래량 급증 눌림목)
+data/signal_ledger.json  신호 사후 채점 원장
 manifest.json         홈 화면 추가용 매니페스트
 icon-180/192/512.png  앱 아이콘
 ```
