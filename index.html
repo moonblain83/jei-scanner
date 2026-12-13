@@ -2940,8 +2940,8 @@
     h += '<div class="bs-sec">시장 대비 60일 상대강도</div>';
     h += '<div class="bs-rs"><b class="' + (d == null ? '' : (d >= 0 ? 'up' : 'dn')) + '">'
       + (d != null ? signedP(d, 1) : '—') + '</b>'
-      + '<span class="s">' + (rs.r60 != null ? '종목 60일 ' + signed(rs.r60, 1) + '%' : '')
-      + (rs.bench != null ? ' · ' + esc(rs.benchName || '') + ' ' + signed(rs.bench, 1) + '%' : '') + '</span>'
+      + '<span class="s">' + (rs.r60 != null ? '종목 60일 ' + signed(rs.r60, 1) : '')
+      + (rs.bench != null ? ' · ' + esc(rs.benchName || '') + ' ' + signed(rs.bench, 1) : '') + '</span>'
       + '<span class="t">' + (d == null ? '비교 기준 없음' : (d >= 0 ? '시장보다 강함' : '시장보다 약함')) + '</span></div>';
     return h;
   }
