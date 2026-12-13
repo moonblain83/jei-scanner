@@ -2890,8 +2890,8 @@
       });
       h += '<div class="hb" style="border-top:1px solid var(--line2);border-bottom:0;padding-top:10px">'
         + '<span class="ts" style="color:var(--ink2)">합계</span>'
-        + '<div><div class="td">매입 ' + num(ht.cost, 0) + '원 → 평가 ' + num(ht.value, 0) + '원</div>'
-        + '<div class="hs2">종목별 수익률은 투입이 한 번뿐이라 그 자체가 금액가중 수익률이에요 — 합산은 위 MWR을 보세요</div></div>'
+        + '<div><div class="td">매입 ' + manwon(ht.cost) + ' → 평가 ' + manwon(ht.value) + '</div>'
+        + '<div class="hs2">종목 수익률은 투입이 한 번뿐이라 그대로 금액가중이에요 · 합산은 위 MWR</div></div>'
         + '<span class="tp2" style="color:' + ((ht.pnl || 0) >= 0 ? 'var(--pos)' : 'var(--neg)') + '">'
         + (ht.pnl != null ? ((ht.pnl >= 0 ? '+' : '') + num(ht.pnl, 0) + '원') : '—')
         + '<small>' + (ht.pct != null ? signed(ht.pct, 2) : '—') + '</small></span></div>';
@@ -3699,6 +3699,14 @@
         if(d){ ev.preventDefault(); cmOpen(d); }
       });
     }
+  }
+
+  /* 억·만 단위 축약 (장부 합계) */
+  function manwon(v){
+    if(v == null || isNaN(v)) return '—';
+    var n = Number(v);
+    if(Math.abs(n) >= 100000000) return num(n / 100000000, 2) + '억원';
+    return num(Math.round(n / 10000), 0) + '만원';
   }
 
   /* ── 탭 (하단 5탭 + 종목 서브탭) ── */
