@@ -6202,7 +6202,7 @@
    "emoji": "⚡",
    "name": "IBS 초단타 (2분할)",
    "short": "한국 15:15 · 미국 05:45",
-   "count": 7,
+   "count": 6,
    "schedule": "평일 15:15 KST · 화~토 05:45 KST",
    "condition": "<b>IBS = (현재가−당일저가)/(당일고가−당일저가) &lt; 0.2</b> → 1차 50% 매수, 더 낮은 자리에서 2차 50% · <b>직전 거래일 고가 돌파</b> 시 전량 청산",
    "groups": [
@@ -6215,13 +6215,6 @@
        "name": "SK하이닉스",
        "price": 1165000.0,
        "chg": -8.12,
-       "market": "KR"
-      },
-      {
-       "symbol": "005930.KS",
-       "name": "삼성전자",
-       "price": 175900.0,
-       "chg": -5.89,
        "market": "KR"
       },
       {
@@ -6509,7 +6502,7 @@
    "emoji": "🚨",
    "name": "리커버리 매수법 (4분할)",
    "short": "30분 간격 · 미국장 23:30~06:00",
-   "count": 13,
+   "count": 20,
    "schedule": "30분 간격 · 한국장 상시 · 미국장 23:30~06:00 KST",
    "condition": "안전형 <b>RSI(14) &lt; 30</b> · 적극형 <b>RSI &lt; 35</b> → 4분할 매수, 평단 대비 <b>+7%</b> 익절 (한국형은 <b>−7%</b> 추가매수 · <b>+5%</b> 익절)",
    "groups": [
@@ -6585,6 +6578,62 @@
        "price": 225.93,
        "chg": -3.1,
        "market": "US"
+      },
+      {
+       "symbol": "ANET",
+       "name": "아리스타",
+       "price": 189.56,
+       "chg": 0.79,
+       "market": "US"
+      },
+      {
+       "symbol": "GE",
+       "name": "GE에어로",
+       "price": 346.19,
+       "chg": 3.34,
+       "market": "US"
+      },
+      {
+       "symbol": "CDNS",
+       "name": "케이던스",
+       "price": 300.29,
+       "chg": 1.0,
+       "market": "US"
+      },
+      {
+       "symbol": "WST",
+       "name": "웨스트파마",
+       "price": 366.52,
+       "chg": 0.41,
+       "market": "US"
+      },
+      {
+       "symbol": "PWR",
+       "name": "콴타서비스",
+       "price": 596.07,
+       "chg": -0.42,
+       "market": "US"
+      },
+      {
+       "symbol": "COHR",
+       "name": "코히런트",
+       "price": 255.83,
+       "chg": 6.96,
+       "market": "US"
+      },
+      {
+       "symbol": "VRT",
+       "name": "버티브",
+       "price": 172.29,
+       "chg": 1.07,
+       "market": "US"
+      },
+      {
+       "symbol": "MU",
+       "name": "마이크론",
+       "price": 756.75,
+       "chg": 6.62,
+       "market": "US"
       }
      ]
     },
@@ -6641,13 +6690,6 @@
        "price": 175900.0,
        "chg": -5.89,
        "market": "KR"
-      },
-      {
-       "symbol": "207940.KS",
-       "name": "삼성바이오로직스",
-       "price": 1447000.0,
-       "chg": -0.89,
-       "market": "KR"
       }
      ]
     }
@@ -6657,40 +6699,20 @@
    "id": "targets",
    "emoji": "📉",
    "name": "목표가 · 지수 알림",
-   "short": "ARM $148↓ · NBIS $62↓ · 한미 13만↓",
-   "count": 4,
-   "schedule": "미국장 30분 간격 · 한국장 평일 09:00~15:35",
-   "condition": "<b>ARM ≤ $148</b> · <b>NBIS ≤ $62</b> · <b>한미반도체 &lt; 130,000원</b> · <b>코스닥 RSI(14) ≤ 30</b> (1차) / ≤ 25 (2차) / ≤ 20 (3차) 분할 매수",
+   "short": "삼성전자 20만↑ · 코스닥 RSI 30↓",
+   "count": 2,
+   "schedule": "한국장 평일 09:00~15:35 (장중 30분 간격)",
+   "condition": "<b>삼성전자 200,000원↑</b> 장중 목표가 도달 시 정리 알림(보유 56주) · <b>코스닥 RSI(14) ≤ 30</b> (1차) / ≤ 25 (2차) / ≤ 20 (3차) 분할 매수",
    "groups": [
-    {
-     "label": "미국",
-     "market": "US",
-     "items": [
-      {
-       "symbol": "ARM",
-       "name": "ARM",
-       "price": 156.95,
-       "chg": 3.18,
-       "market": "US"
-      },
-      {
-       "symbol": "NBIS",
-       "name": "네비우스",
-       "price": 84.29,
-       "chg": -6.58,
-       "market": "US"
-      }
-     ]
-    },
     {
      "label": "한국",
      "market": "KR",
      "items": [
       {
-       "symbol": "042700.KS",
-       "name": "한미반도체",
-       "price": 158900.0,
-       "chg": -6.75,
+       "symbol": "005930.KS",
+       "name": "삼성전자",
+       "price": 175900.0,
+       "chg": -5.89,
        "market": "KR"
       },
       {
@@ -10021,16 +10043,16 @@
   ],
   "vol_ratio_min": 500.0,
   "as_of": "2026-12-11",
-  "universe": 3387,
+  "universe": 3480,
   "count": 0,
   "nearCount": 24,
   "summary": {
    "count": 0,
    "near": 24,
-   "universe": 3387,
+   "universe": 3480,
    "kr": 0,
    "us": 0,
-   "usUniverse": 44
+   "usUniverse": 49
   },
   "items": [],
   "near": [
@@ -15812,8 +15834,8 @@
  },
  "alertBoard": {
   "schema": 1,
-  "updated_at": "2026-12-13T15:18:40+09:00",
-  "updated_label": "12/13 15:18 KST",
+  "updated_at": "2026-12-13T17:36:13+09:00",
+  "updated_label": "12/13 17:36 KST",
   "rules": {
    "dup": "2개 이상 전략 동시 포착",
    "m5": "최근 완성 5분봉 ①종가>당일 누적 VWAP ②EMA(9)>EMA(21) ③양봉+직전 10봉 평균 거래량 1.2배",
@@ -15823,7 +15845,7 @@
    "dup": 8,
    "m5_3": 6,
    "m5_2": 2,
-   "positions": 5,
+   "positions": 2,
    "watch": 11
   },
   "positions": [
@@ -15840,10 +15862,10 @@
     "gap": -6.47,
     "gap_label": "평단 대비",
     "sub": "2차 합산 56주 · 평단 188,071원",
-    "rule": "청산 전일고가 191,700원 돌파",
-    "next": "전일 고가 191,700원 돌파 시 전량 청산",
+    "rule": "목표 200,000원↑ 도달 시 알림",
+    "next": "목표 200,000원까지 +13.7%",
     "badge": {
-     "text": "청산 대기",
+     "text": "목표 대기",
      "tone": "cyan"
     },
     "m5": {
@@ -15899,120 +15921,6 @@
      "avg_vol10": 10922.0,
      "ema9": 367.233,
      "ema21": 367.6143
-    }
-   },
-   {
-    "id": "target-042700.KS",
-    "name": "한미반도체",
-    "symbol": "042700.KS",
-    "market": "KR",
-    "kind": "target",
-    "strategy": "목표가 알림",
-    "price": 158900.0,
-    "chg": -6.75,
-    "entry": null,
-    "target": 130000,
-    "gap": -18.19,
-    "gap_label": "목표까지",
-    "sub": "목표 130,000원 · 평일 09:00~15:35 · 15분",
-    "rule": "목표 130,000원 이하 도달 시 알림",
-    "next": "목표가 130,000원까지 -18.2%",
-    "badge": {
-     "text": "목표가 대기",
-     "tone": "cyan"
-    },
-    "m5": {
-     "score": 3,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": true,
-     "c3_vol": true,
-     "vwap_gap_pct": 1.74,
-     "vol_ratio": 2.25,
-     "bar_time": "12/11 14:55 KST",
-     "whipsaw_warn": false,
-     "close": 160000.0,
-     "vwap": 157262.58,
-     "vol": 33101,
-     "avg_vol10": 14741.2,
-     "ema9": 159339.3,
-     "ema21": 159051.36
-    }
-   },
-   {
-    "id": "target-ARM",
-    "name": "ARM",
-    "symbol": "ARM",
-    "market": "US",
-    "kind": "target",
-    "strategy": "목표가 알림",
-    "price": 156.95,
-    "chg": 3.18,
-    "entry": null,
-    "target": 148.0,
-    "gap": -5.7,
-    "gap_label": "목표까지",
-    "sub": "목표 $148.00 · 미국장 15분 간격",
-    "rule": "목표 $148.00 이하 도달 시 알림",
-    "next": "목표가 $148.00까지 -5.7%",
-    "badge": {
-     "text": "목표가 대기",
-     "tone": "cyan"
-    },
-    "m5": {
-     "score": 2,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": false,
-     "c3_vol": true,
-     "vwap_gap_pct": 1.41,
-     "vol_ratio": 3.87,
-     "bar_time": "12/11 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 157.22,
-     "vwap": 155.035,
-     "vol": 281165,
-     "avg_vol10": 72664.3,
-     "ema9": 156.7856,
-     "ema21": 156.7939
-    }
-   },
-   {
-    "id": "target-NBIS",
-    "name": "네비우스",
-    "symbol": "NBIS",
-    "market": "US",
-    "kind": "target",
-    "strategy": "목표가 알림",
-    "price": 84.29,
-    "chg": -6.58,
-    "entry": null,
-    "target": 62.0,
-    "gap": -26.44,
-    "gap_label": "목표까지",
-    "sub": "목표 $62.00 · 미국장 15분 간격",
-    "rule": "목표 $62.00 이하 도달 시 알림",
-    "next": "목표가 $62.00까지 -26.4%",
-    "badge": {
-     "text": "목표가 대기",
-     "tone": "cyan"
-    },
-    "m5": {
-     "score": 1,
-     "total": 3,
-     "c1_vwap": false,
-     "c2_ema": false,
-     "c3_vol": true,
-     "vwap_gap_pct": -1.32,
-     "vol_ratio": 4.95,
-     "bar_time": "12/11 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 84.26,
-     "vwap": 85.3903,
-     "vol": 1153507,
-     "avg_vol10": 233098.3,
-     "ema9": 84.3216,
-     "ema21": 84.556
     }
    }
   ],
@@ -16804,7 +16712,7 @@
  },
  "signalLedger": {
   "schema": 1,
-  "updated_at": "2026-12-13 15:18",
+  "updated_at": "2026-12-13 17:36",
   "rule": {
    "target": 5.0,
    "target2": 7.0,
@@ -16814,14 +16722,14 @@
   },
   "summary": {
    "n": 2195,
-   "win": 1127,
-   "loss": 219,
-   "expired": 245,
-   "open": 604,
-   "closed": 1591,
-   "hitRate": 83.7,
-   "avgRet": 2.09,
-   "hit7": 70.8
+   "win": 1136,
+   "loss": 156,
+   "expired": 185,
+   "open": 718,
+   "closed": 1477,
+   "hitRate": 87.9,
+   "avgRet": 2.76,
+   "hit7": 76.9
   },
   "strategies": [
    {
@@ -16829,90 +16737,90 @@
     "name": "변동성 압축",
     "emoji": "🌀",
     "rule": "볼밴폭 60일 하위 25% + 박스·거래량 수축 + 50·200일선 위, 등락 −2.5~+4.5%",
-    "n": 107,
-    "win": 31,
-    "loss": 8,
-    "expired": 23,
-    "open": 45,
-    "hitRate": 79.5,
-    "avgRet": 1.25,
-    "closed": 62,
-    "hit7": 50.0
+    "n": 112,
+    "win": 34,
+    "loss": 5,
+    "expired": 18,
+    "open": 55,
+    "hitRate": 87.2,
+    "avgRet": 2.34,
+    "closed": 57,
+    "hit7": 59.6
    },
    {
     "key": "coil",
     "name": "저항선 밀착",
     "emoji": "🧲",
     "rule": "120·200일선 위 + 60일 고점 −3.5% 이내",
-    "n": 182,
-    "win": 24,
+    "n": 180,
+    "win": 34,
     "loss": 21,
-    "expired": 53,
-    "open": 84,
-    "hitRate": 53.3,
-    "avgRet": -1.81,
-    "closed": 98,
-    "hit7": 24.5
+    "expired": 37,
+    "open": 88,
+    "hitRate": 61.8,
+    "avgRet": -1.09,
+    "closed": 92,
+    "hit7": 37.0
    },
    {
     "key": "surge",
     "name": "거래량 급증",
     "emoji": "🔥",
     "rule": "거래량·거래대금 20일 평균 3배 이상",
-    "n": 190,
-    "win": 110,
-    "loss": 15,
-    "expired": 6,
-    "open": 59,
-    "hitRate": 88.0,
-    "avgRet": 3.06,
-    "closed": 131,
-    "hit7": 84.0
+    "n": 183,
+    "win": 105,
+    "loss": 11,
+    "expired": 5,
+    "open": 62,
+    "hitRate": 90.5,
+    "avgRet": 3.41,
+    "closed": 121,
+    "hit7": 86.8
    },
    {
     "key": "pre",
     "name": "급등 전조",
     "emoji": "👀",
     "rule": "등락 −2~+3% + 거래량·거래대금 2배 이상",
-    "n": 141,
-    "win": 73,
-    "loss": 5,
-    "expired": 14,
-    "open": 49,
-    "hitRate": 93.6,
-    "avgRet": 3.4,
-    "closed": 92,
-    "hit7": 79.3
+    "n": 153,
+    "win": 82,
+    "loss": 4,
+    "expired": 10,
+    "open": 57,
+    "hitRate": 95.3,
+    "avgRet": 3.86,
+    "closed": 96,
+    "hit7": 85.4
    },
    {
     "key": "fib1",
     "name": "피보볼밴①",
     "emoji": "📐",
     "rule": "상단 피보밴 −3.5~+1.5% 이내 + 5일 거래량 20일 평균 2배",
-    "n": 581,
-    "win": 295,
-    "loss": 42,
-    "expired": 48,
-    "open": 196,
-    "hitRate": 87.5,
-    "avgRet": 2.71,
-    "closed": 385,
-    "hit7": 76.6
+    "n": 569,
+    "win": 276,
+    "loss": 34,
+    "expired": 36,
+    "open": 223,
+    "hitRate": 89.0,
+    "avgRet": 3.01,
+    "closed": 346,
+    "hit7": 79.8
    },
    {
     "key": "recovery",
     "name": "리커버리",
     "emoji": "🩹",
     "rule": "RSI(2) 10 이하 또는 IBS 0.2 이하(과매도 반등 자리)",
-    "n": 994,
-    "win": 594,
-    "loss": 128,
-    "expired": 101,
-    "open": 171,
-    "hitRate": 82.3,
-    "avgRet": 2.04,
-    "closed": 823,
-    "hit7": 72.2
+    "n": 998,
+    "win": 605,
+    "loss": 81,
+    "expired": 79,
+    "open": 233,
+    "hitRate": 88.2,
+    "avgRet": 2.9,
+    "closed": 765,
+    "hit7": 79.1
    }
   ],
   "recent": [
@@ -17231,7 +17139,7 @@
   ],
   "counts": {
    "total": 2200,
-   "backfilled": 597,
+   "backfilled": 972,
    "live": 0
   }
  },
