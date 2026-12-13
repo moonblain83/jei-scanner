@@ -10015,16 +10015,16 @@
   ],
   "vol_ratio_min": 500.0,
   "as_of": "2026-12-11",
-  "universe": 2727,
+  "universe": 2771,
   "count": 0,
   "nearCount": 24,
   "summary": {
    "count": 0,
    "near": 24,
-   "universe": 2727,
+   "universe": 2771,
    "kr": 0,
    "us": 0,
-   "usUniverse": 41
+   "usUniverse": 44
   },
   "items": [],
   "near": [
@@ -15806,8 +15806,8 @@
  },
  "alertBoard": {
   "schema": 1,
-  "updated_at": "2026-12-13T09:44:19+09:00",
-  "updated_label": "12/13 09:44 KST",
+  "updated_at": "2026-12-13T11:02:42+09:00",
+  "updated_label": "12/13 11:02 KST",
   "rules": {
    "dup": "2개 이상 전략 동시 포착",
    "m5": "최근 완성 5분봉 ①종가>당일 누적 VWAP ②EMA(9)>EMA(21) ③양봉+직전 10봉 평균 거래량 1.2배",
@@ -16798,7 +16798,7 @@
  },
  "signalLedger": {
   "schema": 1,
-  "updated_at": "2026-12-13 09:44",
+  "updated_at": "2026-12-13 11:02",
   "rule": {
    "target": 5.0,
    "target2": 7.0,
@@ -16808,14 +16808,14 @@
   },
   "summary": {
    "n": 2195,
-   "win": 1135,
-   "loss": 233,
-   "expired": 253,
-   "open": 574,
-   "closed": 1621,
-   "hitRate": 83.0,
-   "avgRet": 1.98,
-   "hit7": 70.0
+   "win": 1127,
+   "loss": 219,
+   "expired": 245,
+   "open": 604,
+   "closed": 1591,
+   "hitRate": 83.7,
+   "avgRet": 2.09,
+   "hit7": 70.8
   },
   "strategies": [
    {
@@ -16823,90 +16823,90 @@
     "name": "변동성 압축",
     "emoji": "🌀",
     "rule": "볼밴폭 60일 하위 25% + 박스·거래량 수축 + 50·200일선 위, 등락 −2.5~+4.5%",
-    "n": 108,
+    "n": 107,
     "win": 31,
-    "loss": 11,
-    "expired": 25,
-    "open": 41,
-    "hitRate": 73.8,
-    "avgRet": 0.69,
-    "closed": 67,
-    "hit7": 46.3
+    "loss": 8,
+    "expired": 23,
+    "open": 45,
+    "hitRate": 79.5,
+    "avgRet": 1.25,
+    "closed": 62,
+    "hit7": 50.0
    },
    {
     "key": "coil",
     "name": "저항선 밀착",
     "emoji": "🧲",
     "rule": "120·200일선 위 + 60일 고점 −3.5% 이내",
-    "n": 168,
+    "n": 182,
     "win": 24,
-    "loss": 24,
+    "loss": 21,
     "expired": 53,
-    "open": 67,
-    "hitRate": 50.0,
-    "avgRet": -2.08,
-    "closed": 101,
-    "hit7": 23.8
+    "open": 84,
+    "hitRate": 53.3,
+    "avgRet": -1.81,
+    "closed": 98,
+    "hit7": 24.5
    },
    {
     "key": "surge",
     "name": "거래량 급증",
     "emoji": "🔥",
     "rule": "거래량·거래대금 20일 평균 3배 이상",
-    "n": 193,
-    "win": 113,
+    "n": 190,
+    "win": 110,
     "loss": 15,
     "expired": 6,
     "open": 59,
-    "hitRate": 88.3,
-    "avgRet": 3.1,
-    "closed": 134,
-    "hit7": 84.3
+    "hitRate": 88.0,
+    "avgRet": 3.06,
+    "closed": 131,
+    "hit7": 84.0
    },
    {
     "key": "pre",
     "name": "급등 전조",
     "emoji": "👀",
     "rule": "등락 −2~+3% + 거래량·거래대금 2배 이상",
-    "n": 142,
-    "win": 74,
+    "n": 141,
+    "win": 73,
     "loss": 5,
     "expired": 14,
     "open": 49,
-    "hitRate": 93.7,
-    "avgRet": 3.42,
-    "closed": 93,
-    "hit7": 79.6
+    "hitRate": 93.6,
+    "avgRet": 3.4,
+    "closed": 92,
+    "hit7": 79.3
    },
    {
     "key": "fib1",
     "name": "피보볼밴①",
     "emoji": "📐",
     "rule": "상단 피보밴 −3.5~+1.5% 이내 + 5일 거래량 20일 평균 2배",
-    "n": 585,
-    "win": 297,
+    "n": 581,
+    "win": 295,
     "loss": 42,
-    "expired": 50,
+    "expired": 48,
     "open": 196,
-    "hitRate": 87.6,
-    "avgRet": 2.69,
-    "closed": 389,
-    "hit7": 76.3
+    "hitRate": 87.5,
+    "avgRet": 2.71,
+    "closed": 385,
+    "hit7": 76.6
    },
    {
     "key": "recovery",
     "name": "리커버리",
     "emoji": "🩹",
     "rule": "RSI(2) 10 이하 또는 IBS 0.2 이하(과매도 반등 자리)",
-    "n": 999,
-    "win": 596,
-    "loss": 136,
-    "expired": 105,
-    "open": 162,
-    "hitRate": 81.4,
-    "avgRet": 1.91,
-    "closed": 837,
-    "hit7": 71.2
+    "n": 994,
+    "win": 594,
+    "loss": 128,
+    "expired": 101,
+    "open": 171,
+    "hitRate": 82.3,
+    "avgRet": 2.04,
+    "closed": 823,
+    "hit7": 72.2
    }
   ],
   "recent": [
@@ -17198,9 +17198,9 @@
    },
    {
     "date": "2026-12-11",
-    "symbol": "HBAN",
-    "strategy": "surge",
-    "entry": 12.64,
+    "symbol": "ICE",
+    "strategy": "recovery",
+    "entry": 180.04,
     "status": "open",
     "exit_pct": 0.0,
     "days": 0,
@@ -17211,9 +17211,9 @@
    },
    {
     "date": "2026-12-11",
-    "symbol": "HBAN",
-    "strategy": "recovery",
-    "entry": 12.64,
+    "symbol": "ICE",
+    "strategy": "coil",
+    "entry": 180.04,
     "status": "open",
     "exit_pct": 0.0,
     "days": 0,
@@ -17225,8 +17225,588 @@
   ],
   "counts": {
    "total": 2200,
-   "backfilled": 535,
+   "backfilled": 597,
    "live": 0
   }
+ },
+ "williamWatch": {
+  "schema": 1,
+  "label": "윌리엄 인프라·수수료 관찰",
+  "badge": "🏗️ 윌리엄 인프라·수수료 관찰",
+  "asOf": "2026-12-11",
+  "note": "와썹윌리엄 「2027년의 미래 원칙 4편」이 꼽은 '재가격화 과정에서 반복 수수료를 받는 인프라' 후보예요. 관찰 전용이라 자동 알림은 없고, 바닥 점수가 올라오고 60일 상대강도가 살아날 때만 보는 목록입니다.",
+  "items": [
+   {
+    "symbol": "ICE",
+    "name": "인터컨티넨탈거래소",
+    "role": "거래소·데이터",
+    "why": "거래·지수·데이터 재가격화 때 반복 수수료",
+    "market": "US",
+    "price": 180.04,
+    "chg": -0.59,
+    "date": "2026-12-11",
+    "bottom": {
+     "score": 28,
+     "label": "상승 추세",
+     "zone": "고점권",
+     "pos52w": 92.0,
+     "parts": [
+      {
+       "key": "pos",
+       "name": "52주 가격 위치",
+       "max": 25,
+       "score": 0,
+       "note": "1년 범위 하위 92%",
+       "detail": {
+        "pos": 92.0,
+        "high": 184.95,
+        "low": 121.79
+       }
+      },
+      {
+       "key": "rsi",
+       "name": "RSI 과매도",
+       "max": 25,
+       "score": 7,
+       "note": "RSI 58.9 · 강세",
+       "detail": {
+        "rsi14": 58.9
+       }
+      },
+      {
+       "key": "ma120",
+       "name": "120일선 이격도",
+       "max": 20,
+       "score": 0,
+       "note": "120일선 위 14.5%",
+       "detail": {
+        "gap": 14.51
+       }
+      },
+      {
+       "key": "rebound",
+       "name": "단기 반등 신호",
+       "max": 15,
+       "score": 12,
+       "note": "20일 저점 +6.4% · 5일선 아래",
+       "detail": {
+        "rebound20": 6.41,
+        "aboveMa5": false
+       }
+      },
+      {
+       "key": "fear",
+       "name": "시장 공포 지수",
+       "max": 15,
+       "score": 9,
+       "note": "F&G 24(공포) · VIX 23.2",
+       "detail": {
+        "fng": 24.5,
+        "vix": 23.25
+       }
+      }
+     ],
+     "partial": false,
+     "shortRebound": {
+      "on": true,
+      "label": "단기 반등 있음",
+      "desc": "20일 저점 +6.4% · 5일선 아래"
+     },
+     "rule": "52주 위치 25 + RSI 과매도 25 + 120일선 이격 20 + 단기 반등 15 + 시장 심리 15 = 100점"
+    },
+    "value": {
+     "per": 24.53,
+     "forwardPer": 20.17,
+     "pbr": 3.36,
+     "roe": 14.4,
+     "source": "야후 파이낸스",
+     "asOf": "2026-12-13"
+    },
+    "rs": {
+     "r60": 17.44,
+     "bench": -7.48,
+     "benchName": "S&P500",
+     "benchKey": "^GSPC",
+     "diff": 24.92
+    },
+    "pos": {
+     "pct": 92.0,
+     "low": 121.79,
+     "high": 184.95,
+     "fromHigh": -2.65,
+     "fromLow": 47.83,
+     "bars": 252
+    }
+   },
+   {
+    "symbol": "VRT",
+    "name": "버티브",
+    "role": "전력·냉각",
+    "why": "AI 데이터센터 전력·냉각 병목",
+    "market": "US",
+    "price": 172.29,
+    "chg": 1.07,
+    "date": "2026-12-11",
+    "bottom": {
+     "score": 81,
+     "label": "바닥 신호 강함",
+     "zone": "바닥권",
+     "pos52w": 11.0,
+     "parts": [
+      {
+       "key": "pos",
+       "name": "52주 가격 위치",
+       "max": 25,
+       "score": 25,
+       "note": "1년 범위 하위 11%",
+       "detail": {
+        "pos": 11.0,
+        "high": 379.93,
+        "low": 147.82
+       }
+      },
+      {
+       "key": "rsi",
+       "name": "RSI 과매도",
+       "max": 25,
+       "score": 18,
+       "note": "RSI 41.8 · 약세",
+       "detail": {
+        "rsi14": 41.8
+       }
+      },
+      {
+       "key": "ma120",
+       "name": "120일선 이격도",
+       "max": 20,
+       "score": 20,
+       "note": "120일선 아래 30.1%",
+       "detail": {
+        "gap": -30.08
+       }
+      },
+      {
+       "key": "rebound",
+       "name": "단기 반등 신호",
+       "max": 15,
+       "score": 9,
+       "note": "20일 저점 +7.7% · 5일선 아래",
+       "detail": {
+        "rebound20": 7.66,
+        "aboveMa5": false
+       }
+      },
+      {
+       "key": "fear",
+       "name": "시장 공포 지수",
+       "max": 15,
+       "score": 9,
+       "note": "F&G 24(공포) · VIX 23.2",
+       "detail": {
+        "fng": 24.5,
+        "vix": 23.25
+       }
+      }
+     ],
+     "partial": false,
+     "shortRebound": {
+      "on": true,
+      "label": "단기 반등 있음",
+      "desc": "20일 저점 +7.7% · 5일선 아래"
+     },
+     "rule": "52주 위치 25 + RSI 과매도 25 + 120일선 이격 20 + 단기 반등 15 + 시장 심리 15 = 100점"
+    },
+    "value": {
+     "per": 32.2,
+     "forwardPer": 17.45,
+     "pbr": 12.06,
+     "roe": 46.57,
+     "source": "야후 파이낸스",
+     "asOf": "2026-12-13"
+    },
+    "rs": {
+     "r60": -28.66,
+     "bench": -7.48,
+     "benchName": "S&P500",
+     "benchKey": "^GSPC",
+     "diff": -21.18
+    },
+    "pos": {
+     "pct": 11.0,
+     "low": 147.82,
+     "high": 379.93,
+     "fromHigh": -54.65,
+     "fromLow": 16.55,
+     "bars": 252
+    }
+   },
+   {
+    "symbol": "ECL",
+    "name": "에코랩",
+    "role": "수처리",
+    "why": "수처리·위생 인프라 반복 계약",
+    "market": "US",
+    "price": 303.04,
+    "chg": 1.01,
+    "date": "2026-12-11",
+    "bottom": {
+     "score": 38,
+     "label": "바닥 아님",
+     "zone": "고점권",
+     "pos52w": 79.0,
+     "parts": [
+      {
+       "key": "pos",
+       "name": "52주 가격 위치",
+       "max": 25,
+       "score": 3,
+       "note": "1년 범위 하위 79%",
+       "detail": {
+        "pos": 79.0,
+        "high": 318.93,
+        "low": 243.15
+       }
+      },
+      {
+       "key": "rsi",
+       "name": "RSI 과매도",
+       "max": 25,
+       "score": 14,
+       "note": "RSI 48.1 · 중립",
+       "detail": {
+        "rsi14": 48.1
+       }
+      },
+      {
+       "key": "ma120",
+       "name": "120일선 이격도",
+       "max": 20,
+       "score": 4,
+       "note": "120일선 위 5.8%",
+       "detail": {
+        "gap": 5.82
+       }
+      },
+      {
+       "key": "rebound",
+       "name": "단기 반등 신호",
+       "max": 15,
+       "score": 8,
+       "note": "20일 저점 +3.2% · 5일선 아래",
+       "detail": {
+        "rebound20": 3.17,
+        "aboveMa5": false
+       }
+      },
+      {
+       "key": "fear",
+       "name": "시장 공포 지수",
+       "max": 15,
+       "score": 9,
+       "note": "F&G 24(공포) · VIX 23.2",
+       "detail": {
+        "fng": 24.5,
+        "vix": 23.25
+       }
+      }
+     ],
+     "partial": false,
+     "shortRebound": {
+      "on": false,
+      "label": "단기 반등 없음",
+      "desc": "20일 저점 +3.2% · 5일선 아래"
+     },
+     "rule": "52주 위치 25 + RSI 과매도 25 + 120일선 이격 20 + 단기 반등 15 + 시장 심리 15 = 100점"
+    },
+    "value": {
+     "per": 41.23,
+     "forwardPer": 32.07,
+     "pbr": 8.15,
+     "roe": 20.77,
+     "source": "야후 파이낸스",
+     "asOf": "2026-12-13"
+    },
+    "rs": {
+     "r60": 11.54,
+     "bench": -7.48,
+     "benchName": "S&P500",
+     "benchKey": "^GSPC",
+     "diff": 19.02
+    },
+    "pos": {
+     "pct": 79.0,
+     "low": 243.15,
+     "high": 318.93,
+     "fromHigh": -4.98,
+     "fromLow": 24.63,
+     "bars": 252
+    }
+   }
+  ]
+ },
+ "book": {
+  "schema": 1,
+  "as_of": "2026-12-13",
+  "fx": 1323.7,
+  "fxSource": "야후 파이낸스 KRW=X 2026-12-12",
+  "method": "수정 디츠법(Modified Dietz) — 현금 투입 시점·규모로 가중한 금액가중수익률(MWR)",
+  "why": "분할매수·단타로 돈이 들어오는 시점과 크기가 달라서 단순 합산 수익률은 착시가 생겨요. MWR은 실제로 넣은 돈과 묶여 있던 기간으로 나눠 '내 원금이 실제로 번 비율'을 보여줍니다.",
+  "mwr": {
+   "start": "2026-11-24",
+   "end": "2026-12-13",
+   "days": 19,
+   "contributed": 16293904,
+   "withdrawn": 4028433,
+   "net": 12265471,
+   "emv": 11833369,
+   "gain": -432102,
+   "weighted": 4892952,
+   "pct": -8.83,
+   "annualPct": -83.1
+  },
+  "simplePct": -2.65,
+  "purchased": 16293904,
+  "realized": {
+   "pnl": 281108,
+   "n": 4,
+   "mwr": {
+    "start": "2026-11-24",
+    "end": "2026-11-28",
+    "days": 4,
+    "contributed": 3747325,
+    "withdrawn": 4028433,
+    "net": -281108,
+    "emv": 0,
+    "gain": 281108,
+    "weighted": 956597,
+    "pct": 29.39,
+    "annualPct": null
+   },
+   "trades": [
+    {
+     "id": "20261125-SOXL-01",
+     "symbol": "SOXL",
+     "name": "SOXL",
+     "strategy": "리커버리 100만 시드",
+     "label": "11/24~25 매수 770,494원 → 11/26 매도",
+     "date": "2026-11-26",
+     "cost": 770494,
+     "proceeds": 829067,
+     "pnl_krw": 58573,
+     "pnl_pct": 7.6
+    },
+    {
+     "id": "20261125-TQQQ-01",
+     "symbol": "TQQQ",
+     "name": "TQQQ",
+     "strategy": "리커버리 100만 시드",
+     "label": "11/25 매수 510,568원 → 11/26 매도",
+     "date": "2026-11-26",
+     "cost": 510568,
+     "proceeds": 549816,
+     "pnl_krw": 39248,
+     "pnl_pct": 7.68
+    },
+    {
+     "id": "20261127-SOXL-02",
+     "symbol": "SOXL",
+     "name": "SOXL",
+     "strategy": "리커버리 적극형 500만 시드",
+     "label": "11/27 $32.50×25주 → 11/28 $35.00 (환율 1,333)",
+     "date": "2026-11-28",
+     "cost": 1083063,
+     "proceeds": 1166375,
+     "pnl_krw": 83312,
+     "pnl_pct": 7.69
+    },
+    {
+     "id": "20261127-TECL-01",
+     "symbol": "TECL",
+     "name": "TECL",
+     "strategy": "리커버리 적극형 500만 시드",
+     "label": "11/27 $104.00×10주 → 11/28 $111.50 (환율 1,333)",
+     "date": "2026-11-28",
+     "cost": 1383200,
+     "proceeds": 1483175,
+     "pnl_krw": 99975,
+     "pnl_pct": 7.21
+    }
+   ]
+  },
+  "holding": [
+   {
+    "key": "aggressive:TECL",
+    "symbol": "TECL",
+    "name": "TECL",
+    "strategy": "리커버리 적극형",
+    "market": "US",
+    "shares": 9.0,
+    "avg": 84.3333,
+    "price": 80.77,
+    "date": "2026-12-11",
+    "cost": 1004688,
+    "value": 962237,
+    "pnl": -42451,
+    "pct": -4.23,
+    "buyDates": [
+     "2026-12-11"
+    ]
+   },
+   {
+    "key": "aggressive:UPRO",
+    "symbol": "UPRO",
+    "name": "UPRO",
+    "strategy": "리커버리 적극형",
+    "market": "US",
+    "shares": 7.0,
+    "avg": 108.99,
+    "price": 110.16,
+    "date": "2026-12-11",
+    "cost": 1009890,
+    "value": 1020732,
+    "pnl": 10841,
+    "pct": 1.07,
+    "buyDates": [
+     "2026-12-11"
+    ]
+   },
+   {
+    "key": "005930.KS",
+    "symbol": "005930.KS",
+    "name": "삼성전자",
+    "strategy": "IBS 초단타",
+    "market": "KR",
+    "shares": 56.0,
+    "avg": 188071.43,
+    "price": 175900.0,
+    "date": "2026-12-11",
+    "cost": 10532000,
+    "value": 9850400,
+    "pnl": -681600,
+    "pct": -6.47,
+    "buyDates": [
+     "2026-12-04",
+     "2026-12-09"
+    ]
+   }
+  ],
+  "holdingTotals": {
+   "cost": 12546578,
+   "value": 11833369,
+   "pnl": -713209,
+   "pct": -5.68
+  },
+  "totalPnl": -432101,
+  "pending": {
+   "label": "청백 1억 분할",
+   "status": "12/21 1차 진입 대기",
+   "note": "아직 현금흐름이 없어 MWR에 들어가지 않았어요. 12/19 점검 → 12/21 1차 체결이 기록되면 그날부터 MWR에 반영됩니다."
+  },
+  "cashflows": [
+   {
+    "date": "2026-11-24",
+    "amount": 274706,
+    "label": "SOXL 매수",
+    "kind": "buy"
+   },
+   {
+    "date": "2026-11-25",
+    "amount": 495788,
+    "label": "SOXL 매수",
+    "kind": "buy"
+   },
+   {
+    "date": "2026-11-25",
+    "amount": 510568,
+    "label": "TQQQ 매수",
+    "kind": "buy"
+   },
+   {
+    "date": "2026-11-26",
+    "amount": -829067,
+    "label": "SOXL 매도",
+    "kind": "sell"
+   },
+   {
+    "date": "2026-11-26",
+    "amount": -549816,
+    "label": "TQQQ 매도",
+    "kind": "sell"
+   },
+   {
+    "date": "2026-11-27",
+    "amount": 1083063,
+    "label": "SOXL 매수",
+    "kind": "buy"
+   },
+   {
+    "date": "2026-11-27",
+    "amount": 1383200,
+    "label": "TECL 매수",
+    "kind": "buy"
+   },
+   {
+    "date": "2026-11-28",
+    "amount": -1166375,
+    "label": "SOXL 매도",
+    "kind": "sell"
+   },
+   {
+    "date": "2026-11-28",
+    "amount": -1483175,
+    "label": "TECL 매도",
+    "kind": "sell"
+   },
+   {
+    "date": "2026-12-04",
+    "amount": 9439832,
+    "label": "삼성전자 매수",
+    "kind": "buy"
+   },
+   {
+    "date": "2026-12-09",
+    "amount": 1092168,
+    "label": "삼성전자 매수",
+    "kind": "buy"
+   },
+   {
+    "date": "2026-12-11",
+    "amount": 1004688,
+    "label": "TECL 매수",
+    "kind": "buy"
+   },
+   {
+    "date": "2026-12-11",
+    "amount": 1009890,
+    "label": "UPRO 매수",
+    "kind": "buy"
+   }
+  ]
+ },
+ "coreLock": {
+  "schema": 1,
+  "asOf": "2026-12-11",
+  "symbol": "SPY",
+  "bench": "S&P500",
+  "dd": -9.77,
+  "high": 781.62,
+  "highDate": "2026-10-06",
+  "close": 705.29,
+  "fng": 24.5,
+  "fngZone": "공포",
+  "ddRule": -20.0,
+  "ddRule2": -30.0,
+  "fngRule": 20.0,
+  "ddHit": false,
+  "fngHit": false,
+  "secondHit": false,
+  "state": "locked",
+  "level": null,
+  "icon": "🔒",
+  "badge": "잠금 유지(미충족)",
+  "tone": "locked",
+  "title": "코어 비상금(SGOV) 2중 잠금",
+  "detail": "S&P500 고점(2026-10-06) 대비 -9.8% · 공포탐욕 24.5(공포) → 기준 −20% 이하 + 20 이하가 동시에 와야 SGOV 비상금을 풉니다 · 낙폭 10.2%p 더 · 공포탐욕 4.5 더 내려와야",
+  "rule": "고점 대비 −20% 이하 AND 공포탐욕 20 이하 = 비상금 투입(2중 잠금) · −30% 이하면 2차"
  }
 }

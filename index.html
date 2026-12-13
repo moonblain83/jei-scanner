@@ -725,6 +725,45 @@
   .bs-rs b.up{color:var(--pos)} .bs-rs b.dn{color:var(--neg)}
   .bs-rs .s{font-size:10px;font-weight:700;color:var(--ink3)}
   .bs-rs .t{margin-left:auto;font-size:10px;font-weight:800;color:var(--ink2)}
+
+  /* ── 🔐 코어 비상금 2중 잠금 · 📒 MWR 장부 ── */
+  .lockc{padding:13px 15px;margin-bottom:12px;border-left:4px solid var(--ink4)}
+  .lockc.locked{border-left-color:#B0B8C1;background:#FBFCFD}
+  .lockc.open{border-left-color:var(--green);background:linear-gradient(180deg,#F3FCF7,#FFFFFF)}
+  .lk1{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .lk-ic{font-size:14px;line-height:1}
+  .lk-t{font-size:12px;font-weight:800;color:var(--ink2)}
+  .lk-b{margin-left:auto;font-size:10px;font-weight:800;padding:3px 7px;border-radius:7px;white-space:nowrap;color:var(--ink3);background:#F2F4F6}
+  .lk-b.open{color:#0B8A50;background:var(--green-dim)}
+  .lk2{font-size:11px;font-weight:600;color:var(--ink2);line-height:1.55;margin-top:7px;word-break:keep-all}
+  .lk3{font-size:10px;font-weight:700;color:var(--ink4);margin-top:5px;word-break:keep-all}
+  .mwr{padding:15px 16px}
+  .mw-hd{display:flex;align-items:baseline;gap:8px}
+  .mw-hd .t{font-size:12px;font-weight:800;color:var(--ink2)}
+  .mw-hd .as{margin-left:auto;font-family:var(--num);font-size:10px;font-weight:700;color:var(--ink4);white-space:nowrap}
+  .mw-main{display:flex;align-items:flex-end;gap:10px;margin-top:9px;flex-wrap:wrap}
+  .mw-big{font-family:var(--num);font-size:34px;font-weight:900;letter-spacing:-0.05em;line-height:1;color:var(--tx)}
+  .mw-big.up{color:var(--pos)} .mw-big.dn{color:var(--neg)}
+  .mw-big small{font-size:13px;font-weight:800;color:var(--ink4);margin-left:2px}
+  .mw-side{margin-left:auto;text-align:right;display:flex;flex-direction:column;gap:2px}
+  .mw-side b{font-family:var(--num);font-size:12px;font-weight:800;color:var(--ink2)}
+  .mw-side span{font-size:9.5px;font-weight:700;color:var(--ink4)}
+  .mw-rows{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
+  .mw-c{background:var(--bg2);border-radius:12px;padding:9px 8px;min-width:0}
+  .mw-c .k{display:block;font-size:9.5px;font-weight:800;color:var(--ink3);white-space:nowrap}
+  .mw-c b{display:block;font-family:var(--num);font-size:12px;font-weight:800;margin-top:3px;letter-spacing:-0.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mw-ann{font-size:10px;font-weight:700;color:var(--ink3);margin-top:9px}
+  .mw-ann em{font-style:normal;color:var(--ink4)}
+  .mw-why{font-size:10.5px;font-weight:600;color:var(--ink3);line-height:1.55;margin-top:8px;padding-top:9px;border-top:1px solid var(--line);word-break:keep-all}
+  .hb{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+  .hb:last-child{border-bottom:0}
+  .hb .hs2{font-size:10px;font-weight:600;color:var(--ink3);margin-top:2px}
+  .hb .tp2{font-family:var(--num);font-size:11.5px;font-weight:800;text-align:right;white-space:nowrap}
+  .hb .tp2 small{display:block;font-size:9.5px;font-weight:700;color:var(--ink4)}
+  .ww-val{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:9px}
+  .ww-v{background:var(--bg2);border-radius:11px;padding:8px 7px;min-width:0}
+  .ww-v .k{display:block;font-size:9px;font-weight:800;color:var(--ink3);white-space:nowrap}
+  .ww-v b{display:block;font-family:var(--num);font-size:11.5px;font-weight:800;margin-top:2px;letter-spacing:-0.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -747,6 +786,7 @@
   <!-- ══ 1. 한눈에 ══ -->
   <section class="view on" id="view-home" data-tab="home">
     <div id="homeHero"></div>
+    <div id="homeLock"></div>
     <div id="homeTop"></div>
     <div id="homeLedger"></div>
     <div id="homeScan"></div>
@@ -791,6 +831,7 @@
   <section class="view" id="view-alerts" data-tab="alerts">
     <div id="ledgerPanel"></div>
     <div id="alertBoard"></div>
+    <div id="williamWatch"></div>
     <div class="sec"><h2>🔔 가동 중인 매매알림</h2><span class="cnt" id="cAlerts">0개 전략</span><span class="hint">탭하면 조건 펼침</span></div>
     <div id="alertList"></div>
     <p class="note">
@@ -2784,12 +2825,18 @@
     $('#cAlerts').textContent = list.length + '개 전략';
     var sigN = ((DATA && DATA.alertBoard && DATA.alertBoard.signals) || []).length;
     $('#nAlerts').textContent = sigN;
+    renderWilliamWatch();
   }
 
   function renderBook(){
     var p = (DATA && DATA.portfolio) || null;
     var j = (DATA && DATA.journal) || null;
+    var bk = (DATA && DATA.book) || null;
+    var lk = (DATA && DATA.coreLock) || null;
     var h = '';
+    /* 🔐 코어 비상금 2중 잠금 + 📒 MWR 요약 — 장부 상단 */
+    if(lk) h += lockCard(lk);
+    if(bk) h += mwrBlock(bk);
     if(p){
       h += '<div class="card hero">';
       h += '<div class="tag">확정 포트폴리오 · '+esc(p.team_label||'청 50 : 백 50')+'</div>';
@@ -2820,8 +2867,44 @@
       });
       h += '</div>';
     }
+    /* 📌 보유 · 금액가중 — 체결 기록이 있는 실제 보유만 */
+    if(bk && (bk.holding || []).length){
+      var ht = bk.holdingTotals || {};
+      h += '<div class="sec"><h2>📌 보유 · 금액가중</h2><span class="cnt">' + bk.holding.length + '종목</span>'
+        + '<span class="hint">평가 ' + (ht.pct != null ? signed(ht.pct, 2) : '—') + ' · 단순 수익률</span></div>';
+      h += '<div class="card" style="padding:4px 13px">';
+      (bk.holding || []).forEach(function(x){
+        var mkt = x.market || 'US';
+        h += '<div class="hb chartable" data-sym="' + esc(x.symbol || '') + '" data-nm="' + esc(x.name) + '"'
+          + ' data-px="' + (x.price != null ? esc(x.price) : '') + '" data-chg="" role="button" tabindex="0"'
+          + ' title="' + esc(x.name) + ' 차트 보기">'
+          + '<span class="ts">' + esc(String(x.symbol || '').replace(/\.(KS|KQ)$/, '')) + '</span>'
+          + '<div style="min-width:0"><div class="td">' + esc(x.name) + ' '
+          + (x.shares ? num(x.shares, 0) + '주' : '') + ' <span class="cico">📈</span></div>'
+          + '<div class="hs2">' + esc(x.strategy || '') + ' · 평단 ' + price(x.avg, mkt)
+          + ' → ' + price(x.price, mkt) + '</div></div>'
+          + '<span class="tp2" style="color:' + ((x.pnl || 0) >= 0 ? 'var(--pos)' : 'var(--neg)') + '">'
+          + (x.pnl != null ? ((x.pnl >= 0 ? '+' : '') + num(x.pnl, 0) + '원') : '—')
+          + '<small>' + (x.pct != null ? signed(x.pct, 2) : '—') + '</small></span>'
+          + '</div>';
+      });
+      h += '<div class="hb" style="border-top:1px solid var(--line2);border-bottom:0;padding-top:10px">'
+        + '<span class="ts" style="color:var(--ink2)">합계</span>'
+        + '<div><div class="td">매입 ' + num(ht.cost, 0) + '원 → 평가 ' + num(ht.value, 0) + '원</div>'
+        + '<div class="hs2">종목별 수익률은 투입이 한 번뿐이라 그 자체가 금액가중 수익률이에요 — 합산은 위 MWR을 보세요</div></div>'
+        + '<span class="tp2" style="color:' + ((ht.pnl || 0) >= 0 ? 'var(--pos)' : 'var(--neg)') + '">'
+        + (ht.pnl != null ? ((ht.pnl >= 0 ? '+' : '') + num(ht.pnl, 0) + '원') : '—')
+        + '<small>' + (ht.pct != null ? signed(ht.pct, 2) : '—') + '</small></span></div>';
+      h += '</div>';
+    }
     if(j){
+      var rm = (bk && bk.realized && bk.realized.mwr) || null;
       h += '<div class="sec"><h2>📒 단타 매매일지</h2><span class="cnt">'+esc(j.record||'')+'</span><span class="hint">'+esc(j.strategy||'리커버리')+'</span></div>';
+      if(rm && rm.pct != null){
+        h += '<div class="mw-ann" style="margin:0 4px 8px">실현 구간 MWR <b style="color:var(--pos)">'+signed(rm.pct,2)+'</b>'
+          + ' · '+num(rm.days,0)+'일('+esc(String(rm.start||'').slice(5).replace('-','/'))+'~'+esc(String(rm.end||'').slice(5).replace('-','/'))+')'
+          + ' · 단순 합산 '+(j.pnl_krw>=0?'+':'')+num(j.pnl_krw,0)+'원</div>';
+      }
       h += '<div class="card" style="padding:12px 13px">';
       h += '<div class="jsum"><span class="rec">'+esc(j.record||'')+' · 누적</span><span class="pnl" style="color:'+(j.pnl_krw>=0?'var(--red)':'var(--cyan)')+'">'+ (j.pnl_krw>=0?'+':'') + num(j.pnl_krw,0)+'원</span></div>';
       (j.trades||[]).forEach(function(t){
@@ -2834,6 +2917,15 @@
       });
       h += '</div>';
       if(j.note) h += '<p class="note">'+j.note+'</p>';
+    }
+    /* 🗓️ 청백 1억 분할은 아직 현금흐름이 없다 — MWR 대기 상태로 구분 */
+    if(bk && bk.pending){
+      h += '<p class="note" style="margin-top:12px">🗓️ <b>'+esc(bk.pending.label)+'</b> — '+esc(bk.pending.status)
+        + ' · '+esc(bk.pending.note)+'</p>';
+    }
+    if(bk && bk.method){
+      h += '<p class="note">계산: '+esc(bk.method)
+        + (bk.fx ? ' · 달러 자산은 원/달러 '+num(bk.fx,1)+'원 환산' : '') + '</p>';
     }
     if(!p && !j) h = emptyBox('데이터를 불러오지 못했어요','');
     $('#bookBody').innerHTML = h;
@@ -3038,6 +3130,7 @@
       (((DATA.leader || {}).items) || []).forEach(put);
       (((DATA.wiggle || {}).items) || []).forEach(put);
       (((DATA.portfolio || {}).holdings) || []).forEach(put);
+      (((DATA.williamWatch || {}).items) || []).forEach(put);
     }
     NAME_MAP = m;
     return m;
@@ -3219,6 +3312,8 @@
         });
       });
     }
+    renderCoreLock();
+    renderWilliamWatch();
   }
 
   /* ── 🐋 큰손 수급 ── */
@@ -3495,6 +3590,115 @@
       defaultOptions: function(){ return {}; },
       renderer: function(){ return renderer; }
     };
+  }
+
+  /* ══════════════ 🔐 코어 비상금(SGOV) 2중 잠금 카드 ══════════════ */
+  function lockCard(c){
+    if(!c) return '';
+    return '<div class="card lockc ' + esc(c.tone || 'locked') + '">'
+      + '<div class="lk1"><span class="lk-ic">' + esc(c.icon || '🔒') + '</span>'
+      + '<span class="lk-t">' + esc(c.title || '코어 비상금(SGOV) 2중 잠금') + '</span>'
+      + '<span class="lk-b ' + esc(c.tone || '') + '">' + esc(c.badge || '') + '</span></div>'
+      + '<div class="lk2">' + esc(c.detail || '') + '</div>'
+      + '<div class="lk3">' + esc(c.rule || '') + '</div></div>';
+  }
+  function renderCoreLock(){
+    var box = $('#homeLock');
+    if(!box) return;
+    var c = (DATA && DATA.coreLock) || null;
+    box.innerHTML = c ? lockCard(c) : '';
+  }
+
+  /* ══════════════ 📒 MWR(금액가중수익률) 장부 카드 ══════════════ */
+  function pctCell(k, v, tone){
+    return '<div class="mw-c"><span class="k">' + esc(k) + '</span>'
+      + '<b style="color:' + (tone === 'up' ? 'var(--pos)' : tone === 'dn' ? 'var(--neg)' : 'var(--tx)') + '">'
+      + esc(v) + '</b></div>';
+  }
+  function mwrBlock(bk){
+    var m = bk.mwr || {}, rl = bk.realized || {}, ht = bk.holdingTotals || {};
+    var pct = m.pct, tone = (pct == null) ? '' : (pct >= 0 ? 'up' : 'dn');
+    var span = m.start ? (String(m.start).slice(5).replace('-', '/') + '~' + String(m.end).slice(5).replace('-', '/')) : '';
+    var h = '<div class="sec" style="margin-top:2px"><h2>📒 장부 수익률</h2>'
+      + '<span class="cnt">MWR</span><span class="hint">금액가중 · 수정 디츠법</span></div>';
+    h += '<div class="card mwr">';
+    h += '<div class="mw-hd"><span class="t">내 원금이 실제로 번 비율</span>'
+      + '<span class="as">' + esc(span) + ' · ' + num(m.days || 0, 0) + '일</span></div>';
+    h += '<div class="mw-main"><div class="mw-big ' + tone + '">'
+      + (pct != null ? signed(pct, 2) : '—') + '<small>%</small></div>'
+      + '<div class="mw-side"><b>단순 ' + (bk.simplePct != null ? signed(bk.simplePct, 2) + '%' : '—') + '</b>'
+      + '<span>누적 매수 ' + num(bk.purchased, 0) + '원 대비</span></div></div>';
+    h += '<div class="mw-rows">'
+      + pctCell('실현 손익', (rl.pnl != null ? (rl.pnl >= 0 ? '+' : '') + num(rl.pnl, 0) + '원' : '—'), (rl.pnl || 0) >= 0 ? 'up' : 'dn')
+      + pctCell('평가 손익', (ht.pnl != null ? (ht.pnl >= 0 ? '+' : '') + num(ht.pnl, 0) + '원' : '—'), (ht.pnl || 0) >= 0 ? 'up' : 'dn')
+      + pctCell('순투입', (m.net != null ? num(m.net, 0) + '원' : '—'), '')
+      + '</div>';
+    if(m.annualPct != null){
+      h += '<div class="mw-ann">연환산 ' + signed(m.annualPct, 1) + '% <em>· 기간이 짧아 과장돼요(참고만)</em></div>';
+    }
+    if(bk.why) h += '<div class="mw-why">' + esc(bk.why) + '</div>';
+    h += '</div>';
+    return h;
+  }
+
+  /* ══════════════ 🏗️ 윌리엄 인프라·수수료 관찰 (ICE·VRT·ECL) ══════════════ */
+  var WW_BOUND = false;
+  function wwCard(x){
+    var it = intelOf(x.symbol) || {};
+    var b = it.bottom || x.bottom || {}, v = it.value || x.value || {}, rs = it.rs || x.rs || {}, pos = it.pos || x.pos || null;
+    var d = (rs && rs.diff != null) ? rs.diff : null;
+    var badge = ((DATA || {}).williamWatch || {}).badge || '🏗️ 윌리엄 인프라·수수료 관찰';
+    return '<article class="card abg chartable"' + abAttr(x) + '>'
+      + '<div class="ab-top"><span class="mkt us">US</span>'
+      + '<div style="min-width:0;flex:1"><div class="ab-nm">' + esc(x.name) + '</div>'
+      + '<div class="ab-sub">' + esc(x.symbol) + ' · ' + esc(x.role || '') + bsMini(x.symbol) + '</div></div>'
+      + '<div class="ab-px">' + price(x.price, 'US') + abChg(x.chg) + '</div></div>'
+      + '<div class="ab-badges"><span class="pill violet">' + esc(badge) + '</span>'
+      + bsPill(x.symbol)
+      + '<span class="pill ' + (d == null ? 'wait' : (d >= 0 ? 'on' : 'warn')) + '">60일 RS '
+      + (d != null ? signedP(d, 1) : '—') + '</span></div>'
+      + '<div class="ww-val">'
+      + '<div class="ww-v"><span class="k">PER</span><b>' + vPer(v.per) + '</b></div>'
+      + '<div class="ww-v"><span class="k">선행 PER</span><b>' + vPer(v.forwardPer) + '</b></div>'
+      + '<div class="ww-v"><span class="k">PBR</span><b>' + vPbr(v.pbr) + '</b></div>'
+      + '<div class="ww-v"><span class="k">ROE</span><b>' + vRoe(v.roe) + '</b></div>'
+      + '</div>'
+      + '<div class="ab-line">' + esc(x.why || '')
+      + (b && b.zone ? ' · 1년 위치 ' + (b.pos52w != null ? num(b.pos52w, 0) + '%' : '—') + ' (' + esc(b.zone) + ')' : '')
+      + (b && b.shortRebound ? ' · ' + esc(b.shortRebound.label) : '') + '</div>'
+      + (pos ? gauge(pos, true) : '')
+      + '</article>';
+  }
+  function renderWilliamWatch(){
+    var box = $('#williamWatch');
+    if(!box) return;
+    var w = (DATA && DATA.williamWatch) || null;
+    var items = ((w && w.items) || []).filter(function(x){ return x && x.symbol; });
+    if(!items.length) { box.innerHTML = ''; return; }
+    if(state.q){
+      items = items.filter(function(x){
+        var q = state.q.toLowerCase();
+        return (String(x.name) + ' ' + x.symbol + ' ' + (x.role || '')).toLowerCase().indexOf(q) >= 0;
+      });
+      if(!items.length) { box.innerHTML = ''; return; }
+    }
+    var h = '<div class="sec"><h2>🏗️ ' + esc(w.label || '윌리엄 인프라·수수료 관찰') + '</h2>'
+      + '<span class="cnt">' + items.length + '</span><span class="hint">관찰용 · 자동 알림 없음</span></div>';
+    h += items.map(wwCard).join('');
+    h += '<p class="note" style="margin:8px 4px 0">' + esc(w.note || '') + '</p>';
+    box.innerHTML = h;
+    if(!WW_BOUND){
+      WW_BOUND = true;
+      box.addEventListener('click', function(ev){
+        var d = cmData(ev.target, box);
+        if(d) cmOpen(d);
+      });
+      box.addEventListener('keydown', function(ev){
+        if(ev.key !== 'Enter' && ev.key !== ' ' && ev.key !== 'Spacebar') return;
+        var d = cmData(ev.target, box);
+        if(d){ ev.preventDefault(); cmOpen(d); }
+      });
+    }
   }
 
   /* ── 탭 (하단 5탭 + 종목 서브탭) ── */
