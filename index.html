@@ -2904,7 +2904,7 @@
         h += '<div class="mw-ann" style="margin:0 4px 8px">실현 구간 MWR <b style="color:var(--pos)">'+signed(rm.pct,2)+'</b>'
           + ' · '+num(rm.days,0)+'일('+esc(String(rm.start||'').slice(5).replace('-','/'))+'~'+esc(String(rm.end||'').slice(5).replace('-','/'))+')'
           + ' · 합산 '+(bk.realized.pnl>=0?'+':'')+num(bk.realized.pnl,0)+'원'
-          + ((bk.realized.outsideJournal||0)>0 ? ' <em style="color:var(--ink4)">(일지 외 VEEV '+bk.realized.outsideJournal+'건 포함)</em>' : '')+'</div>';
+          + ((bk.realized.outsideJournal||0)>0 ? ' <em style="color:var(--ink4)">(일지 외 '+bk.realized.outsideJournal+'건 포함)</em>' : '')+'</div>';
       }
       h += '<div class="card" style="padding:12px 13px">';
       h += '<div class="jsum"><span class="rec">'+esc(j.record||'')+' · 누적</span><span class="pnl" style="color:'+(j.pnl_krw>=0?'var(--red)':'var(--cyan)')+'">'+ (j.pnl_krw>=0?'+':'') + num(j.pnl_krw,0)+'원</span></div>';

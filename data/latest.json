@@ -6825,8 +6825,8 @@
   ]
  },
  "journal": {
-  "record": "4전 4승",
-  "pnl_krw": 281108,
+  "record": "5전 5승",
+  "pnl_krw": 344010,
   "strategy": "리커버리 매수법 실전",
   "trades": [
    {
@@ -6852,6 +6852,12 @@
     "label": "11/27 매수 → 11/28 매도 · 10주 · 리커버리 적극형 (500만 시드)",
     "pnl_krw": 99975,
     "pnl_pct": 7.21
+   },
+   {
+    "symbol": "VEEV",
+    "label": "12/02 매수 → 12/11 매도 · 9주 · 리커버리 적극형 (500만 시드)",
+    "pnl_krw": 62902,
+    "pnl_pct": 2.0
    }
   ],
   "note": "주문·체결은 제이님 계좌에서 직접 했고, 일지는 체결가·주수 기준으로 확정된 기록만 담았어요."
@@ -10015,13 +10021,13 @@
   ],
   "vol_ratio_min": 500.0,
   "as_of": "2026-12-11",
-  "universe": 2815,
+  "universe": 2991,
   "count": 0,
   "nearCount": 24,
   "summary": {
    "count": 0,
    "near": 24,
-   "universe": 2815,
+   "universe": 2991,
    "kr": 0,
    "us": 0,
    "usUniverse": 44
@@ -15806,8 +15812,8 @@
  },
  "alertBoard": {
   "schema": 1,
-  "updated_at": "2026-12-13T11:13:38+09:00",
-  "updated_label": "12/13 11:13 KST",
+  "updated_at": "2026-12-13T11:36:46+09:00",
+  "updated_label": "12/13 11:36 KST",
   "rules": {
    "dup": "2개 이상 전략 동시 포착",
    "m5": "최근 완성 5분봉 ①종가>당일 누적 VWAP ②EMA(9)>EMA(21) ③양봉+직전 10봉 평균 거래량 1.2배",
@@ -16798,7 +16804,7 @@
  },
  "signalLedger": {
   "schema": 1,
-  "updated_at": "2026-12-13 11:13",
+  "updated_at": "2026-12-13 11:36",
   "rule": {
    "target": 5.0,
    "target2": 7.0,
@@ -17640,17 +17646,17 @@
      "symbol": "VEEV",
      "name": "VEEV",
      "strategy": "리커버리 적극형",
-     "label": "12/02 $263.85×9주 → 12/11 $269.13×9주",
+     "label": "12/02 $263.85×9주 → 12/11 $269.13×9주 (환율 1,323.7)",
      "date": "2026-12-11",
      "cost": 3143324,
      "proceeds": 3206226,
-     "journal": false,
+     "journal": true,
      "pnl_krw": 62902,
      "pnl_pct": 2.0
     }
    ],
-   "outsideJournal": 1,
-   "note": "일지(journal.json)에는 아직 VEEV 12/11 전량 매도가 올라오지 않아, 장부 실현에는 체결 기록으로 확인된 1건을 더했습니다."
+   "outsideJournal": 0,
+   "note": "실현 5건 모두 매매일지(journal.json)와 체결 기록에 함께 올라간 확정 건이에요."
   },
   "holding": [
    {
