@@ -672,6 +672,59 @@
   .fvg-i .fd.down{color:var(--violet);background:var(--violet-dim)}
   .fvg-i .fr{font-family:var(--num);font-size:11.5px;font-weight:800}
   .fvg-i .fa{font-family:var(--num);font-size:10px;color:var(--ink4);font-weight:700;text-align:right}
+
+  /* ── 🧭 바닥 점수 · 밸류에이션 · 60일 RS ── */
+  .pill.bsg{font-size:10.5px;padding:3px 7px}
+  .pill.bsg.hi{color:#0B5BD3;background:var(--cyan-dim)}
+  .pill.bsg.mid{color:#B45309;background:var(--amber-dim)}
+  .pill.bsg.lo{color:var(--ink3);background:#F2F4F6}
+  .bsg2{font-family:var(--num);font-size:10px;font-weight:800;padding:2px 5px;border-radius:6px;white-space:nowrap;margin-left:6px;color:var(--ink3);background:#F2F4F6;vertical-align:1px}
+  .bsg2.hi{color:#0B5BD3;background:var(--cyan-dim)}
+  .bsg2.mid{color:#B45309;background:var(--amber-dim)}
+  .bs{padding:16px;margin-bottom:12px}
+  .bs-hd{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .bs-hd .t{font-size:12px;font-weight:800;color:var(--ink2)}
+  .bs-zone{font-size:10px;font-weight:800;padding:3px 7px;border-radius:7px}
+  .bs-zone.z-top{color:var(--red);background:var(--red-dim)}
+  .bs-zone.z-mid{color:#B45309;background:var(--amber-dim)}
+  .bs-zone.z-low{color:var(--cyan);background:var(--cyan-dim)}
+  .bs-lab{margin-left:auto;font-size:10.5px;font-weight:800;color:var(--ink3);white-space:nowrap}
+  .bs-big{display:flex;align-items:baseline;gap:5px;margin-top:8px}
+  .bs-big b{font-family:var(--num);font-size:36px;font-weight:900;letter-spacing:-0.05em;line-height:1;color:var(--tx)}
+  .bs-big b.hi{color:#0B5BD3} .bs-big b.mid{color:#B45309} .bs-big b.lo{color:var(--ink3)}
+  .bs-big small{font-family:var(--num);font-size:12px;font-weight:800;color:var(--ink4)}
+  .bs-big .sr{margin-left:auto;font-size:10.5px;font-weight:800;color:var(--ink3);background:#F2F4F6;padding:4px 8px;border-radius:8px;white-space:nowrap}
+  .bs-big .sr.on{color:#0B8A50;background:var(--green-dim)}
+  .bs-gauge{position:relative;height:9px;border-radius:99px;margin-top:12px;background:linear-gradient(90deg,#FFC9CE,#FFE0B0,#CFE6FF,#9DC6FF)}
+  .bs-gauge i{position:absolute;top:-3px;width:4px;height:15px;border-radius:3px;background:#fff;box-shadow:0 0 0 1.5px rgba(25,31,40,.35);transform:translateX(-2px)}
+  .bs-gl{display:flex;justify-content:space-between;font-size:9.5px;font-weight:700;color:var(--ink4);margin-top:5px}
+  .bs-say{position:relative;margin:14px 0 4px;padding:12px 13px;background:var(--bg2);border-radius:14px}
+  .bs-say:before{content:'';position:absolute;top:-5px;left:22px;width:10px;height:10px;background:var(--bg2);transform:rotate(45deg)}
+  .bs-say .ln{display:grid;grid-template-columns:30px 1fr;gap:6px;font-size:11.5px;line-height:1.5;color:var(--ink2);font-weight:600;word-break:keep-all}
+  .bs-say .ln+.ln{margin-top:5px}
+  .bs-say .ln .n{font-size:10px;font-weight:900;color:var(--cyan)}
+  .bs-parts{margin-top:6px}
+  .bs-part{padding:6px 0;border-bottom:1px solid var(--line)}
+  .bs-part:last-child{border-bottom:0}
+  .bs-pr{display:flex;justify-content:space-between;align-items:baseline}
+  .bs-pr .k{font-size:11px;font-weight:800;color:var(--ink2)}
+  .bs-pr .sc{font-family:var(--num);font-size:11.5px;font-weight:800;color:var(--ink2)}
+  .bs-pr .sc em{font-style:normal;font-size:9.5px;color:var(--ink4)}
+  .bs-part .tr{height:5px;border-radius:99px;background:#EEF1F5;margin-top:5px;overflow:hidden}
+  .bs-part .tr i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#9DC6FF,#3182F6)}
+  .bs-part .nt{font-size:10px;color:var(--ink3);font-weight:600;margin-top:4px}
+  .bs-sec{font-size:11.5px;font-weight:800;color:var(--ink2);margin:15px 0 7px}
+  .bs-val{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+  .bs-v{background:var(--bg2);border-radius:12px;padding:9px 8px;min-width:0}
+  .bs-v .k{display:block;font-size:9.5px;font-weight:800;color:var(--ink3);white-space:nowrap}
+  .bs-v b{display:block;font-family:var(--num);font-size:13px;font-weight:800;margin-top:3px;letter-spacing:-0.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bs-na{font-size:10.5px;color:var(--ink3);font-weight:600;margin-top:6px}
+  .bs-src{font-size:9.5px;color:var(--ink4);font-weight:700;margin-top:5px;text-align:right}
+  .bs-rs{display:flex;align-items:baseline;gap:8px;background:var(--bg2);border-radius:12px;padding:11px 12px;flex-wrap:wrap}
+  .bs-rs b{font-family:var(--num);font-size:17px;font-weight:900;letter-spacing:-0.04em}
+  .bs-rs b.up{color:var(--pos)} .bs-rs b.dn{color:var(--neg)}
+  .bs-rs .s{font-size:10px;font-weight:700;color:var(--ink3)}
+  .bs-rs .t{margin-left:auto;font-size:10px;font-weight:800;color:var(--ink2)}
 </style>
 </head>
 <body>
@@ -1032,8 +1085,9 @@
     h += '<span class="chg '+cls(s.chg)+'">'+signed(s.chg)+'</span>';
     if(sym) h += '<span class="cico">📈 차트</span>';
     h += '</div>';
-    if(badges && badges.length){
-      h += '<div class="badges">'+badges.join('')+'</div>';
+    var bsg = bsPill(sym);
+    if((badges && badges.length) || bsg){
+      h += '<div class="badges">' + bsg + ((badges && badges.length) ? badges.join('') : '') + '</div>';
     }
     h += m5Block(s.m5);
     h += gaugeSym(sym, true);
@@ -2388,7 +2442,7 @@
     return '<article class="card abp chartable"'+abAttr(p)+'>'
       + '<div class="ab-top"><span class="mkt '+mkt.toLowerCase()+'">'+mkt+'</span>'
       + '<div style="min-width:0;flex:1"><div class="ab-nm">'+esc(p.name)+'</div>'
-      + '<div class="ab-sub">'+esc(p.sub||p.strategy||'')+'</div></div>'
+      + '<div class="ab-sub">'+esc(p.sub||p.strategy||'')+bsMini(p.symbol)+'</div></div>'
       + '<div class="ab-px">'+price(p.price, mkt)+abChg(p.chg)+'</div></div>'
       + '<div class="ab-bot">'+abPill((p.badge&&p.badge.text)||'감시', (p.badge&&p.badge.tone)||'cyan')
       + abGap(p)+abM5(p.m5)+'<span class="ab-next">'+esc(p.next||'')+'</span></div>'
@@ -2407,7 +2461,7 @@
     return '<article class="card abg chartable"'+abAttr(s)+'>'
       + '<div class="ab-top"><span class="mkt '+mkt.toLowerCase()+'">'+mkt+'</span>'
       + '<div style="min-width:0;flex:1"><div class="ab-nm">'+esc(s.name)+'</div>'
-      + '<div class="ab-sub">'+esc(s.symbol||'')+'</div></div>'
+      + '<div class="ab-sub">'+esc(s.symbol||'')+bsMini(s.symbol)+'</div></div>'
       + '<div class="ab-px">'+price(s.price, mkt)+abChg(s.chg)+'</div></div>'
       + '<div class="ab-badges">'+star+st+at+abM5(s.m5)+'</div>'
       + (s.line?'<div class="ab-line">'+esc(s.line)+'</div>':'')
@@ -2433,7 +2487,7 @@
     return '<article class="card op chartable"'+abAttr(p)+'>'
       + '<div class="op-top"><span class="mkt '+mkt.toLowerCase()+'">'+mkt+'</span>'
       + '<div style="min-width:0;flex:1"><div class="ab-nm">'+esc(p.name)+'</div>'
-      + '<div class="ab-sub">'+esc(p.symbol||'')+' · '+esc(p.strategy_label||'')+'</div></div>'
+      + '<div class="ab-sub">'+esc(p.symbol||'')+' · '+esc(p.strategy_label||'')+bsMini(p.symbol)+'</div></div>'
       + '<span class="op-rank">'+(i+1)+'픽</span></div>'
       + '<div class="op-grid">'
       + '<div class="op-c entry"><span class="k">매수가</span><b>'+esc(p.entry_label||'—')+'</b><span class="s">'+esc(p.entry_note||'')+'</span></div>'
@@ -2785,6 +2839,131 @@
     $('#bookBody').innerHTML = h;
   }
 
+  /* ══════════════ 🧭 바닥 점수 · 밸류에이션 · 60일 RS ══════════════ */
+  function bsOf(sym){
+    var it = intelOf(sym);
+    return (it && it.bottom) ? it.bottom : null;
+  }
+  function bsTone(sc){
+    if(sc == null || isNaN(sc)) return 'na';
+    return sc >= 65 ? 'hi' : (sc >= 45 ? 'mid' : 'lo');
+  }
+  /* 종목 카드용 배지 — 바닥 XX점 */
+  function bsPill(sym){
+    var b = bsOf(sym);
+    if(!b || b.score == null) return '';
+    return '<span class="pill bsg ' + bsTone(b.score) + '" title="바닥권 지표 점수 ' + b.score + '/100 · '
+      + esc(b.label || '') + '">바닥 ' + b.score + '점</span>';
+  }
+  function bsMini(sym){
+    var b = bsOf(sym);
+    if(!b || b.score == null) return '';
+    return '<span class="bsg2 ' + bsTone(b.score) + '" title="바닥권 지표 점수 ' + b.score + '/100">바닥 '
+      + b.score + '</span>';
+  }
+  function vPer(v){ return (v == null || isNaN(v)) ? '—' : (v > 0 ? num(v, 2) + '배' : '적자'); }
+  function vPbr(v){ return (v == null || isNaN(v)) ? '—' : (v > 0 ? num(v, 2) + '배' : '—'); }
+  function vRoe(v){ return (v == null || isNaN(v)) ? '—' : signed(v, 1) + '%'; }
+
+  /* 3줄 쉬운 요약 말풍선 */
+  function bsSay(it){
+    var b = it.bottom || {}, g = it.gauges || {}, v = it.value || {}, rs = it.rs || {};
+    var cx = (intelData() || {}).context || {};
+    var L1 = [];
+    if(b.pos52w != null) L1.push('1년 가격대 하위 ' + num(b.pos52w, 0) + '%');
+    if(g.rsi14 != null) L1.push('RSI ' + num(g.rsi14, 1));
+    if(b.shortRebound) L1.push(b.shortRebound.on ? '단기 반등 있음' : '단기 반등 없음');
+    var L2;
+    if(v && (v.per != null || v.pbr != null || v.roe != null || v.forwardPer != null)){
+      var bits = [];
+      if(v.per != null) bits.push('PER ' + vPer(v.per));
+      if(v.forwardPer != null) bits.push('선행 ' + vPer(v.forwardPer));
+      if(v.pbr != null) bits.push('PBR ' + vPbr(v.pbr));
+      if(v.roe != null) bits.push('ROE ' + vRoe(v.roe));
+      L2 = bits.join(' · ');
+    }else{
+      L2 = '밸류에이션 정보를 받지 못했어요';
+    }
+    var L3 = '';
+    var mood = [];
+    if(cx.fng != null) mood.push('F&G ' + num(cx.fng, 0) + (cx.fngZone ? '(' + esc(cx.fngZone) + ')' : ''));
+    if(cx.vix != null) mood.push('VIX ' + num(cx.vix, 1));
+    if(rs.diff != null){
+      L3 = esc(rs.benchName || '시장') + '보다 60일 ' + signed(rs.diff, 1) + '%p '
+        + (rs.diff >= 0 ? '강함' : '약함');
+    }else if(rs.r60 != null){
+      L3 = '60일 수익률 ' + signed(rs.r60, 1) + '%';
+    }else{
+      L3 = '60일 상대강도 —';
+    }
+    if(mood.length) L3 += ' · 시장 심리 ' + mood.join(' · ');
+    function ln(n, t){ return '<div class="ln"><span class="n">' + n + '</span><span>' + t + '</span></div>'; }
+    return '<div class="bs-say">' + ln('자리', esc(L1.join(' · '))) + ln('값', esc(L2)) + ln('힘', L3) + '</div>';
+  }
+
+  /* 5가지 항목별 세부 점수 막대 */
+  function bsParts(b){
+    var h = '<div class="bs-parts">';
+    (b.parts || []).forEach(function(p){
+      var pct = (p.score != null && p.max) ? Math.max(0, Math.min(100, p.score / p.max * 100)) : 0;
+      h += '<div class="bs-part">'
+        + '<div class="bs-pr"><span class="k">' + esc(p.name) + '</span>'
+        + '<span class="sc">' + (p.score != null ? p.score : '—') + '<em> / ' + p.max + '</em></span></div>'
+        + '<div class="tr"><i style="width:' + pct.toFixed(1) + '%"></i></div>'
+        + '<div class="nt">' + esc(p.note || '') + '</div></div>';
+    });
+    return h + '</div>';
+  }
+
+  /* 밸류에이션 4칸 + 시장 대비 60일 RS */
+  function bsValue(it){
+    var v = it.value || {}, rs = it.rs || {};
+    var cells = [['PER', vPer(v.per)], ['선행 PER', vPer(v.forwardPer)],
+                 ['PBR', vPbr(v.pbr)], ['ROE', vRoe(v.roe)]];
+    var h = '<div class="bs-sec">밸류에이션</div><div class="bs-val">';
+    cells.forEach(function(c){
+      h += '<div class="bs-v"><span class="k">' + c[0] + '</span><b>' + c[1] + '</b></div>';
+    });
+    h += '</div>';
+    if(v.per == null && v.forwardPer == null && v.pbr == null && v.roe == null){
+      h += '<div class="bs-na">이 종목의 밸류에이션을 받지 못했어요(ETF·적자·데이터 없음).</div>';
+    }else if(v.source){
+      h += '<div class="bs-src">' + esc(v.source)
+        + (v.asOf ? ' · ' + esc(String(v.asOf).slice(2).replace(/-/g, '.')) : '') + ' 기준</div>';
+    }
+    var d = rs.diff;
+    h += '<div class="bs-sec">시장 대비 60일 상대강도</div>';
+    h += '<div class="bs-rs"><b class="' + (d == null ? '' : (d >= 0 ? 'up' : 'dn')) + '">'
+      + (d != null ? signed(d, 1) + '%p' : '—') + '</b>'
+      + '<span class="s">' + (rs.r60 != null ? '종목 60일 ' + signed(rs.r60, 1) + '%' : '')
+      + (rs.bench != null ? ' · ' + esc(rs.benchName || '') + ' ' + signed(rs.bench, 1) + '%' : '') + '</span>'
+      + '<span class="t">' + (d == null ? '비교 기준 없음' : (d >= 0 ? '시장보다 강함' : '시장보다 약함')) + '</span></div>';
+    return h;
+  }
+
+  /* 바닥권 지표 카드 — 수급·지표 탭 최상단 */
+  function bottomBlock(it){
+    var b = it.bottom;
+    if(!b) return '';
+    var sc = b.score, tone = bsTone(sc), zone = b.zone || '—';
+    var zc = zone === '고점권' ? 'z-top' : (zone === '바닥권' ? 'z-low' : 'z-mid');
+    var on = b.shortRebound ? b.shortRebound.on : false;
+    var h = '<div class="card bs">';
+    h += '<div class="bs-hd"><span class="t">🧭 바닥권 지표 점수</span>'
+      + '<span class="bs-zone ' + zc + '">' + esc(zone) + '</span>'
+      + '<span class="bs-lab">' + esc(b.label || '') + '</span></div>';
+    h += '<div class="bs-big"><b class="' + tone + '">' + (sc != null ? sc : '—') + '</b><small>/ 100</small>'
+      + '<span class="sr' + (on ? ' on' : '') + '">' + esc(b.shortRebound ? b.shortRebound.label : '') + '</span></div>';
+    h += '<div class="bs-gauge"><i style="left:' + (sc != null ? Math.max(0, Math.min(100, sc)) : 0) + '%"></i></div>'
+      + '<div class="bs-gl"><span>천장권(고점)</span><span>바닥권</span></div>';
+    h += bsSay(it);
+    h += bsParts(b);
+    h += '<p class="note" style="margin:10px 2px 0">' + esc(b.rule || '')
+      + ' — 점수는 ‘바닥에서 얼마나 가까운가’만 말해요. 고점권이어도 단기 반등은 따로 표시합니다.</p>';
+    h += bsValue(it);
+    return h + '</div>';
+  }
+
   /* ══════════════ 🔍 INTEL · 지지저항 · FVG · 닮은 과거 ══════════════ */
   var INTEL = null, INTEL_WAIT = [], intelLoading = false;
   function intelData(){
@@ -3061,7 +3240,7 @@
     return '<article class="card bm-row chartable"' + abAttr(r) + '>'
       + '<div class="ab-top"><div style="min-width:0;flex:1">'
       + '<div class="ab-nm">' + esc(r.name) + '</div>'
-      + '<div class="ab-sub">' + esc(String(r.symbol || '').replace(/\.(KS|KQ)$/, '')) + ' · 외인 보유 ' + (r.fHold != null ? num(r.fHold, 2) : '—') + '%</div></div>'
+      + '<div class="ab-sub">' + esc(String(r.symbol || '').replace(/\.(KS|KQ)$/, '')) + ' · 외인 보유 ' + (r.fHold != null ? num(r.fHold, 2) : '—') + '%' + bsMini(r.symbol) + '</div></div>'
       + '<div class="ab-px">' + price(r.price, 'KR') + abChg(r.chg) + '</div></div>'
       + bmBars(r.fseq, r.oseq)
       + '<div class="metrics">'
@@ -3239,7 +3418,7 @@
     if(pp) pp.innerHTML = ph;
 
     var g = it.gauges || {};
-    var mh = '<div class="card" style="padding:14px 16px">' + gauge(it.pos)
+    var mh = bottomBlock(it) + '<div class="card" style="padding:14px 16px">' + gauge(it.pos)
       + '<div class="ind-grid" style="margin-top:12px">'
       + ind('RSI(14)', g.rsi14 != null ? num(g.rsi14, 1) : '—', g.rsi14 >= 70 ? 'am' : (g.rsi14 <= 30 ? 'bl' : ''))
       + ind('RSI(2)', g.rsi2 != null ? num(g.rsi2, 1) : '—', g.rsi2 <= 10 ? 'bl' : '')
