@@ -1235,11 +1235,17 @@
       if(!inQ(r)) return false;
       if(state.fibMkt!=='all' && fibMktOf(r).toLowerCase()!==state.fibMkt) return false;
       return true;
+    }).sort(function(a,b){
+      /* 200일선 위를 먼저(백테스트 PF 1.3→1.5, 신호는 숨기지 않음) */
+      var ga = a.above_200===true?0:1, gb = b.above_200===true?0:1;
+      return ga - gb;
     });
   }
   function fibBaseBadges(r, mk){
     var b = [];
     b.push(pill('피보 '+r.band_label+'σ','cyan'));
+    if(r.above_200===true) b.push(pill('200선 위','on'));
+    else if(r.above_200===false) b.push(pill('200선 아래','off'));
     if(r.ichi){
       b.push(pill(r.ichi.above_conv?'전환>기준':'전환<기준', r.ichi.above_conv?'on':'off'));
       b.push(pill('구름 '+(r.ichi.above_cloud?'위':'아래'), r.ichi.above_cloud?'on':'off'));
@@ -1613,7 +1619,12 @@
       if(v < state.minVol) return false;
       if((r.tv_unit||0) < state.minTV) return false;
       return true;
-    }).sort(function(a,b){ return Math.min(b.vol_ratio||0,b.tv_ratio||0)-Math.min(a.vol_ratio||0,a.tv_ratio||0); });
+    }).sort(function(a,b){
+      /* 200일선 위를 먼저 — 같은 신호라도 위쪽이 성적이 나았다(2026-12-14 백테스트) */
+      var ga = a.above_200===true?0:1, gb = b.above_200===true?0:1;
+      if(ga!==gb) return ga-gb;
+      return Math.min(b.vol_ratio||0,b.tv_ratio||0)-Math.min(a.vol_ratio||0,a.tv_ratio||0);
+    });
   }
 
   function renderSurge(){
@@ -1682,6 +1693,8 @@
   function surgeCard(r, kind){
     var mk = r.market;
     var badges = [];
+    if(r.above_200===true) badges.push(pill('200선 위','on'));
+    else if(r.above_200===false) badges.push(pill('200선 아래','off'));
     if(r.above_ma20) badges.push(pill('20일선 ↑','on'));
     else badges.push(pill('20일선 ↓','off'));
     if((r.vol_ratio||0)>=5) badges.push(pill('거래량 폭발','warn'));
@@ -2516,12 +2529,14 @@
       return '<span class="pill '+t+'">'+esc(x.label)+'</span>';
     }).join('');
     var at = (s.alertTags||[]).map(function(x){ return '<span class="pill wait">🔔 '+esc(x.label)+'</span>'; }).join('');
+    var gate = (s.above_200===true) ? '<span class="pill on">200선 위</span>'
+      : (s.above_200===false ? '<span class="pill off">200선 아래</span>' : '');
     return '<article class="card abg chartable"'+abAttr(s)+'>'
       + '<div class="ab-top"><span class="mkt '+mkt.toLowerCase()+'">'+mkt+'</span>'
       + '<div style="min-width:0;flex:1"><div class="ab-nm">'+esc(s.name)+'</div>'
       + '<div class="ab-sub">'+esc(s.symbol||'')+bsMini(s.symbol)+'</div></div>'
       + '<div class="ab-px">'+price(s.price, mkt)+abChg(s.chg)+'</div></div>'
-      + '<div class="ab-badges">'+star+st+at+abM5(s.m5)+'</div>'
+      + '<div class="ab-badges">'+star+gate+st+at+abM5(s.m5)+'</div>'
       + (s.line?'<div class="ab-line">'+esc(s.line)+'</div>':'')
       + '</article>';
   }
