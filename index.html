@@ -3363,6 +3363,9 @@
     var m = {};
     function put(o){ if(o && o.symbol && o.name) m[o.symbol] = o.name; }
     if(DATA){
+      /* 서버가 만든 종목명 사전(latest.json.names) — 어느 목록에나 붙는 이름의 1순위 */
+      var nm = DATA.names || {};
+      Object.keys(nm).forEach(function(k){ if(nm[k]) m[k] = nm[k]; });
       ((DATA.vcp || {}).kr || []).forEach(put);
       ((DATA.vcp || {}).us || []).forEach(put);
       (DATA.coil || []).forEach(put);
@@ -3438,6 +3441,13 @@
     h += '</div>';
     var SNAME = {};
     strat.forEach(function(s){ SNAME[s.key] = s.name; });
+    /* 원장에 없는 전략 키(관심군·주문표 등)도 영문 키가 그대로 새지 않게 하는 기본 라벨 */
+    var SNAME_ALL = {vcp:'변동성 압축', coil:'저항선 밀착', surge:'거래량 급증', pre:'급등 전조',
+      fib1:'피보볼밴①', fib2:'피보볼밴②', recovery:'리커버리', larry:'RSI(2)', ibs:'IBS',
+      bollinger:'볼린저 하단', kosdaq_rsi30:'코스닥 RSI30', fvg:'FVG', pullback:'급등주 첫 눌림목',
+      order:'실전 픽', breakretest:'돌파 리테스트'};
+    function sname(r){ return r.strategyName || SNAME[r.strategy] || SNAME_ALL[r.strategy] || r.strategy || ''; }
+    function rname(r){ return r.name || nameOf(r.symbol); }
     if(recent.length){
       h += '<div class="sec" style="margin:16px 0 6px"><h3>최근 신호 · 결과</h3><span class="cnt">' + recent.length + '</span><span class="hint">최신순</span></div>';
       h += '<div class="card" style="padding:4px 16px">';
@@ -3445,10 +3455,10 @@
         var st = LSTATUS[r.status] || LSTATUS.open;
         var emoji = '';
         strat.forEach(function(s){ if(s.key === r.strategy) emoji = s.emoji; });
-        h += '<div class="lrow" data-sym="' + esc(r.symbol) + '" data-nm="' + esc(nameOf(r.symbol)) + '" role="button" tabindex="0">'
+        h += '<div class="lrow" data-sym="' + esc(r.symbol) + '" data-nm="' + esc(rname(r)) + '" role="button" tabindex="0">'
           + '<span class="dt">' + esc(String(r.date || '').slice(5).replace('-', '/')) + '</span>'
-          + '<span style="min-width:0"><span class="nm2">' + esc(nameOf(r.symbol)) + '</span>'
-          + '<span class="st">' + emoji + ' ' + esc(SNAME[r.strategy] || r.strategy || '') + ' · ' + st.t + '</span></span>'
+          + '<span style="min-width:0"><span class="nm2">' + esc(rname(r)) + '</span>'
+          + '<span class="st">' + emoji + ' ' + esc(sname(r)) + ' · ' + st.t + '</span></span>'
           + '<span class="rt ' + st.c + '">' + (r.status === 'open' ? '진행' : (r.exit_pct != null ? signed(r.exit_pct, 1) : '—'))
           + '<small>' + (r.source === 'live' ? '오늘 신호' : '') + '</small></span></div>';
       });
