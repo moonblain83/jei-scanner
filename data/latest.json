@@ -6719,7 +6719,7 @@
    "emoji": "🚨",
    "name": "리커버리 매수법 (4분할)",
    "short": "30분 간격 · 미국장 23:30~06:00",
-   "count": 20,
+   "count": 23,
    "schedule": "30분 간격 · 한국장 상시 · 미국장 23:30~06:00 KST",
    "condition": "안전형 <b>RSI(14) &lt; 30</b> · 적극형 <b>RSI &lt; 35</b> → 4분할 매수, 평단 대비 <b>+7%</b> 익절 (한국형은 <b>−7%</b> 추가매수 · <b>+5%</b> 익절)",
    "groups": [
@@ -6850,6 +6850,27 @@
        "name": "마이크론",
        "price": 756.75,
        "chg": 6.62,
+       "market": "US"
+      },
+      {
+       "symbol": "PLTR",
+       "name": "팔란티어",
+       "price": 179.83,
+       "chg": -0.57,
+       "market": "US"
+      },
+      {
+       "symbol": "PANW",
+       "name": "팔로알토",
+       "price": 439.82,
+       "chg": 0.16,
+       "market": "US"
+      },
+      {
+       "symbol": "CRWD",
+       "name": "크라우드스트라이크",
+       "price": 231.4,
+       "chg": -1.35,
        "market": "US"
       }
      ]
@@ -11437,13 +11458,13 @@
   ],
   "vol_ratio_min": 500.0,
   "as_of": "2026-12-14",
-  "universe": 3225,
+  "universe": 3409,
   "count": 1,
   "nearCount": 55,
   "summary": {
    "count": 1,
    "near": 55,
-   "universe": 3225,
+   "universe": 3409,
    "kr": 1,
    "us": 0,
    "usUniverse": 46
@@ -18367,8 +18388,8 @@
  },
  "alertBoard": {
   "schema": 1,
-  "updated_at": "2026-12-14T22:43:44+09:00",
-  "updated_label": "12/14 22:43 KST",
+  "updated_at": "2026-12-14T22:47:44+09:00",
+  "updated_label": "12/14 22:47 KST",
   "rules": {
    "dup": "2개 이상 전략 동시 포착",
    "m5": "최근 완성 5분봉 ①종가>당일 누적 VWAP ②EMA(9)>EMA(21) ③양봉+직전 10봉 평균 거래량 1.2배",
@@ -19399,7 +19420,7 @@
  },
  "signalLedger": {
   "schema": 1,
-  "updated_at": "2026-12-14 22:43",
+  "updated_at": "2026-12-14 22:47",
   "rule": {
    "target": 5.0,
    "target2": 7.0,
@@ -20642,8 +20663,8 @@
  "recoverySignals": {
   "schema": 1,
   "asOf": "2026-12-14",
-  "universe": 20,
-  "universeLabel": "지정 20종목",
+  "universe": 23,
+  "universeLabel": "지정 23종목",
   "rule": "안전형 RSI(14)<30 · 적극형 RSI(14)<35 → 1차 진입(4분할 25만 원) · 미국 −10% / 한국 −7%씩 추가매수 · 미국 +7% / 한국 +5% 익절",
   "rsiMethod": "Wilder 평활 RSI(14) · 일봉 종가(🚨 30분 알림 check.sh와 같은 계산)",
   "holdings": [
@@ -20897,6 +20918,18 @@
     "heldElsewhere": null
    },
    {
+    "symbol": "CRWD",
+    "name": "크라우드스트라이크",
+    "market": "US",
+    "price": 231.4,
+    "chg": -1.35,
+    "rsi": 47.21,
+    "lastDate": "2026-12-11",
+    "threshold": 35.0,
+    "gap": 12.21,
+    "heldElsewhere": null
+   },
+   {
     "symbol": "ANET",
     "name": "아리스타",
     "market": "US",
@@ -20918,6 +20951,18 @@
     "lastDate": "2026-12-11",
     "threshold": 35.0,
     "gap": 16.65,
+    "heldElsewhere": null
+   },
+   {
+    "symbol": "PLTR",
+    "name": "팔란티어",
+    "market": "US",
+    "price": 179.83,
+    "chg": -0.57,
+    "rsi": 53.34,
+    "lastDate": "2026-12-11",
+    "threshold": 35.0,
+    "gap": 18.34,
     "heldElsewhere": null
    },
    {
@@ -20955,10 +21000,135 @@
     "threshold": 35.0,
     "gap": 25.28,
     "heldElsewhere": null
+   },
+   {
+    "symbol": "PANW",
+    "name": "팔로알토",
+    "market": "US",
+    "price": 439.82,
+    "chg": 0.16,
+    "rsi": 61.77,
+    "lastDate": "2026-12-11",
+    "threshold": 35.0,
+    "gap": 26.77,
+    "heldElsewhere": null
    }
   ],
   "heldCount": 2,
-  "waitingCount": 18,
+  "waitingCount": 21,
   "missing": []
+ },
+ "oversoldWatch": {
+  "schema": 1,
+  "asOf": "2026-12-11",
+  "label": "참고용 과매도 (200선 위 우량주)",
+  "rule": "200일선 위 + (RSI(14)≤35 또는 RSI(2)≤5 또는 IBS≤0.2) · 🚨 지정 리커버리 종목·ETF/레버리지는 제외 · 참고용(자동 알림 없음)",
+  "universe": 62,
+  "count": 6,
+  "items": [
+   {
+    "symbol": "BLK",
+    "name": "BLK",
+    "market": "US",
+    "price": 1087.12,
+    "chg": -0.36,
+    "rsi14": 35.17,
+    "rsi2": 4.2,
+    "ibs": 0.19,
+    "ma200": 1073.27,
+    "abovePct": 1.29,
+    "reasons": [
+     "RSI(2) 4.2",
+     "IBS 0.19"
+    ],
+    "rank": 1,
+    "lastDate": "2026-12-11"
+   },
+   {
+    "symbol": "AAPL",
+    "name": "AAPL",
+    "market": "US",
+    "price": 338.65,
+    "chg": -0.81,
+    "rsi14": 40.61,
+    "rsi2": 8.4,
+    "ibs": 0.119,
+    "ma200": 308.96,
+    "abovePct": 9.61,
+    "reasons": [
+     "IBS 0.12"
+    ],
+    "rank": 2,
+    "lastDate": "2026-12-11"
+   },
+   {
+    "symbol": "KO",
+    "name": "코카콜라",
+    "market": "US",
+    "price": 94.18,
+    "chg": -1.05,
+    "rsi14": 44.1,
+    "rsi2": 8.79,
+    "ibs": 0.033,
+    "ma200": 85.05,
+    "abovePct": 10.74,
+    "reasons": [
+     "IBS 0.03"
+    ],
+    "rank": 2,
+    "lastDate": "2026-12-11"
+   },
+   {
+    "symbol": "WMT",
+    "name": "월마트",
+    "market": "US",
+    "price": 124.17,
+    "chg": -0.36,
+    "rsi14": 44.81,
+    "rsi2": 6.7,
+    "ibs": 0.037,
+    "ma200": 119.0,
+    "abovePct": 4.35,
+    "reasons": [
+     "IBS 0.04"
+    ],
+    "rank": 2,
+    "lastDate": "2026-12-11"
+   },
+   {
+    "symbol": "CAH",
+    "name": "카디널헬스",
+    "market": "US",
+    "price": 267.29,
+    "chg": -0.2,
+    "rsi14": 48.23,
+    "rsi2": 26.71,
+    "ibs": 0.066,
+    "ma200": 229.99,
+    "abovePct": 16.22,
+    "reasons": [
+     "IBS 0.07"
+    ],
+    "rank": 2,
+    "lastDate": "2026-12-11"
+   },
+   {
+    "symbol": "ICE",
+    "name": "인터컨티넨탈거래소",
+    "market": "US",
+    "price": 180.04,
+    "chg": -0.59,
+    "rsi14": 58.92,
+    "rsi2": 32.25,
+    "ibs": 0.166,
+    "ma200": 156.13,
+    "abovePct": 15.31,
+    "reasons": [
+     "IBS 0.17"
+    ],
+    "rank": 2,
+    "lastDate": "2026-12-11"
+   }
+  ]
  }
 }

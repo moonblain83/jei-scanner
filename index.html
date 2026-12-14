@@ -832,6 +832,7 @@
   .nowline .nl{font-size:10px;font-weight:800;color:#B45309;background:var(--amber-dim);padding:3px 7px;border-radius:7px}
   .nowline b{font-weight:800;color:var(--ink2);margin-left:2px}
   .nowline .nmore{color:var(--ink4)}
+  .nowline .nt,.nowline .wt{flex:1 1 auto;min-width:0}
   /* 리커버리 1차 신규 신호(🚨 30분 알림 20종목) · 기준 각주 */
   .recwait .re-new{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)}
   .recwait .re-new .nh{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;color:var(--ink3)}
@@ -843,6 +844,15 @@
   .recwait .re-new .nr .pv{font-family:var(--num);font-size:11.5px;font-weight:800;color:var(--green)}
   .recwait .re-new .nr .kv b{font-family:var(--num);color:var(--ink2)}
   .recwait .re-foot{margin-top:8px;font-size:9.5px;font-weight:600;color:var(--ink4)}
+  /* 🔍 참고용 과매도 (200선 위 우량주) — 지정 리커버리와 구분해 접힘으로 */
+  .osd{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;padding:8px 2px;border-bottom:1px dashed var(--line);font-size:10.5px;font-weight:700;color:var(--ink3)}
+  .osd:last-of-type{border-bottom:0}
+  .osd .nm{font-size:12px;font-weight:800;color:var(--ink)}
+  .osd .nm i{font-style:normal;font-size:9.5px;font-weight:700;color:var(--ink4);margin-left:3px}
+  .osd .pv{font-family:var(--num);font-size:11.5px;font-weight:800;color:var(--ink2)}
+  .osd .kv{color:#B45309;font-weight:800}
+  .osd .ab{font-size:9.5px;color:var(--ink4);font-weight:700}
+  .osd-foot{margin-top:8px;font-size:9.5px;font-weight:600;color:var(--ink4);line-height:1.5}
 </style>
 </head>
 <body>
@@ -2872,16 +2882,16 @@
         return '<b>' + esc(r.symbol) + '</b>' + (r.name && r.name !== r.symbol ? '(' + esc(r.name) + ')' : '')
           + ' RSI ' + num(r.rsi, 1) + (r.heldElsewhere ? ' <span class="nmore">' + esc(r.heldElsewhere) + '</span>' : '');
       }).join(' · ');
-      h += '<div class="nowline"><span class="nl">🗓️ 1차 신호 없음</span>'
-        + (nt ? '지정 ' + rs.universe + '종목 중 가장 가까운 ' + nt : '지정 ' + rs.universe + '종목 모두 문턱 위') + '</div>';
+      h += '<div class="nowline"><span class="nl">🗓️ 1차 신호 없음</span><span class="nt">'
+        + (nt ? '지정 ' + rs.universe + '종목 중 가장 가까운 ' + nt : '지정 ' + rs.universe + '종목 모두 문턱 위') + '</span></div>';
     }
     var w = ((b && b.watch) || []), seen = {}, uniq = [];
     w.forEach(function(x){ if(!x || seen[x.symbol]) return; seen[x.symbol] = 1; uniq.push(x); });
     if(uniq.length){
-      h += '<div class="nowline"><span class="nl">🔔 지금 조건 충족</span>';
-      h += uniq.slice(0, 4).map(function(x){ return esc(x.name) + '<b>' + esc(x.label) + '</b>'; }).join(' · ');
-      if(uniq.length > 4) h += ' <span class="nmore">외 ' + (uniq.length - 4) + '</span>';
-      h += '</div>';
+      h += '<div class="nowline"><span class="nl">🔔 지금 조건 충족</span><span class="wt">'
+        + uniq.slice(0, 4).map(function(x){ return esc(x.name) + ' <b>' + esc(x.label) + '</b>'; }).join(' · ')
+        + (uniq.length > 4 ? ' <span class="nmore">외 ' + (uniq.length - 4) + '</span>' : '')
+        + '</span></div>';
     }
     if(rs.universe){
       h += '<div class="re-foot">'
@@ -2892,6 +2902,25 @@
     }
     h += '</div>';
     return h;
+  }
+
+  /* ── 🔍 참고용 과매도 (200선 위 우량주) — 지정 리커버리와 섞이지 않게 따로, 기본 접힘 ── */
+  function oversoldRefHtml(){
+    var ow = ((DATA || {}).oversoldWatch) || null;
+    if(!ow || !ow.label) return '';
+    var items = ow.items || [];
+    var inner = items.map(function(r){
+      var mkt = r.market || 'US';
+      return '<div class="osd chartable" role="button" tabindex="0" data-sym="' + esc(r.symbol) + '" data-nm="' + esc(r.name)
+        + '" data-px="' + esc(r.price) + '" data-chg="' + (r.chg != null ? esc(r.chg) : '') + '" title="' + esc(r.name) + ' 차트 보기">'
+        + '<span class="nm">' + esc(r.name) + (r.name && r.name !== r.symbol ? '<i>' + esc(r.symbol) + '</i>' : '') + '</span>'
+        + '<span class="pv">' + price(r.price, mkt) + '</span>'
+        + '<span class="kv">' + esc((r.reasons || []).join(' · ')) + '</span>'
+        + '<span class="ab">200선 ' + signed(r.abovePct, 1) + '</span></div>';
+    }).join('');
+    if(!items.length) inner = '<div class="osd-foot">지금 조건(200일선 위 + 단기 과매도)에 맞는 종목이 없어요 — 30분 스캔마다 다시 봅니다</div>';
+    inner += '<div class="osd-foot">' + esc(ow.rule || '') + (ow.asOf ? ' · 기준 ' + esc(String(ow.asOf).slice(5).replace('-', '/')) : '') + '</div>';
+    return fold('🔍 ' + esc(ow.label), items.length + '종목', inner);
   }
 
   /* ── 🌟 오늘 할 것: 실전 픽 주문표 + 내 보유·리커버리 (한눈에·매매알림 공통) ── */
@@ -2906,6 +2935,7 @@
     var rows = holdRowsHtml(b);
     h += rows || emptyBox('지금 들고 있는 종목이 없어요', '매수 체결을 알려주시면 여기에 뜹니다');
     h += recoveryWaitHtml(b);
+    h += oversoldRefHtml();
     return h;
   }
 
