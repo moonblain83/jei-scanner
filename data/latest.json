@@ -11437,13 +11437,13 @@
   ],
   "vol_ratio_min": 500.0,
   "as_of": "2026-12-14",
-  "universe": 2949,
+  "universe": 2995,
   "count": 1,
   "nearCount": 55,
   "summary": {
    "count": 1,
    "near": 55,
-   "universe": 2949,
+   "universe": 2995,
    "kr": 1,
    "us": 0,
    "usUniverse": 46
@@ -18367,8 +18367,8 @@
  },
  "alertBoard": {
   "schema": 1,
-  "updated_at": "2026-12-14T22:19:02+09:00",
-  "updated_label": "12/14 22:19 KST",
+  "updated_at": "2026-12-14T22:22:43+09:00",
+  "updated_label": "12/14 22:22 KST",
   "rules": {
    "dup": "2개 이상 전략 동시 포착",
    "m5": "최근 완성 5분봉 ①종가>당일 누적 VWAP ②EMA(9)>EMA(21) ③양봉+직전 10봉 평균 거래량 1.2배",
@@ -19436,7 +19436,7 @@
  },
  "signalLedger": {
   "schema": 1,
-  "updated_at": "2026-12-14 22:19",
+  "updated_at": "2026-12-14 22:22",
   "rule": {
    "target": 5.0,
    "target2": 7.0,
