@@ -823,7 +823,7 @@
   .hld{padding:14px 16px;margin:9px 0;cursor:pointer}
   .hld .hl-k{display:flex;flex-wrap:wrap;gap:5px 10px;align-items:baseline;margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)}
 
-  /* 리커버리 대기 · 지금 조건 충족 줄 */
+  /* 리커버리 대기 — 보유 다음 분할 칩 + 1차 신규 신호만 (단기 스윙 조건 충족은 매매알림 탭) */
   .recwait{margin:9px 0 0;padding:12px 15px}
   .recwait .rh{display:flex;align-items:baseline;gap:7px;font-size:11.5px;font-weight:800;color:var(--ink2)}
   .recwait .rh span{margin-left:auto;font-size:10px;color:var(--ink3);font-weight:700}
@@ -2844,7 +2844,7 @@
     var rec = holds.filter(function(x){ return x.strategy && String(x.strategy).indexOf('리커버리') >= 0 && x.avg && x.price; });
     var ent = rs.entries || [], near = rs.nearMiss || [];
     var h = '<div class="card recwait"><div class="rh">🔁 리커버리 대기<span>'
-      + (rs.universe ? esc(rs.universeLabel + ' · 다음 분할 · 1차 신규') : '다음 분할 자리 · 지금 살 만한 곳')
+      + (rs.universe ? esc(rs.universeLabel + ' · 다음 분할 · 1차 신규') : '다음 분할 자리 · 1차 신규 신호')
       + '</span></div>';
     if(!rec.length){
       h += '<div class="nowline">리커버리로 들고 있는 종목이 없어요 · 1차 신호는 30분 알림으로 옵니다</div>';
@@ -2897,19 +2897,9 @@
       h += '<div class="nowline"><span class="nl">🗓️ 1차 신호 없음</span><span class="nt">'
         + (nt ? '지정 ' + rs.universe + '종목 중 가장 가까운 ' + nt : '지정 ' + rs.universe + '종목 모두 문턱 위') + '</span></div>';
     }
-    var w = ((b && b.watch) || []), seen = {}, uniq = [];
-    w.forEach(function(x){ if(!x || seen[x.symbol]) return; seen[x.symbol] = 1; uniq.push(x); });
-    if(uniq.length){
-      h += '<div class="nowline"><span class="nl">🔔 지금 조건 충족</span><span class="wt">'
-        + uniq.slice(0, 4).map(function(x){
-            return '<span class="nkc chartable" role="button" tabindex="0" data-sym="' + esc(x.symbol || '') + '"'
-              + ' data-nm="' + esc(x.name) + '" data-px="' + (x.price != null ? esc(x.price) : '') + '"'
-              + ' data-chg="' + (x.chg != null ? esc(x.chg) : '') + '" title="' + esc(x.name) + ' 차트 보기">'
-              + esc(x.name) + ' <b>' + esc(x.label) + '</b></span>';
-          }).join(' · ')
-        + (uniq.length > 4 ? ' <span class="nmore">외 ' + (uniq.length - 4) + '</span>' : '')
-        + '</span></div>';
-    }
+    /* 🔔 지금 조건 충족(단기 스윙 IBS/RSI2/FVG)은 여기서 그리지 않는다 —
+       2026-12-14 제이님: 리커버리 카드 안에 섞여 "매수해도 좋다는 뜻?" 혼동을 줬다.
+       그 목록은 🎯 매매알림 탭의 '🔔 관심군 조건 충족'(b.watch)에 그대로 남는다. */
     if(rs.universe){
       h += '<div class="re-foot">'
         + esc(rs.universeLabel + ' · RSI(14) Wilder · '
