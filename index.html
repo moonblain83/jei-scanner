@@ -832,6 +832,17 @@
   .nowline .nl{font-size:10px;font-weight:800;color:#B45309;background:var(--amber-dim);padding:3px 7px;border-radius:7px}
   .nowline b{font-weight:800;color:var(--ink2);margin-left:2px}
   .nowline .nmore{color:var(--ink4)}
+  /* 리커버리 1차 신규 신호(🚨 30분 알림 20종목) · 기준 각주 */
+  .recwait .re-new{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)}
+  .recwait .re-new .nh{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;color:var(--ink3)}
+  .recwait .re-new .nh .nl{font-size:10px;font-weight:800;color:#0B8A50;background:var(--green-dim);padding:3px 7px;border-radius:7px}
+  .recwait .re-new .nh em{margin-left:auto;font-style:normal;font-size:10px;font-weight:700;color:var(--ink4)}
+  .recwait .re-new .nr{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;margin-top:6px;font-size:10.5px;font-weight:700;color:var(--ink3);line-height:1.5}
+  .recwait .re-new .nr .nm{font-size:11.5px;font-weight:800;color:var(--ink)}
+  .recwait .re-new .nr .nm i{font-style:normal;font-size:9.5px;font-weight:700;color:var(--ink4);margin-left:2px}
+  .recwait .re-new .nr .pv{font-family:var(--num);font-size:11.5px;font-weight:800;color:var(--green)}
+  .recwait .re-new .nr .kv b{font-family:var(--num);color:var(--ink2)}
+  .recwait .re-foot{margin-top:8px;font-size:9.5px;font-weight:600;color:var(--ink4)}
 </style>
 </head>
 <body>
@@ -2756,8 +2767,11 @@
     var mkt = hv.market || 'US';
     var avg = (hv.avg != null) ? Number(hv.avg) : null;
     var px = (hv.price != null) ? Number(hv.price) : null;
-    var tgt = avg ? (mkt === 'US' ? Math.round(avg * 1.07 * 100) / 100 : Math.round(avg * 1.05)) : null;
-    var next = avg ? (mkt === 'US' ? Math.round(avg * 0.90 * 100) / 100 : Math.round(avg * 0.93)) : null;
+    var rh = recHoldOf(hv.symbol);
+    var tgt = (rh && rh.tpPrice != null) ? Number(rh.tpPrice)
+      : (avg ? (mkt === 'US' ? Math.round(avg * 1.07 * 100) / 100 : Math.round(avg * 1.05)) : null);
+    var next = (rh && rh.nextTranchePrice != null) ? Number(rh.nextTranchePrice)
+      : (avg ? (mkt === 'US' ? Math.round(avg * 0.90 * 100) / 100 : Math.round(avg * 0.93)) : null);
     var toTgt = (px && tgt) ? (tgt / px - 1) * 100 : null;
     var shares = (hv.shares != null) ? num(hv.shares, 0) + '주' : '—';
     var strat = hv.strategy || '리커버리';
@@ -2774,7 +2788,8 @@
       + (tgt != null ? '<span class="ab-next">익절 ' + price(tgt, mkt) + (toTgt != null ? '까지 ' + signed(toTgt, 1) : '') + '</span>' : '')
       + '</div>'
       + '<details class="more"><summary>상세 지표 보기 <span class="c3">▾</span></summary><div class="hl-k">'
-      + (next != null ? '<span>다음 분할(2차) ' + price(next, mkt) + '</span>' : '')
+      + (next != null ? '<span>다음 분할 ' + (rh && rh.tranches ? (Number(rh.tranches) + 1) + '차' : '2차') + ' ' + price(next, mkt)
+          + (rh && rh.ruleDropPct != null ? ' (' + String(rh.ruleDropPct).replace('-', '−') + '%)' : '') + '</span>' : '')
       + (hv.value != null ? '<span>평가 ' + esc(manwon(hv.value)) + '</span>' : '')
       + (hv.pnl != null ? '<span>손익 ' + (hv.pnl > 0 ? '+' : '') + esc(manwon(hv.pnl)) + '</span>' : '')
       + '</div></details>'
@@ -2797,25 +2812,68 @@
     return out;
   }
 
-  /* ── 리커버리 대기: 보유 종목의 다음 분할(2차) 자리 ── */
+  /* ── 🔂 리커버리 신호 — 🚨 30분 알림(check.sh 지정 20종목)을 화면에 그대로 연결 ── */
+  function recSignals(){ return ((DATA || {}).recoverySignals) || null; }
+  function recHoldOf(sym){
+    var hs = ((recSignals() || {}).holdings) || [];
+    for(var i=0;i<hs.length;i++){ if(hs[i] && hs[i].symbol === sym) return hs[i]; }
+    return null;
+  }
+
+  /* ── 리커버리 대기: 보유 종목의 다음 분할 자리 + 지정 20종목 1차 신규 신호 ── */
   function recoveryWaitHtml(b){
+    var rs = recSignals() || {};
     var holds = (((DATA || {}).book || {}).holding || []).filter(function(x){ return x && x.symbol && x.shares; });
     var rec = holds.filter(function(x){ return x.strategy && String(x.strategy).indexOf('리커버리') >= 0 && x.avg && x.price; });
-    var h = '<div class="card recwait"><div class="rh">🔁 리커버리 대기<span>다음 분할 자리 · 지금 살 만한 곳</span></div>';
+    var ent = rs.entries || [], near = rs.nearMiss || [];
+    var h = '<div class="card recwait"><div class="rh">🔁 리커버리 대기<span>'
+      + (rs.universe ? esc(rs.universeLabel + ' · 다음 분할 · 1차 신규') : '다음 분할 자리 · 지금 살 만한 곳')
+      + '</span></div>';
     if(!rec.length){
       h += '<div class="nowline">리커버리로 들고 있는 종목이 없어요 · 1차 신호는 30분 알림으로 옵니다</div>';
     }else{
       h += '<div class="rw">';
       rec.forEach(function(x){
         var mkt = x.market || 'US';
-        var next = mkt === 'US' ? Math.round(Number(x.avg) * 0.90 * 100) / 100 : Math.round(Number(x.avg) * 0.93);
+        var rh = recHoldOf(x.symbol);
+        var next = (rh && rh.nextTranchePrice != null) ? Number(rh.nextTranchePrice)
+          : (mkt === 'US' ? Math.round(Number(x.avg) * 0.90 * 100) / 100 : Math.round(Number(x.avg) * 0.93));
+        if(!next) return;
         var gap = (Number(x.price) / next - 1) * 100;
         var hit = Number(x.price) <= next;
-        h += '<span title="' + (hit ? '지금 2차 추가매수 자리예요' : '현재가가 자리보다 위 · 이만큼 더 내려오면 2차') + '">'
-          + esc(x.name) + ' 2차 <b class="' + (hit ? 'hit' : '') + '">' + price(next, mkt) + '</b> '
+        var th = (rh && rh.tranches) ? (Number(rh.tranches) + 1) + '차' : '2차';
+        var tip = hit ? ('지금 ' + th + ' 추매 자리')
+          : (signed(-gap, 1) + ' 더 내려오면 ' + th + ' 자리');
+        if(rh && rh.lastBuyPrice) tip += ' · 마지막 매수 ' + price(Number(rh.lastBuyPrice), mkt)
+          + ' ' + String(rh.ruleDropPct).replace('-', '−') + '%';
+        h += '<span title="' + esc(tip) + '">'
+          + esc(x.name) + ' ' + th + ' <b class="' + (hit ? 'hit' : '') + '">' + price(next, mkt) + '</b> '
           + (hit ? '지금 자리' : signed(-gap, 1) + ' 더') + '</span>';
       });
       h += '</div>';
+    }
+    /* 지정 20종목 1차 신규 신호 — 있으면 종목·현재가·RSI·1차 진입가·익절, 없으면 가장 가까운 1~2종목 */
+    if(ent.length){
+      h += '<div class="re-new"><div class="nh"><span class="nl">🆕 1차 신규 매수 신호</span><em>' + ent.length + '종목</em></div>';
+      ent.slice(0, 3).forEach(function(r){
+        var mkt = r.market || 'US';
+        h += '<div class="nr chartable" role="button" tabindex="0" data-sym="' + esc(r.symbol) + '" data-nm="' + esc(r.name)
+          + '" data-px="' + esc(r.price) + '" data-chg="' + (r.chg != null ? esc(r.chg) : '') + '" title="' + esc(r.name) + ' 차트 보기">'
+          + '<span class="nm">' + esc(r.name) + '<i>' + esc(r.symbol) + '</i></span>'
+          + '<span class="pv">' + price(r.price, mkt) + '</span>'
+          + '<span class="kv">RSI <b>' + num(r.rsi, 1) + '</b></span>'
+          + '<span class="kv">1차 진입 ' + price(r.entryPrice, mkt) + '</span>'
+          + '<span class="kv">익절 ' + price(r.tpPrice, mkt) + '</span></div>';
+      });
+      if(ent.length > 3) h += '<div class="nowline"><span class="nmore">외 ' + (ent.length - 3) + '종목</span></div>';
+      h += '</div>';
+    }else if(rs.universe){
+      var nt = near.slice(0, 2).map(function(r){
+        return '<b>' + esc(r.symbol) + '</b>' + (r.name && r.name !== r.symbol ? '(' + esc(r.name) + ')' : '')
+          + ' RSI ' + num(r.rsi, 1) + (r.heldElsewhere ? ' <span class="nmore">' + esc(r.heldElsewhere) + '</span>' : '');
+      }).join(' · ');
+      h += '<div class="nowline"><span class="nl">🗓️ 1차 신호 없음</span>'
+        + (nt ? '지정 ' + rs.universe + '종목 중 가장 가까운 ' + nt : '지정 ' + rs.universe + '종목 모두 문턱 위') + '</div>';
     }
     var w = ((b && b.watch) || []), seen = {}, uniq = [];
     w.forEach(function(x){ if(!x || seen[x.symbol]) return; seen[x.symbol] = 1; uniq.push(x); });
@@ -2824,6 +2882,13 @@
       h += uniq.slice(0, 4).map(function(x){ return esc(x.name) + '<b>' + esc(x.label) + '</b>'; }).join(' · ');
       if(uniq.length > 4) h += ' <span class="nmore">외 ' + (uniq.length - 4) + '</span>';
       h += '</div>';
+    }
+    if(rs.universe){
+      h += '<div class="re-foot">'
+        + esc(rs.universeLabel + ' · RSI(14) Wilder · '
+          + (rs.asOf ? String(rs.asOf).slice(5).replace('-', '/') + ' 일봉 종가' : '일봉 종가')
+          + ' · 🚨 30분 알림과 같은 기준')
+        + '</div>';
     }
     h += '</div>';
     return h;
