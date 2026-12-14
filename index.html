@@ -2833,9 +2833,10 @@
   function todayFocusHtml(b){
     b = b || {};
     var h = renderOrderSheet(b);
+    var nHold = (((DATA || {}).book || {}).holding || []).filter(function(x){ return x && x.shares; }).length;
+    var nMock = (b.positions || []).filter(function(p){ return p && p.kind === 'mock'; }).length;
     h += '<div class="sec" style="margin-top:18px"><h2>📌 내 보유 · 리커버리 대기</h2>'
-      + '<span class="cnt">' + (((DATA || {}).book || {}).holding || []).filter(function(x){ return x && x.shares; }).length
-      + (b && b.positions ? '+ ' + (b.positions || []).filter(function(p){ return p && p.kind === 'mock'; }).length + '모의' : '') + '</span>'
+      + '<span class="cnt">' + nHold + '종목' + (nMock ? ' · 모의 ' + nMock : '') + '</span>'
       + '<span class="hint">수익률 · 목표가</span></div>';
     var rows = holdRowsHtml(b);
     h += rows || emptyBox('지금 들고 있는 종목이 없어요', '매수 체결을 알려주시면 여기에 뜹니다');
