@@ -211,6 +211,9 @@
   .chartable{cursor:pointer;transition:transform .12s ease}
   .chartable:active{transform:scale(.988)}
   .chip.chartable:active,.hold.chartable:active,.trade.chartable:active{background:var(--bg2)}
+  .recwait .rw span.chartable:active{background:var(--card3)}
+  .nowline .nkc{padding:1px 5px;border-radius:7px;background:var(--bg2)}
+  .nowline .nkc:active{background:var(--card3)}
 
   /* 5분봉 */
   .m5row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -2121,20 +2124,6 @@
     naverUs: naverUsUrl
   };
 
-  /* 카드/칩/행에서 종목 정보 찾기 */
-  function cmData(node, box){
-    var t = node;
-    while(t && t !== box && t !== document){
-      if(t.getAttribute){
-        var sym = t.getAttribute('data-sym');
-        if(sym) return {sym:sym, nm:t.getAttribute('data-nm') || sym,
-          px:t.getAttribute('data-px'), chg:t.getAttribute('data-chg')};
-      }
-      t = t.parentNode;
-    }
-    return null;
-  }
-
   function cmAct(href, label, pri, icon){
     return '<a class="cm-act' + (pri ? ' pri' : '') + '" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">'
       + '<span>' + icon + '</span>' + esc(label) + '</a>';
@@ -2578,31 +2567,48 @@
     if(cmCurT && cmChart) buildChart(cmCurT, cmSeq);
   }
 
+  /* 문서 한 곳에서 위임 — 예전엔 컨테이너 셀렉터를 손으로 나열해 #homeFocus(한눈에 탭의
+     주문표·보유·리커버리 칩)가 빠져 눌러도 아무 일이 없었다. 이제 data-sym만 붙으면
+     어느 섹션이든(새로 생긴 섹션도) 자동으로 차트가 열린다. */
+  function cmHit(node){
+    var t = node;
+    while(t && t !== document){
+      if(t.getAttribute && t.getAttribute('data-sym')) return t;
+      t = t.parentNode;
+    }
+    return null;
+  }
+  function cmSkip(node, box){
+    /* 접힘/펼침(summary)과 그 안의 링크·버튼·입력은 원래 동작을 지킨다 */
+    var t = node;
+    while(t && t !== document){
+      var tag = t.tagName ? String(t.tagName).toUpperCase() : '';
+      if(tag === 'SUMMARY' || tag === 'A' || tag === 'BUTTON' || tag === 'INPUT'
+        || tag === 'SELECT' || tag === 'TEXTAREA' || tag === 'LABEL') return true;
+      if(t === box) return false;
+      t = t.parentNode;
+    }
+    return false;
+  }
+  function cmFromEvent(ev){
+    if(!ev || ev.defaultPrevented) return;
+    var box = cmHit(ev.target);
+    if(!box || cmSkip(ev.target, box)) return;
+    cmOpen({sym: box.getAttribute('data-sym'), nm: box.getAttribute('data-nm') || box.getAttribute('data-sym'),
+      px: box.getAttribute('data-px'), chg: box.getAttribute('data-chg')});
+  }
   function cmBind(){
-    ['#vcpList', '#regimeList', '#coilList', '#fibC1List', '#fibC2List', '#fibNearList', '#surgeList', '#preList', '#bigList', '#flowTopList', '#flow4Body', '#flowThemeList', '#alertList', '#alertBoard', '#volumePullback', '#preSurgeEntries', '#keepWatch', '#leaderWatch', '#wiggleWatch', '#bookBody', '#homeTop', '#homeScan', '#ledgerPanel', '#bigMoneyBody'].forEach(function(sel){
-      var box = $(sel);
-      if(!box || typeof box.addEventListener !== 'function') return;
-      box.addEventListener('click', function(ev){
-        /* 접힘/펼침(summary)을 누를 땐 차트를 열지 않는다 */
-        var tg = ev.target;
-        while(tg && tg !== box){
-          if(tg.tagName === 'SUMMARY') return;
-          tg = tg.parentNode;
-        }
-        var d = cmData(ev.target, box);
-        if(d) cmOpen(d);
+    if(document.addEventListener){
+      document.addEventListener('click', cmFromEvent);
+      document.addEventListener('keydown', function(ev){
+        var k = ev && ev.key;
+        if(k !== 'Enter' && k !== ' ' && k !== 'Spacebar') return;
+        var box = cmHit(ev.target);
+        if(!box || !box.getAttribute('role') || cmSkip(ev.target, box)) return;
+        if(ev.preventDefault) ev.preventDefault();
+        cmFromEvent(ev);
       });
-      box.addEventListener('keydown', function(ev){
-        if(ev.key !== 'Enter' && ev.key !== ' ' && ev.key !== 'Spacebar') return;
-        var tg = ev.target;
-        while(tg && tg !== box){
-          if(tg.tagName === 'SUMMARY') return;
-          tg = tg.parentNode;
-        }
-        var d = cmData(ev.target, box);
-        if(d){ ev.preventDefault(); cmOpen(d); }
-      });
-    });
+    }
     var x = $('#cmX'); if(x) x.addEventListener('click', cmClose);
     var bd = $('#cmBd'); if(bd) bd.addEventListener('click', cmClose);
     /* 상세 서브탭(차트·자리 / 닮은 과거 / 수급·지표) */
@@ -2856,7 +2862,9 @@
           : (signed(-gap, 1) + ' 더 내려오면 ' + th + ' 자리');
         if(rh && rh.lastBuyPrice) tip += ' · 마지막 매수 ' + price(Number(rh.lastBuyPrice), mkt)
           + ' ' + String(rh.ruleDropPct).replace('-', '−') + '%';
-        h += '<span title="' + esc(tip) + '">'
+        h += '<span class="chartable" role="button" tabindex="0" title="' + esc(x.name + ' 차트 보기 · ' + tip) + '"'
+          + ' data-sym="' + esc(x.symbol) + '" data-nm="' + esc(x.name) + '"'
+          + ' data-px="' + (x.price != null ? esc(x.price) : '') + '" data-chg="' + (x.pct != null ? esc(x.pct) : '') + '">'
           + esc(x.name) + ' ' + th + ' <b class="' + (hit ? 'hit' : '') + '">' + price(next, mkt) + '</b> '
           + (hit ? '지금 자리' : signed(-gap, 1) + ' 더') + '</span>';
       });
@@ -2879,8 +2887,11 @@
       h += '</div>';
     }else if(rs.universe){
       var nt = near.slice(0, 2).map(function(r){
-        return '<b>' + esc(r.symbol) + '</b>' + (r.name && r.name !== r.symbol ? '(' + esc(r.name) + ')' : '')
-          + ' RSI ' + num(r.rsi, 1) + (r.heldElsewhere ? ' <span class="nmore">' + esc(r.heldElsewhere) + '</span>' : '');
+        return '<span class="nkc chartable" role="button" tabindex="0" data-sym="' + esc(r.symbol) + '"'
+          + ' data-nm="' + esc(r.name || r.symbol) + '" data-px="' + (r.price != null ? esc(r.price) : '') + '"'
+          + ' data-chg="' + (r.chg != null ? esc(r.chg) : '') + '" title="' + esc((r.name || r.symbol)) + ' 차트 보기">'
+          + '<b>' + esc(r.symbol) + '</b>' + (r.name && r.name !== r.symbol ? '(' + esc(r.name) + ')' : '')
+          + ' RSI ' + num(r.rsi, 1) + (r.heldElsewhere ? ' <span class="nmore">' + esc(r.heldElsewhere) + '</span>' : '') + '</span>';
       }).join(' · ');
       h += '<div class="nowline"><span class="nl">🗓️ 1차 신호 없음</span><span class="nt">'
         + (nt ? '지정 ' + rs.universe + '종목 중 가장 가까운 ' + nt : '지정 ' + rs.universe + '종목 모두 문턱 위') + '</span></div>';
@@ -2889,7 +2900,12 @@
     w.forEach(function(x){ if(!x || seen[x.symbol]) return; seen[x.symbol] = 1; uniq.push(x); });
     if(uniq.length){
       h += '<div class="nowline"><span class="nl">🔔 지금 조건 충족</span><span class="wt">'
-        + uniq.slice(0, 4).map(function(x){ return esc(x.name) + ' <b>' + esc(x.label) + '</b>'; }).join(' · ')
+        + uniq.slice(0, 4).map(function(x){
+            return '<span class="nkc chartable" role="button" tabindex="0" data-sym="' + esc(x.symbol || '') + '"'
+              + ' data-nm="' + esc(x.name) + '" data-px="' + (x.price != null ? esc(x.price) : '') + '"'
+              + ' data-chg="' + (x.chg != null ? esc(x.chg) : '') + '" title="' + esc(x.name) + ' 차트 보기">'
+              + esc(x.name) + ' <b>' + esc(x.label) + '</b></span>';
+          }).join(' · ')
         + (uniq.length > 4 ? ' <span class="nmore">외 ' + (uniq.length - 4) + '</span>' : '')
         + '</span></div>';
     }
@@ -3979,7 +3995,12 @@
       if(!list || !list.length) return '';
       var c = '<div class="card bm-rank"><div class="bm-rt">' + title + '</div>';
       list.forEach(function(x, i){
-        c += '<div class="bm-r"><span class="i">' + (i + 1) + '</span>'
+        var mk = x.symbol
+          ? ' data-sym="' + esc(x.symbol) + '" data-nm="' + esc(x.name || x.symbol) + '"'
+            + ' data-px="' + (x.price != null ? esc(x.price) : '') + '" data-chg="' + (x.chg != null ? esc(x.chg) : '') + '"'
+            + ' role="button" tabindex="0" title="' + esc(x.name || x.symbol) + ' 차트 보기"'
+          : '';
+        c += '<div class="bm-r' + (x.symbol ? ' chartable' : '') + '"' + mk + '><span class="i">' + (i + 1) + '</span>'
           + '<span class="n">' + esc(x.name) + (x.consec >= 3 ? '<small>' + x.consec + '일 연속</small>' : '') + '</span>'
           + '<span class="v" style="color:' + ((x[key] || 0) >= 0 ? 'var(--pos)' : 'var(--neg)') + '">'
           + (key === 'consec' ? (x.consec || 0) + '일' : eok(x[key])) + '</span></div>';
@@ -4237,7 +4258,6 @@
   }
 
   /* ══════════════ 🔍 관찰 종목 (WATCH_KEEP · 자동 알림 없음) ══════════════ */
-  var KW_BOUND = false;
   function kwCard(x){
     var mkt = x.market || 'KR';
     var th = (x.disp25Th != null ? x.disp25Th : 112);
@@ -4262,7 +4282,7 @@
       + '<div class="ab-line">' + esc(x.memo || '') + '</div>'
       + '</article>';
   }
-  function renderKeepWatch(){
+  function renderKeepWatch(){  /* 카드 클릭 → 차트는 cmBind(문서 위임)가 맡는다 */
     var box = $('#keepWatch');
     if(!box) return;
     var w = (DATA && DATA.keepWatch) || null;
@@ -4278,22 +4298,9 @@
     var h = items.map(kwCard).join('');
     h += '<p class="note" style="margin:8px 4px 0">' + esc(w.note || '') + '</p>';
     box.innerHTML = fold('🔍 ' + esc(w.label || '관찰 종목'), items.length + '종목', h);
-    if(!KW_BOUND){
-      KW_BOUND = true;
-      box.addEventListener('click', function(ev){
-        var d = cmData(ev.target, box);
-        if(d) cmOpen(d);
-      });
-      box.addEventListener('keydown', function(ev){
-        if(ev.key !== 'Enter' && ev.key !== ' ' && ev.key !== 'Spacebar') return;
-        var d = cmData(ev.target, box);
-        if(d){ ev.preventDefault(); cmOpen(d); }
-      });
-    }
   }
 
   /* ══════════════ 🏗️ 윌리엄 인프라·수수료 관찰 (ICE·VRT·ECL·ETN) ══════════════ */
-  var WW_BOUND = false;
   function wwCard(x){
     var it = intelOf(x.symbol) || {};
     var b = it.bottom || x.bottom || {}, v = it.value || x.value || {}, rs = it.rs || x.rs || {}, pos = it.pos || x.pos || null;
@@ -4320,7 +4327,7 @@
       + (pos ? gauge(pos, true) : '')
       + '</article>';
   }
-  function renderWilliamWatch(){
+  function renderWilliamWatch(){  /* 카드 클릭 → 차트는 cmBind(문서 위임)가 맡는다 */
     var box = $('#williamWatch');
     if(!box) return;
     var w = (DATA && DATA.williamWatch) || null;
@@ -4337,18 +4344,6 @@
     h += items.map(wwCard).join('');
     h += '<p class="note" style="margin:8px 4px 0">' + esc(w.note || '') + '</p>';
     box.innerHTML = fold('🏗️ ' + esc(w.label || '윌리엄 인프라·수수료 관찰'), items.length + '종목', h);
-    if(!WW_BOUND){
-      WW_BOUND = true;
-      box.addEventListener('click', function(ev){
-        var d = cmData(ev.target, box);
-        if(d) cmOpen(d);
-      });
-      box.addEventListener('keydown', function(ev){
-        if(ev.key !== 'Enter' && ev.key !== ' ' && ev.key !== 'Spacebar') return;
-        var d = cmData(ev.target, box);
-        if(d){ ev.preventDefault(); cmOpen(d); }
-      });
-    }
   }
 
   /* 억·만 단위 축약 (장부 합계) */
