@@ -9105,24 +9105,7 @@
     "entry": 106.57,
     "stop": 99.11,
     "near": false,
-    "tv5_musd": 390.3,
-    "m5": {
-     "score": 3,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": true,
-     "c3_vol": true,
-     "vwap_gap_pct": 1.09,
-     "vol_ratio": 9.21,
-     "bar_time": "12/11 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 113.2,
-     "vwap": 111.9772,
-     "vol": 777455,
-     "avg_vol10": 84432.1,
-     "ema9": 112.2833,
-     "ema21": 112.1828
-    }
+    "tv5_musd": 390.3
    },
    {
     "symbol": "001720.KS",
@@ -10057,13 +10040,13 @@
   ],
   "vol_ratio_min": 500.0,
   "as_of": "2026-12-11",
-  "universe": 2489,
+  "universe": 2535,
   "count": 0,
   "nearCount": 22,
   "summary": {
    "count": 0,
    "near": 22,
-   "universe": 2489,
+   "universe": 2535,
    "kr": 0,
    "us": 0,
    "usUniverse": 46
@@ -10215,24 +10198,7 @@
      "②"
     ],
     "missLabel": "거래량",
-    "near": true,
-    "m5": {
-     "score": 3,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": true,
-     "c3_vol": true,
-     "vwap_gap_pct": 2.06,
-     "vol_ratio": 7.0,
-     "bar_time": "12/11 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 32.16,
-     "vwap": 31.5104,
-     "vol": 260444,
-     "avg_vol10": 37201.2,
-     "ema9": 31.8678,
-     "ema21": 31.7484
-    }
+    "near": true
    },
    {
     "symbol": "089590.KS",
@@ -15762,7 +15728,7 @@
  },
  "alertBoard": {
   "schema": 1,
-  "updated_at": "2026-12-14T19:53:02+09:00",
+  "updated_at": "2026-12-14T19:53:56+09:00",
   "updated_label": "12/14 19:53 KST",
   "rules": {
    "dup": "2개 이상 전략 동시 포착",
@@ -17256,7 +17222,7 @@
   ],
   "counts": {
    "total": 2200,
-   "backfilled": 1194,
+   "backfilled": 1190,
    "live": 0
   }
  },
@@ -17682,7 +17648,7 @@
   "label": "관찰 종목",
   "badge": "🔍 관찰 종목",
   "asOf": "2026-12-14",
-  "note": "전략 알림에는 넣지 않고 차트·인텔 계산에만 더한 관찰 목록이에요. 거래량 2배 급증 뒤 5일선까지 눌리는 날이 오면 위 ‘거래량 급증 → 눌림목’에 자동으로 뜽니다.",
+  "note": "전략 알림에는 넣지 않고 차트·인텔 계산에만 더한 관찰 목록이에요. 거래량 2배 급증(+15% 미만) 뒤 5일선까지 눌리는 날이 오면 위 ‘거래량 급증 → 눌림목’에 자동으로 뜽니다.",
   "items": [
    {
     "symbol": "121600.KQ",
