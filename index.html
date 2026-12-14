@@ -846,6 +846,7 @@
     <div id="preSurgeEntries"></div>
     <div id="ledgerPanel"></div>
     <div id="alertBoard"></div>
+    <div id="keepWatch"></div>
     <div id="williamWatch"></div>
     <div class="sec"><h2>🔔 가동 중인 매매알림</h2><span class="cnt" id="cAlerts">0개 전략</span><span class="hint">탭하면 조건 펼침</span></div>
     <div id="alertList"></div>
@@ -1142,8 +1143,9 @@
     if(sym) h += '<span class="cico">📈 차트</span>';
     h += '</div>';
     var bsg = bsPill(sym);
-    if((badges && badges.length) || bsg){
-      h += '<div class="badges">' + bsg + ((badges && badges.length) ? badges.join('') : '') + '</div>';
+    var heat = heatPill(sym);
+    if((badges && badges.length) || bsg || heat){
+      h += '<div class="badges">' + bsg + heat + ((badges && badges.length) ? badges.join('') : '') + '</div>';
     }
     h += m5Block(s.m5);
     h += gaugeSym(sym, true);
@@ -2419,7 +2421,7 @@
   }
 
   function cmBind(){
-    ['#vcpList', '#regimeList', '#coilList', '#fibC1List', '#fibC2List', '#fibNearList', '#surgeList', '#preList', '#bigList', '#flowTopList', '#flow4Body', '#flowThemeList', '#alertList', '#alertBoard', '#volumePullback', '#preSurgeEntries', '#leaderWatch', '#wiggleWatch', '#bookBody', '#homeTop', '#homeScan', '#ledgerPanel', '#bigMoneyBody'].forEach(function(sel){
+    ['#vcpList', '#regimeList', '#coilList', '#fibC1List', '#fibC2List', '#fibNearList', '#surgeList', '#preList', '#bigList', '#flowTopList', '#flow4Body', '#flowThemeList', '#alertList', '#alertBoard', '#volumePullback', '#preSurgeEntries', '#keepWatch', '#leaderWatch', '#wiggleWatch', '#bookBody', '#homeTop', '#homeScan', '#ledgerPanel', '#bigMoneyBody'].forEach(function(sel){
       var box = $(sel);
       if(!box || typeof box.addEventListener !== 'function') return;
       box.addEventListener('click', function(ev){
@@ -2697,7 +2699,7 @@
         return;
       }
       box.innerHTML = head + '<span class="cnt">0</span><span class="hint">D0~D+5</span></div>'
-        + emptyBox('최근 5거래일 내 조건 충족 눌림목 후보 없음', 'D0에 거래량 3배 급증한 양봉 뒤 5거래일 안에 거래량이 마르며 눌리면 여기에 뜹니다');
+        + emptyBox('최근 5거래일 내 조건 충족 눌림목 후보 없음', 'D0에 거래량 2배 급증한 양봉 뒤 5거래일 안에 거래량이 마르며 눌리면 여기에 뜹니다');
       return;
     }
     var readyAll = (vp.ready||[]).filter(function(x){ return x && x.symbol; });
@@ -3016,6 +3018,7 @@
     $('#cAlerts').textContent = list.length + '개 전략';
     var sigN = ((DATA && DATA.alertBoard && DATA.alertBoard.signals) || []).length;
     $('#nAlerts').textContent = sigN;
+    renderKeepWatch();
     renderWilliamWatch();
   }
 
@@ -3141,6 +3144,22 @@
     if(!b || b.score == null) return '';
     return '<span class="pill bsg ' + bsTone(b.score) + '" title="바닥권 지표 점수 ' + b.score + '/100 · '
       + esc(b.label || '') + '">바닥 ' + b.score + '점</span>';
+  }
+  /* 25일 이격도 과열 배지 — intel.gauges.disp25 / disp25Pct / disp25Th
+     (기준: 코스피 112 · 코스닥 115 · 미국 110 · 자기 과거 백분위 95 이상일 때만 붙임) */
+  function heatPill(sym){
+    var g = (intelOf(sym) || {}).gauges || {};
+    if(g.disp25 == null) return '';
+    var th = (g.disp25Th != null ? g.disp25Th : 112);
+    if(g.disp25 < th || (g.disp25Pct == null || g.disp25Pct < 95)) return '';
+    return '<span class="pill warn" title="25일 이격도 ' + num(g.disp25, 1) + '% (기준 ' + num(th, 0)
+      + '%) · 자기 과거 ' + num(100 - g.disp25Pct, 0) + '% 안쪽 — 과열은 하락 예고가 아니라 변동성 확대 신호(10일 내 -3% 조정 80% 안팎)">🔥 이격도 '
+      + num(g.disp25, 0) + '%</span>';
+  }
+  /* 이격도 위치 문구: 자기 과거 400봉 안에서 상위 몇 % */
+  function d25Pos(g){
+    if(g.disp25Pct == null) return '';
+    return g.disp25Pct >= 99 ? ' · 역대 최고' : ' · 상위 ' + num(100 - g.disp25Pct, 0) + '%';
   }
   function bsMini(sym){
     var b = bsOf(sym);
@@ -3508,6 +3527,7 @@
       });
     }
     renderCoreLock();
+    renderKeepWatch();
     renderWilliamWatch();
   }
 
@@ -3730,8 +3750,14 @@
       + ind('200일선 이격', g.ma200 != null ? signed(g.ma200, 1) : '—', g.ma200 >= 0 ? 'up' : 'dn')
       + ind('볼밴폭 순위', g.bbwRank != null ? num(g.bbwRank, 0) + '%' : '—', g.bbwRank <= 25 ? 'am' : '')
       + ind('거래량 배수', g.volRatio != null ? num(g.volRatio, 2) + 'x' : '—', g.volRatio >= 2 ? 'am' : '')
+      + ind('25일 이격도', g.disp25 != null ? num(g.disp25, 1) + '%' + d25Pos(g) : '—',
+            (g.disp25 != null && g.disp25 >= (g.disp25Th != null ? g.disp25Th : 112)) ? 'am' : '')
       + ind('60일 고점 대비', g.fromHigh60 != null ? signed(g.fromHigh60, 1) : '—', g.fromHigh60 >= -3.5 ? 'up' : '')
-      + '</div></div>';
+      + '</div>'
+      + ((g.disp25 != null && g.disp25 >= (g.disp25Th != null ? g.disp25Th : 112))
+        ? '<p class="note" style="margin:10px 2px 0;color:var(--neg)">🔥 25일 이격도 ' + num(g.disp25, 1) + '%'
+          + d25Pos(g) + ' — 과거 이 구간은 10일 안에 -3% 조정을 80% 안팎 겪었어요(보통 62%). 추격보다 분할·손절 여유.</p>' : '')
+      + '</div>';
 
     var gaps = (it.fvg || {}).list || [];
     if(gaps.length){
@@ -3843,6 +3869,64 @@
     if(bk.why) h += '<div class="mw-why">' + esc(bk.why) + '</div>';
     h += '</div>';
     return h;
+  }
+
+  /* ══════════════ 🔍 관찰 종목 (WATCH_KEEP · 자동 알림 없음) ══════════════ */
+  var KW_BOUND = false;
+  function kwCard(x){
+    var mkt = x.market || 'KR';
+    var th = (x.disp25Th != null ? x.disp25Th : 112);
+    var d25 = (x.disp25 != null) ? x.disp25 : null;
+    var pos = x.pos || null;
+    return '<article class="card abg chartable"' + abAttr(x) + '>'
+      + '<div class="ab-top"><span class="mkt ' + mkt.toLowerCase() + '">' + mkt + '</span>'
+      + '<div style="min-width:0;flex:1"><div class="ab-nm">' + esc(x.name) + '</div>'
+      + '<div class="ab-sub">' + esc(x.symbol) + ' · ' + esc(x.role || '') + bsMini(x.symbol) + '</div></div>'
+      + '<div class="ab-px">' + price(x.price, mkt) + abChg(x.chg) + '</div></div>'
+      + '<div class="ab-badges"><span class="pill violet">🔍 관찰 · 자동 알림 없음</span>'
+      + '<span class="pill ' + (d25 != null && d25 >= th ? 'warn' : 'wait') + '">25일 이격도 '
+      + (d25 != null ? num(d25, 1) + '%' : '—') + '</span>'
+      + '<span class="pill ' + (x.ma5Gap != null && x.ma5Gap >= 0 ? 'on' : 'warn') + '">5일선 '
+      + (x.ma5Gap != null ? signed(x.ma5Gap, 1) : '—') + '</span></div>'
+      + '<div class="ww-val">'
+      + '<div class="ww-v"><span class="k">5일선 가격</span><b>' + (x.ma5 != null ? price(x.ma5, mkt) : '—') + '</b></div>'
+      + '<div class="ww-v"><span class="k">20일선 이격</span><b>' + (x.ma20Gap != null ? signed(x.ma20Gap, 1) : '—') + '</b></div>'
+      + '<div class="ww-v"><span class="k">1년 위치</span><b>' + (pos && pos.pct != null ? num(pos.pct, 0) + '%' : '—') + '</b></div>'
+      + '</div>'
+      + '<div class="ab-line">' + esc(x.memo || '') + '</div>'
+      + (pos ? gauge(pos, true) : '')
+      + '</article>';
+  }
+  function renderKeepWatch(){
+    var box = $('#keepWatch');
+    if(!box) return;
+    var w = (DATA && DATA.keepWatch) || null;
+    var items = ((w && w.items) || []).filter(function(x){ return x && x.symbol; });
+    if(!items.length){ box.innerHTML = ''; return; }
+    if(state.q){
+      items = items.filter(function(x){
+        var q = state.q.toLowerCase();
+        return (String(x.name) + ' ' + x.symbol + ' ' + (x.role || '')).toLowerCase().indexOf(q) >= 0;
+      });
+      if(!items.length){ box.innerHTML = ''; return; }
+    }
+    var h = '<div class="sec"><h2>🔍 ' + esc(w.label || '관찰 종목') + '</h2>'
+      + '<span class="cnt">' + items.length + '</span><span class="hint">눌림 감시 · 자동 알림 없음</span></div>';
+    h += items.map(kwCard).join('');
+    h += '<p class="note" style="margin:8px 4px 0">' + esc(w.note || '') + '</p>';
+    box.innerHTML = h;
+    if(!KW_BOUND){
+      KW_BOUND = true;
+      box.addEventListener('click', function(ev){
+        var d = cmData(ev.target, box);
+        if(d) cmOpen(d);
+      });
+      box.addEventListener('keydown', function(ev){
+        if(ev.key !== 'Enter' && ev.key !== ' ' && ev.key !== 'Spacebar') return;
+        var d = cmData(ev.target, box);
+        if(d){ ev.preventDefault(); cmOpen(d); }
+      });
+    }
   }
 
   /* ══════════════ 🏗️ 윌리엄 인프라·수수료 관찰 (ICE·VRT·ECL·ETN) ══════════════ */
