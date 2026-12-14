@@ -11458,13 +11458,13 @@
   ],
   "vol_ratio_min": 500.0,
   "as_of": "2026-12-14",
-  "universe": 3593,
+  "universe": 3685,
   "count": 1,
   "nearCount": 55,
   "summary": {
    "count": 1,
    "near": 55,
-   "universe": 3593,
+   "universe": 3685,
    "kr": 1,
    "us": 0,
    "usUniverse": 46
@@ -18388,8 +18388,8 @@
  },
  "alertBoard": {
   "schema": 1,
-  "updated_at": "2026-12-14T23:05:13+09:00",
-  "updated_label": "12/14 23:05 KST",
+  "updated_at": "2026-12-14T23:26:34+09:00",
+  "updated_label": "12/14 23:26 KST",
   "rules": {
    "dup": "2개 이상 전략 동시 포착",
    "m5": "최근 완성 5분봉 ①종가>당일 누적 VWAP ②EMA(9)>EMA(21) ③양봉+직전 10봉 평균 거래량 1.2배",
@@ -19313,59 +19313,12 @@
    "schema": 1,
    "basis_krw": 1000000,
    "max_picks": 2,
-   "chase_pct": 15.0,
-   "rule": "선별 ① ⭐ 전략 중복(2+)·🟢 5분봉 3/3 → ② 🟡 2/3 승률순(RSI2→IBS→볼밴하단→코스닥RSI30→VCP→FVG→첫 눌림목) · 보유·목표가 대기 종목과 당일 +15% 이상 추격은 제외 · 1회 100만 원 기준",
+   "chase_pct": 5.0,
+   "rule": "선별 ① ⭐ 전략 중복(2+)·🟢 5분봉 3/3 → ② 🟡 2/3 승률순(RSI2→IBS→볼밴하단→코스닥RSI30→VCP→FVG→첫 눌림목) · 보유·목표가 대기 종목과 당일 +5% 이상 오른 종목(차분한 자리 아님)은 제외 · 1회 100만 원 기준",
    "fx_usdkrw": 1325.44,
    "fx_source": "야후 파이낸스 KRW=X 2026-12-14",
    "as_of": "2026-12-14 21:43 KST",
    "picks": [
-    {
-     "symbol": "SHOP",
-     "name": "Shopify",
-     "market": "US",
-     "price": 161.28,
-     "chg": 10.31,
-     "entry": 161.28,
-     "entry_label": "$161.28",
-     "entry_type": "현재가",
-     "entry_note": "현재가 기준",
-     "stop": 153.22,
-     "stop_label": "$153.22",
-     "stop_pct": -5.0,
-     "stop_note": "",
-     "target": 172.57,
-     "target_label": "$172.57",
-     "target_pct": 7.0,
-     "target_note": "",
-     "qty": 4,
-     "qty_label": "4주",
-     "amount_krw": 855068,
-     "amount_label": "855,068원 (환율 1,325.44)",
-     "strategy_key": "fib1",
-     "strategy_label": "피보볼밴①",
-     "why": "⭐ 중복 2 · 급증·피보① · 🟢 5분봉 3/3",
-     "line": "밴드 -1.5% · 일목 OK · 5일 거래량 11.44배 · 거래량 11.4배 · 대금 13.1배",
-     "dup": 2,
-     "m5_score": 3,
-     "m5": {
-      "score": 3,
-      "total": 3,
-      "c1_vwap": true,
-      "c2_ema": true,
-      "c3_vol": true,
-      "vwap_gap_pct": 2.49,
-      "vol_ratio": 7.83,
-      "bar_time": "12/11 15:55 EST",
-      "whipsaw_warn": false,
-      "close": 161.45,
-      "vwap": 157.5287,
-      "vol": 6093131,
-      "avg_vol10": 778178.6,
-      "ema9": 158.0745,
-      "ema21": 156.837
-     },
-     "rank": 1
-    },
     {
      "symbol": "042660.KS",
      "name": "한화오션",
@@ -19411,16 +19364,104 @@
       "ema9": 51423.62,
       "ema21": 51342.41
      },
+     "rank": 1
+    },
+    {
+     "symbol": "SPCX",
+     "name": "Space Exploration Tec…",
+     "market": "US",
+     "price": 144.76,
+     "chg": 3.98,
+     "entry": 144.76,
+     "entry_label": "$144.76",
+     "entry_type": "현재가",
+     "entry_note": "현재가 기준",
+     "stop": 137.52,
+     "stop_label": "$137.52",
+     "stop_pct": -5.0,
+     "stop_note": "",
+     "target": 154.89,
+     "target_label": "$154.89",
+     "target_pct": 7.0,
+     "target_note": "",
+     "qty": 5,
+     "qty_label": "5주",
+     "amount_krw": 959353,
+     "amount_label": "959,353원 (환율 1,325.44)",
+     "strategy_key": "fib1",
+     "strategy_label": "피보볼밴①",
+     "why": "피보① · 🟢 5분봉 3/3",
+     "line": "밴드 +0.2% · 일목 OK · 5일 거래량 2.38배",
+     "dup": 1,
+     "m5_score": 3,
+     "m5": {
+      "score": 3,
+      "total": 3,
+      "c1_vwap": true,
+      "c2_ema": true,
+      "c3_vol": true,
+      "vwap_gap_pct": 2.55,
+      "vol_ratio": 9.21,
+      "bar_time": "12/11 15:55 EST",
+      "whipsaw_warn": false,
+      "close": 144.86,
+      "vwap": 141.2626,
+      "vol": 17239935,
+      "avg_vol10": 1872224.1,
+      "ema9": 141.8555,
+      "ema21": 141.2967
+     },
      "rank": 2
     }
    ],
    "empty_reason": null,
-   "excluded": []
+   "excluded": [
+    {
+     "symbol": "SHOP",
+     "name": "Shopify",
+     "reason": "차분한 자리 아님 (당일 +10.3%)"
+    },
+    {
+     "symbol": "LIFE",
+     "name": "Ethos Technologies",
+     "reason": "차분한 자리 아님 (당일 +7.9%)"
+    },
+    {
+     "symbol": "UAL",
+     "name": "United Airlines",
+     "reason": "차분한 자리 아님 (당일 +10.8%)"
+    },
+    {
+     "symbol": "051910.KS",
+     "name": "LG화학",
+     "reason": "차분한 자리 아님 (당일 +6.3%)"
+    },
+    {
+     "symbol": "352820.KS",
+     "name": "하이브",
+     "reason": "차분한 자리 아님 (당일 +8.6%)"
+    },
+    {
+     "symbol": "003490.KS",
+     "name": "대한항공",
+     "reason": "차분한 자리 아님 (당일 +5.1%)"
+    },
+    {
+     "symbol": "207940.KS",
+     "name": "삼성바이오로직스",
+     "reason": "차분한 자리 아님 (당일 +5.0%)"
+    },
+    {
+     "symbol": "330730.KQ",
+     "name": "스톤브릿지벤처스",
+     "reason": "차분한 자리 아님 (당일 +14.8%)"
+    }
+   ]
   }
  },
  "signalLedger": {
   "schema": 1,
-  "updated_at": "2026-12-14 23:05",
+  "updated_at": "2026-12-14 23:26",
   "rule": {
    "target": 5.0,
    "target2": 7.0,
