@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-16T00:19:41+09:00",
+ "updated_at": "2026-12-16T00:23:04+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
  "count": 112,
@@ -10,12 +10,12 @@
    "name": "Rhythm Pharmaceuticals",
    "market": "US",
    "detected_date": "2026-12-15",
-   "close": 127.34,
-   "vol_ratio": 7.9,
-   "tv_ratio": 8.4,
+   "close": 127.32,
+   "vol_ratio": 8.0,
+   "tv_ratio": 8.5,
    "above_ma20": true,
    "first_seen": "2026-12-15T23:59:02+09:00",
-   "updated_at": "2026-12-16T00:19:41+09:00",
+   "updated_at": "2026-12-16T00:23:04+09:00",
    "surge_days": 1
   },
   {
@@ -201,7 +201,7 @@
    "tv_ratio": 3.4,
    "above_ma20": true,
    "first_seen": "2026-12-15T13:23:54+09:00",
-   "updated_at": "2026-12-16T00:19:41+09:00",
+   "updated_at": "2026-12-16T00:23:04+09:00",
    "surge_days": 1
   },
   {
@@ -214,7 +214,7 @@
    "tv_ratio": 7.2,
    "above_ma20": true,
    "first_seen": "2026-12-16T00:15:12+09:00",
-   "updated_at": "2026-12-16T00:19:41+09:00",
+   "updated_at": "2026-12-16T00:23:04+09:00",
    "surge_days": 1
   },
   {
@@ -227,7 +227,7 @@
    "tv_ratio": 6.7,
    "above_ma20": true,
    "first_seen": "2026-12-07T09:59:14+09:00",
-   "updated_at": "2026-12-16T00:19:41+09:00",
+   "updated_at": "2026-12-16T00:23:04+09:00",
    "surge_days": 1
   },
   {
