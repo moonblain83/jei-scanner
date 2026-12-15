@@ -10554,13 +10554,13 @@
   ],
   "vol_ratio_min": 500.0,
   "as_of": "2026-12-15",
-  "universe": 2489,
+  "universe": 2627,
   "count": 1,
   "nearCount": 16,
   "summary": {
    "count": 1,
    "near": 16,
-   "universe": 2489,
+   "universe": 2627,
    "kr": 1,
    "us": 0,
    "usUniverse": 46
@@ -11162,7 +11162,7 @@
     "near": true
    }
   ],
-  "overheat": 8
+  "overheat": 11
  },
  "bigMoney": {
   "schema": 1,
@@ -16637,12 +16637,15 @@
   "476040.KQ": "오가노이드사이언스",
   "088340.KQ": "유라클",
   "088280.KQ": "쏘닉스",
+  "ICE": "인터컨티넨탈거래소",
+  "ECL": "에코랩",
+  "ETN": "이튼",
   "121600.KQ": "나노신소재"
  },
  "alertBoard": {
   "schema": 1,
-  "updated_at": "2026-12-15T17:21:20+09:00",
-  "updated_label": "12/15 17:21 KST",
+  "updated_at": "2026-12-15T22:37:41+09:00",
+  "updated_label": "12/15 22:37 KST",
   "rules": {
    "dup": "2개 이상 전략 동시 포착",
    "m5": "최근 완성 5분봉 ①종가>당일 누적 VWAP ②EMA(9)>EMA(21) ③양봉+직전 10봉 평균 거래량 1.2배",
@@ -16688,7 +16691,7 @@
      "close": 171100.0,
      "vwap": 172038.66,
      "vol": 371535,
-     "avg_vol10": 256273.0,
+     "avg_vol10": 256271.7,
      "ema9": 170528.09,
      "ema21": 170462.78
     }
@@ -18040,7 +18043,502 @@
    ]
   }
  },
- "signalLedger": null,
+ "signalLedger": {
+  "schema": 1,
+  "updated_at": "2026-12-15 22:37",
+  "rule": {
+   "target": 5.0,
+   "target2": 7.0,
+   "stop": -10.0,
+   "maxHold": 10,
+   "text": "진입가(신호일 종가) 대비 +5% 도달=적중 · −10% 이탈=손절 · 10거래일 안에 결판나지 않으면 만료(그날 종가 기준). 같은 봉에서 목표와 손절이 겹치면 손절로 채점(보수적). +7%도 따로 집계."
+  },
+  "summary": {
+   "n": 2200,
+   "win": 917,
+   "loss": 110,
+   "expired": 0,
+   "open": 1173,
+   "closed": 1027,
+   "hitRate": 89.3,
+   "avgRet": 3.39,
+   "hit7": 89.3
+  },
+  "strategies": [
+   {
+    "key": "vcp",
+    "name": "변동성 압축",
+    "emoji": "🌀",
+    "rule": "볼밴폭 60일 하위 25% + 박스·거래량 수축 + 50·200일선 위, 등락 −2.5~+4.5%",
+    "n": 97,
+    "win": 29,
+    "loss": 6,
+    "expired": 0,
+    "open": 62,
+    "hitRate": 82.9,
+    "avgRet": 2.43,
+    "closed": 35,
+    "hit7": 82.9
+   },
+   {
+    "key": "coil",
+    "name": "저항선 밀착",
+    "emoji": "🧲",
+    "rule": "120·200일선 위 + 60일 고점 −3.5% 이내",
+    "n": 194,
+    "win": 52,
+    "loss": 14,
+    "expired": 0,
+    "open": 128,
+    "hitRate": 78.8,
+    "avgRet": 1.82,
+    "closed": 66,
+    "hit7": 78.8
+   },
+   {
+    "key": "surge",
+    "name": "거래량 급증",
+    "emoji": "🔥",
+    "rule": "거래량·거래대금 20일 평균 3배 이상",
+    "n": 276,
+    "win": 112,
+    "loss": 25,
+    "expired": 0,
+    "open": 139,
+    "hitRate": 81.8,
+    "avgRet": 2.26,
+    "closed": 137,
+    "hit7": 81.8
+   },
+   {
+    "key": "pre",
+    "name": "급등 전조",
+    "emoji": "👀",
+    "rule": "등락 −2~+3% + 거래량·거래대금 2배 이상",
+    "n": 159,
+    "win": 70,
+    "loss": 4,
+    "expired": 0,
+    "open": 85,
+    "hitRate": 94.6,
+    "avgRet": 4.19,
+    "closed": 74,
+    "hit7": 94.6
+   },
+   {
+    "key": "fib1",
+    "name": "피보볼밴①",
+    "emoji": "📐",
+    "rule": "상단 피보밴 −3.5~+1.5% 이내 + 5일 거래량 20일 평균 2배",
+    "n": 712,
+    "win": 291,
+    "loss": 28,
+    "expired": 0,
+    "open": 393,
+    "hitRate": 91.2,
+    "avgRet": 3.68,
+    "closed": 319,
+    "hit7": 91.2
+   },
+   {
+    "key": "fib2",
+    "name": "피보볼밴②",
+    "emoji": "📐",
+    "rule": "상단 피보밴 −3.5~+1.5% 이내 + 외인·기관 5일 누적 순매수 > 0",
+    "n": 31,
+    "win": 4,
+    "loss": 0,
+    "expired": 0,
+    "open": 27,
+    "hitRate": 100.0,
+    "avgRet": 5.0,
+    "closed": 4,
+    "hit7": 100.0
+   },
+   {
+    "key": "recovery",
+    "name": "리커버리",
+    "emoji": "🩹",
+    "rule": "RSI(2) 10 이하 또는 IBS 0.2 이하(과매도 반등 자리)",
+    "n": 731,
+    "win": 359,
+    "loss": 33,
+    "expired": 0,
+    "open": 339,
+    "hitRate": 91.6,
+    "avgRet": 3.74,
+    "closed": 392,
+    "hit7": 91.6
+   }
+  ],
+  "recent": [
+   {
+    "date": "2026-12-15",
+    "symbol": "498410.KS",
+    "name": "KODEX 금융고배당TOP10타겟위클리…",
+    "strategy": "surge",
+    "strategyName": "거래량 급증",
+    "entry": 9140.0,
+    "status": "open",
+    "exit_pct": 0.0,
+    "days": 0,
+    "hit7": false,
+    "best_pct": null,
+    "market": "KR",
+    "source": "backfill"
+   },
+   {
+    "date": "2026-12-15",
+    "symbol": "498410.KS",
+    "name": "KODEX 금융고배당TOP10타겟위클리…",
+    "strategy": "recovery",
+    "strategyName": "리커버리",
+    "entry": 9140.0,
+    "status": "open",
+    "exit_pct": 0.0,
+    "days": 0,
+    "hit7": false,
+    "best_pct": null,
+    "market": "KR",
+    "source": "backfill"
+   },
+   {
+    "date": "2026-12-15",
+    "symbol": "488770.KS",
+    "name": "KODEX 머니마켓액티브",
+    "strategy": "recovery",
+    "strategyName": "리커버리",
+    "entry": 102710.0,
+    "status": "open",
+    "exit_pct": 0.0,
+    "days": 0,
+    "hit7": false,
+    "best_pct": null,
+    "market": "KR",
+    "source": "backfill"
+   },
+   {
+    "date": "2026-12-15",
+    "symbol": "488770.KS",
+    "name": "KODEX 머니마켓액티브",
+    "strategy": "coil",
+    "strategyName": "저항선 밀착",
+    "entry": 102710.0,
+    "status": "open",
+    "exit_pct": 0.0,
+    "days": 0,
+    "hit7": false,
+    "best_pct": null,
+    "market": "KR",
+    "source": "live"
+   },
+   {
+    "date": "2026-12-15",
+    "symbol": "476760.KS",
+    "name": "ACE 미국30년국채액티브",
+    "strategy": "surge",
+    "strategyName": "거래량 급증",
+    "entry": 8720.0,
+    "status": "open",
+    "exit_pct": 0.0,
+    "days": 0,
+    "hit7": false,
+    "best_pct": null,
+    "market": "KR",
+    "source": "backfill"
+   },
+   {
+    "date": "2026-12-15",
+    "symbol": "476760.KS",
+    "name": "ACE 미국30년국채액티브",
+    "strategy": "pre",
+    "strategyName": "급등 전조",
+    "entry": 8720.0,
+    "status": "open",
+    "exit_pct": 0.0,
+    "days": 0,
+    "hit7": false,
+    "best_pct": null,
+    "market": "KR",
+    "source": "backfill"
+   },
+   {
+    "date": "2026-12-15",
+    "symbol": "476760.KS",
+    "name": "ACE 미국30년국채액티브",
+    "strategy": "fib1",
+    "strategyName": "피보볼밴①",
+    "entry": 8720.0,
+    "status": "open",
+    "exit_pct": 0.0,
+    "days": 0,
+    "hit7": false,
+    "best_pct": null,
+    "market": "KR",
+    "source": "backfill"
+   },
+   {
+    "date": "2026-12-15",
+    "symbol": "476040.KQ",
+    "name": "오가노이드사이언스",
+    "strategy": "surge",
+    "strategyName": "거래량 급증",
+    "entry": 6960.0,
+    "status": "open",
+    "exit_pct": 0.0,
+    "days": 0,
+    "hit7": false,
+    "best_pct": null,
+    "market": "KR",
+    "source": "backfill"
+   },
+   {
+    "date": "2026-12-15",
+    "symbol": "476040.KQ",
+    "name": "오가노이드사이언스",
+    "strategy": "fib1",
+    "strategyName": "피보볼밴①",
+    "entry": 6960.0,
+    "status": "open",
+    "exit_pct": 0.0,
+    "days": 0,
+    "hit7": false,
+    "best_pct": null,
+    "market": "KR",
+    "source": "backfill"
+   },
+   {
+    "date": "2026-12-15",
+    "symbol": "475580.KQ",
+    "name": "에이럭스",
+    "strategy": "surge",
+    "strategyName": "거래량 급증",
+    "entry": 6430.0,
+    "status": "open",
+    "exit_pct": 0.0,
+    "days": 0,
+    "hit7": false,
+    "best_pct": null,
+    "market": "KR",
+    "source": "backfill"
+   },
+   {
+    "date": "2026-12-15",
+    "symbol": "475580.KQ",
+    "name": "에이럭스",
+    "strategy": "fib1",
+    "strategyName": "피보볼밴①",
+    "entry": 6430.0,
+    "status": "open",
+    "exit_pct": 0.0,
+    "days": 0,
+    "hit7": false,
+    "best_pct": null,
+    "market": "KR",
+    "source": "backfill"
+   },
+   {
+    "date": "2026-12-15",
+    "symbol": "464080.KQ",
+    "name": "에스오에스랩",
+    "strategy": "fib1",
+    "strategyName": "피보볼밴①",
+    "entry": 9930.0,
+    "status": "open",
+    "exit_pct": 0.0,
+    "days": 0,
+    "hit7": false,
+    "best_pct": null,
+    "market": "KR",
+    "source": "backfill"
+   },
+   {
+    "date": "2026-12-15",
+    "symbol": "462860.KQ",
+    "name": "더즌",
+    "strategy": "surge",
+    "strategyName": "거래량 급증",
+    "entry": 2910.0,
+    "status": "open",
+    "exit_pct": 0.0,
+    "days": 0,
+    "hit7": false,
+    "best_pct": null,
+    "market": "KR",
+    "source": "backfill"
+   },
+   {
+    "date": "2026-12-15",
+    "symbol": "456160.KQ",
+    "name": "지투지바이오",
+    "strategy": "fib2",
+    "strategyName": "피보볼밴②",
+    "entry": 55900.0,
+    "status": "open",
+    "exit_pct": 0.0,
+    "days": 0,
+    "hit7": false,
+    "best_pct": null,
+    "market": "KR",
+    "source": "live"
+   },
+   {
+    "date": "2026-12-15",
+    "symbol": "456160.KQ",
+    "name": "지투지바이오",
+    "strategy": "coil",
+    "strategyName": "저항선 밀착",
+    "entry": 55900.0,
+    "status": "open",
+    "exit_pct": 0.0,
+    "days": 0,
+    "hit7": false,
+    "best_pct": null,
+    "market": "KR",
+    "source": "backfill"
+   },
+   {
+    "date": "2026-12-15",
+    "symbol": "437730.KQ",
+    "name": "삼현",
+    "strategy": "fib1",
+    "strategyName": "피보볼밴①",
+    "entry": 85900.0,
+    "status": "open",
+    "exit_pct": 0.0,
+    "days": 0,
+    "hit7": false,
+    "best_pct": null,
+    "market": "KR",
+    "source": "backfill"
+   },
+   {
+    "date": "2026-12-15",
+    "symbol": "437730.KQ",
+    "name": "삼현",
+    "strategy": "coil",
+    "strategyName": "저항선 밀착",
+    "entry": 85900.0,
+    "status": "open",
+    "exit_pct": 0.0,
+    "days": 0,
+    "hit7": false,
+    "best_pct": null,
+    "market": "KR",
+    "source": "backfill"
+   },
+   {
+    "date": "2026-12-15",
+    "symbol": "389260.KQ",
+    "name": "대명에너지",
+    "strategy": "fib1",
+    "strategyName": "피보볼밴①",
+    "entry": 13900.0,
+    "status": "open",
+    "exit_pct": 0.0,
+    "days": 0,
+    "hit7": false,
+    "best_pct": null,
+    "market": "KR",
+    "source": "backfill"
+   },
+   {
+    "date": "2026-12-15",
+    "symbol": "373220.KS",
+    "name": "LG에너지솔루션",
+    "strategy": "fib2",
+    "strategyName": "피보볼밴②",
+    "entry": 348500.0,
+    "status": "open",
+    "exit_pct": 0.0,
+    "days": 0,
+    "hit7": false,
+    "best_pct": null,
+    "market": "KR",
+    "source": "live"
+   },
+   {
+    "date": "2026-12-15",
+    "symbol": "365590.KQ",
+    "name": "하이딥",
+    "strategy": "recovery",
+    "strategyName": "리커버리",
+    "entry": 1393.0,
+    "status": "open",
+    "exit_pct": 0.0,
+    "days": 0,
+    "hit7": false,
+    "best_pct": null,
+    "market": "KR",
+    "source": "backfill"
+   },
+   {
+    "date": "2026-12-15",
+    "symbol": "352820.KS",
+    "name": "하이브",
+    "strategy": "vcp",
+    "strategyName": "변동성 압축",
+    "entry": 189100.0,
+    "status": "open",
+    "exit_pct": 0.0,
+    "days": 0,
+    "hit7": false,
+    "best_pct": null,
+    "market": "KR",
+    "source": "backfill"
+   },
+   {
+    "date": "2026-12-15",
+    "symbol": "352820.KS",
+    "name": "하이브",
+    "strategy": "fib2",
+    "strategyName": "피보볼밴②",
+    "entry": 189100.0,
+    "status": "open",
+    "exit_pct": 0.0,
+    "days": 0,
+    "hit7": false,
+    "best_pct": null,
+    "market": "KR",
+    "source": "live"
+   },
+   {
+    "date": "2026-12-15",
+    "symbol": "333050.KQ",
+    "name": "이노테나",
+    "strategy": "surge",
+    "strategyName": "거래량 급증",
+    "entry": 7330.0,
+    "status": "open",
+    "exit_pct": 0.0,
+    "days": 0,
+    "hit7": false,
+    "best_pct": null,
+    "market": "KR",
+    "source": "backfill"
+   },
+   {
+    "date": "2026-12-15",
+    "symbol": "333050.KQ",
+    "name": "이노테나",
+    "strategy": "fib1",
+    "strategyName": "피보볼밴①",
+    "entry": 7330.0,
+    "status": "open",
+    "exit_pct": 0.0,
+    "days": 0,
+    "hit7": false,
+    "best_pct": null,
+    "market": "KR",
+    "source": "backfill"
+   }
+  ],
+  "counts": {
+   "total": 2200,
+   "backfilled": 1786,
+   "live": 0
+  }
+ },
  "williamWatch": {
   "schema": 1,
   "label": "윌리엄 인프라·수수료 관찰",
@@ -19322,5 +19820,566 @@
   "title": "코어 비상금(SGOV) 2중 잠금",
   "detail": "S&P500 고점(2026-10-06) 대비 -10.8% · 공포탐욕 23.9(극단공포) → 기준 −20% 이하 + 20 이하가 동시에 와야 SGOV 비상금을 풉니다 · 낙폭 9.2%p 더 · 공포탐욕 3.9 더 내려와야",
   "rule": "고점 대비 −20% 이하 AND 공포탐욕 20 이하 = 비상금 투입(2중 잠금) · −30% 이하면 2차"
+ },
+ "rsLeaders": {
+  "schema": 1,
+  "rule": "20·60거래일 종목 수익률 − 같은 시장 지수 수익률(%p) · 200일선 위 · 최근 20일 평균 거래대금 US $50M / KR 50억 이상 · 20일·60일 초과수익 합 순위",
+  "note": "같은 날 같은 지수로 잰 초과수익이라, 시장이 빠져도 버티는 종목이 위로 옵니다. 이미 많이 오른 종목이 많으니 추격보다 첫 눌림(20일선·5분봉 지지)에서 보세요. 관찰용 목록 · 자동 알림 없음",
+  "asOf": {
+   "US": "2026-12-14",
+   "KR": "2026-12-15"
+  },
+  "top": 8,
+  "minTv": {
+   "KR": 50.0,
+   "US": 50.0
+  },
+  "universe": 196,
+  "passCount": {
+   "US": 18,
+   "KR": 22
+  },
+  "count": 16,
+  "boards": [
+   {
+    "symbol": "SPY",
+    "name": "S&P500",
+    "market": "US",
+    "date": "2026-12-14",
+    "rs20": -7.55,
+    "rs60": -8.44,
+    "chg": -1.11
+   },
+   {
+    "symbol": "^KS11",
+    "name": "코스피",
+    "market": "KR",
+    "date": "2026-12-15",
+    "rs20": 0.84,
+    "rs60": -25.42,
+    "chg": -2.36
+   },
+   {
+    "symbol": "^KQ11",
+    "name": "코스닥",
+    "market": "KR",
+    "date": "2026-12-15",
+    "rs20": 13.92,
+    "rs60": -9.25,
+    "chg": 0.86
+   }
+  ],
+  "items": [
+   {
+    "symbol": "PANW",
+    "name": "팔로알토",
+    "market": "US",
+    "board": "S&P500",
+    "bench": "SPY",
+    "date": "2026-12-14",
+    "price": 430.13,
+    "chg": -2.2,
+    "rs20": 41.03,
+    "rs60": 26.74,
+    "above200": true,
+    "ma200_gap": 42.9,
+    "off52": -10.6,
+    "tv": 3848.9,
+    "tv_unit": "M",
+    "indexDownStockUp": false,
+    "rank": 1
+   },
+   {
+    "symbol": "ORKA",
+    "name": "Oruka Therapeutics",
+    "market": "US",
+    "board": "S&P500",
+    "bench": "SPY",
+    "date": "2026-12-14",
+    "price": 109.37,
+    "chg": 16.26,
+    "rs20": 11.36,
+    "rs60": 23.61,
+    "above200": true,
+    "ma200_gap": 37.7,
+    "off52": -7.9,
+    "tv": 143.6,
+    "tv_unit": "M",
+    "indexDownStockUp": true,
+    "rank": 2
+   },
+   {
+    "symbol": "V",
+    "name": "비자",
+    "market": "US",
+    "board": "S&P500",
+    "bench": "SPY",
+    "date": "2026-12-14",
+    "price": 428.69,
+    "chg": -0.17,
+    "rs20": 8.24,
+    "rs60": 24.84,
+    "above200": true,
+    "ma200_gap": 20.0,
+    "off52": -3.1,
+    "tv": 2789.4,
+    "tv_unit": "M",
+    "indexDownStockUp": false,
+    "rank": 3
+   },
+   {
+    "symbol": "LQDA",
+    "name": "Liquidia",
+    "market": "US",
+    "board": "S&P500",
+    "bench": "SPY",
+    "date": "2026-12-14",
+    "price": 65.99,
+    "chg": 8.22,
+    "rs20": 22.49,
+    "rs60": 7.11,
+    "above200": true,
+    "ma200_gap": 16.0,
+    "off52": -29.5,
+    "tv": 97.5,
+    "tv_unit": "M",
+    "indexDownStockUp": true,
+    "rank": 4
+   },
+   {
+    "symbol": "ICE",
+    "name": "인터컨티넨탈거래소",
+    "market": "US",
+    "board": "S&P500",
+    "bench": "SPY",
+    "date": "2026-12-14",
+    "price": 177.43,
+    "chg": -1.45,
+    "rs20": 6.94,
+    "rs60": 22.56,
+    "above200": true,
+    "ma200_gap": 13.6,
+    "off52": -4.1,
+    "tv": 583.6,
+    "tv_unit": "M",
+    "indexDownStockUp": false,
+    "rank": 5
+   },
+   {
+    "symbol": "LLY",
+    "name": "Eli Lilly",
+    "market": "US",
+    "board": "S&P500",
+    "bench": "SPY",
+    "date": "2026-12-14",
+    "price": 1363.35,
+    "chg": -0.84,
+    "rs20": 2.0,
+    "rs60": 26.69,
+    "above200": true,
+    "ma200_gap": 19.1,
+    "off52": -7.6,
+    "tv": 4234.8,
+    "tv_unit": "M",
+    "indexDownStockUp": false,
+    "rank": 6
+   },
+   {
+    "symbol": "CAH",
+    "name": "카디널헬스",
+    "market": "US",
+    "board": "S&P500",
+    "bench": "SPY",
+    "date": "2026-12-14",
+    "price": 265.02,
+    "chg": -0.85,
+    "rs20": 1.83,
+    "rs60": 26.02,
+    "above200": true,
+    "ma200_gap": 15.1,
+    "off52": -7.4,
+    "tv": 513.1,
+    "tv_unit": "M",
+    "indexDownStockUp": false,
+    "rank": 7
+   },
+   {
+    "symbol": "WMT",
+    "name": "월마트",
+    "market": "US",
+    "board": "S&P500",
+    "bench": "SPY",
+    "date": "2026-12-14",
+    "price": 122.6,
+    "chg": -1.26,
+    "rs20": 3.26,
+    "rs60": 23.31,
+    "above200": true,
+    "ma200_gap": 3.0,
+    "off52": -9.3,
+    "tv": 3042.0,
+    "tv_unit": "M",
+    "indexDownStockUp": false,
+    "rank": 8
+   },
+   {
+    "symbol": "053800.KQ",
+    "name": "안랩",
+    "market": "KR",
+    "board": "코스닥",
+    "bench": "^KQ11",
+    "date": "2026-12-15",
+    "price": 275000.0,
+    "chg": 3.19,
+    "rs20": 155.69,
+    "rs60": 334.94,
+    "above200": true,
+    "ma200_gap": 256.4,
+    "off52": -1.8,
+    "tv": 1670.8,
+    "tv_unit": "억",
+    "indexDownStockUp": false,
+    "rank": 1
+   },
+   {
+    "symbol": "394800.KQ",
+    "name": "쓰리빌리언",
+    "market": "KR",
+    "board": "코스닥",
+    "bench": "^KQ11",
+    "date": "2026-12-15",
+    "price": 10670.0,
+    "chg": 4.2,
+    "rs20": 69.73,
+    "rs60": 172.06,
+    "above200": true,
+    "ma200_gap": 30.5,
+    "off52": -46.9,
+    "tv": 72.1,
+    "tv_unit": "억",
+    "indexDownStockUp": false,
+    "rank": 2
+   },
+   {
+    "symbol": "0039P0.KQ",
+    "name": "매드업",
+    "market": "KR",
+    "board": "코스닥",
+    "bench": "^KQ11",
+    "date": "2026-12-15",
+    "price": 15060.0,
+    "chg": 20.19,
+    "rs20": 84.24,
+    "rs60": 97.5,
+    "above200": true,
+    "ma200_gap": 97.0,
+    "off52": -33.1,
+    "tv": 341.9,
+    "tv_unit": "억",
+    "indexDownStockUp": false,
+    "rank": 3
+   },
+   {
+    "symbol": "041460.KQ",
+    "name": "한국전자인증",
+    "market": "KR",
+    "board": "코스닥",
+    "bench": "^KQ11",
+    "date": "2026-12-15",
+    "price": 5820.0,
+    "chg": -5.37,
+    "rs20": 84.04,
+    "rs60": 78.19,
+    "above200": true,
+    "ma200_gap": 61.7,
+    "off52": -5.4,
+    "tv": 326.1,
+    "tv_unit": "억",
+    "indexDownStockUp": false,
+    "rank": 4
+   },
+   {
+    "symbol": "437730.KQ",
+    "name": "삼현",
+    "market": "KR",
+    "board": "코스닥",
+    "bench": "^KQ11",
+    "date": "2026-12-15",
+    "price": 85900.0,
+    "chg": 4.76,
+    "rs20": 65.04,
+    "rs60": 82.78,
+    "above200": true,
+    "ma200_gap": 83.3,
+    "off52": -2.1,
+    "tv": 881.3,
+    "tv_unit": "억",
+    "indexDownStockUp": false,
+    "rank": 5
+   },
+   {
+    "symbol": "456160.KQ",
+    "name": "지투지바이오",
+    "market": "KR",
+    "board": "코스닥",
+    "bench": "^KQ11",
+    "date": "2026-12-15",
+    "price": 55900.0,
+    "chg": 0.72,
+    "rs20": 60.23,
+    "rs60": 78.64,
+    "above200": true,
+    "ma200_gap": 7.3,
+    "off52": -54.9,
+    "tv": 157.8,
+    "tv_unit": "억",
+    "indexDownStockUp": false,
+    "rank": 6
+   },
+   {
+    "symbol": "052400.KQ",
+    "name": "코나아이",
+    "market": "KR",
+    "board": "코스닥",
+    "bench": "^KQ11",
+    "date": "2026-12-15",
+    "price": 34700.0,
+    "chg": 21.75,
+    "rs20": 82.35,
+    "rs60": 52.83,
+    "above200": true,
+    "ma200_gap": 14.8,
+    "off52": -28.2,
+    "tv": 150.1,
+    "tv_unit": "억",
+    "indexDownStockUp": false,
+    "rank": 7
+   },
+   {
+    "symbol": "004540.KS",
+    "name": "깨끗한나라",
+    "market": "KR",
+    "board": "코스피",
+    "bench": "^KS11",
+    "date": "2026-12-15",
+    "price": 1792.0,
+    "chg": 16.82,
+    "rs20": 63.57,
+    "rs60": 70.88,
+    "above200": true,
+    "ma200_gap": 17.1,
+    "off52": -25.5,
+    "tv": 55.4,
+    "tv_unit": "억",
+    "indexDownStockUp": true,
+    "rank": 8
+   }
+  ],
+  "bySymbol": {
+   "PANW": {
+    "rs20": 41.03,
+    "rs60": 26.74,
+    "above200": true
+   },
+   "ORKA": {
+    "rs20": 11.36,
+    "rs60": 23.61,
+    "above200": true
+   },
+   "V": {
+    "rs20": 8.24,
+    "rs60": 24.84,
+    "above200": true
+   },
+   "LQDA": {
+    "rs20": 22.49,
+    "rs60": 7.11,
+    "above200": true
+   },
+   "ICE": {
+    "rs20": 6.94,
+    "rs60": 22.56,
+    "above200": true
+   },
+   "LLY": {
+    "rs20": 2.0,
+    "rs60": 26.69,
+    "above200": true
+   },
+   "CAH": {
+    "rs20": 1.83,
+    "rs60": 26.02,
+    "above200": true
+   },
+   "WMT": {
+    "rs20": 3.26,
+    "rs60": 23.31,
+    "above200": true
+   },
+   "ECL": {
+    "rs20": 5.17,
+    "rs60": 20.48,
+    "above200": true
+   },
+   "GE": {
+    "rs20": 9.53,
+    "rs60": 16.11,
+    "above200": true
+   },
+   "PLTR": {
+    "rs20": 12.25,
+    "rs60": 7.45,
+    "above200": true
+   },
+   "SPCX": {
+    "rs20": 13.18,
+    "rs60": 4.66,
+    "above200": true
+   },
+   "INCY": {
+    "rs20": 9.61,
+    "rs60": 6.96,
+    "above200": true
+   },
+   "KO": {
+    "rs20": 1.68,
+    "rs60": 14.31,
+    "above200": true
+   },
+   "CRWD": {
+    "rs20": 7.87,
+    "rs60": 4.1,
+    "above200": true
+   },
+   "AMZN": {
+    "rs20": 2.53,
+    "rs60": 8.27,
+    "above200": true
+   },
+   "AAPL": {
+    "rs20": 0.92,
+    "rs60": 7.41,
+    "above200": true
+   },
+   "ANET": {
+    "rs20": 3.46,
+    "rs60": 3.34,
+    "above200": true
+   },
+   "053800.KQ": {
+    "rs20": 155.69,
+    "rs60": 334.94,
+    "above200": true
+   },
+   "394800.KQ": {
+    "rs20": 69.73,
+    "rs60": 172.06,
+    "above200": true
+   },
+   "0039P0.KQ": {
+    "rs20": 84.24,
+    "rs60": 97.5,
+    "above200": true
+   },
+   "041460.KQ": {
+    "rs20": 84.04,
+    "rs60": 78.19,
+    "above200": true
+   },
+   "437730.KQ": {
+    "rs20": 65.04,
+    "rs60": 82.78,
+    "above200": true
+   },
+   "456160.KQ": {
+    "rs20": 60.23,
+    "rs60": 78.64,
+    "above200": true
+   },
+   "052400.KQ": {
+    "rs20": 82.35,
+    "rs60": 52.83,
+    "above200": true
+   },
+   "004540.KS": {
+    "rs20": 63.57,
+    "rs60": 70.88,
+    "above200": true
+   },
+   "277810.KQ": {
+    "rs20": 65.73,
+    "rs60": 53.05,
+    "above200": true
+   },
+   "281820.KS": {
+    "rs20": 36.0,
+    "rs60": 76.35,
+    "above200": true
+   },
+   "025770.KQ": {
+    "rs20": 37.97,
+    "rs60": 54.51,
+    "above200": true
+   },
+   "121600.KQ": {
+    "rs20": 15.42,
+    "rs60": 75.0,
+    "above200": true
+   },
+   "125490.KQ": {
+    "rs20": 48.32,
+    "rs60": 42.09,
+    "above200": true
+   },
+   "058610.KQ": {
+    "rs20": 57.32,
+    "rs60": 27.48,
+    "above200": true
+   },
+   "018260.KS": {
+    "rs20": 25.93,
+    "rs60": 57.15,
+    "above200": true
+   },
+   "064400.KS": {
+    "rs20": 20.8,
+    "rs60": 60.14,
+    "above200": true
+   },
+   "060250.KQ": {
+    "rs20": 29.05,
+    "rs60": 26.89,
+    "above200": true
+   },
+   "068270.KS": {
+    "rs20": 0.1,
+    "rs60": 46.76,
+    "above200": true
+   },
+   "086450.KQ": {
+    "rs20": 0.6,
+    "rs60": 45.46,
+    "above200": true
+   },
+   "004310.KS": {
+    "rs20": 35.6,
+    "rs60": 7.67,
+    "above200": true
+   },
+   "086280.KS": {
+    "rs20": 6.63,
+    "rs60": 33.15,
+    "above200": true
+   },
+   "010170.KQ": {
+    "rs20": 7.28,
+    "rs60": 6.58,
+    "above200": true
+   }
+  },
+  "indexDownStockUp": {
+   "US": 17,
+   "KR": 19
+  }
  }
 }
