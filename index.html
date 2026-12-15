@@ -1021,6 +1021,7 @@
         <div class="frow"><span>볼밴폭이 좁을수록 압축이 강해요 · <b id="vcpCount">0</b>종목</span><button class="reset" id="vcpReset">초기화</button></div>
       </div>
       <div class="sec"><h2>🌀 VCP 스퀴즈</h2><span class="cnt" id="cVcp">0</span><span class="hint">볼밴폭 60일 하위 25%</span></div>
+      <p class="note uni" id="uniVcp"></p>
       <div id="vcpList"></div>
       <div class="sec"><h2>🧲 저항선 밀착</h2><span class="cnt" id="cCoil">0</span><span class="hint">60일 고점 −3.5% 이내</span></div>
       <div id="coilList"></div>
@@ -1039,6 +1040,7 @@
         <div class="frow"><span>상단 피보밴 <b>−3.5% ~ +1.5%</b> 안 · <b id="fibCount">0</b>종목</span></div>
       </div>
       <div class="sec"><h2>📐 조건1 · 밴드 + 일목 + 거래량</h2><span class="cnt" id="cFib1">0</span><span class="hint">거래량 2배↑</span></div>
+      <p class="note uni" id="uniFib"></p>
       <div id="fibC1List"></div>
       <div class="sec"><h2>💰 조건2 · 밴드 + 5일 수급</h2><span class="cnt" id="cFib2">0</span><span class="hint">외인+기관 &gt; 0</span></div>
       <div id="fibC2List"></div>
@@ -1058,6 +1060,7 @@
         <div class="frow"><span>20거래일 평균 대비 · <b id="surgeCount">0</b>종목</span><button class="reset" id="surgeReset">초기화</button></div>
       </div>
       <div class="sec"><h2>🔥 거래량 3배 급증</h2><span class="cnt" id="cSurge">0</span><span class="hint">거래량·대금 동시 3배</span></div>
+      <p class="note uni" id="uniSurge"></p>
       <div id="surgeList"></div>
       <div class="sec"><h2>👀 PRE_SURGE · 급등 전조</h2><span class="cnt" id="cPre">0</span><span class="hint">보합권 + 거래량 2배</span></div>
       <div id="preList"></div>
@@ -2713,9 +2716,30 @@
       + ' role="button" tabindex="0" title="'+esc(o.name)+' 차트 보기"';
   }
 
+  /* ── 🌐 전 종목 확장 기준 + 김종봉 3필터 (2026-12-16 클’s 확정) ── */
+  function scanUniHTML(){
+    var U = (DATA && DATA.scanUniverse) || {};
+    if(!U.schema) return '';
+    var kr = U.kr || {}, us = U.us || {}, ef = U.entryFilter || {}, se = U.season || {};
+    var bits = [
+      '<b>🌐 전 종목</b> ' + esc(kr.label || '국장') + ' <b>' + num(kr.pool,0) + '</b>종목',
+      esc(us.label || '미장') + ' <b>' + num(us.pool,0) + '</b>종목',
+      '💪 RS <b>코스피</b> 기준',
+      '⚙️ ' + esc(ef.label || '2배 고점 제외') + ' <b>' + num(ef.total,0) + '</b>종목',
+      (se.active ? '🛡 관리·부실 위험주 제외 중(10~3월)' : '')
+    ].filter(function(x){ return !!x; });
+    return bits.join(' · ') + (U.note ? ' <span class="s">' + esc(U.note) + '</span>' : '');
+  }
+  function renderScanUni(){
+    var h = scanUniHTML();
+    ['#uniVcp','#uniFib','#uniSurge'].forEach(function(sel){
+      var el = $(sel);
+      if(el) el.innerHTML = h;
+    });
+  }
+
   /* ── 💪 지수보다 강한 종목 (RS 상위 · 하락장 역행) ── */
-  var RSL = { more:false, cap:2 };
-  function rsPill(sym){
+  var RSL = { more:false, cap:2 };  function rsPill(sym){
     var L = (DATA && DATA.rsLeaders) || {}, m = (L.bySymbol || {})[sym];
     if(!m) return '';
     return '<span class="pill on" title="지수 대비 초과수익 · 20일 '+(m.rs20>0?'+':'')+num(m.rs20,1)
@@ -2744,6 +2768,7 @@
       if(!f || f.rs == null) return;
       var mkTx = mk === 'US' ? '🇺🇸 미국' : '🇰🇷 한국';
       var rest = 'RS '+num(f.rs,0)+' → 2,000억+ '+num(f.dayTv,0)
+        + (f.overheat ? ' → 2배 제외 '+num(f.overheat,0) : '')
         + ' → +8% 양봉 '+num(f.final,0);
       out.push(html ? '<span class="fx">'+mkTx+'</span> '+rest : mkTx+' '+rest);
     });
@@ -2755,10 +2780,10 @@
     var L = (DATA && DATA.rsLeaders) || {};
     var items = (L.items || []).filter(function(x){ return x && x.symbol; });
     var head = '<div class="sec"><h2>💪 지수보다 강한 종목</h2><span class="cnt">'+items.length+'</span>'
-      + '<span class="hint">전종목 '+(L.universe ? num(L.universe,0) : '—')+' · 2,000억+ · +8% 양봉</span></div>';
+      + '<span class="hint">전종목 '+(L.universe ? num(L.universe,0) : '—')+' · 코스피 기준 · 2배 고점 제외</span></div>';
     if(!items.length){
-      box.innerHTML = head + emptyBox('오늘 조건(2,000억+ · +8% 양봉) 충족 종목 없음',
-        L.error ? L.error : (rsFunnel(L) || '200선 위 + 20·60일 지수 초과 + 당일 거래대금 2,000억 이상 + +8% 양봉을 모두 넘은 종목이 없어요'));
+      box.innerHTML = head + emptyBox('오늘 조건(코스피 기준 · 2,000억+ · +8% 양봉 · 2배 고점 제외) 충족 종목 없음',
+        L.error ? L.error : (rsFunnel(L) || '200선 위 + 20·60일 코스피 초과 + 당일 거래대금 2,000억 이상 + +8% 양봉 + 60거래일 저점 대비 2배 미만을 모두 넘은 종목이 없어요'));
       return;
     }
     var boards = L.boards || [], pc = L.passCount || {};
@@ -2777,7 +2802,7 @@
       if(!rows.length){
         h += '<div class="rsx-grp">'+(mk === 'US' ? '🇺🇸 미국' : '🇰🇷 한국')
           + ' <span class="n">0</span>종목 통과'
-          + '<span class="s">오늘 조건(2,000억+ · +8% 양봉) 해당 없음</span></div>';
+          + '<span class="s">오늘 조건(코스피 기준 · 2,000억+ · +8% 양봉) 해당 없음</span></div>';
         return;
       }
       var show = RSL.more ? rows : rows.slice(0, RSL.cap);
@@ -4630,7 +4655,7 @@
   }
 
   function renderAll(){
-    renderHome(); renderLedger(); renderBigMoney();
+    renderHome(); renderLedger(); renderBigMoney(); renderScanUni();
     renderVcp(); renderRegime(); renderSentiment(); renderMacro(); renderLiquidity(); renderFlow4();
     renderFib(); renderSurge(); renderAlerts(); renderLeader(); renderWiggle(); renderBook(); setMeta();
   }
