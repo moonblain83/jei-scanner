@@ -324,6 +324,16 @@
   .rsr .rss2.wide b{font-family:var(--num);color:var(--ink2)}
   .rsr .rpx{text-align:right;font-family:var(--num);font-size:12.5px;font-weight:800;white-space:nowrap;letter-spacing:-.03em}
   .rsr .rpx .chg{display:inline-block;margin-top:3px;font-size:9.5px;padding:2px 5px}
+  /* 🎯 주도주 눌림 추적 — 포착 후 10거래일 */
+  .rsr.rsp .rkn{background:var(--bg2);color:var(--ink3)}
+  .rsr.rsp.on{border-color:rgba(11,138,80,.45)}
+  .rsr.rsp.on .rkn{background:rgba(11,138,80,.14);color:#0B8A50}
+  .rsp-tag{display:inline-block;font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:6px;margin-right:4px}
+  .rsp-tag.ok{background:rgba(11,138,80,.14);color:#0B8A50}
+  .rsp-tag.wait{background:var(--bg2);color:var(--ink3)}
+  .rsp-h{display:flex;align-items:center;gap:6px;margin:14px 2px 5px;font-size:11px;font-weight:800;color:var(--ink2)}
+  .rsp-h .n{font-family:var(--num);color:var(--cyan);font-weight:800}
+  .rsp-h .s{margin-left:auto;font-size:9.5px;font-weight:700;color:var(--ink3)}
 
   /* 🔥 거래량 급증 → 눌림목 (D0~D+5) */
   .vp{padding:14px 16px;margin:9px 0;cursor:pointer}
@@ -909,6 +919,8 @@
     <div id="homeScan"></div>
     <!-- 💪 지수보다 강한 종목 (RS 상위) — 하루 한 번 계산되는 관찰 카드 -->
     <div id="homeRS"></div>
+    <!-- 🎯 주도주 10거래일 눌림 추적 (포착 종목이 지지선에 닿았는지) -->
+    <div id="homeRSPull"></div>
     <div id="homeLedger"></div>
     <div id="homeLock"></div>
 
@@ -2743,7 +2755,7 @@
     var L = (DATA && DATA.rsLeaders) || {};
     var items = (L.items || []).filter(function(x){ return x && x.symbol; });
     var head = '<div class="sec"><h2>💪 지수보다 강한 종목</h2><span class="cnt">'+items.length+'</span>'
-      + '<span class="hint">2,000억+ · +8% 양봉</span></div>';
+      + '<span class="hint">전종목 '+(L.universe ? num(L.universe,0) : '—')+' · 2,000억+ · +8% 양봉</span></div>';
     if(!items.length){
       box.innerHTML = head + emptyBox('오늘 조건(2,000억+ · +8% 양봉) 충족 종목 없음',
         L.error ? L.error : (rsFunnel(L) || '200선 위 + 20·60일 지수 초과 + 당일 거래대금 2,000억 이상 + +8% 양봉을 모두 넘은 종목이 없어요'));
@@ -2784,6 +2796,63 @@
     box.innerHTML = h;
     var more = $('#rsMore');
     if(more) more.addEventListener('click', function(){ RSL.more = !RSL.more; renderRS(); });
+  }
+
+  /* ── 🎯 주도주 10거래일 눌림 추적 (rsPullback) ── */
+  var RSP = { more:false, cap:6 };
+  function rspGap(v){
+    return (v==null || isNaN(v)) ? '—' : ((v>0?'+':'')+num(v,1)+'%');
+  }
+  function rspRow(x){
+    var mkt = x.market || 'KR', on = !!x.arrived;
+    var tag = on ? '<span class="rsp-tag ok">🎯 '+esc(x.support||'눌림 도착')+'</span>'
+                 : '<span class="rsp-tag wait">👀 눌림 대기</span>';
+    var s2 = ['기준 양봉 '+esc(x.anchorDate||'—')+' · 중심값 <b>'+num(x.center,0)+'</b>',
+              '5일선 <b>'+rspGap(x.gap5)+'</b>', '20일선 <b>'+rspGap(x.gap20)+'</b>',
+              '중심값 <b>'+rspGap(x.gapCenter)+'</b>'];
+    if((x.detectedTimes||1) > 1) s2.push('포착 '+num(x.detectedTimes,0)+'회');
+    return '<article class="card rsr rsp'+(on?' on':'')+' chartable"'+abAttr(x)+'>'
+      + '<span class="rkn">'+(on?'🎯':'D-'+num(x.daysLeft,0))+'</span>'
+      + '<div style="min-width:0"><div class="rnm">'+esc(x.name)+'</div>'
+      + '<div class="rss">'+tag+(on ? 'D-'+num(x.daysLeft,0)+' 남음' : '')+'</div></div>'
+      + '<div class="rpx">'+price(x.price, mkt)+abChg(x.chg)+'</div>'
+      + '<div class="rss2 wide">'+s2.join(' · ')+'</div>'
+      + '</article>';
+  }
+  function renderRSPull(){
+    var box = $('#homeRSPull');
+    if(!box) return;
+    var P = (DATA && DATA.rsPullback) || {};
+    var arr = (P.arrived||[]).filter(function(x){ return x && x.symbol; });
+    var wait = (P.waiting||[]).filter(function(x){ return x && x.symbol; });
+    var head = '<div class="sec"><h2>🎯 주도주 눌림 추적</h2><span class="cnt">'+num(P.count||0,0)+'</span>'
+      + '<span class="hint">10거래일 · 5·20일선 · 양봉 중심값</span></div>';
+    if(!arr.length && !wait.length){
+      box.innerHTML = head + emptyBox('관찰 중인 주도주 없음',
+        P.rule || 'RS 조건(2,000억+ · +8% 양봉)을 넘은 종목이 나오면 10거래일 동안 여기서 눌림을 봅니다');
+      return;
+    }
+    var mc = P.marketCount || {};
+    var h = head + '<div class="card rsx">'
+      + '<div class="rsp-h"><span>관찰 '+num(P.count||0,0)+'</span>'
+      + '<span class="n">🇰🇷 '+num(mc.KR||0,0)+' · 🇺🇸 '+num(mc.US||0,0)+'</span>'
+      + '<span class="s">🎯 도착 '+num(arr.length,0)+'</span></div>';
+    h += '<div class="rsp-h"><span>🎯 주도주 눌림 도착</span><span class="n">'+num(arr.length,0)+'</span>'
+      + (arr.length ? '<span class="s" style="color:#0B8A50">오늘 눌림 자리</span>'
+                    : '<span class="s">오늘은 도착 없음</span>') + '</div>';
+    h += arr.map(rspRow).join('');
+    var showW = RSP.more ? wait : wait.slice(0, RSP.cap);
+    h += '<div class="rsp-h"><span>👀 10일 눌림 대기</span><span class="n">'+num(wait.length,0)+'</span></div>';
+    h += showW.map(rspRow).join('');
+    h += '</div>';
+    if(wait.length > RSP.cap){
+      h += '<button class="ab-more" id="rspMore">'+(RSP.more ? '▲ 접기'
+        : '▼ 나머지 '+(wait.length-RSP.cap)+'개 더 보기')+'</button>';
+    }
+    h += '<p class="note">'+esc(P.rule||'')+'<br>'+esc(P.note||'')+'</p>';
+    box.innerHTML = h;
+    var more = $('#rspMore');
+    if(more) more.addEventListener('click', function(){ RSP.more = !RSP.more; renderRSPull(); });
   }
   function abPosCard(p){
     var mkt = p.market || 'KR';
@@ -4016,6 +4085,7 @@
     renderKeepWatch();
     renderWilliamWatch();
     renderRS();
+    renderRSPull();
   }
 
   /* ── 🐋 큰손 수급 ── */
