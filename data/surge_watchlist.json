@@ -1,21 +1,74 @@
 {
  "schema": 1,
- "updated_at": "2026-12-16T00:23:04+09:00",
+ "updated_at": "2026-12-16T05:38:44+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
- "count": 112,
+ "count": 116,
  "items": [
   {
-   "symbol": "RYTM",
-   "name": "Rhythm Pharmaceuticals",
+   "symbol": "TKC",
+   "name": "Turkcell Iletisim Hiz…",
    "market": "US",
    "detected_date": "2026-12-15",
-   "close": 127.32,
-   "vol_ratio": 8.0,
-   "tv_ratio": 8.5,
+   "close": 4.06,
+   "vol_ratio": 13.6,
+   "tv_ratio": 13.0,
+   "above_ma20": false,
+   "first_seen": "2026-12-16T05:38:44+09:00",
+   "updated_at": "2026-12-16T05:38:44+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "RYTM",
+   "name": "RYTM",
+   "market": "US",
+   "detected_date": "2026-12-15",
+   "close": 127.54,
+   "vol_ratio": 16.5,
+   "tv_ratio": 17.6,
    "above_ma20": true,
    "first_seen": "2026-12-15T23:59:02+09:00",
-   "updated_at": "2026-12-16T00:23:04+09:00",
+   "updated_at": "2026-12-16T05:38:44+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "PRM",
+   "name": "PRM",
+   "market": "US",
+   "detected_date": "2026-12-15",
+   "close": 30.61,
+   "vol_ratio": 3.7,
+   "tv_ratio": 3.8,
+   "above_ma20": true,
+   "first_seen": "2026-12-15T05:36:53+09:00",
+   "updated_at": "2026-12-16T05:38:44+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-14"
+  },
+  {
+   "symbol": "IRDM",
+   "name": "Iridium Communications",
+   "market": "US",
+   "detected_date": "2026-12-15",
+   "close": 48.12,
+   "vol_ratio": 4.1,
+   "tv_ratio": 4.5,
+   "above_ma20": true,
+   "first_seen": "2026-12-16T05:38:44+09:00",
+   "updated_at": "2026-12-16T05:38:44+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "GRAL",
+   "name": "GRAL",
+   "market": "US",
+   "detected_date": "2026-12-15",
+   "close": 87.39,
+   "vol_ratio": 5.2,
+   "tv_ratio": 4.3,
+   "above_ma20": false,
+   "first_seen": "2026-12-16T05:38:44+09:00",
+   "updated_at": "2026-12-16T05:38:44+09:00",
    "surge_days": 1
   },
   {
@@ -81,6 +134,19 @@
    "above_ma20": true,
    "first_seen": "2026-12-16T00:10:42+09:00",
    "updated_at": "2026-12-16T00:10:42+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "377300.KS",
+   "name": "카카오페이",
+   "market": "KOSPI",
+   "detected_date": "2026-12-15",
+   "close": 37850.0,
+   "vol_ratio": 3.1,
+   "tv_ratio": 3.4,
+   "above_ma20": true,
+   "first_seen": "2026-12-16T05:38:44+09:00",
+   "updated_at": "2026-12-16T05:38:44+09:00",
    "surge_days": 1
   },
   {
@@ -165,6 +231,20 @@
    "surge_days": 1
   },
   {
+   "symbol": "060250.KQ",
+   "name": "NHN KCP",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-15",
+   "close": 15390.0,
+   "vol_ratio": 3.2,
+   "tv_ratio": 3.6,
+   "above_ma20": true,
+   "first_seen": "2026-12-11T13:23:05+09:00",
+   "updated_at": "2026-12-16T05:38:44+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-11"
+  },
+  {
    "symbol": "053580.KQ",
    "name": "웹케시",
    "market": "KOSDAQ",
@@ -201,7 +281,7 @@
    "tv_ratio": 3.4,
    "above_ma20": true,
    "first_seen": "2026-12-15T13:23:54+09:00",
-   "updated_at": "2026-12-16T00:23:04+09:00",
+   "updated_at": "2026-12-16T05:38:44+09:00",
    "surge_days": 1
   },
   {
@@ -214,7 +294,7 @@
    "tv_ratio": 7.2,
    "above_ma20": true,
    "first_seen": "2026-12-16T00:15:12+09:00",
-   "updated_at": "2026-12-16T00:23:04+09:00",
+   "updated_at": "2026-12-16T05:38:44+09:00",
    "surge_days": 1
   },
   {
@@ -227,7 +307,7 @@
    "tv_ratio": 6.7,
    "above_ma20": true,
    "first_seen": "2026-12-07T09:59:14+09:00",
-   "updated_at": "2026-12-16T00:23:04+09:00",
+   "updated_at": "2026-12-16T05:38:44+09:00",
    "surge_days": 1
   },
   {
@@ -254,19 +334,6 @@
    "above_ma20": true,
    "first_seen": "2026-12-09T15:29:19+09:00",
    "updated_at": "2026-12-15T23:59:51+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "PRM",
-   "name": "Perimeter Group",
-   "market": "US",
-   "detected_date": "2026-12-14",
-   "close": 31.5,
-   "vol_ratio": 9.4,
-   "tv_ratio": 10.1,
-   "above_ma20": true,
-   "first_seen": "2026-12-15T05:36:53+09:00",
-   "updated_at": "2026-12-15T23:24:48+09:00",
    "surge_days": 1
   },
   {
@@ -612,19 +679,6 @@
    "updated_at": "2026-12-12T05:39:20+09:00",
    "surge_days": 1,
    "prev_detected_date": "2026-12-10"
-  },
-  {
-   "symbol": "060250.KQ",
-   "name": "NHN KCP",
-   "market": "KOSDAQ",
-   "detected_date": "2026-12-11",
-   "close": 15200.0,
-   "vol_ratio": 17.8,
-   "tv_ratio": 22.2,
-   "above_ma20": true,
-   "first_seen": "2026-12-11T13:23:05+09:00",
-   "updated_at": "2026-12-14T00:44:49+09:00",
-   "surge_days": 1
   },
   {
    "symbol": "058730.KS",
