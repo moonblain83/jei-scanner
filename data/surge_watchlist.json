@@ -1,21 +1,34 @@
 {
  "schema": 1,
- "updated_at": "2026-12-15T13:23:54+09:00",
+ "updated_at": "2026-12-15T15:06:37+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
- "count": 122,
+ "count": 123,
  "items": [
+  {
+   "symbol": "498410.KS",
+   "name": "KODEX 금융고배당TOP10타겟위클리…",
+   "market": "KOSPI",
+   "detected_date": "2026-12-15",
+   "close": 9030.0,
+   "vol_ratio": 3.9,
+   "tv_ratio": 3.5,
+   "above_ma20": false,
+   "first_seen": "2026-12-15T15:06:37+09:00",
+   "updated_at": "2026-12-15T15:06:37+09:00",
+   "surge_days": 1
+  },
   {
    "symbol": "476760.KS",
    "name": "ACE 미국30년국채액티브",
    "market": "KOSPI",
    "detected_date": "2026-12-15",
    "close": 8690.0,
-   "vol_ratio": 4.5,
-   "tv_ratio": 4.6,
+   "vol_ratio": 5.5,
+   "tv_ratio": 5.7,
    "above_ma20": true,
    "first_seen": "2026-12-15T13:23:54+09:00",
-   "updated_at": "2026-12-15T13:23:54+09:00",
+   "updated_at": "2026-12-15T15:06:37+09:00",
    "surge_days": 1
   },
   {
@@ -23,12 +36,12 @@
    "name": "에이럭스",
    "market": "KOSDAQ",
    "detected_date": "2026-12-15",
-   "close": 6390.0,
-   "vol_ratio": 39.7,
-   "tv_ratio": 44.5,
+   "close": 6430.0,
+   "vol_ratio": 45.2,
+   "tv_ratio": 50.9,
    "above_ma20": true,
    "first_seen": "2026-12-15T13:23:54+09:00",
-   "updated_at": "2026-12-15T13:23:54+09:00",
+   "updated_at": "2026-12-15T15:06:37+09:00",
    "surge_days": 1
   },
   {
@@ -36,12 +49,12 @@
    "name": "더즌",
    "market": "KOSDAQ",
    "detected_date": "2026-12-15",
-   "close": 2785.0,
-   "vol_ratio": 26.9,
-   "tv_ratio": 36.6,
+   "close": 2910.0,
+   "vol_ratio": 39.8,
+   "tv_ratio": 56.6,
    "above_ma20": true,
    "first_seen": "2026-12-15T13:23:54+09:00",
-   "updated_at": "2026-12-15T13:23:54+09:00",
+   "updated_at": "2026-12-15T15:06:37+09:00",
    "surge_days": 1
   },
   {
@@ -58,16 +71,30 @@
    "surge_days": 1
   },
   {
+   "symbol": "094480.KQ",
+   "name": "갤럭시아머니트리",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-15",
+   "close": 5890.0,
+   "vol_ratio": 30.0,
+   "tv_ratio": 37.2,
+   "above_ma20": true,
+   "first_seen": "2026-12-03T11:59:26+09:00",
+   "updated_at": "2026-12-15T15:06:37+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-03"
+  },
+  {
    "symbol": "065500.KQ",
    "name": "오리엔트정공",
    "market": "KOSDAQ",
    "detected_date": "2026-12-15",
-   "close": 2365.0,
-   "vol_ratio": 38.0,
-   "tv_ratio": 46.6,
+   "close": 2340.0,
+   "vol_ratio": 43.4,
+   "tv_ratio": 52.6,
    "above_ma20": true,
    "first_seen": "2026-12-15T13:23:54+09:00",
-   "updated_at": "2026-12-15T13:23:54+09:00",
+   "updated_at": "2026-12-15T15:06:37+09:00",
    "surge_days": 1
   },
   {
@@ -76,11 +103,11 @@
    "market": "KOSDAQ",
    "detected_date": "2026-12-15",
    "close": 8460.0,
-   "vol_ratio": 53.0,
-   "tv_ratio": 70.8,
+   "vol_ratio": 54.4,
+   "tv_ratio": 72.7,
    "above_ma20": true,
    "first_seen": "2026-12-15T13:23:54+09:00",
-   "updated_at": "2026-12-15T13:23:54+09:00",
+   "updated_at": "2026-12-15T15:06:37+09:00",
    "surge_days": 1
   },
   {
@@ -88,12 +115,12 @@
    "name": "제일기획",
    "market": "KOSPI",
    "detected_date": "2026-12-15",
-   "close": 18200.0,
-   "vol_ratio": 3.5,
-   "tv_ratio": 3.3,
+   "close": 18380.0,
+   "vol_ratio": 5.1,
+   "tv_ratio": 4.8,
    "above_ma20": false,
    "first_seen": "2026-12-15T13:23:54+09:00",
-   "updated_at": "2026-12-15T13:23:54+09:00",
+   "updated_at": "2026-12-15T15:06:37+09:00",
    "surge_days": 1
   },
   {
@@ -101,14 +128,13 @@
    "name": "깨끗한나라",
    "market": "KOSPI",
    "detected_date": "2026-12-15",
-   "close": 1812.0,
-   "vol_ratio": 3.1,
-   "tv_ratio": 3.5,
+   "close": 1801.0,
+   "vol_ratio": 3.4,
+   "tv_ratio": 3.8,
    "above_ma20": true,
    "first_seen": "2026-12-09T15:29:19+09:00",
-   "updated_at": "2026-12-15T13:23:54+09:00",
-   "surge_days": 1,
-   "prev_detected_date": "2026-12-11"
+   "updated_at": "2026-12-15T15:06:37+09:00",
+   "surge_days": 1
   },
   {
    "symbol": "PRM",
@@ -120,7 +146,7 @@
    "tv_ratio": 10.1,
    "above_ma20": true,
    "first_seen": "2026-12-15T05:36:53+09:00",
-   "updated_at": "2026-12-15T13:23:54+09:00",
+   "updated_at": "2026-12-15T15:06:37+09:00",
    "surge_days": 1
   },
   {
@@ -133,7 +159,7 @@
    "tv_ratio": 3.7,
    "above_ma20": false,
    "first_seen": "2026-12-15T08:39:21+09:00",
-   "updated_at": "2026-12-15T13:23:54+09:00",
+   "updated_at": "2026-12-15T15:06:37+09:00",
    "surge_days": 1
   },
   {
@@ -146,7 +172,7 @@
    "tv_ratio": 5.7,
    "above_ma20": true,
    "first_seen": "2026-12-15T05:36:53+09:00",
-   "updated_at": "2026-12-15T13:23:54+09:00",
+   "updated_at": "2026-12-15T15:06:37+09:00",
    "surge_days": 1
   },
   {
@@ -159,7 +185,7 @@
    "tv_ratio": 3.5,
    "above_ma20": false,
    "first_seen": "2026-12-15T08:39:21+09:00",
-   "updated_at": "2026-12-15T13:23:54+09:00",
+   "updated_at": "2026-12-15T15:06:37+09:00",
    "surge_days": 1
   },
   {
@@ -1510,19 +1536,6 @@
    "above_ma20": true,
    "first_seen": "2026-12-02T11:30:28+09:00",
    "updated_at": "2026-12-04T06:21:37+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "094480.KQ",
-   "name": "갤럭시아머니트리",
-   "market": "KOSDAQ",
-   "detected_date": "2026-12-03",
-   "close": 4990.0,
-   "vol_ratio": 19.0,
-   "tv_ratio": 22.5,
-   "above_ma20": true,
-   "first_seen": "2026-12-03T11:59:26+09:00",
-   "updated_at": "2026-12-03T15:44:22+09:00",
    "surge_days": 1
   },
   {
