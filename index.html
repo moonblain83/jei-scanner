@@ -311,12 +311,17 @@
   .rsx-grp{display:flex;align-items:center;gap:5px;margin:13px 2px 4px;font-size:10.5px;font-weight:800;color:var(--ink2);flex-wrap:wrap}
   .rsx-grp .n{font-family:var(--num);color:var(--cyan);font-weight:800}
   .rsx-grp .s{margin-left:auto;font-size:9.5px;font-weight:700;color:var(--red);white-space:nowrap}
+  .rsx-fn{margin:11px 0 0;padding-top:9px;border-top:1px dashed var(--line2);font-size:9.5px;font-weight:700;color:var(--ink3);line-height:1.55;letter-spacing:-.02em}
+  .rsx-fn .lb{display:block;font-size:9px;font-weight:800;color:var(--ink4);margin-bottom:2px}
+  .rsx-fn .fx{font-weight:800;color:var(--ink2)}
   .rsr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:start;padding:10px 13px;margin:6px 0}
   .rsr .rkn{font-size:10px;font-weight:800;padding:3px 6px;border-radius:6px;color:var(--cyan);background:var(--cyan-dim);white-space:nowrap;margin-top:1px}
   .rsr .rnm{font-size:13.5px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .rsr .rss{font-size:10.5px;font-weight:700;color:var(--ink3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .rsr .rss b{font-family:var(--num);color:#0B8A50;font-weight:800}
   .rsr .rss2{font-size:9.5px;font-weight:700;color:var(--ink3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rsr .rss2.wide{grid-column:1/-1;margin-top:7px;padding-top:6px;border-top:1px dashed var(--line2)}
+  .rsr .rss2.wide b{font-family:var(--num);color:var(--ink2)}
   .rsr .rpx{text-align:right;font-family:var(--num);font-size:12.5px;font-weight:800;white-space:nowrap;letter-spacing:-.03em}
   .rsr .rpx .chg{display:inline-block;margin-top:3px;font-size:9.5px;padding:2px 5px}
 
@@ -2708,16 +2713,29 @@
     var mkt = x.market || mk || 'US';
     var sub = '20일 <b>'+(x.rs20>0?'+':'')+num(x.rs20,1)+'p</b> · 60일 <b>'+(x.rs60>0?'+':'')+num(x.rs60,1)+'p</b>';
     var s2 = [];
-    if(mkt === 'KR' && x.board) s2.push(esc(x.board)+' 대비');
-    s2.push(x.above200 ? '200선 위' : '200선 아래');
-    if(x.indexDownStockUp) s2.push('💪 지수 역행');
+    if(x.dayTv != null) s2.push('당일 거래대금 <b>'+(mkt === 'KR' ? num(x.dayTv,0)+'억' : '$'+num(x.dayTv,0)+'M')+'</b>');
     if(x.off52 != null) s2.push('52주고 '+num(x.off52,0)+'%');
+    if(x.indexDownStockUp) s2.push('💪 지수 역행');
+    if(mkt === 'KR' && x.board) s2.push(esc(x.board)+' 대비');
     return '<article class="card rsr chartable"'+abAttr(x)+'>'
       + '<span class="rkn">'+num(x.rank,0)+'</span>'
       + '<div style="min-width:0"><div class="rnm">'+esc(x.name)+'</div>'
-      + '<div class="rss">'+sub+'</div><div class="rss2">'+s2.join(' · ')+'</div></div>'
+      + '<div class="rss">'+sub+'</div></div>'
       + '<div class="rpx">'+price(x.price, mkt)+abChg(x.chg)+'</div>'
+      + (s2.length ? '<div class="rss2 wide">'+s2.join(' · ')+'</div>' : '')
       + '</article>';
+  }
+  function rsFunnel(L, html){
+    var fn = L.funnel || {}, out = [];
+    ['US','KR'].forEach(function(mk){
+      var f = fn[mk];
+      if(!f || f.rs == null) return;
+      var mkTx = mk === 'US' ? '🇺🇸 미국' : '🇰🇷 한국';
+      var rest = 'RS '+num(f.rs,0)+' → 2,000억+ '+num(f.dayTv,0)
+        + ' → +8% 양봉 '+num(f.final,0);
+      out.push(html ? '<span class="fx">'+mkTx+'</span> '+rest : mkTx+' '+rest);
+    });
+    return out.length ? out.join(html ? '<br>' : ' · ') : '';
   }
   function renderRS(){
     var box = $('#homeRS');
@@ -2725,10 +2743,10 @@
     var L = (DATA && DATA.rsLeaders) || {};
     var items = (L.items || []).filter(function(x){ return x && x.symbol; });
     var head = '<div class="sec"><h2>💪 지수보다 강한 종목</h2><span class="cnt">'+items.length+'</span>'
-      + '<span class="hint">20·60일 지수 초과</span></div>';
+      + '<span class="hint">2,000억+ · +8% 양봉</span></div>';
     if(!items.length){
-      box.innerHTML = head + emptyBox('오늘은 조건을 넘은 종목이 없어요',
-        L.error ? L.error : '200일선 위 + 20·60일 초과수익 + 거래대금 조건을 모두 넘은 종목이 없어요');
+      box.innerHTML = head + emptyBox('오늘 조건(2,000억+ · +8% 양봉) 충족 종목 없음',
+        L.error ? L.error : (rsFunnel(L) || '200선 위 + 20·60일 지수 초과 + 당일 거래대금 2,000억 이상 + +8% 양봉을 모두 넘은 종목이 없어요'));
       return;
     }
     var boards = L.boards || [], pc = L.passCount || {};
@@ -2743,15 +2761,22 @@
     var shown = 0;
     ['US','KR'].forEach(function(mk){
       var rows = items.filter(function(x){ return x.market === mk; });
-      if(!rows.length) return;
+      var idsu = (L.indexDownStockUp || {})[mk] || 0;
+      if(!rows.length){
+        h += '<div class="rsx-grp">'+(mk === 'US' ? '🇺🇸 미국' : '🇰🇷 한국')
+          + ' <span class="n">0</span>종목 통과'
+          + '<span class="s">오늘 조건(2,000억+ · +8% 양봉) 해당 없음</span></div>';
+        return;
+      }
       var show = RSL.more ? rows : rows.slice(0, RSL.cap);
       shown += show.length;
-      var idsu = (L.indexDownStockUp || {})[mk] || 0;
       h += '<div class="rsx-grp">'+(mk === 'US' ? '🇺🇸 미국' : '🇰🇷 한국')
         + ' <span class="n">'+num(pc[mk] != null ? pc[mk] : rows.length, 0)+'</span>종목 통과'
         + (idsu ? '<span class="s">💪 지수 하락일 상승 '+num(idsu,0)+'</span>' : '')+'</div>';
       h += show.map(function(x){ return rsRow(x, mk); }).join('');
     });
+    var fnTxt = rsFunnel(L, true);
+    if(fnTxt) h += '<div class="rsx-fn"><span class="lb">필터 통과</span>'+fnTxt+'</div>';
     h += '</div>';
     if(RSL.more) h += '<button class="ab-more" id="rsMore">▲ 접기</button>';
     else if(items.length > shown) h += '<button class="ab-more" id="rsMore">▼ 나머지 '+(items.length-shown)+'개 더 보기</button>';
