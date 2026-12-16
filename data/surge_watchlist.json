@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-16T17:21:07+09:00",
+ "updated_at": "2026-12-16T21:57:24+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
- "count": 121,
+ "count": 122,
  "items": [
   {
    "symbol": "490470.KQ",
@@ -11,11 +11,11 @@
    "market": "KOSDAQ",
    "detected_date": "2026-12-16",
    "close": 16720.0,
-   "vol_ratio": 5.5,
-   "tv_ratio": 6.9,
+   "vol_ratio": 5.6,
+   "tv_ratio": 7.1,
    "above_ma20": true,
    "first_seen": "2026-12-16T13:21:42+09:00",
-   "updated_at": "2026-12-16T17:21:07+09:00",
+   "updated_at": "2026-12-16T21:57:24+09:00",
    "surge_days": 1
   },
   {
@@ -24,11 +24,24 @@
    "market": "KOSPI",
    "detected_date": "2026-12-16",
    "close": 35850.0,
-   "vol_ratio": 9.6,
-   "tv_ratio": 9.6,
+   "vol_ratio": 21.1,
+   "tv_ratio": 21.0,
    "above_ma20": true,
    "first_seen": "2026-12-16T05:38:44+09:00",
-   "updated_at": "2026-12-16T17:21:07+09:00",
+   "updated_at": "2026-12-16T21:57:24+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "281740.KQ",
+   "name": "레이크머티리얼즈",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-16",
+   "close": 13950.0,
+   "vol_ratio": 4.1,
+   "tv_ratio": 4.7,
+   "above_ma20": true,
+   "first_seen": "2026-12-16T21:56:27+09:00",
+   "updated_at": "2026-12-16T21:57:24+09:00",
    "surge_days": 1
   },
   {
@@ -37,11 +50,11 @@
    "market": "KOSDAQ",
    "detected_date": "2026-12-16",
    "close": 9650.0,
-   "vol_ratio": 4.0,
-   "tv_ratio": 4.5,
+   "vol_ratio": 4.3,
+   "tv_ratio": 4.8,
    "above_ma20": true,
    "first_seen": "2026-12-16T15:06:20+09:00",
-   "updated_at": "2026-12-16T17:21:07+09:00",
+   "updated_at": "2026-12-16T21:57:24+09:00",
    "surge_days": 1
   },
   {
@@ -67,7 +80,7 @@
    "tv_ratio": 3.5,
    "above_ma20": true,
    "first_seen": "2026-12-15T23:59:02+09:00",
-   "updated_at": "2026-12-16T17:21:07+09:00",
+   "updated_at": "2026-12-16T21:57:24+09:00",
    "surge_days": 1
   },
   {
@@ -80,7 +93,7 @@
    "tv_ratio": 10.1,
    "above_ma20": true,
    "first_seen": "2026-12-15T05:36:53+09:00",
-   "updated_at": "2026-12-16T17:21:07+09:00",
+   "updated_at": "2026-12-16T21:57:24+09:00",
    "surge_days": 1
   },
   {
