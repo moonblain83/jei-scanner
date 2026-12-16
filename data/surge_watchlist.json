@@ -1,10 +1,37 @@
 {
  "schema": 1,
- "updated_at": "2026-12-16T09:24:50+09:00",
+ "updated_at": "2026-12-16T13:21:42+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
- "count": 119,
+ "count": 120,
  "items": [
+  {
+   "symbol": "490470.KQ",
+   "name": "세미파이브",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-16",
+   "close": 16830.0,
+   "vol_ratio": 4.5,
+   "tv_ratio": 5.7,
+   "above_ma20": true,
+   "first_seen": "2026-12-16T13:21:42+09:00",
+   "updated_at": "2026-12-16T13:21:42+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "377300.KS",
+   "name": "카카오페이",
+   "market": "KOSPI",
+   "detected_date": "2026-12-16",
+   "close": 36500.0,
+   "vol_ratio": 8.0,
+   "tv_ratio": 8.1,
+   "above_ma20": true,
+   "first_seen": "2026-12-16T05:38:44+09:00",
+   "updated_at": "2026-12-16T13:21:42+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-15"
+  },
   {
    "symbol": "TKC",
    "name": "Turkcell Iletisim Hiz…",
@@ -23,12 +50,12 @@
    "name": "RYTM",
    "market": "US",
    "detected_date": "2026-12-15",
-   "close": 127.58,
-   "vol_ratio": 17.6,
-   "tv_ratio": 18.8,
+   "close": 127.75,
+   "vol_ratio": 3.2,
+   "tv_ratio": 3.5,
    "above_ma20": true,
    "first_seen": "2026-12-15T23:59:02+09:00",
-   "updated_at": "2026-12-16T09:24:50+09:00",
+   "updated_at": "2026-12-16T13:21:42+09:00",
    "surge_days": 1
   },
   {
@@ -36,12 +63,12 @@
    "name": "PRM",
    "market": "US",
    "detected_date": "2026-12-15",
-   "close": 29.81,
-   "vol_ratio": 17.9,
-   "tv_ratio": 17.9,
+   "close": 31.5,
+   "vol_ratio": 9.4,
+   "tv_ratio": 10.1,
    "above_ma20": true,
    "first_seen": "2026-12-15T05:36:53+09:00",
-   "updated_at": "2026-12-16T09:24:50+09:00",
+   "updated_at": "2026-12-16T13:21:42+09:00",
    "surge_days": 1
   },
   {
@@ -133,19 +160,6 @@
    "above_ma20": true,
    "first_seen": "2026-12-16T00:10:42+09:00",
    "updated_at": "2026-12-16T00:10:42+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "377300.KS",
-   "name": "카카오페이",
-   "market": "KOSPI",
-   "detected_date": "2026-12-15",
-   "close": 39050.0,
-   "vol_ratio": 7.6,
-   "tv_ratio": 8.5,
-   "above_ma20": true,
-   "first_seen": "2026-12-16T05:38:44+09:00",
-   "updated_at": "2026-12-16T09:23:24+09:00",
    "surge_days": 1
   },
   {
