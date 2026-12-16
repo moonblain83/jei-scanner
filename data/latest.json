@@ -6451,7 +6451,7 @@
    "emoji": "🚨",
    "name": "리커버리 매수법 (4분할)",
    "short": "30분 간격 · 미국장 23:30~06:00",
-   "count": 23,
+   "count": 22,
    "schedule": "30분 간격 · 한국장 상시 · 미국장 23:30~06:00 KST",
    "condition": "안전형 <b>RSI(14) &lt; 30</b> · 적극형 <b>RSI &lt; 35</b> → 4분할 매수, 평단 대비 <b>+7%</b> 익절 (한국형은 <b>−7%</b> 추가매수 · <b>+5%</b> 익절)",
    "groups": [
@@ -6547,13 +6547,6 @@
        "name": "케이던스",
        "price": 310.52,
        "chg": 2.73,
-       "market": "US"
-      },
-      {
-       "symbol": "WST",
-       "name": "웨스트파마",
-       "price": 369.17,
-       "chg": 0.41,
        "market": "US"
       },
       {
@@ -21265,8 +21258,8 @@
  "recoverySignals": {
   "schema": 1,
   "asOf": "2026-12-16",
-  "universe": 23,
-  "universeLabel": "지정 23종목",
+  "universe": 22,
+  "universeLabel": "지정 22종목",
   "rule": "안전형 RSI(14)<30 · 적극형 RSI(14)<35 → 1차 진입(4분할 25만 원) · 미국 −10% / 한국 −7%씩 추가매수 · 미국 +7% / 한국 +5% 익절",
   "rsiMethod": "Wilder 평활 RSI(14) · 일봉 종가(🚨 30분 알림 check.sh와 같은 계산)",
   "holdings": [
@@ -21281,11 +21274,11 @@
     "shares": 9.0,
     "avgPrice": 84.3333,
     "lastBuyPrice": 84.0,
-    "price": 79.95,
-    "chg": 7.1,
+    "price": 78.0,
+    "chg": 4.49,
     "rsi": 34.32,
     "lastDate": "2026-12-16",
-    "dropPct": -4.82,
+    "dropPct": -7.14,
     "ruleDropPct": -10.0,
     "nextTranchePrice": 75.6,
     "nextTrancheDropPct": -10.0,
@@ -21293,7 +21286,7 @@
     "canAdd": true,
     "tpPct": 7.0,
     "tpPrice": 90.24,
-    "returnPct": -5.2,
+    "returnPct": -7.51,
     "tpHit": false
    },
    {
@@ -21307,11 +21300,11 @@
     "shares": 7.0,
     "avgPrice": 108.99,
     "lastBuyPrice": 108.99,
-    "price": 103.6,
-    "chg": 1.21,
+    "price": 103.91,
+    "chg": 1.51,
     "rsi": 31.77,
     "lastDate": "2026-12-16",
-    "dropPct": -4.95,
+    "dropPct": -4.66,
     "ruleDropPct": -10.0,
     "nextTranchePrice": 98.09,
     "nextTrancheDropPct": -10.0,
@@ -21319,7 +21312,7 @@
     "canAdd": true,
     "tpPct": 7.0,
     "tpPrice": 116.62,
-    "returnPct": -4.95,
+    "returnPct": -4.66,
     "tpHit": false
    }
   ],
@@ -21329,8 +21322,8 @@
     "symbol": "NBIS",
     "name": "네비우스",
     "market": "US",
-    "price": 88.3,
-    "chg": 3.19,
+    "price": 87.33,
+    "chg": 2.05,
     "rsi": 40.01,
     "lastDate": "2026-12-16",
     "threshold": 35.0,
@@ -21350,15 +21343,15 @@
     "heldElsewhere": null
    },
    {
-    "symbol": "WST",
-    "name": "웨스트파마",
+    "symbol": "TQQQ",
+    "name": "나스닥 3배",
     "market": "US",
-    "price": 369.17,
-    "chg": 0.41,
-    "rsi": 43.21,
+    "price": 44.21,
+    "chg": 2.96,
+    "rsi": 40.22,
     "lastDate": "2026-12-16",
-    "threshold": 35.0,
-    "gap": 8.21,
+    "threshold": 30.0,
+    "gap": 10.22,
     "heldElsewhere": null
    }
   ],
@@ -21368,7 +21361,7 @@
     "name": "삼성전자",
     "market": "KR",
     "price": 174000.0,
-    "chg": 1.34,
+    "chg": -0.85,
     "rsi": 39.47,
     "lastDate": "2026-12-16",
     "threshold": 35.0,
@@ -21379,8 +21372,8 @@
     "symbol": "NBIS",
     "name": "네비우스",
     "market": "US",
-    "price": 88.3,
-    "chg": 3.19,
+    "price": 87.33,
+    "chg": 2.05,
     "rsi": 40.01,
     "lastDate": "2026-12-16",
     "threshold": 35.0,
@@ -21400,23 +21393,11 @@
     "heldElsewhere": null
    },
    {
-    "symbol": "WST",
-    "name": "웨스트파마",
-    "market": "US",
-    "price": 369.17,
-    "chg": 0.41,
-    "rsi": 43.21,
-    "lastDate": "2026-12-16",
-    "threshold": 35.0,
-    "gap": 8.21,
-    "heldElsewhere": null
-   },
-   {
     "symbol": "TQQQ",
     "name": "나스닥 3배",
     "market": "US",
-    "price": 44.62,
-    "chg": 3.92,
+    "price": 44.21,
+    "chg": 2.96,
     "rsi": 40.22,
     "lastDate": "2026-12-16",
     "threshold": 30.0,
@@ -21428,7 +21409,7 @@
     "name": "SK하이닉스",
     "market": "KR",
     "price": 1176000.0,
-    "chg": 1.82,
+    "chg": -1.26,
     "rsi": 46.09,
     "lastDate": "2026-12-16",
     "threshold": 35.0,
@@ -21439,8 +21420,8 @@
     "symbol": "VRT",
     "name": "버티브",
     "market": "US",
-    "price": 179.94,
-    "chg": 6.97,
+    "price": 178.29,
+    "chg": 5.99,
     "rsi": 46.1,
     "lastDate": "2026-12-16",
     "threshold": 35.0,
@@ -21451,8 +21432,8 @@
     "symbol": "SOXL",
     "name": "반도체 3배",
     "market": "US",
-    "price": 35.14,
-    "chg": 16.59,
+    "price": 33.88,
+    "chg": 12.43,
     "rsi": 41.95,
     "lastDate": "2026-12-16",
     "threshold": 30.0,
@@ -21463,8 +21444,8 @@
     "symbol": "GE",
     "name": "GE에어로",
     "market": "US",
-    "price": 324.95,
-    "chg": -1.27,
+    "price": 322.48,
+    "chg": -2.03,
     "rsi": 47.05,
     "lastDate": "2026-12-16",
     "threshold": 35.0,
@@ -21475,8 +21456,8 @@
     "symbol": "PWR",
     "name": "콴타서비스",
     "market": "US",
-    "price": 599.9,
-    "chg": 3.2,
+    "price": 590.57,
+    "chg": 1.59,
     "rsi": 47.71,
     "lastDate": "2026-12-16",
     "threshold": 35.0,
@@ -21487,8 +21468,8 @@
     "symbol": "CRWD",
     "name": "크라우드스트라이크",
     "market": "US",
-    "price": 234.05,
-    "chg": 0.99,
+    "price": 233.0,
+    "chg": 0.54,
     "rsi": 48.68,
     "lastDate": "2026-12-16",
     "threshold": 35.0,
@@ -21499,8 +21480,8 @@
     "symbol": "CEG",
     "name": "컨스텔레이션",
     "market": "US",
-    "price": 248.1,
-    "chg": 2.4,
+    "price": 248.23,
+    "chg": 2.46,
     "rsi": 49.37,
     "lastDate": "2026-12-16",
     "threshold": 35.0,
@@ -21512,7 +21493,7 @@
     "name": "한미반도체",
     "market": "KR",
     "price": 171300.0,
-    "chg": 5.16,
+    "chg": 3.88,
     "rsi": 49.78,
     "lastDate": "2026-12-16",
     "threshold": 35.0,
@@ -21523,8 +21504,8 @@
     "symbol": "CDNS",
     "name": "케이던스",
     "market": "US",
-    "price": 310.88,
-    "chg": 2.85,
+    "price": 305.42,
+    "chg": 1.05,
     "rsi": 51.35,
     "lastDate": "2026-12-16",
     "threshold": 35.0,
@@ -21535,8 +21516,8 @@
     "symbol": "ARM",
     "name": "ARM",
     "market": "US",
-    "price": 170.64,
-    "chg": 9.08,
+    "price": 164.43,
+    "chg": 5.11,
     "rsi": 48.21,
     "lastDate": "2026-12-16",
     "threshold": 30.0,
@@ -21547,8 +21528,8 @@
     "symbol": "PLTR",
     "name": "팔란티어",
     "market": "US",
-    "price": 180.07,
-    "chg": 1.19,
+    "price": 180.22,
+    "chg": 1.27,
     "rsi": 53.4,
     "lastDate": "2026-12-16",
     "threshold": 35.0,
@@ -21571,8 +21552,8 @@
     "symbol": "MU",
     "name": "마이크론",
     "market": "US",
-    "price": 795.25,
-    "chg": 6.99,
+    "price": 783.0,
+    "chg": 5.35,
     "rsi": 55.28,
     "lastDate": "2026-12-16",
     "threshold": 35.0,
@@ -21583,8 +21564,8 @@
     "symbol": "ANET",
     "name": "아리스타",
     "market": "US",
-    "price": 198.13,
-    "chg": 4.02,
+    "price": 200.29,
+    "chg": 5.15,
     "rsi": 56.21,
     "lastDate": "2026-12-16",
     "threshold": 35.0,
@@ -21595,8 +21576,8 @@
     "symbol": "COHR",
     "name": "코히런트",
     "market": "US",
-    "price": 264.55,
-    "chg": 5.32,
+    "price": 251.96,
+    "chg": 0.31,
     "rsi": 58.13,
     "lastDate": "2026-12-16",
     "threshold": 35.0,
@@ -21607,8 +21588,8 @@
     "symbol": "PANW",
     "name": "팔로알토",
     "market": "US",
-    "price": 449.35,
-    "chg": 2.21,
+    "price": 449.86,
+    "chg": 2.32,
     "rsi": 62.82,
     "lastDate": "2026-12-16",
     "threshold": 35.0,
@@ -21617,7 +21598,7 @@
    }
   ],
   "heldCount": 2,
-  "waitingCount": 21,
+  "waitingCount": 20,
   "missing": []
  },
  "oversoldWatch": {
@@ -21777,5 +21758,207 @@
   "title": "코어 비상금(SGOV) 2중 잠금",
   "detail": "S&P500 고점(2026-10-06) 대비 -11.6% · 공포탐욕 23.9(극단공포) → 기준 −20% 이하 + 20 이하가 동시에 와야 SGOV 비상금을 풉니다 · 낙폭 8.4%p 더 · 공포탐욕 3.9 더 내려와야",
   "rule": "고점 대비 −20% 이하 AND 공포탐욕 20 이하 = 비상금 투입(2중 잠금) · −30% 이하면 2차"
+ },
+ "themeTop": {
+  "schema": 1,
+  "asOf": "2026-12-16",
+  "usAsOf": "2026-12-16",
+  "kr": {
+   "items": [
+    {
+     "name": "지역화폐",
+     "short": "지역화폐",
+     "chg": 9.03,
+     "rise": 4,
+     "total": 5,
+     "matched": [
+      "웹케시"
+     ],
+     "leaders": [
+      "유라클(+29.9%)",
+      "웹케시(+14.4%)",
+      "쿠콘(+1.8%)"
+     ]
+    },
+    {
+     "name": "소캠(SOCAMM)",
+     "short": "소캠",
+     "chg": 4.36,
+     "rise": 11,
+     "total": 11,
+     "matched": [
+      "SK하이닉스",
+      "삼성전자"
+     ],
+     "leaders": [
+      "티엘비(+11.1%)",
+      "티에프이(+9.6%)",
+      "심텍(+8.7%)"
+     ]
+    },
+    {
+     "name": "반도체 기판(FC-BGA/PCB/MLB 등)",
+     "short": "반도체 기판",
+     "chg": 4.18,
+     "rise": 13,
+     "total": 14,
+     "matched": [
+      "삼성전기"
+     ],
+     "leaders": [
+      "기가비스(+11.7%)",
+      "티엘비(+11.1%)",
+      "심텍(+8.7%)"
+     ]
+    }
+   ],
+   "universe": 8,
+   "source": "네이버 테마별 시세 · 거래대금 상위 종목 겹침 우선"
+  },
+  "us": {
+   "items": [
+    {
+     "en": "Technology",
+     "name": "기술",
+     "count": 12,
+     "symbols": [
+      "DDOG",
+      "ORCL",
+      "JBL",
+      "CBRS",
+      "FLEX",
+      "MTSI",
+      "AAPL",
+      "CRWD",
+      "PANW",
+      "RBRK",
+      "NET",
+      "LSCC"
+     ]
+    },
+    {
+     "en": "Healthcare",
+     "name": "헬스케어",
+     "count": 7,
+     "symbols": [
+      "RYTM",
+      "RLAY",
+      "VCYT",
+      "KOD",
+      "ORKA",
+      "MANE",
+      "LQDA"
+     ]
+    },
+    {
+     "en": "Consumer Cyclical",
+     "name": "임의소비재",
+     "count": 3,
+     "symbols": [
+      "CMPGY",
+      "TSLA",
+      "AMZN"
+     ]
+    }
+   ],
+   "symbols": 29,
+   "sectorSymbols": 29,
+   "source": "오늘 스캐너에 포착된 미장 종목을 섹터로 묶음(Yahoo) · ETF 제외"
+  }
+ },
+ "holdGauges": {
+  "KO": {
+   "symbol": "KO",
+   "name": "코카콜라",
+   "market": "US",
+   "price": 92.05,
+   "lo": 88.35,
+   "hi": 97.65,
+   "loLabel": "손절 −5%",
+   "hiLabel": "익절 +5%",
+   "pos": 0.3978,
+   "state": "mid",
+   "toLoPct": -4.02,
+   "toHiPct": 6.08,
+   "avg": 93.0
+  },
+  "AAPL": {
+   "symbol": "AAPL",
+   "name": "애플",
+   "market": "US",
+   "price": 323.56,
+   "lo": 322.05,
+   "hi": 355.95,
+   "loLabel": "손절 −5%",
+   "hiLabel": "익절 +5%",
+   "pos": 0.0445,
+   "state": "mid",
+   "toLoPct": -0.47,
+   "toHiPct": 10.01,
+   "avg": 339.0
+  },
+  "352820.KS": {
+   "symbol": "352820.KS",
+   "name": "하이브",
+   "market": "KR",
+   "price": 178000.0,
+   "lo": 174705.0,
+   "hi": 196773.0,
+   "loLabel": "손절 −5%",
+   "hiLabel": "1차 익절 +7%",
+   "pos": 0.1493,
+   "state": "mid",
+   "toLoPct": -1.85,
+   "toHiPct": 10.55,
+   "avg": 183900.0,
+   "hi2": 202290.0,
+   "hi2Label": "2차 익절 +10%"
+  },
+  "TECL": {
+   "symbol": "TECL",
+   "name": "TECL",
+   "market": "US",
+   "price": 79.8,
+   "lo": 75.6,
+   "hi": 90.24,
+   "loLabel": "추매 −10%",
+   "hiLabel": "익절 +7%",
+   "pos": 0.2869,
+   "state": "mid",
+   "toLoPct": -5.26,
+   "toHiPct": 13.08,
+   "avg": 84.3333
+  },
+  "UPRO": {
+   "symbol": "UPRO",
+   "name": "UPRO",
+   "market": "US",
+   "price": 103.58,
+   "lo": 98.09,
+   "hi": 116.62,
+   "loLabel": "추매 −10%",
+   "hiLabel": "익절 +7%",
+   "pos": 0.2963,
+   "state": "mid",
+   "toLoPct": -5.3,
+   "toHiPct": 12.59,
+   "avg": 108.99
+  },
+  "005930.KS": {
+   "symbol": "005930.KS",
+   "name": "삼성전자",
+   "market": "KR",
+   "price": 174000.0,
+   "lo": 188071.43,
+   "hi": 200000.0,
+   "loLabel": "평단",
+   "hiLabel": "목표",
+   "pos": 0.0,
+   "state": "stop",
+   "toLoPct": 8.09,
+   "toHiPct": 14.94,
+   "avg": 188071.43,
+   "note": "손절선은 따로 없어요 · 목표 200,000원만 감시"
+  }
  }
 }

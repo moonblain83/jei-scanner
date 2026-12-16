@@ -171,6 +171,36 @@
   .gdot{position:absolute;top:-2px;width:3px;height:11px;border-radius:2px;background:#fff;box-shadow:0 0 0 1px rgba(25,31,40,.28)}
   .gauge.sm .gtrack{height:5px;margin-top:4px}
 
+  /* ── 🎨 오늘 수급 TOP 3 테마 칩 (맨 위 두 줄 · 국장/미장 구분) ── */
+  .thbar{display:flex;flex-direction:column;gap:4px;margin:2px 0 8px;padding:0 2px}
+  .throw{display:flex;align-items:center;gap:5px;min-width:0}
+  .throw .thlbl{flex:none;font-size:10px;font-weight:800;color:var(--ink3);letter-spacing:-.02em;white-space:nowrap;margin-right:1px}
+  .throw .thlist{display:flex;align-items:center;gap:4px;min-width:0;flex:1;overflow-x:auto;scrollbar-width:none}
+  .throw .thlist::-webkit-scrollbar{display:none}
+  .thchip{flex:none;display:inline-flex;align-items:baseline;gap:3px;padding:4px 7px;border-radius:8px;background:var(--card);box-shadow:var(--shadow);font-size:10.5px;font-weight:800;color:var(--ink2);letter-spacing:-.025em;white-space:nowrap}
+  .thchip b{font-family:var(--num);font-size:10.5px;font-weight:800;color:var(--green)}
+  .thchip.dn b{color:var(--red)}
+  .thchip.us b{color:var(--cyan)}
+
+  /* ── 📊 보유 손절 ↔ 익절 진행 바 ── */
+  .hg{margin-top:10px}
+  .hg-trk{position:relative;height:8px;border-radius:99px;background:linear-gradient(90deg,rgba(240,68,82,.26),#EEF1F5 50%,rgba(18,183,106,.28))}
+  .hg-mid{position:absolute;top:50%;width:2px;height:10px;border-radius:2px;background:#B0B8C1;transform:translate(-50%,-50%)}
+  .hg-dot{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;background:#191F28;border:2px solid #fff;box-shadow:0 0 0 1px rgba(25,31,40,.22);transform:translate(-50%,-50%)}
+  .hg.tp .hg-dot{background:var(--green)}
+  .hg.stop .hg-dot{background:var(--red)}
+  .hg-lb{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:4px;font-size:10px;font-weight:700;color:var(--ink3);letter-spacing:-.02em}
+  .hg-lb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hg-lb b{font-family:var(--num);font-size:10.5px;font-weight:800;color:var(--ink2);margin-left:2px}
+  .hg.tp .hg-lb .hi b{color:var(--green)}
+  .hg.stop .hg-lb .lo b{color:var(--red)}
+  .hg.sm{margin-top:6px}
+  .hg.sm .hg-trk{height:5px}
+  .hg.sm .hg-dot{width:8px;height:8px;border-width:1.5px}
+  .hg.sm .hg-mid{height:7px}
+  .hg.sm .hg-lb{font-size:9px;margin-top:3px}
+  .hg.sm .hg-lb b{font-size:9.5px}
+
   /* ── 종목 카드 ── */
   .stock{padding:15px 16px;margin:9px 0;position:relative;overflow:hidden}
   .srow1{display:flex;align-items:center;gap:7px}
@@ -930,6 +960,8 @@
 
   <!-- ══ 1. 한눈에 ══ -->
   <section class="view on" id="view-home" data-tab="home">
+    <!-- 🎨 오늘 수급 쏠린 테마 TOP 3 한 줄 칩 -->
+    <div id="homeTheme"></div>
     <!-- 🌟 오늘 할 것: 실전 픽 주문표 + 내 보유·리커버리 -->
     <div id="homeFocus"></div>
     <div id="homeHero"></div>
@@ -2897,6 +2929,27 @@
     var more = $('#rspMore');
     if(more) more.addEventListener('click', function(){ RSP.more = !RSP.more; renderRSPull(); });
   }
+  /* ── 📊 보유 손절 ↔ 익절 진행 바 — DATA.holdGauges (기준가는 알림·장부가 쓰는 값 그대로) ── */
+  function holdGaugeBar(sym, sm){
+    var g = (((DATA || {}).holdGauges) || {})[sym];
+    if(!g || g.lo == null || g.hi == null || g.price == null) return '';
+    var mkt = g.market || 'US';
+    var pos = Math.max(0, Math.min(1, Number(g.pos) || 0));
+    var mid = (g.avg != null && g.avg > g.lo && g.avg < g.hi) ? ((g.avg - g.lo) / (g.hi - g.lo) * 100) : null;
+    var st = g.state || 'mid';
+    var tip = g.name + ' · 현재 ' + price(g.price, mkt)
+      + ' · ' + g.loLabel + ' ' + price(g.lo, mkt)
+      + ' · ' + g.hiLabel + ' ' + price(g.hi, mkt)
+      + (g.hi2 != null ? ' · ' + (g.hi2Label || '2차 익절') + ' ' + price(g.hi2, mkt) : '')
+      + (g.note ? ' · ' + g.note : '');
+    var h = '<div class="hg' + (sm ? ' sm' : '') + (st === 'tp' ? ' tp' : (st === 'stop' ? ' stop' : '')) + '" title="' + esc(tip) + '">'
+      + '<div class="hg-trk">' + (mid != null ? '<i class="hg-mid" style="left:' + mid.toFixed(1) + '%"></i>' : '')
+      + '<span class="hg-dot" style="left:' + (pos * 100).toFixed(1) + '%"></span></div>'
+      + '<div class="hg-lb"><span class="lo">' + esc(g.loLabel) + ' <b>' + price(g.lo, mkt) + '</b></span>'
+      + '<span class="hi">' + esc(g.hiLabel) + ' <b>' + price(g.hi, mkt) + '</b></span></div>'
+      + '</div>';
+    return h;
+  }
   function abPosCard(p){
     var mkt = p.market || 'KR';
     return '<article class="card abp chartable"'+abAttr(p)+'>'
@@ -2906,6 +2959,7 @@
       + '<div class="ab-px">'+price(p.price, mkt)+abChg(p.chg)+'</div></div>'
       + '<div class="ab-bot">'+abPill((p.badge&&p.badge.text)||'감시', (p.badge&&p.badge.tone)||'cyan')
       + abGap(p)+abM5(p.m5)+'<span class="ab-next">'+esc(p.next||'')+'</span></div>'
+      + holdGaugeBar(p.symbol)
       + (p.rule?'<div class="ab-rule">'+esc(p.rule)+'</div>':'')
       + '</article>';
   }
@@ -3063,6 +3117,7 @@
       + '<span class="ab-gap">평단 대비 <b class="' + cls(hv.pct) + '">' + (hv.pct != null ? signed(hv.pct, 1) : '—') + '</b></span>'
       + (tgt != null ? '<span class="ab-next">익절 ' + price(tgt, mkt) + (toTgt != null ? '까지 ' + signed(toTgt, 1) : '') + '</span>' : '')
       + '</div>'
+      + holdGaugeBar(hv.symbol)
       + '<details class="more"><summary>상세 지표 보기 <span class="c3">▾</span></summary><div class="hl-k">'
       + (next != null ? '<span>다음 분할 ' + (rh && rh.tranches ? (Number(rh.tranches) + 1) + '차' : '2차') + ' ' + price(next, mkt)
           + (rh && rh.ruleDropPct != null ? ' (' + String(rh.ruleDropPct).replace('-', '−') + '%)' : '') + '</span>' : '')
@@ -3694,7 +3749,8 @@
           + '<div style="min-width:0"><div class="td">' + esc(x.name) + ' '
           + (x.shares ? num(x.shares, 0) + '주' : '') + ' <span class="cico">📈</span></div>'
           + '<div class="hs2">' + esc(x.strategy || '') + ' · 평단 ' + price(x.avg, mkt)
-          + ' → ' + price(x.price, mkt) + '</div></div>'
+          + ' → ' + price(x.price, mkt) + '</div>'
+          + holdGaugeBar(x.symbol, true) + '</div>'
           + '<span class="tp2" style="color:' + ((x.pnl || 0) >= 0 ? 'var(--pos)' : 'var(--neg)') + '">'
           + (x.pnl != null ? ((x.pnl >= 0 ? '+' : '') + num(x.pnl, 0) + '원') : '—')
           + '<small>' + (x.pct != null ? signed(x.pct, 2) : '—') + '</small></span>'
@@ -4061,8 +4117,42 @@
       + '<div class="v ' + (tone || '') + '">' + v + '</div>'
       + '<div class="s">' + esc(s || '') + '</div></div>';
   }
+  /* ── 🎨 오늘 수급 쏠린 테마 TOP 3 — 맨 위 한 줄 칩 (국장=네이버 테마, 미장=포착 종목 섹터) ── */
+  function renderThemeTop(){
+    var box = $('#homeTheme');
+    if(!box) return;
+    var tt = (DATA || {}).themeTop || {};
+    var kr = ((tt.kr || {}).items) || [], us = ((tt.us || {}).items) || [];
+    if(!kr.length && !us.length){ box.innerHTML = ''; return; }
+    var h = '<div class="thbar">';
+    if(kr.length){
+      h += '<div class="throw"><span class="thlbl">🎨 오늘 수급 TOP 3</span><div class="thlist">';
+      kr.forEach(function(t){
+        var tip = t.name + ' ' + signed(t.chg, 2)
+          + (t.rise != null && t.total != null ? ' · 상승 ' + t.rise + '/' + t.total + '종목' : '')
+          + ((t.matched && t.matched.length) ? ' · 거래대금 상위: ' + t.matched.join(', ') : '')
+          + ((t.leaders && t.leaders.length) ? ' · 선도: ' + t.leaders.join(' · ') : '');
+        h += '<span class="thchip' + (Number(t.chg) < 0 ? ' dn' : '') + '" title="' + esc(tip) + '">'
+          + esc(t.short || t.name) + '<b>' + signed(t.chg, 1) + '</b></span>';
+      });
+      h += '</div></div>';
+    }
+    if(us.length){
+      h += '<div class="throw"><span class="thlbl">🇺🇸 미장 포착 섹터</span><div class="thlist">';
+      us.forEach(function(t){
+        var tip = '미장 스캔 포착 ' + ((tt.us || {}).symbols || 0) + '종목 중 ' + t.name + ' ' + t.count + '종목'
+          + ((t.symbols && t.symbols.length) ? ' · ' + t.symbols.join(', ') : '');
+        h += '<span class="thchip us" title="' + esc(tip) + '">'
+          + esc(t.name) + '<b>' + num(t.count, 0) + '</b></span>';
+      });
+      h += '</div></div>';
+    }
+    h += '</div>';
+    box.innerHTML = h;
+  }
   function renderHome(){
     var d = DATA || {};
+    renderThemeTop();
     var r = d.indexRegime || {}, sm = r.summary || {}, inds = r.indices || [];
     function idx(sym, name){
       for(var i = 0; i < inds.length; i++){
