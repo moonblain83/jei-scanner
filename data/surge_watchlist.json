@@ -1,21 +1,34 @@
 {
  "schema": 1,
- "updated_at": "2026-12-17T05:36:53+09:00",
+ "updated_at": "2026-12-17T08:37:53+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
- "count": 112,
+ "count": 114,
  "items": [
   {
    "symbol": "XENE",
    "name": "Xenon Pharmaceuticals",
    "market": "US",
    "detected_date": "2026-12-16",
-   "close": 53.68,
-   "vol_ratio": 5.7,
-   "tv_ratio": 7.6,
+   "close": 52.86,
+   "vol_ratio": 7.7,
+   "tv_ratio": 10.1,
    "above_ma20": true,
    "first_seen": "2026-12-17T05:36:53+09:00",
-   "updated_at": "2026-12-17T05:36:53+09:00",
+   "updated_at": "2026-12-17T08:37:53+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "WOR",
+   "name": "Worthington Enterpris…",
+   "market": "US",
+   "detected_date": "2026-12-16",
+   "close": 64.95,
+   "vol_ratio": 5.5,
+   "tv_ratio": 6.3,
+   "above_ma20": true,
+   "first_seen": "2026-12-17T08:37:53+09:00",
+   "updated_at": "2026-12-17T08:37:53+09:00",
    "surge_days": 1
   },
   {
@@ -62,14 +75,13 @@
    "name": "IRDM",
    "market": "US",
    "detected_date": "2026-12-16",
-   "close": 48.82,
-   "vol_ratio": 5.6,
-   "tv_ratio": 6.0,
+   "close": 48.46,
+   "vol_ratio": 13.2,
+   "tv_ratio": 14.1,
    "above_ma20": true,
    "first_seen": "2026-12-16T05:38:44+09:00",
-   "updated_at": "2026-12-17T05:36:53+09:00",
-   "surge_days": 1,
-   "prev_detected_date": "2026-12-15"
+   "updated_at": "2026-12-17T08:37:53+09:00",
+   "surge_days": 1
   },
   {
    "symbol": "EXK",
@@ -82,6 +94,19 @@
    "above_ma20": true,
    "first_seen": "2026-12-17T05:36:53+09:00",
    "updated_at": "2026-12-17T05:36:53+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "CNA",
+   "name": "CNA",
+   "market": "US",
+   "detected_date": "2026-12-16",
+   "close": 44.26,
+   "vol_ratio": 6.1,
+   "tv_ratio": 5.7,
+   "above_ma20": false,
+   "first_seen": "2026-12-17T08:37:53+09:00",
+   "updated_at": "2026-12-17T08:37:53+09:00",
    "surge_days": 1
   },
   {
@@ -102,12 +127,12 @@
    "name": "Alkermes",
    "market": "US",
    "detected_date": "2026-12-16",
-   "close": 68.89,
-   "vol_ratio": 5.2,
-   "tv_ratio": 7.0,
+   "close": 67.91,
+   "vol_ratio": 6.6,
+   "tv_ratio": 8.7,
    "above_ma20": true,
    "first_seen": "2026-12-17T05:36:53+09:00",
-   "updated_at": "2026-12-17T05:36:53+09:00",
+   "updated_at": "2026-12-17T08:37:53+09:00",
    "surge_days": 1
   },
   {
@@ -120,7 +145,7 @@
    "tv_ratio": 7.1,
    "above_ma20": true,
    "first_seen": "2026-12-16T13:21:42+09:00",
-   "updated_at": "2026-12-16T23:36:37+09:00",
+   "updated_at": "2026-12-17T08:37:53+09:00",
    "surge_days": 1
   },
   {
@@ -128,12 +153,12 @@
    "name": "카카오페이",
    "market": "KOSPI",
    "detected_date": "2026-12-16",
-   "close": 39050.0,
-   "vol_ratio": 7.6,
-   "tv_ratio": 8.5,
+   "close": 35850.0,
+   "vol_ratio": 21.0,
+   "tv_ratio": 20.9,
    "above_ma20": true,
    "first_seen": "2026-12-16T05:38:44+09:00",
-   "updated_at": "2026-12-17T05:36:53+09:00",
+   "updated_at": "2026-12-17T08:37:53+09:00",
    "surge_days": 1
   },
   {
@@ -146,7 +171,7 @@
    "tv_ratio": 4.6,
    "above_ma20": true,
    "first_seen": "2026-12-16T21:56:27+09:00",
-   "updated_at": "2026-12-16T23:36:37+09:00",
+   "updated_at": "2026-12-17T08:37:53+09:00",
    "surge_days": 1
   },
   {
@@ -187,7 +212,7 @@
    "tv_ratio": 4.8,
    "above_ma20": true,
    "first_seen": "2026-12-16T15:06:20+09:00",
-   "updated_at": "2026-12-16T23:36:37+09:00",
+   "updated_at": "2026-12-17T08:37:53+09:00",
    "surge_days": 1
   },
   {
