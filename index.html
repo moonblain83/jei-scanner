@@ -360,6 +360,24 @@
   .op-c.entry b{color:var(--cyan)} .op-c.stop b{color:var(--red)} .op-c.tp b{color:var(--green)} .op-c.qty b{color:#B45309}
   .op-why{font-size:11px;color:var(--ink2);font-weight:600;margin-top:8px;line-height:1.5;word-break:keep-all}
   .op-why .ln{display:block;color:var(--ink3);font-size:10.5px;margin-top:3px}
+  /* ② 손익비 · ③ 일봉 눌림 품질 — 주문표 카드의 얇은 한 줄 */
+  .op-tags{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:9px}
+  .op-tags .rr{font-size:10.5px;font-weight:800;color:var(--ink2)}
+  .op-tags .rr b{font-family:var(--num);color:var(--ink);font-weight:800}
+  .op-tags .rr em{font-style:normal;font-size:9.5px;font-weight:700;color:var(--ink3);margin-left:3px}
+  .op-tags .pbt{font-size:10.5px;font-weight:800;color:var(--ink3)}
+  .op-tags .pbt b{font-family:var(--num);color:var(--cyan);font-weight:800}
+  .op-tags .pbt.hi b{color:var(--green)}
+  .tag5{display:inline-block;margin-left:4px;font-size:9.5px;font-weight:800;color:var(--ink3);background:#F2F4F6;border-radius:6px;padding:2px 5px;vertical-align:1px}
+  /* 📉 하락장 3단계 계기판 (시장 요약 히어로) */
+  .ddrow{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
+  .dd{display:inline-flex;align-items:baseline;gap:4px;padding:4px 8px;border-radius:8px;background:var(--bg2);font-size:10.5px;font-weight:800;color:var(--ink3)}
+  .dd b{font-family:var(--num);font-size:11.5px;font-weight:800;color:var(--ink2)}
+  .dd.nearhigh b{color:var(--ink2)}
+  .dd.correction{color:#B45309;background:var(--amber-dim)} .dd.correction b{color:#B45309}
+  .dd.bear{color:#C2410C;background:#FFEDD5} .dd.bear b{color:#C2410C}
+  .dd.crash{color:var(--red);background:var(--red-dim)} .dd.crash b{color:var(--red)}
+  .ddnote{margin-top:7px;font-size:9.5px;font-weight:600;color:var(--ink4);line-height:1.5}
   .op-empty{padding:18px 14px;margin:9px 0;border-radius:16px;background:var(--card);box-shadow:var(--shadow);text-align:center;font-size:13.5px;font-weight:800;color:var(--ink2)}
   .op-empty span{display:block;font-size:11px;font-weight:600;color:var(--ink3);margin-top:4px;line-height:1.55;word-break:keep-all}
   .op-foot{font-size:10.5px;color:var(--ink3);font-weight:600;margin:6px 4px 0;line-height:1.55;word-break:keep-all}
@@ -2926,10 +2944,22 @@
       + '<div style="min-width:0;flex:1"><div class="ab-nm">'+esc(s.name)+'</div>'
       + '<div class="ab-sub">'+esc(s.symbol||'')+bsMini(s.symbol)+'</div></div>'
       + '<div class="ab-px">'+price(s.price, mkt)+abChg(s.chg)+'</div></div>'
-      + '<div class="ab-badges">'+star+gate+first+abM5(s.m5)+rsPill(s.symbol)+'</div>'
+      + '<div class="ab-badges">'+star+gate+first+abM5(s.m5)+rsPill(s.symbol)+sigPb(s.symbol)+'</div>'
       + (s.line?'<div class="ab-line">'+esc(s.line)+'</div>':'')
       + det
       + '</article>';
+  }
+  /* ③ 일봉 눌림 품질 — intel.json에 있는 종목만(후보 카드의 얇은 배지) */
+  function sigPb(sym){
+    var it = intelOf(sym);
+    return it && it.pullback ? pbShort(it.pullback) : '';
+  }
+  /* 후보 카드용 짧은 배지 — 배지 줄이 넘치지 않게 라벨만 줄인다(툴팁에 일봉 5칸 전부) */
+  function pbShort(pb){
+    if(!pb || pb.score == null) return '';
+    var parts = (pb.parts || []).map(function(x){ return (x.ok ? '✓' : '✕') + x.label + ' ' + (x.value || ''); }).join(' · ');
+    var of = pb.of || 5;
+    return '<span class="pbt' + (pb.score >= 4 ? ' hi' : '') + '" title="' + esc('일봉 눌림 품질 ' + pb.score + '/' + of + ' — ' + parts) + '">일봉 눌림 <b>' + pb.score + '/' + of + '</b></span>';
   }
   function abWatchRow(w){
     var mkt = w.market || 'KR';
@@ -2944,6 +2974,22 @@
   }
 
   /* ── 🌟 오늘의 실전 픽 주문표 (1회 100만 원) ── */
+  /* ② 손익비 배지 — 2:1 미만이어도 숨기지 않고 '눌림 대기'로만 구분 */
+  function rrBadge(p){
+    if(p.rr == null) return '';
+    var ok = p.rr_ok;
+    return '<span class="rr">손익비 <b>' + esc(p.rr_label || num(p.rr, 2) + ':1') + '</b>'
+      + '<em>' + esc((p.target_pct != null ? signed(p.target_pct, 1) : '—') + ' / ' + (p.stop_pct != null ? signed(p.stop_pct, 1) : '—')) + '</em></span>'
+      + (ok ? pill('2:1 충족', 'on') : pill('눌림 대기 · 2:1 미달', 'warn'));
+  }
+  /* ③ 일봉 눌림 품질 5점 — 얇은 한 줄(5분봉 3조건과 구분해 '일봉' 라벨 고정) */
+  function pbBadge(pb){
+    if(!pb || pb.score == null) return '';
+    var parts = (pb.parts || []).map(function(x){ return (x.ok ? '✓' : '✕') + x.label + ' ' + (x.value || ''); }).join(' · ');
+    var of = pb.of || 5;
+    return '<span class="pbt' + (pb.score >= 4 ? ' hi' : '') + '" title="' + esc('일봉 눌림 품질 ' + pb.score + '/' + of + ' — ' + parts) + '">'
+      + '일봉 눌림품질 <b>' + pb.score + '/' + of + '</b><span class="tag5">일봉</span></span>';
+  }
   function opCard(p, i){
     var mkt = p.market || 'KR';
     var sp = (p.stop_pct!=null && !isNaN(p.stop_pct)) ? signed(p.stop_pct,1) : '';
@@ -2960,8 +3006,12 @@
       + '<div class="op-c tp"><span class="k">익절 목표</span><b>'+esc(p.target_label||'—')+'</b><span class="s">'+esc(tp+(p.target_note?' · '+p.target_note:''))+'</span></div>'
       + '<div class="op-c qty"><span class="k">100만 원 수량</span><b>'+esc(p.qty_label||'—')+'</b><span class="s">'+esc(p.amount_label||'')+'</span></div>'
       + '</div>'
+      + ((rrBadge(p) || pbBadge(p.pullback)) ? '<div class="op-tags">' + rrBadge(p) + pbBadge(p.pullback) + '</div>' : '')
       + (p.why ? '<div class="op-why">'+esc(p.why)+'</div>' : '')
       + (p.line ? '<details class="more"><summary>근거 지표 <span class="c3">▾</span></summary><div class="op-why"><span class="ln">'+esc(p.line)+'</span></div></details>' : '')
+      + ((p.pullback && p.pullback.parts) ? '<details class="more"><summary>일봉 눌림 품질 5칸 <span class="c3">▾</span></summary><div class="op-why"><span class="ln">'
+          + p.pullback.parts.map(function(x){ return (x.ok ? '✓ ' : '✕ ') + esc(x.label) + ' ' + esc(x.value || ''); }).join(' · ')
+          + '</span><span class="ln">' + esc(p.pullback.rule || '') + '</span></div></details>' : '')
       + '</article>';
   }
   function renderOrderSheet(b){
@@ -2982,7 +3032,8 @@
     h += '<div class="op-foot">' + esc(foot.join(' · ')) + '</div>';
     if(ob.rule){
       h += '<details class="more" style="margin:8px 4px 0"><summary>선별 기준 <span class="c3">▾</span></summary>'
-        + '<div class="op-foot" style="margin:6px 0 0">' + esc(ob.rule) + '</div></details>';
+        + '<div class="op-foot" style="margin:6px 0 0">' + esc(ob.rule)
+        + (ob.rr_rule ? '<br>' + esc(ob.rr_rule) : '') + '</div></details>';
     }
     return h;
   }
@@ -4019,6 +4070,10 @@
       }
       return null;
     }
+    function idxKey(k){
+      for(var i = 0; i < inds.length; i++){ if(inds[i].key === k) return inds[i]; }
+      return null;
+    }
     var ks = idx('^KS11', '코스피') || inds[0] || null;
     var nq = idx('^IXIC', '나스닥') || inds[1] || null;
     var se = r.sentiment || {}, f = se.fng || {}, lq = r.liquidity || {};
@@ -4032,12 +4087,23 @@
       var rawLab = String(sm.label || '데이터 없음');
       var emo = (rawLab.match(/^[^\uAC00-\uD7A3A-Za-z0-9]+/) || [''])[0];
       var labTxt = rawLab.slice(emo.length).trim() || rawLab;
+      /* 📉 하락장 3단계 계기판 — 2년 고점 대비 낙폭 (참고용 · 매수 신호 아님) */
+      var ddOrder = ['kospi','kosdaq','spx','ndx'], ddRow = '';
+      ddOrder.forEach(function(k){
+        var it = idxKey(k);
+        if(!it || !it.drawdown || it.drawdown.dd == null) return;
+        var dd = it.drawdown;
+        ddRow += '<span class="dd ' + esc(dd.stage || '') + '" title="' + esc(it.name + ' 2년 고점 ' + num(dd.high, 2) + (dd.highDate ? ' (' + dd.highDate + ')' : '') + ' 대비 낙폭 — 단계는 참고용이며 매수 신호가 아님') + '">'
+          + esc(it.name) + ' <b>' + signed(dd.dd, 1) + '</b> ' + esc(dd.stageLabel || '') + '</span>';
+      });
       hero.innerHTML = '<div class="card hero2">'
         + (r.asOf ? '<span class="asof">' + esc(String(r.asOf).slice(0, 10).replace(/-/g, '.')) + '</span>' : '')
         + '<div class="lab">오늘의 시장</div>'
         + '<div class="big">' + (emo ? '<span class="hem">' + esc(emo.trim()) + '</span>' : '') + esc(labTxt) + '</div>'
         + '<div class="txt">' + esc(sm.text || '지수 신호를 불러오는 중이에요.') + '</div>'
         + (sm.sub && String(sm.sub).slice(0, 12) !== String(sm.text || '').slice(0, 12) ? '<div class="hsub">' + esc(sm.sub) + '</div>' : '')
+        + (ddRow ? '<div class="ddrow">' + ddRow + '</div>'
+            + '<div class="ddnote">고점(2년) 대비 낙폭 · 조정 −10% / 약세장 −20% / 폭락장 −30% — 단계는 참고용이며 매수 신호 아님</div>' : '')
         + '<div class="kpis">'
         + kpi('코스피 상승확률', (ks && ks.prob != null) ? num(ks.prob, 0) + '%' : '—',
               ks ? (ks.signalLabel || '') : '미확인',
