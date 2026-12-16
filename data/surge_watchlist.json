@@ -1,10 +1,49 @@
 {
  "schema": 1,
- "updated_at": "2026-12-16T21:57:24+09:00",
+ "updated_at": "2026-12-16T23:36:37+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
- "count": 122,
+ "count": 125,
  "items": [
+  {
+   "symbol": "PRMRF",
+   "name": "PRMRF",
+   "market": "US",
+   "detected_date": "2026-12-16",
+   "close": 20.08,
+   "vol_ratio": 8.9,
+   "tv_ratio": 8.1,
+   "above_ma20": false,
+   "first_seen": "2026-12-16T23:36:37+09:00",
+   "updated_at": "2026-12-16T23:36:37+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "LBLCF",
+   "name": "LBLCF",
+   "market": "US",
+   "detected_date": "2026-12-16",
+   "close": 48.54,
+   "vol_ratio": 16.5,
+   "tv_ratio": 16.1,
+   "above_ma20": false,
+   "first_seen": "2026-12-16T23:36:37+09:00",
+   "updated_at": "2026-12-16T23:36:37+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "CMPGY",
+   "name": "CMPGY",
+   "market": "US",
+   "detected_date": "2026-12-16",
+   "close": 36.94,
+   "vol_ratio": 6.3,
+   "tv_ratio": 6.5,
+   "above_ma20": true,
+   "first_seen": "2026-12-16T23:36:37+09:00",
+   "updated_at": "2026-12-16T23:36:37+09:00",
+   "surge_days": 1
+  },
   {
    "symbol": "490470.KQ",
    "name": "세미파이브",
@@ -15,7 +54,7 @@
    "tv_ratio": 7.1,
    "above_ma20": true,
    "first_seen": "2026-12-16T13:21:42+09:00",
-   "updated_at": "2026-12-16T21:57:24+09:00",
+   "updated_at": "2026-12-16T23:36:37+09:00",
    "surge_days": 1
   },
   {
@@ -28,7 +67,7 @@
    "tv_ratio": 21.0,
    "above_ma20": true,
    "first_seen": "2026-12-16T05:38:44+09:00",
-   "updated_at": "2026-12-16T21:57:24+09:00",
+   "updated_at": "2026-12-16T23:36:37+09:00",
    "surge_days": 1
   },
   {
@@ -37,11 +76,11 @@
    "market": "KOSDAQ",
    "detected_date": "2026-12-16",
    "close": 13950.0,
-   "vol_ratio": 4.1,
-   "tv_ratio": 4.7,
+   "vol_ratio": 4.0,
+   "tv_ratio": 4.6,
    "above_ma20": true,
    "first_seen": "2026-12-16T21:56:27+09:00",
-   "updated_at": "2026-12-16T21:57:24+09:00",
+   "updated_at": "2026-12-16T23:36:37+09:00",
    "surge_days": 1
   },
   {
@@ -54,7 +93,7 @@
    "tv_ratio": 4.8,
    "above_ma20": true,
    "first_seen": "2026-12-16T15:06:20+09:00",
-   "updated_at": "2026-12-16T21:57:24+09:00",
+   "updated_at": "2026-12-16T23:36:37+09:00",
    "surge_days": 1
   },
   {
