@@ -1,21 +1,35 @@
 {
  "schema": 1,
- "updated_at": "2026-12-17T23:14:39+09:00",
+ "updated_at": "2026-12-17T23:36:58+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
  "count": 116,
  "items": [
+  {
+   "symbol": "IRDM",
+   "name": "Iridium Communications",
+   "market": "US",
+   "detected_date": "2026-12-17",
+   "close": 48.46,
+   "vol_ratio": 13.2,
+   "tv_ratio": 14.1,
+   "above_ma20": true,
+   "first_seen": "2026-12-16T05:38:44+09:00",
+   "updated_at": "2026-12-17T23:36:58+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-16"
+  },
   {
    "symbol": "263750.KQ",
    "name": "펄어비스",
    "market": "KOSDAQ",
    "detected_date": "2026-12-17",
    "close": 28400.0,
-   "vol_ratio": 4.3,
+   "vol_ratio": 4.4,
    "tv_ratio": 3.9,
    "above_ma20": false,
    "first_seen": "2026-12-17T13:26:26+09:00",
-   "updated_at": "2026-12-17T23:14:39+09:00",
+   "updated_at": "2026-12-17T23:36:58+09:00",
    "surge_days": 1
   },
   {
@@ -24,11 +38,11 @@
    "market": "KOSDAQ",
    "detected_date": "2026-12-17",
    "close": 11840.0,
-   "vol_ratio": 4.3,
-   "tv_ratio": 4.7,
+   "vol_ratio": 4.5,
+   "tv_ratio": 4.9,
    "above_ma20": true,
    "first_seen": "2026-12-07T09:59:14+09:00",
-   "updated_at": "2026-12-17T23:14:39+09:00",
+   "updated_at": "2026-12-17T23:36:58+09:00",
    "surge_days": 1
   },
   {
@@ -37,11 +51,11 @@
    "market": "KOSPI",
    "detected_date": "2026-12-17",
    "close": 44500.0,
-   "vol_ratio": 3.3,
-   "tv_ratio": 4.1,
+   "vol_ratio": 3.4,
+   "tv_ratio": 4.2,
    "above_ma20": true,
    "first_seen": "2026-12-17T17:21:31+09:00",
-   "updated_at": "2026-12-17T23:14:39+09:00",
+   "updated_at": "2026-12-17T23:36:58+09:00",
    "surge_days": 1
   },
   {
@@ -107,19 +121,6 @@
    "above_ma20": false,
    "first_seen": "2026-12-16T23:36:37+09:00",
    "updated_at": "2026-12-16T23:36:37+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "IRDM",
-   "name": "IRDM",
-   "market": "US",
-   "detected_date": "2026-12-16",
-   "close": 48.46,
-   "vol_ratio": 13.2,
-   "tv_ratio": 14.1,
-   "above_ma20": true,
-   "first_seen": "2026-12-16T05:38:44+09:00",
-   "updated_at": "2026-12-17T23:14:39+09:00",
    "surge_days": 1
   },
   {
