@@ -939,6 +939,91 @@
   .osd .kv{color:#B45309;font-weight:800}
   .osd .ab{font-size:9.5px;color:var(--ink4);font-weight:700}
   .osd-foot{margin-top:8px;font-size:9.5px;font-weight:600;color:var(--ink4);line-height:1.5}
+
+  /* ── 🧯 급변·FUD 5문항 + 사실/해석/감정 3층 (2026-12-17) ── */
+  .fud{margin:10px 0 2px;padding:14px 16px;border-radius:16px;background:#FFF7ED;border:1px solid #FDBA74;box-shadow:0 8px 22px -18px rgba(180,83,9,.65)}
+  .fud .fh{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:800;color:#9A3412;letter-spacing:-0.025em}
+  .fud .fh .em{font-size:15px}
+  .fud .ftag{margin-left:auto;font-size:9.5px;font-weight:800;color:#B45309;background:rgba(251,191,36,.24);padding:3px 7px;border-radius:7px;white-space:nowrap}
+  .fud .fwhy{margin-top:8px;display:flex;flex-wrap:wrap;gap:5px}
+  .fud .fwhy span{font-family:var(--num);font-size:10.5px;font-weight:800;color:#9A3412;background:#fff;border:1px solid #FCD9A8;padding:3px 7px;border-radius:7px}
+  .fud .flead{margin-top:9px;font-size:11.5px;font-weight:700;color:#9A3412;line-height:1.5}
+  .fud .fq{margin:9px 0 0;padding:0;list-style:none;counter-reset:fq}
+  .fud .fq li{position:relative;padding:6px 0 6px 25px;font-size:12px;font-weight:700;color:var(--ink2);line-height:1.5;border-top:1px dashed #F3D8B4}
+  .fud .fq li:first-child{border-top:0}
+  .fud .fq li::before{counter-increment:fq;content:counter(fq);position:absolute;left:0;top:6px;width:18px;height:18px;border-radius:6px;background:#F97316;color:#fff;font-family:var(--num);font-size:10.5px;font-weight:800;display:grid;place-items:center}
+  .fud .fly{margin-top:10px;padding-top:9px;border-top:1px dashed #F3D8B4;display:flex;flex-direction:column;gap:5px}
+  .fud .fly .l{display:flex;gap:7px;font-size:11px;line-height:1.5;align-items:baseline}
+  .fud .fly .l .k{flex:none;width:32px;text-align:center;border-radius:6px;padding:1px 0;font-size:9.5px;font-weight:800}
+  .fud .fly .l.s .k{color:#0B6A3D;background:var(--green-dim)}
+  .fud .fly .l.i .k{color:#1D4ED8;background:#DBEAFE}
+  .fud .fly .l.e .k{color:#9A3412;background:#FFE4C7}
+  .fud .fly .l .t{color:var(--ink3);font-weight:600}
+  .fud .fnote{margin-top:9px;font-size:10px;font-weight:600;color:#9A3412;opacity:.85;line-height:1.5}
+  .fud .fgo{margin-top:10px;width:100%;padding:9px;border-radius:11px;border:1px solid #FDBA74;background:#fff;color:#9A3412;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer}
+  .fudq{margin:14px 0 0}
+  .fudq>summary{display:flex;align-items:center;gap:6px;padding:9px 13px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);font-size:11px;font-weight:800;color:var(--ink3);cursor:pointer;list-style:none}
+  .fudq>summary::-webkit-details-marker{display:none}
+  .fudq>summary .c3{margin-left:auto;font-size:10px;color:var(--ink4);font-weight:800}
+  .fudq .fud{margin:8px 0 0;background:var(--card);border:1px solid var(--line2);box-shadow:none}
+  .fudq .fud .fh,.fudq .fud .fq li,.fudq .fud .fnote{color:var(--ink2)}
+  .fudq .fud .fwhy span{background:var(--bg2);border-color:var(--line2);color:var(--ink3)}
+
+  /* ── 📋 내 기준 한 장 (바텀시트) ── */
+  .critbar{display:flex;justify-content:flex-end;margin:0 2px 7px}
+  .critbtn{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink2);font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;box-shadow:var(--shadow)}
+  .critbtn:active{transform:translateY(1px)}
+  .critmodal{position:fixed;inset:0;z-index:260;display:none}
+  .critmodal.on{display:block}
+  .crit-bd{position:absolute;inset:0;background:rgba(17,24,39,.46);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);animation:cmFade .18s ease}
+  .crit-sheet{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;display:flex;flex-direction:column;max-height:92vh;background:var(--bg);border-radius:24px 24px 0 0;box-shadow:0 -24px 60px -20px rgba(17,24,39,.4);padding-bottom:calc(var(--safeB) + 10px);animation:cmUp .26s cubic-bezier(.2,.8,.2,1)}
+  .crit-grab{width:40px;height:4px;border-radius:99px;background:var(--line2);margin:9px auto 0;flex:none}
+  .crit-head{display:flex;align-items:flex-start;gap:8px;padding:10px 18px 12px;border-bottom:1px solid var(--line);flex:none}
+  .crit-ttl{font-size:17px;font-weight:800;letter-spacing:-0.03em}
+  .crit-sub{font-size:10.5px;font-weight:700;color:var(--ink3);margin-top:3px}
+  .crit-x{margin-left:auto;flex:none;width:32px;height:32px;border-radius:11px;border:0;background:var(--card);color:var(--ink2);font-family:inherit;font-size:13px;cursor:pointer;box-shadow:var(--shadow)}
+  .crit-body{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 18px 18px}
+  .crit-purpose{padding:13px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(49,130,246,.10),rgba(18,183,106,.10));border:1px solid var(--line2)}
+  .crit-purpose .lab{font-size:9.5px;font-weight:800;color:var(--ink3);letter-spacing:.04em}
+  .crit-purpose .txt{margin-top:5px;font-size:13.5px;font-weight:800;line-height:1.55;color:var(--ink)}
+  .crit-purpose .why{margin-top:6px;font-size:10px;font-weight:600;color:var(--ink3)}
+  .crit-nums{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:10px}
+  .crit-nums .n{padding:8px 10px;border-radius:11px;background:var(--card);box-shadow:var(--shadow)}
+  .crit-nums .n .k{font-size:9.5px;font-weight:800;color:var(--ink3)}
+  .crit-nums .n .v{font-family:var(--num);font-size:14px;font-weight:800;color:var(--ink);margin-top:1px}
+  .crit-nums .n .s{font-size:9.5px;font-weight:600;color:var(--ink4);margin-top:2px;line-height:1.4}
+  .crit-sec{margin-top:14px}
+  .crit-sec h3{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;letter-spacing:-0.02em}
+  .crit-sec h3 .ord{margin-left:auto;font-size:9.5px;font-weight:700;color:var(--ink4);font-weight:700}
+  .crit-sec ol,.crit-sec ul{margin:7px 0 0;padding:0;list-style:none}
+  .crit-sec li{position:relative;padding:6px 0 6px 19px;font-size:12px;font-weight:600;color:var(--ink2);line-height:1.55;border-top:1px dashed var(--line)}
+  .crit-sec li:first-child{border-top:0}
+  .crit-sec li::before{content:'';position:absolute;left:4px;top:12px;width:6px;height:6px;border-radius:2px;background:var(--ink4)}
+  .crit-sec.see li::before{background:var(--cyan)}
+  .crit-sec.enter li::before{background:var(--green)}
+  .crit-sec.exit li::before{background:var(--amber)}
+  .crit-sec.never li::before{background:var(--red)}
+  .crit-sec.before li::before{background:var(--violet)}
+  .crit-rule{margin-top:8px;padding:8px 11px;border-radius:10px;background:var(--bg2);font-size:10.5px;font-weight:700;color:var(--ink3);line-height:1.5}
+  .crit-quote{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-size:10.5px;font-weight:700;color:var(--ink4);text-align:center}
+
+  /* ── 📒 일지 판정 배지 · 사유/무효화/배운 점 (2026-12-17) ── */
+  .vdg{display:inline-block;font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:6px;white-space:nowrap;vertical-align:1px}
+  .vdg.judge{color:#0B6A3D;background:var(--green-dim)}
+  .vdg.luck{color:#B45309;background:var(--amber-dim)}
+  .vdg.hold{color:var(--ink3);background:var(--bg2)}
+  .jlog{margin-top:5px;display:flex;flex-direction:column;gap:3px}
+  .jlog .r{display:flex;gap:6px;font-size:10.5px;font-weight:600;line-height:1.5;color:var(--ink3)}
+  .jlog .r .k{flex:none;width:38px;font-size:9px;font-weight:800;border-radius:5px;padding:1px 0;text-align:center;height:17px}
+  .jlog .r .k.r{color:#0B6A3D;background:var(--green-dim)}
+  .jlog .r .k.i{color:#9A3412;background:#FFE4C7}
+  .jlog .r .k.e{color:var(--ink3);background:var(--bg2)}
+  .jlog .r .k.l{color:#1D4ED8;background:#DBEAFE}
+  .jlog .r .t{min-width:0}
+  .jsum .vsum{margin-left:6px;font-size:9.5px;font-weight:800;color:var(--ink4)}
+  .jtr{border-bottom:1px solid var(--line);padding-bottom:6px}
+  .jtr:last-child{border-bottom:0;padding-bottom:0}
+  .jtr .trade{border-bottom:0;padding-bottom:4px}
 </style>
 </head>
 <body>
@@ -960,6 +1045,8 @@
 
   <!-- ══ 1. 한눈에 ══ -->
   <section class="view on" id="view-home" data-tab="home">
+    <!-- 🧯 급변·FUD 배너 — 지수 ±3% · VIX +20% · 비상 스위치에서만 켜진다(평시엔 아래 접힘 한 줄) -->
+    <div id="homeFud"></div>
     <!-- 🎨 오늘 수급 쏠린 테마 TOP 3 한 줄 칩 -->
     <div id="homeTheme"></div>
     <!-- 🌟 오늘 할 것: 실전 픽 주문표 + 내 보유·리커버리 -->
@@ -973,6 +1060,8 @@
     <div id="homeRSPull"></div>
     <div id="homeLedger"></div>
     <div id="homeLock"></div>
+    <!-- 🧯 급변·FUD 5문항 접힘 줄 — 평시에는 이 한 줄만(3초 화면 유지) -->
+    <div id="homeFudFoot"></div>
 
     <!-- 🚦 지수 신호등 (기존 regime 화면) — 매일 보는 화면이 아니라 기본 접힘 -->
     <details class="tog" id="rxFold">
@@ -1207,6 +1296,22 @@
     </div>
     <div class="cm-acts" id="cmActs"></div>
     <div class="cm-src">차트 엔진 <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener noreferrer">Lightweight Charts™ by TradingView</a> · Apache-2.0</div>
+  </div>
+</div>
+
+<!-- ══ 📋 내 기준 한 장 · 바텀시트 ══ -->
+<div id="critModal" class="critmodal">
+  <div class="crit-bd" data-crit-close></div>
+  <div class="crit-sheet" role="dialog" aria-modal="true" aria-labelledby="critTitle">
+    <div class="crit-grab"></div>
+    <div class="crit-head">
+      <div>
+        <div class="crit-ttl" id="critTitle">📋 내 기준 한 장</div>
+        <div class="crit-sub" id="critSub">차트보다 먼저 보는 것 · 기준 3층</div>
+      </div>
+      <button class="crit-x" type="button" data-crit-close aria-label="닫기">✕</button>
+    </div>
+    <div class="crit-body" id="critBody"></div>
   </div>
 </div>
 
@@ -3072,7 +3177,9 @@
     var ob = (b && b.orderBoard) || null;
     if(!ob) return '';
     var picks = (ob.picks || []).filter(function(p){ return p && p.symbol; });
-    var h = '<div class="sec" style="margin-top:2px"><h2>🌟 오늘의 실전 픽 주문표</h2>'
+    var h = '<div class="critbar"><button class="critbtn" type="button" data-crit="1">📋 내 기준 한 장'
+      + '<span style="color:var(--ink4);font-weight:700">12/21 집행 전</span></button></div>';
+    h += '<div class="sec" style="margin-top:2px"><h2>🌟 오늘의 실전 픽 주문표</h2>'
       + '<span class="cnt">'+(picks.length ? picks.length+'종목' : '관망')+'</span>'
       + '<span class="hint">1회 100만 원 기준</span></div>';
     if(!picks.length){
@@ -3775,17 +3882,32 @@
           + ((bk.realized.outsideJournal||0)>0 ? ' <em style="color:var(--ink4)">(일지 외 '+bk.realized.outsideJournal+'건 포함)</em>' : '')+'</div>';
       }
       h += '<div class="card" style="padding:12px 13px">';
-      h += '<div class="jsum"><span class="rec">'+esc(j.record||'')+' · 누적</span><span class="pnl" style="color:'+(j.pnl_krw>=0?'var(--red)':'var(--cyan)')+'">'+ (j.pnl_krw>=0?'+':'') + num(j.pnl_krw,0)+'원</span></div>';
+      h += '<div class="jsum"><span class="rec">'+esc(j.record||'')+' · 누적</span>'
+        + (j.verdictNote ? '<span class="vsum">'+esc(j.verdictNote)+'</span>' : '')
+        + '<span class="pnl" style="color:'+(j.pnl_krw>=0?'var(--red)':'var(--cyan)')+'">'+ (j.pnl_krw>=0?'+':'') + num(j.pnl_krw,0)+'원</span></div>';
       (j.trades||[]).forEach(function(t){
+        var vk = t.verdictKey || 'hold';
+        h += '<div class="jtr">';
         h += '<div class="trade chartable" data-sym="'+esc(t.symbol||'')+'" data-nm="'+esc(t.symbol||'')+'" data-px="" data-chg=""'
           + ' role="button" tabindex="0" title="'+esc(t.symbol||'')+' 차트 보기">'
           + '<span class="ts">'+esc(t.symbol)+'</span>'
-          + '<div><div class="td">'+esc(t.label)+' <span class="cico">📈</span></div></div>'
+          + '<div><div class="td">'+esc(t.label)+' <span class="cico">📈</span></div>'
+          + '<div style="margin-top:3px"><span class="vdg '+vk+'">'+esc(t.verdict||'보류')+'</span></div></div>'
           + '<span class="tp">'+ (t.pnl_krw>=0?'+':'') + num(t.pnl_krw,0)+'원 <span style="color:var(--ink3);font-weight:700">('+signed(t.pnl_pct,2)+')</span></span>'
           + '</div>';
+        var rows = [['r','사유',t.reason],['i','무효화',t.invalidate],['e','감정',t.emotion],['l','배운 점',t.learn]];
+        var jl = '';
+        rows.forEach(function(r){
+          if(!r[2]) return;
+          jl += '<div class="r"><span class="k '+r[0]+'">'+r[1]+'</span><span class="t">'+esc(r[2])+'</span></div>';
+        });
+        if(jl) h += '<div class="jlog">'+jl+'</div>';
+        h += '</div>';
       });
       h += '</div>';
       if(j.note) h += '<p class="note">'+j.note+'</p>';
+      h += '<p class="note">판정은 결과가 아니라 근거로 붙입니다 — <b>판단 ✓</b> 근거대로 집행 · <b>운</b> 근거와 결과가 어긋남 · <b>보류</b> 기록이 모자라 판정하지 않음. '+
+        '감정·청산 사유가 비어 있는 건은 <b>기록 전</b>으로 남깁니다.</p>';
     }
     /* 🗓️ 청백 1억 분할은 아직 현금흐름이 없다 — MWR 대기 상태로 구분 */
     if(bk && bk.realized && bk.realized.note && bk.realized.outsideJournal){
@@ -4150,6 +4272,104 @@
     h += '</div>';
     box.innerHTML = h;
   }
+  /* ══════════════ 🧯 급변·FUD 5문항 + 사실/해석/감정 3층 ══════════════ */
+  /* 지수 ±3% · VIX +20% · VIX 35+ · 비상 스위치일 때만 켜진다(평시엔 아래 접힘 한 줄).
+     『차트보다 먼저 보는 것』 3장·부록 ‘시장이 급변할 때 5문항’을 문구 그대로 쓴다. */
+  function fudCard(f, quiet){
+    var h = '<div class="fud">';
+    h += '<div class="fh"><span class="em">🧯</span><span>급변·FUD 5문항 + 사실/해석/감정 3층</span>'
+      + '<span class="ftag">' + (quiet ? '평시 접힘' : '급변 감지') + '</span></div>';
+    if((f.triggers || []).length){
+      h += '<div class="fwhy">' + f.triggers.map(function(t){ return '<span>' + esc(t) + '</span>'; }).join('') + '</div>';
+    }
+    h += '<div class="flead">순서: 사실을 확인하고 → 가격 반응을 보고 → 구조인지 심리인지만 가른 뒤 → 계획에 있던 일인지 묻습니다.</div>';
+    h += '<ol class="fq">' + (f.questions || []).map(function(q){ return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>';
+    h += '<div class="fly">' + (f.layers || []).map(function(l, i){
+      var c = i === 0 ? 's' : (i === 1 ? 'i' : 'e');
+      return '<div class="l ' + c + '"><span class="k">' + esc(l.k) + '</span><span class="t">' + esc(l.t) + '</span></div>';
+    }).join('') + '</div>';
+    if(f.note) h += '<div class="fnote">' + esc(f.note) + '</div>';
+    h += '<button class="fgo" type="button" data-crit="1">📋 내 기준 한 장 열기</button>';
+    h += '</div>';
+    return h;
+  }
+  function renderFud(){
+    var f = (DATA || {}).fud || null;
+    var top = $('#homeFud'), foot = $('#homeFudFoot');
+    if(!f){ if(top) top.innerHTML = ''; if(foot) foot.innerHTML = ''; return; }
+    if(f.active){
+      if(top) top.innerHTML = fudCard(f, false);
+      if(foot) foot.innerHTML = '';
+    }else{
+      if(top) top.innerHTML = '';
+      if(foot){
+        foot.innerHTML = '<details class="fudq"><summary><span>🧯</span><span>급변·FUD 5문항 · 사실/해석/감정 3층</span>'
+          + '<span class="c3">' + esc(f.quiet || '평시엔 접힘 ▾') + ' ▾</span></summary>'
+          + fudCard(f, true) + '</details>';
+      }
+    }
+  }
+
+  /* ══════════════ 📋 내 기준 한 장 ══════════════ */
+  function critSecHtml(cls, icon, obj){
+    if(!obj) return '';
+    var h = '<div class="crit-sec ' + cls + '"><h3>' + icon + ' ' + esc(obj.title || '')
+      + (obj.order ? '<span class="ord">' + esc(obj.order) + '</span>' : '') + '</h3><ul>';
+    h += (obj.items || []).map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('');
+    h += '</ul>';
+    if(obj.rule) h += '<div class="crit-rule">' + esc(obj.rule) + '</div>';
+    return h + '</div>';
+  }
+  function renderCriteria(){
+    var c = (DATA || {}).criteria || null;
+    var box = $('#critBody');
+    if(!box) return;
+    if(!c){
+      box.innerHTML = emptyBox('기준 카드를 불러오지 못했어요', 'data/latest.json의 criteria를 확인해 주세요');
+      return;
+    }
+    var h = '<div class="crit-purpose"><div class="lab">목적 한 줄</div>'
+      + '<div class="txt">' + esc(c.purpose || '') + '</div>'
+      + (c.purposeWhy ? '<div class="why">' + esc(c.purposeWhy) + '</div>' : '') + '</div>';
+    h += '<div class="crit-nums">' + (c.numbers || []).map(function(n){
+      return '<div class="n"><div class="k">' + esc(n.k) + '</div><div class="v">' + esc(n.v) + '</div>'
+        + '<div class="s">' + esc(n.s || '') + '</div></div>';
+    }).join('') + '</div>';
+    h += critSecHtml('see', '👀', c.see);
+    h += critSecHtml('enter', '🚪', c.enter);
+    h += critSecHtml('exit', '🚶', c.exit);
+    h += critSecHtml('never', '🚫', c.never);
+    h += critSecHtml('before', '✍️', c.before);
+    h += critSecHtml('after', '📒', c.after);
+    if(c.quote) h += '<div class="crit-quote">“' + esc(c.quote) + '”</div>';
+    box.innerHTML = h;
+    var sub = $('#critSub');
+    if(sub && c.sub) sub.textContent = c.sub;
+  }
+  function critOpen(){
+    renderCriteria();
+    var m = $('#critModal');
+    if(m) m.classList.add('on');
+  }
+  function critClose(){
+    var m = $('#critModal');
+    if(m) m.classList.remove('on');
+  }
+  function critBind(){
+    if(!document.addEventListener) return;
+    document.addEventListener('click', function(ev){
+      var t = ev && ev.target;
+      while(t && t !== document){
+        if(t.getAttribute){
+          if(t.getAttribute('data-crit') != null){ if(ev.preventDefault) ev.preventDefault(); critOpen(); return; }
+          if(t.getAttribute('data-crit-close') != null){ critClose(); return; }
+        }
+        t = t.parentNode;
+      }
+    });
+    document.addEventListener('keydown', function(ev){ if(ev && ev.key === 'Escape') critClose(); });
+  }
+
   function renderHome(){
     var d = DATA || {};
     renderThemeTop();
@@ -4263,6 +4483,7 @@
       });
     }
     renderCoreLock();
+    renderFud();
     renderKeepWatch();
     renderWilliamWatch();
     renderRS();
@@ -4788,6 +5009,8 @@
 
   /* ── 종목 탭 → 차트 모달 바인딩 ── */
   cmBind();
+  /* 📋 내 기준 한 장 — 어느 섹션의 버튼이든 data-crit 하나로 열린다 */
+  critBind();
 
   /* ── meta ── */
   function setMeta(){
