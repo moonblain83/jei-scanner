@@ -1,13 +1,27 @@
 {
  "schema": 1,
- "updated_at": "2026-12-17T23:58:59+09:00",
+ "updated_at": "2026-12-18T05:43:14+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
- "count": 116,
+ "count": 119,
  "items": [
   {
+   "symbol": "WNGRF",
+   "name": "WNGRF",
+   "market": "US",
+   "detected_date": "2026-12-17",
+   "close": 82.44,
+   "vol_ratio": 20.0,
+   "tv_ratio": 20.9,
+   "above_ma20": true,
+   "first_seen": "2026-12-17T05:36:53+09:00",
+   "updated_at": "2026-12-18T05:43:14+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-16"
+  },
+  {
    "symbol": "IRDM",
-   "name": "Iridium Communications",
+   "name": "IRDM",
    "market": "US",
    "detected_date": "2026-12-17",
    "close": 48.46,
@@ -15,8 +29,117 @@
    "tv_ratio": 14.1,
    "above_ma20": true,
    "first_seen": "2026-12-16T05:38:44+09:00",
-   "updated_at": "2026-12-17T23:58:59+09:00",
+   "updated_at": "2026-12-18T05:43:14+09:00",
    "surge_days": 1
+  },
+  {
+   "symbol": "GRAL",
+   "name": "GRAL",
+   "market": "US",
+   "detected_date": "2026-12-17",
+   "close": 90.35,
+   "vol_ratio": 4.3,
+   "tv_ratio": 3.9,
+   "above_ma20": false,
+   "first_seen": "2026-12-16T05:38:44+09:00",
+   "updated_at": "2026-12-18T05:43:14+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-15"
+  },
+  {
+   "symbol": "GOOGN",
+   "name": "GOOGN",
+   "market": "US",
+   "detected_date": "2026-12-17",
+   "close": 41.51,
+   "vol_ratio": 3.9,
+   "tv_ratio": 4.0,
+   "above_ma20": true,
+   "first_seen": "2026-12-18T05:43:14+09:00",
+   "updated_at": "2026-12-18T05:43:14+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "GOOGM",
+   "name": "GOOGM",
+   "market": "US",
+   "detected_date": "2026-12-17",
+   "close": 42.01,
+   "vol_ratio": 4.7,
+   "tv_ratio": 4.7,
+   "above_ma20": true,
+   "first_seen": "2026-12-18T05:43:14+09:00",
+   "updated_at": "2026-12-18T05:43:14+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "490470.KQ",
+   "name": "세미파이브",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-17",
+   "close": 16720.0,
+   "vol_ratio": 5.6,
+   "tv_ratio": 7.1,
+   "above_ma20": true,
+   "first_seen": "2026-12-16T13:21:42+09:00",
+   "updated_at": "2026-12-18T05:43:14+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-16"
+  },
+  {
+   "symbol": "377300.KS",
+   "name": "카카오페이",
+   "market": "KOSPI",
+   "detected_date": "2026-12-17",
+   "close": 35850.0,
+   "vol_ratio": 21.0,
+   "tv_ratio": 20.9,
+   "above_ma20": true,
+   "first_seen": "2026-12-16T05:38:44+09:00",
+   "updated_at": "2026-12-18T05:43:14+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-16"
+  },
+  {
+   "symbol": "332570.KQ",
+   "name": "PS일렉트로닉스",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-17",
+   "close": 8230.0,
+   "vol_ratio": 6.6,
+   "tv_ratio": 7.8,
+   "above_ma20": true,
+   "first_seen": "2026-12-18T05:43:14+09:00",
+   "updated_at": "2026-12-18T05:43:14+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "294570.KQ",
+   "name": "쿠콘",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-17",
+   "close": 34950.0,
+   "vol_ratio": 4.0,
+   "tv_ratio": 4.6,
+   "above_ma20": true,
+   "first_seen": "2026-12-15T13:23:54+09:00",
+   "updated_at": "2026-12-18T05:43:14+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-15"
+  },
+  {
+   "symbol": "281740.KQ",
+   "name": "레이크머티리얼즈",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-17",
+   "close": 13950.0,
+   "vol_ratio": 4.0,
+   "tv_ratio": 4.6,
+   "above_ma20": true,
+   "first_seen": "2026-12-16T21:56:27+09:00",
+   "updated_at": "2026-12-18T05:43:14+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-16"
   },
   {
    "symbol": "263750.KQ",
@@ -30,6 +153,20 @@
    "first_seen": "2026-12-17T13:26:26+09:00",
    "updated_at": "2026-12-17T23:58:59+09:00",
    "surge_days": 1
+  },
+  {
+   "symbol": "036540.KQ",
+   "name": "SFA반도체",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-17",
+   "close": 9650.0,
+   "vol_ratio": 4.3,
+   "tv_ratio": 4.8,
+   "above_ma20": true,
+   "first_seen": "2026-12-16T15:06:20+09:00",
+   "updated_at": "2026-12-18T05:43:14+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-16"
   },
   {
    "symbol": "025770.KQ",
@@ -81,19 +218,6 @@
    "above_ma20": true,
    "first_seen": "2026-12-17T08:37:53+09:00",
    "updated_at": "2026-12-17T23:14:39+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "WNGRF",
-   "name": "WNGRF",
-   "market": "US",
-   "detected_date": "2026-12-16",
-   "close": 82.44,
-   "vol_ratio": 20.0,
-   "tv_ratio": 20.9,
-   "above_ma20": true,
-   "first_seen": "2026-12-17T05:36:53+09:00",
-   "updated_at": "2026-12-17T05:36:53+09:00",
    "surge_days": 1
   },
   {
@@ -175,45 +299,6 @@
    "surge_days": 1
   },
   {
-   "symbol": "490470.KQ",
-   "name": "세미파이브",
-   "market": "KOSDAQ",
-   "detected_date": "2026-12-16",
-   "close": 16720.0,
-   "vol_ratio": 5.6,
-   "tv_ratio": 7.1,
-   "above_ma20": true,
-   "first_seen": "2026-12-16T13:21:42+09:00",
-   "updated_at": "2026-12-17T08:37:53+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "377300.KS",
-   "name": "카카오페이",
-   "market": "KOSPI",
-   "detected_date": "2026-12-16",
-   "close": 35850.0,
-   "vol_ratio": 21.0,
-   "tv_ratio": 20.9,
-   "above_ma20": true,
-   "first_seen": "2026-12-16T05:38:44+09:00",
-   "updated_at": "2026-12-17T08:37:53+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "281740.KQ",
-   "name": "레이크머티리얼즈",
-   "market": "KOSDAQ",
-   "detected_date": "2026-12-16",
-   "close": 13950.0,
-   "vol_ratio": 4.0,
-   "tv_ratio": 4.6,
-   "above_ma20": true,
-   "first_seen": "2026-12-16T21:56:27+09:00",
-   "updated_at": "2026-12-17T08:37:53+09:00",
-   "surge_days": 1
-  },
-  {
    "symbol": "161390.KS",
    "name": "한국타이어앤테크놀로지",
    "market": "KOSPI",
@@ -240,19 +325,6 @@
    "updated_at": "2026-12-17T05:36:53+09:00",
    "surge_days": 1,
    "prev_detected_date": "2026-12-15"
-  },
-  {
-   "symbol": "036540.KQ",
-   "name": "SFA반도체",
-   "market": "KOSDAQ",
-   "detected_date": "2026-12-16",
-   "close": 9650.0,
-   "vol_ratio": 4.3,
-   "tv_ratio": 4.8,
-   "above_ma20": true,
-   "first_seen": "2026-12-16T15:06:20+09:00",
-   "updated_at": "2026-12-17T08:37:53+09:00",
-   "surge_days": 1
   },
   {
    "symbol": "030000.KS",
@@ -336,19 +408,6 @@
    "surge_days": 1
   },
   {
-   "symbol": "GRAL",
-   "name": "GRAL",
-   "market": "US",
-   "detected_date": "2026-12-15",
-   "close": 87.0,
-   "vol_ratio": 5.9,
-   "tv_ratio": 4.9,
-   "above_ma20": false,
-   "first_seen": "2026-12-16T05:38:44+09:00",
-   "updated_at": "2026-12-16T09:24:50+09:00",
-   "surge_days": 1
-  },
-  {
    "symbol": "498410.KS",
    "name": "KODEX 금융고배당TOP10타겟위클리…",
    "market": "KOSPI",
@@ -426,19 +485,6 @@
    "updated_at": "2026-12-16T00:10:42+09:00",
    "surge_days": 1,
    "prev_detected_date": "2026-12-14"
-  },
-  {
-   "symbol": "294570.KQ",
-   "name": "쿠콘",
-   "market": "KOSDAQ",
-   "detected_date": "2026-12-15",
-   "close": 32800.0,
-   "vol_ratio": 14.3,
-   "tv_ratio": 19.7,
-   "above_ma20": true,
-   "first_seen": "2026-12-15T13:23:54+09:00",
-   "updated_at": "2026-12-15T13:23:54+09:00",
-   "surge_days": 1
   },
   {
    "symbol": "289080.KQ",
