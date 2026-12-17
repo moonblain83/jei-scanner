@@ -1,10 +1,37 @@
 {
  "schema": 1,
- "updated_at": "2026-12-17T08:37:53+09:00",
+ "updated_at": "2026-12-17T13:26:26+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
- "count": 114,
+ "count": 115,
  "items": [
+  {
+   "symbol": "263750.KQ",
+   "name": "펄어비스",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-17",
+   "close": 28200.0,
+   "vol_ratio": 3.6,
+   "tv_ratio": 3.2,
+   "above_ma20": false,
+   "first_seen": "2026-12-17T13:26:26+09:00",
+   "updated_at": "2026-12-17T13:26:26+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "025770.KQ",
+   "name": "한국정보통신",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-17",
+   "close": 12170.0,
+   "vol_ratio": 3.2,
+   "tv_ratio": 3.5,
+   "above_ma20": true,
+   "first_seen": "2026-12-07T09:59:14+09:00",
+   "updated_at": "2026-12-17T13:26:26+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-15"
+  },
   {
    "symbol": "XENE",
    "name": "Xenon Pharmaceuticals",
@@ -15,7 +42,7 @@
    "tv_ratio": 10.1,
    "above_ma20": true,
    "first_seen": "2026-12-17T05:36:53+09:00",
-   "updated_at": "2026-12-17T08:37:53+09:00",
+   "updated_at": "2026-12-17T13:26:26+09:00",
    "surge_days": 1
   },
   {
@@ -28,7 +55,7 @@
    "tv_ratio": 6.3,
    "above_ma20": true,
    "first_seen": "2026-12-17T08:37:53+09:00",
-   "updated_at": "2026-12-17T08:37:53+09:00",
+   "updated_at": "2026-12-17T13:26:26+09:00",
    "surge_days": 1
   },
   {
@@ -80,7 +107,7 @@
    "tv_ratio": 14.1,
    "above_ma20": true,
    "first_seen": "2026-12-16T05:38:44+09:00",
-   "updated_at": "2026-12-17T08:37:53+09:00",
+   "updated_at": "2026-12-17T13:26:26+09:00",
    "surge_days": 1
   },
   {
@@ -106,7 +133,7 @@
    "tv_ratio": 5.7,
    "above_ma20": false,
    "first_seen": "2026-12-17T08:37:53+09:00",
-   "updated_at": "2026-12-17T08:37:53+09:00",
+   "updated_at": "2026-12-17T13:26:26+09:00",
    "surge_days": 1
   },
   {
@@ -129,10 +156,10 @@
    "detected_date": "2026-12-16",
    "close": 67.91,
    "vol_ratio": 6.6,
-   "tv_ratio": 8.7,
+   "tv_ratio": 8.8,
    "above_ma20": true,
    "first_seen": "2026-12-17T05:36:53+09:00",
-   "updated_at": "2026-12-17T08:37:53+09:00",
+   "updated_at": "2026-12-17T13:26:26+09:00",
    "surge_days": 1
   },
   {
@@ -492,19 +519,6 @@
    "tv_ratio": 7.2,
    "above_ma20": true,
    "first_seen": "2026-12-16T00:15:12+09:00",
-   "updated_at": "2026-12-16T05:38:44+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "025770.KQ",
-   "name": "한국정보통신",
-   "market": "KOSDAQ",
-   "detected_date": "2026-12-15",
-   "close": 12460.0,
-   "vol_ratio": 5.6,
-   "tv_ratio": 6.7,
-   "above_ma20": true,
-   "first_seen": "2026-12-07T09:59:14+09:00",
    "updated_at": "2026-12-16T05:38:44+09:00",
    "surge_days": 1
   },
