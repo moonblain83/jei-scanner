@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updated_at": "2026-12-18T17:23:06+09:00",
- "updated_label": "2026-12-18 17:23 KST",
+ "updated_at": "2026-12-18T18:09:04+09:00",
+ "updated_label": "2026-12-18 18:09 KST",
  "market_date": "2026-12-18",
  "us_market_date": "2026-12-17",
  "market_note": "한국장 12/18 종가 · 미국장 12/17 마감",
@@ -1553,7 +1553,7 @@
    "2": 18,
    "3": 16
   },
-  "updated_at": "2026-12-18T17:23:06+09:00",
+  "updated_at": "2026-12-18T18:09:04+09:00",
   "session": {
    "KR": "09:00~15:30 KST",
    "US": "09:30~16:00 ET"
@@ -4377,7 +4377,7 @@
   ]
  },
  "indexRegime": {
-  "asOf": "2026-12-18 17:20 KST",
+  "asOf": "2026-12-18 18:06 KST",
   "label": "10거래일 뒤 종가 수익률 ≥ +1%",
   "rule": {
    "buy": 0.58,
@@ -5994,7 +5994,7 @@
     "score": 32.0,
     "zone": "공포",
     "rating": "fear",
-    "time": "2026-12-18T01:00:00+00:00",
+    "time": "2026-12-18T08:49:46+00:00",
     "prevClose": 32.0,
     "prevWeek": 27.8,
     "prevMonth": 29.9,
@@ -6126,9 +6126,9 @@
      ]
     ],
     "vix": {
-     "level": 20.38,
+     "level": 20.95,
      "zone": "경계",
-     "prevClose": 20.38,
+     "prevClose": 20.95,
      "chg": 0.0,
      "date": "2026-12-18",
      "source": "CNN (market_volatility_vix)"
@@ -6137,9 +6137,9 @@
     "cached": false
    },
    "vix": {
-    "level": 20.38,
+    "level": 20.95,
     "zone": "경계",
-    "prevClose": 20.38,
+    "prevClose": 20.95,
     "chg": 0.0,
     "date": "2026-12-18",
     "source": "CNN (market_volatility_vix)"
@@ -6150,7 +6150,7 @@
     "stance": 0,
     "reasons": [
      "F&G 32 공포 → 역발상 매수 구간",
-     "VIX 20.38 경계"
+     "VIX 20.95 경계"
     ],
     "rule": "VIX가 완화/매수 구간이어도 F&G가 탐욕(56+)·극단탐욕(75+)이거나 VIX와 판정이 엇갈리면 보수적(차단) 쪽 적용",
     "fngStance": 1,
@@ -6165,10 +6165,10 @@
      "symbol": "KRW=X",
      "unit": "원",
      "dec": 1,
-     "price": 1344.08,
+     "price": 1345.69,
      "prev": 1353.2,
-     "chg": -9.12,
-     "chgPct": -0.67,
+     "chg": -7.51,
+     "chgPct": -0.55,
      "bp": null,
      "date": "2026-12-18",
      "source": "야후 파이낸스"
@@ -6179,10 +6179,10 @@
      "symbol": "DX-Y.NYB",
      "unit": "",
      "dec": 2,
-     "price": 106.078,
+     "price": 106.089,
      "prev": 106.05,
-     "chg": 0.028,
-     "chgPct": 0.03,
+     "chg": 0.039,
+     "chgPct": 0.04,
      "bp": null,
      "date": "2026-12-18",
      "source": "야후 파이낸스"
@@ -6193,10 +6193,10 @@
      "symbol": "GC=F",
      "unit": "$/oz",
      "dec": 1,
-     "price": 3690.8,
+     "price": 3687.0,
      "prev": 3734.6001,
-     "chg": -43.8001,
-     "chgPct": -1.17,
+     "chg": -47.6001,
+     "chgPct": -1.27,
      "bp": null,
      "date": "2026-12-18",
      "source": "야후 파이낸스"
@@ -6207,10 +6207,10 @@
      "symbol": "SI=F",
      "unit": "$/oz",
      "dec": 2,
-     "price": 42.875,
+     "price": 42.905,
      "prev": 43.322,
-     "chg": -0.447,
-     "chgPct": -1.03,
+     "chg": -0.417,
+     "chgPct": -0.96,
      "bp": null,
      "date": "2026-12-18",
      "source": "야후 파이낸스"
@@ -6221,10 +6221,10 @@
      "symbol": "CL=F",
      "unit": "$/bbl",
      "dec": 2,
-     "price": 80.44,
+     "price": 80.14,
      "prev": 81.51,
-     "chg": -1.07,
-     "chgPct": -1.31,
+     "chg": -1.37,
+     "chgPct": -1.68,
      "bp": null,
      "date": "2026-12-18",
      "source": "야후 파이낸스"
@@ -6235,10 +6235,10 @@
      "symbol": "HG=F",
      "unit": "$/lb",
      "dec": 3,
-     "price": 5.465,
+     "price": 5.456,
      "prev": 5.4115,
-     "chg": 0.0535,
-     "chgPct": 0.99,
+     "chg": 0.0445,
+     "chgPct": 0.82,
      "bp": null,
      "date": "2026-12-18",
      "source": "야후 파이낸스"
@@ -6249,10 +6249,10 @@
      "symbol": "BTC-USD",
      "unit": "$",
      "dec": 0,
-     "price": 44750.63,
+     "price": 44595.39,
      "prev": 44772.5352,
-     "chg": -21.9052,
-     "chgPct": -0.05,
+     "chg": -177.1452,
+     "chgPct": -0.4,
      "bp": null,
      "date": "2026-12-18",
      "source": "야후 파이낸스"
@@ -6414,13 +6414,13 @@
     "label": "🟡 중립",
     "fng": 32.0,
     "fngZone": "공포",
-    "vix": 20.38,
+    "vix": 20.95,
     "vixZone": "경계"
    }
   }
  },
  "flow4": {
-  "asOf": "2026-12-18 17:23 KST",
+  "asOf": "2026-12-18 18:09 KST",
   "date": "2026-12-18",
   "rules": {
    "shortFloat": 10.0,
@@ -6437,17 +6437,17 @@
    "나스닥 옵션 체인 (P/C·IV)",
    "야후 파이낸스 (실현변동성)"
   ],
-  "count": 13,
+  "count": 12,
   "flagged": 2,
   "rows": [
    {
     "symbol": "PLTR",
-    "price": 194.8,
-    "prevClose": 182.96,
-    "chg": 6.47,
-    "surgeDay": true,
+    "price": 193.74,
+    "prevClose": 194.8,
+    "chg": -0.54,
+    "surgeDay": false,
     "shortFloat": 2.38,
-    "daysToCover": 2.32,
+    "daysToCover": 2.33,
     "shortInterest": "52.66M",
     "pcVolume": null,
     "pcOI": null,
@@ -6466,7 +6466,7 @@
      {
       "key": "daysToCover",
       "label": "Days to Cover",
-      "value": 2.32,
+      "value": 2.33,
       "unit": "일",
       "rule": "≥ 3",
       "hit": false
@@ -6500,11 +6500,11 @@
    {
     "symbol": "APH",
     "price": 77.4,
-    "prevClose": 73.61,
-    "chg": 5.15,
-    "surgeDay": true,
+    "prevClose": 77.4,
+    "chg": 0.0,
+    "surgeDay": false,
     "shortFloat": 1.1,
-    "daysToCover": 1.89,
+    "daysToCover": 1.86,
     "shortInterest": "27.01M",
     "pcVolume": null,
     "pcOI": null,
@@ -6523,7 +6523,7 @@
      {
       "key": "daysToCover",
       "label": "Days to Cover",
-      "value": 1.89,
+      "value": 1.86,
       "unit": "일",
       "rule": "≥ 3",
       "hit": false
@@ -6556,9 +6556,9 @@
    },
    {
     "symbol": "PANW",
-    "price": 465.99,
-    "prevClose": 455.27,
-    "chg": 2.35,
+    "price": 469.8,
+    "prevClose": 465.99,
+    "chg": 0.82,
     "surgeDay": false,
     "shortFloat": 2.91,
     "daysToCover": 3.32,
@@ -6614,11 +6614,11 @@
    {
     "symbol": "GEV",
     "price": 805.2,
-    "prevClose": 767.07,
-    "chg": 4.97,
-    "surgeDay": true,
+    "prevClose": 805.2,
+    "chg": 0.0,
+    "surgeDay": false,
     "shortFloat": 4.03,
-    "daysToCover": 3.11,
+    "daysToCover": 3.1,
     "shortInterest": "10.64M",
     "pcVolume": null,
     "pcOI": null,
@@ -6637,7 +6637,7 @@
      {
       "key": "daysToCover",
       "label": "Days to Cover",
-      "value": 3.11,
+      "value": 3.1,
       "unit": "일",
       "rule": "≥ 3",
       "hit": true
@@ -6670,12 +6670,12 @@
    },
    {
     "symbol": "LLY",
-    "price": 1325.0,
-    "prevClose": 1331.11,
-    "chg": -0.46,
+    "price": 1326.49,
+    "prevClose": 1325.0,
+    "chg": 0.11,
     "surgeDay": false,
     "shortFloat": 0.93,
-    "daysToCover": 2.83,
+    "daysToCover": 2.81,
     "shortInterest": "7.91M",
     "pcVolume": null,
     "pcOI": null,
@@ -6694,7 +6694,7 @@
      {
       "key": "daysToCover",
       "label": "Days to Cover",
-      "value": 2.83,
+      "value": 2.81,
       "unit": "일",
       "rule": "≥ 3",
       "hit": false
@@ -6726,14 +6726,14 @@
     "name": "일라이릴리"
    },
    {
-    "symbol": "XENE",
-    "price": 56.17,
-    "prevClose": 52.86,
-    "chg": 6.26,
-    "surgeDay": true,
-    "shortFloat": 9.01,
-    "daysToCover": 4.17,
-    "shortInterest": "8.39M",
+    "symbol": "LITE",
+    "price": 676.98,
+    "prevClose": 699.42,
+    "chg": -3.21,
+    "surgeDay": false,
+    "shortFloat": 7.59,
+    "daysToCover": 1.31,
+    "shortInterest": "6.77M",
     "pcVolume": null,
     "pcOI": null,
     "iv": null,
@@ -6743,7 +6743,7 @@
      {
       "key": "shortFloat",
       "label": "공매도 비율",
-      "value": 9.01,
+      "value": 7.59,
       "unit": "%",
       "rule": "≥ 10%",
       "hit": false
@@ -6751,10 +6751,10 @@
      {
       "key": "daysToCover",
       "label": "Days to Cover",
-      "value": 4.17,
+      "value": 1.31,
       "unit": "일",
       "rule": "≥ 3",
-      "hit": true
+      "hit": false
      },
      {
       "key": "pcRatio",
@@ -6773,24 +6773,24 @@
       "hit": false
      }
     ],
-    "hits": 1,
+    "hits": 0,
     "known": 2,
     "missing": [
      "풋/콜",
      "IV Rank"
     ],
-    "verdict": "1개 기준 초과",
-    "name": "XENE"
+    "verdict": "평소 범위",
+    "name": "Lumentum"
    },
    {
-    "symbol": "CBRS",
-    "price": 141.5,
-    "prevClose": 127.61,
-    "chg": 10.88,
-    "surgeDay": true,
-    "shortFloat": 18.29,
-    "daysToCover": 2.32,
-    "shortInterest": "25.80M",
+    "symbol": "GRAL",
+    "price": 90.87,
+    "prevClose": 90.87,
+    "chg": 0.0,
+    "surgeDay": false,
+    "shortFloat": 14.91,
+    "daysToCover": 5.72,
+    "shortInterest": "6.33M",
     "pcVolume": null,
     "pcOI": null,
     "iv": null,
@@ -6800,7 +6800,7 @@
      {
       "key": "shortFloat",
       "label": "공매도 비율",
-      "value": 18.29,
+      "value": 14.91,
       "unit": "%",
       "rule": "≥ 10%",
       "hit": true
@@ -6808,64 +6808,7 @@
      {
       "key": "daysToCover",
       "label": "Days to Cover",
-      "value": 2.32,
-      "unit": "일",
-      "rule": "≥ 3",
-      "hit": false
-     },
-     {
-      "key": "pcRatio",
-      "label": "풋/콜",
-      "value": null,
-      "unit": "",
-      "rule": "≥ 1.2 또는 ≤ 0.5",
-      "hit": false
-     },
-     {
-      "key": "ivRank",
-      "label": "IV Rank",
-      "value": null,
-      "unit": "%",
-      "rule": "≥ 70%",
-      "hit": false
-     }
-    ],
-    "hits": 1,
-    "known": 2,
-    "missing": [
-     "풋/콜",
-     "IV Rank"
-    ],
-    "verdict": "1개 기준 초과",
-    "name": "Cerebras Systems"
-   },
-   {
-    "symbol": "KMX",
-    "price": 56.29,
-    "prevClose": 49.42,
-    "chg": 13.9,
-    "surgeDay": true,
-    "shortFloat": 6.87,
-    "daysToCover": 3.35,
-    "shortInterest": "9.55M",
-    "pcVolume": null,
-    "pcOI": null,
-    "iv": null,
-    "ivRank": null,
-    "pcRatio": null,
-    "flags": [
-     {
-      "key": "shortFloat",
-      "label": "공매도 비율",
-      "value": 6.87,
-      "unit": "%",
-      "rule": "≥ 10%",
-      "hit": false
-     },
-     {
-      "key": "daysToCover",
-      "label": "Days to Cover",
-      "value": 3.35,
+      "value": 5.72,
       "unit": "일",
       "rule": "≥ 3",
       "hit": true
@@ -6887,78 +6830,21 @@
       "hit": false
      }
     ],
-    "hits": 1,
+    "hits": 2,
     "known": 2,
     "missing": [
      "풋/콜",
      "IV Rank"
     ],
-    "verdict": "1개 기준 초과",
-    "name": "CarMax"
-   },
-   {
-    "symbol": "SKYD",
-    "price": 8.45,
-    "prevClose": 7.64,
-    "chg": 10.6,
-    "surgeDay": true,
-    "shortFloat": 5.16,
-    "daysToCover": 4.9,
-    "shortInterest": "126.90M",
-    "pcVolume": null,
-    "pcOI": null,
-    "iv": null,
-    "ivRank": null,
-    "pcRatio": null,
-    "flags": [
-     {
-      "key": "shortFloat",
-      "label": "공매도 비율",
-      "value": 5.16,
-      "unit": "%",
-      "rule": "≥ 10%",
-      "hit": false
-     },
-     {
-      "key": "daysToCover",
-      "label": "Days to Cover",
-      "value": 4.9,
-      "unit": "일",
-      "rule": "≥ 3",
-      "hit": true
-     },
-     {
-      "key": "pcRatio",
-      "label": "풋/콜",
-      "value": null,
-      "unit": "",
-      "rule": "≥ 1.2 또는 ≤ 0.5",
-      "hit": false
-     },
-     {
-      "key": "ivRank",
-      "label": "IV Rank",
-      "value": null,
-      "unit": "%",
-      "rule": "≥ 70%",
-      "hit": false
-     }
-    ],
-    "hits": 1,
-    "known": 2,
-    "missing": [
-     "풋/콜",
-     "IV Rank"
-    ],
-    "verdict": "1개 기준 초과",
-    "name": "Skydance"
+    "verdict": "기계적 수급 가중 (정리자 판정선)",
+    "name": "GRAL"
    },
    {
     "symbol": "SMH",
-    "price": 468.28,
-    "prevClose": 432.29,
-    "chg": 8.33,
-    "surgeDay": true,
+    "price": 458.0,
+    "prevClose": 468.28,
+    "chg": -2.2,
+    "surgeDay": false,
     "shortFloat": null,
     "daysToCover": null,
     "shortInterest": null,
@@ -7014,12 +6900,12 @@
    },
    {
     "symbol": "AVGO",
-    "price": 389.05,
-    "prevClose": 360.68,
-    "chg": 7.87,
-    "surgeDay": true,
+    "price": 383.92,
+    "prevClose": 389.05,
+    "chg": -1.32,
+    "surgeDay": false,
     "shortFloat": 1.29,
-    "daysToCover": 2.18,
+    "daysToCover": 2.16,
     "shortInterest": "60.41M",
     "pcVolume": null,
     "pcOI": null,
@@ -7038,7 +6924,7 @@
      {
       "key": "daysToCover",
       "label": "Days to Cover",
-      "value": 2.18,
+      "value": 2.16,
       "unit": "일",
       "rule": "≥ 3",
       "hit": false
@@ -7070,70 +6956,13 @@
     "name": "Broadcom"
    },
    {
-    "symbol": "LEN",
-    "price": 66.09,
-    "prevClose": 69.93,
-    "chg": -5.49,
-    "surgeDay": true,
-    "shortFloat": 10.56,
-    "daysToCover": 4.53,
-    "shortInterest": "21.55M",
-    "pcVolume": null,
-    "pcOI": null,
-    "iv": null,
-    "ivRank": null,
-    "pcRatio": null,
-    "flags": [
-     {
-      "key": "shortFloat",
-      "label": "공매도 비율",
-      "value": 10.56,
-      "unit": "%",
-      "rule": "≥ 10%",
-      "hit": true
-     },
-     {
-      "key": "daysToCover",
-      "label": "Days to Cover",
-      "value": 4.53,
-      "unit": "일",
-      "rule": "≥ 3",
-      "hit": true
-     },
-     {
-      "key": "pcRatio",
-      "label": "풋/콜",
-      "value": null,
-      "unit": "",
-      "rule": "≥ 1.2 또는 ≤ 0.5",
-      "hit": false
-     },
-     {
-      "key": "ivRank",
-      "label": "IV Rank",
-      "value": null,
-      "unit": "%",
-      "rule": "≥ 70%",
-      "hit": false
-     }
-    ],
-    "hits": 2,
-    "known": 2,
-    "missing": [
-     "풋/콜",
-     "IV Rank"
-    ],
-    "verdict": "기계적 수급 가중 (정리자 판정선)",
-    "name": "LEN"
-   },
-   {
     "symbol": "ECHO",
     "price": 99.9,
-    "prevClose": 94.83,
-    "chg": 5.35,
-    "surgeDay": true,
+    "prevClose": 99.9,
+    "chg": 0.0,
+    "surgeDay": false,
     "shortFloat": 18.67,
-    "daysToCover": 6.09,
+    "daysToCover": 6.02,
     "shortInterest": "24.76M",
     "pcVolume": null,
     "pcOI": null,
@@ -7152,7 +6981,7 @@
      {
       "key": "daysToCover",
       "label": "Days to Cover",
-      "value": 6.09,
+      "value": 6.02,
       "unit": "일",
       "rule": "≥ 3",
       "hit": true
@@ -7182,24 +7011,134 @@
     ],
     "verdict": "기계적 수급 가중 (정리자 판정선)",
     "name": "ECHO"
+   },
+   {
+    "symbol": "GOOGM",
+    "price": 42.08,
+    "prevClose": 40.08,
+    "chg": 4.99,
+    "surgeDay": true,
+    "shortFloat": null,
+    "daysToCover": null,
+    "shortInterest": null,
+    "pcVolume": null,
+    "pcOI": null,
+    "iv": null,
+    "ivRank": null,
+    "pcRatio": null,
+    "flags": [
+     {
+      "key": "shortFloat",
+      "label": "공매도 비율",
+      "value": null,
+      "unit": "%",
+      "rule": "≥ 10%",
+      "hit": false
+     },
+     {
+      "key": "daysToCover",
+      "label": "Days to Cover",
+      "value": null,
+      "unit": "일",
+      "rule": "≥ 3",
+      "hit": false
+     },
+     {
+      "key": "pcRatio",
+      "label": "풋/콜",
+      "value": null,
+      "unit": "",
+      "rule": "≥ 1.2 또는 ≤ 0.5",
+      "hit": false
+     },
+     {
+      "key": "ivRank",
+      "label": "IV Rank",
+      "value": null,
+      "unit": "%",
+      "rule": "≥ 70%",
+      "hit": false
+     }
+    ],
+    "hits": 0,
+    "known": 0,
+    "missing": [
+     "공매도 비율",
+     "Days to Cover",
+     "풋/콜",
+     "IV Rank"
+    ],
+    "verdict": "미확인",
+    "name": "GOOGM"
+   },
+   {
+    "symbol": "GOOGN",
+    "price": 41.5,
+    "prevClose": 39.8,
+    "chg": 4.27,
+    "surgeDay": true,
+    "shortFloat": null,
+    "daysToCover": null,
+    "shortInterest": null,
+    "pcVolume": null,
+    "pcOI": null,
+    "iv": null,
+    "ivRank": null,
+    "pcRatio": null,
+    "flags": [
+     {
+      "key": "shortFloat",
+      "label": "공매도 비율",
+      "value": null,
+      "unit": "%",
+      "rule": "≥ 10%",
+      "hit": false
+     },
+     {
+      "key": "daysToCover",
+      "label": "Days to Cover",
+      "value": null,
+      "unit": "일",
+      "rule": "≥ 3",
+      "hit": false
+     },
+     {
+      "key": "pcRatio",
+      "label": "풋/콜",
+      "value": null,
+      "unit": "",
+      "rule": "≥ 1.2 또는 ≤ 0.5",
+      "hit": false
+     },
+     {
+      "key": "ivRank",
+      "label": "IV Rank",
+      "value": null,
+      "unit": "%",
+      "rule": "≥ 70%",
+      "hit": false
+     }
+    ],
+    "hits": 0,
+    "known": 0,
+    "missing": [
+     "공매도 비율",
+     "Days to Cover",
+     "풋/콜",
+     "IV Rank"
+    ],
+    "verdict": "미확인",
+    "name": "GOOGN"
    }
   ],
   "scanMovers": [
    {
-    "symbol": "XENE",
-    "chg": 24.88
+    "symbol": "LITE",
+    "chg": 10.94
    },
    {
-    "symbol": "CBRS",
-    "chg": 17.11
-   },
-   {
-    "symbol": "KMX",
-    "chg": 13.9
-   },
-   {
-    "symbol": "SKYD",
-    "chg": 10.6
+    "symbol": "GRAL",
+    "chg": -8.52
    },
    {
     "symbol": "SMH",
@@ -7210,12 +7149,16 @@
     "chg": 7.87
    },
    {
-    "symbol": "LEN",
-    "chg": -5.49
-   },
-   {
     "symbol": "ECHO",
     "chg": 5.35
+   },
+   {
+    "symbol": "GOOGM",
+    "chg": 4.99
+   },
+   {
+    "symbol": "GOOGN",
+    "chg": 4.27
    }
   ]
  },
@@ -18753,8 +18696,8 @@
    "S&P 500 +3.19%",
    "나스닥 +4.14%"
   ],
-  "asOf": "2026-12-18 17:20 KST",
-  "vix": 20.38,
+  "asOf": "2026-12-18 18:06 KST",
+  "vix": 20.95,
   "vixPct": 0.0,
   "questions": [
    "지금 일어난 일은 사실인가, 소문인가 — 원문·공시로 확인했나",
@@ -18782,8 +18725,8 @@
   "note": "정한 것은 ‘무엇을 할까’가 아니라 ‘지금 판단에 이 재료를 쓸까’입니다. 세 층을 적고 나면 사실 칸이 가장 짧고, 그 짧은 줄이 판단에 필요한 전부인 경우가 많습니다."
  },
  "criteria": {
-  "schema": 1,
-  "updated": "2026-12-17",
+  "schema": 2,
+  "updated": "2026-12-18",
   "title": "내 기준 한 장",
   "sub": "차트보다 먼저 보는 것 · 12/21 청백 1차 집행 대비",
   "purpose": "일해서 번 돈을 지키면서 −2억 손실을 규칙으로 천천히 복구한다 — 큰돈은 청5:백5, 단타는 1회 100만 원.",
@@ -18847,6 +18790,21 @@
     "다음에 바꿀 것"
    ],
    "rule": "장부 ?view=book 에 그대로 쌓인다 — 판단이 틀렸는가와 결과가 틀렸는가를 나눠 본다"
+  },
+  "risk": {
+   "title": "동적 위험관리 3",
+   "order": "12/18 승인 · 위성(단타) 방어",
+   "items": [
+    "연패 시 절반 — 단타·스윙 2연속 손절이면 다음 1회 투입금 절반(100만 → 50만 원), 1번 익절하면 원래대로 복귀",
+    "하락장 2종목 한도 — VIX ≥ 20 또는 SPY 200일선 아래(탈출벨 ON) 구간에선 위성 단타 동시 보유 최대 2종목",
+    "코어 ↔ 위성 칸막이 — 위성 수익 일부는 코어(청백·SGOV)로 옮겨 굳히고, 위성이 물렸다고 코어 돈을 빼서 물타기 금지(한 방향 이동만)"
+   ],
+   "pills": [
+    "2연패 → 50만 원",
+    "탈출벨 ON → 2종목",
+    "코어 → 위성 금지"
+   ],
+   "rule": "위성이 흔들려도 코어와 복구 계획은 흔들지 않는다 — 위험 신호가 오면 판을 줄이고, 번 돈은 본진으로 옮긴다"
   },
   "numbers": [
    {
@@ -18944,9 +18902,6 @@
   "PANW": "팔로알토",
   "GEV": "GE버노바",
   "LLY": "일라이릴리",
-  "CBRS": "Cerebras Systems",
-  "KMX": "CarMax",
-  "SKYD": "Skydance",
   "000660.KS": "SK하이닉스",
   "122630.KS": "KODEX 레버리지",
   "USD": "반도체 2배",
@@ -19240,8 +19195,8 @@
  },
  "alertBoard": {
   "schema": 1,
-  "updated_at": "2026-12-18T17:23:31+09:00",
-  "updated_label": "12/18 17:23 KST",
+  "updated_at": "2026-12-18T18:09:11+09:00",
+  "updated_label": "12/18 18:09 KST",
   "rules": {
    "dup": "2개 이상 전략 동시 포착",
    "m5": "최근 완성 5분봉 ①종가>당일 누적 VWAP ②EMA(9)>EMA(21) ③양봉+직전 10봉 평균 거래량 1.2배",
@@ -20626,9 +20581,9 @@
    "rule": "선별 ① ⭐ 전략 중복(2+)·🟢 5분봉 3/3 → ② 🟡 2/3 승률순(RSI2→IBS→볼밴하단→코스닥RSI30→VCP→FVG→첫 눌림목) · 보유·목표가 대기 종목과 당일 +5% 이상 오른 종목(차분한 자리 아님)·60거래일 저점 대비 2배(+100%) 이상 오른 고점 종목은 제외 · 1회 100만 원 기준",
    "rr_rule": "손익비 = 익절% ÷ 손절% (목표까지 거리 ÷ 손절까지 거리) · 파동마스터 기준 최소 2:1 — 2:1 미만은 제외하지 않고 '눌림 대기 · 2:1 미달' 배지로만 표시(눈으로 거르는 용도)",
    "rr_min": 2.0,
-   "fx_usdkrw": 1344.08,
+   "fx_usdkrw": 1345.69,
    "fx_source": "야후 파이낸스 KRW=X 2026-12-18",
-   "as_of": "2026-12-18 17:23 KST",
+   "as_of": "2026-12-18 18:09 KST",
    "picks": [
     {
      "symbol": "000810.KS",
@@ -20744,8 +20699,8 @@
      "target_note": "",
      "qty": 4,
      "qty_label": "4주",
-     "amount_krw": 819405,
-     "amount_label": "819,405원 (환율 1,344.08)",
+     "amount_krw": 820386,
+     "amount_label": "820,386원 (환율 1,345.69)",
      "strategy_key": "fib1",
      "strategy_label": "피보볼밴①",
      "why": "피보① · 🟢 5분봉 3/3",
@@ -20825,7 +20780,7 @@
  },
  "signalLedger": {
   "schema": 1,
-  "updated_at": "2026-12-18 17:23",
+  "updated_at": "2026-12-18 18:09",
   "rule": {
    "target": 5.0,
    "target2": 7.0,
@@ -21315,8 +21270,8 @@
   ],
   "counts": {
    "total": 2200,
-   "backfilled": 3285,
-   "live": 5
+   "backfilled": 3277,
+   "live": 0
   }
  },
  "williamWatch": {
@@ -21389,10 +21344,10 @@
        "name": "시장 공포 지수",
        "max": 15,
        "score": 7,
-       "note": "F&G 32(공포) · VIX 20.4",
+       "note": "F&G 32(공포) · VIX 20.9",
        "detail": {
         "fng": 32.0,
-        "vix": 20.38
+        "vix": 20.95
        }
       }
      ],
@@ -21491,10 +21446,10 @@
        "name": "시장 공포 지수",
        "max": 15,
        "score": 7,
-       "note": "F&G 32(공포) · VIX 20.4",
+       "note": "F&G 32(공포) · VIX 20.9",
        "detail": {
         "fng": 32.0,
-        "vix": 20.38
+        "vix": 20.95
        }
       }
      ],
@@ -21593,10 +21548,10 @@
        "name": "시장 공포 지수",
        "max": 15,
        "score": 7,
-       "note": "F&G 32(공포) · VIX 20.4",
+       "note": "F&G 32(공포) · VIX 20.9",
        "detail": {
         "fng": 32.0,
-        "vix": 20.38
+        "vix": 20.95
        }
       }
      ],
@@ -21695,10 +21650,10 @@
        "name": "시장 공포 지수",
        "max": 15,
        "score": 7,
-       "note": "F&G 32(공포) · VIX 20.4",
+       "note": "F&G 32(공포) · VIX 20.9",
        "detail": {
         "fng": 32.0,
-        "vix": 20.38
+        "vix": 20.95
        }
       }
      ],
@@ -21785,7 +21740,7 @@
   },
   "minChg": 8.0,
   "fx": {
-   "usdkrw": 1344.08,
+   "usdkrw": 1345.69,
    "src": "야후 파이낸스 KRW=X 2026-12-18"
   },
   "universe": 2501,
@@ -21868,7 +21823,7 @@
     "open": 35.75,
     "bull": true,
     "dayTv": 194.8,
-    "dayTvKrw": 261831415699.68,
+    "dayTvKrw": 262145049247.74002,
     "rs20": 12.17,
     "rs60": 32.49,
     "above200": true,
@@ -21892,7 +21847,7 @@
     "open": 1445.0,
     "bull": true,
     "dayTv": 1919.0,
-    "dayTvKrw": 2579231209777.36,
+    "dayTvKrw": 2582320729930.73,
     "rs20": 18.99,
     "rs60": 19.95,
     "above200": true,
@@ -21906,7 +21861,7 @@
    },
    {
     "symbol": "KMX",
-    "name": "CarMax",
+    "name": "KMX",
     "market": "US",
     "board": "S&P500",
     "bench": "SPY",
@@ -21916,7 +21871,7 @@
     "open": 53.0,
     "bull": true,
     "dayTv": 424.5,
-    "dayTvKrw": 570607055228.08,
+    "dayTvKrw": 571290554245.1901,
     "rs20": 11.89,
     "rs60": 4.3,
     "above200": true,
@@ -21966,7 +21921,7 @@
     "open": 35.75,
     "bull": true,
     "dayTv": 194.8,
-    "dayTvKrw": 261831415699.68,
+    "dayTvKrw": 262145049247.74002,
     "rs20": 12.17,
     "rs60": 32.49,
     "above200": true,
@@ -21990,7 +21945,7 @@
     "open": 1445.0,
     "bull": true,
     "dayTv": 1919.0,
-    "dayTvKrw": 2579231209777.36,
+    "dayTvKrw": 2582320729930.73,
     "rs20": 18.99,
     "rs60": 19.95,
     "above200": true,
@@ -22004,7 +21959,7 @@
    },
    {
     "symbol": "KMX",
-    "name": "CarMax",
+    "name": "KMX",
     "market": "US",
     "board": "S&P500",
     "bench": "SPY",
@@ -22014,7 +21969,7 @@
     "open": 53.0,
     "bull": true,
     "dayTv": 424.5,
-    "dayTvKrw": 570607055228.08,
+    "dayTvKrw": 571290554245.1901,
     "rs20": 11.89,
     "rs60": 4.3,
     "above200": true,
@@ -22096,7 +22051,7 @@
    "US": "2026-12-17",
    "KR": "2026-12-18"
   },
-  "updatedAt": "2026-12-18T17:23:36+09:00",
+  "updatedAt": "2026-12-18T18:09:17+09:00",
   "count": 31,
   "arrivedCount": 5,
   "waitToday": 0,
@@ -24183,7 +24138,7 @@
  "book": {
   "schema": 1,
   "as_of": "2026-12-18",
-  "fx": 1344.08,
+  "fx": 1345.69,
   "fxSource": "야후 파이낸스 KRW=X 2026-12-18",
   "method": "수정 디츠법(Modified Dietz) — 현금 투입 시점·규모로 가중한 금액가중수익률(MWR)",
   "why": "분할매수·단타로 돈이 들어오는 시점과 크기가 달라서 단순 합산 수익률은 착시가 생겨요. MWR은 실제로 넣은 돈과 묶여 있던 기간으로 나눠 '내 원금이 실제로 번 비율'을 보여줍니다.",
@@ -24191,17 +24146,17 @@
    "start": "2026-11-24",
    "end": "2026-12-18",
    "days": 24,
-   "contributed": 21017974,
+   "contributed": 21020959,
    "withdrawn": 7234659,
-   "net": 13783314,
-   "emv": 13440373,
-   "gain": -342941,
-   "weighted": 7508979,
+   "net": 13786299,
+   "emv": 13443305,
+   "gain": -342994,
+   "weighted": 7509476,
    "pct": -4.57,
    "annualPct": null
   },
   "simplePct": -1.63,
-  "purchased": 21017974,
+  "purchased": 21020959,
   "realized": {
    "pnl": 344010,
    "n": 5,
@@ -24318,9 +24273,9 @@
     "avg": 93.0,
     "price": 92.79,
     "date": "2026-12-17",
-    "cost": 1124995,
-    "value": 1122455,
-    "pnl": -2540,
+    "cost": 1126343,
+    "value": 1123799,
+    "pnl": -2543,
     "pct": -0.23,
     "buyDates": [
      "2026-12-14"
@@ -24336,9 +24291,9 @@
     "avg": 339.0,
     "price": 328.73,
     "date": "2026-12-17",
-    "cost": 1366929,
-    "value": 1325518,
-    "pnl": -41411,
+    "cost": 1368567,
+    "value": 1327106,
+    "pnl": -41461,
     "pct": -3.03,
     "buyDates": [
      "2026-12-14"
@@ -24364,12 +24319,12 @@
    }
   ],
   "holdingTotals": {
-   "cost": 14127324,
-   "value": 13440373,
-   "pnl": -686951,
+   "cost": 14130310,
+   "value": 13443305,
+   "pnl": -687005,
    "pct": -4.86
   },
-  "totalPnl": -342941,
+  "totalPnl": -342995,
   "pending": {
    "label": "청백 1억 분할",
    "status": "12/21 1차 진입 대기",
@@ -24456,13 +24411,13 @@
    },
    {
     "date": "2026-12-14",
-    "amount": 1124995,
+    "amount": 1126343,
     "label": "코카콜라 매수",
     "kind": "open"
    },
    {
     "date": "2026-12-14",
-    "amount": 1366929,
+    "amount": 1368567,
     "label": "애플 매수",
     "kind": "open"
    },

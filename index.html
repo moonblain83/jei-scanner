@@ -1004,6 +1004,11 @@
   .crit-sec.exit li::before{background:var(--amber)}
   .crit-sec.never li::before{background:var(--red)}
   .crit-sec.before li::before{background:var(--violet)}
+  .crit-sec.risk{margin-top:10px;padding:12px 13px 10px;border-radius:14px;background:var(--card);border:1px solid var(--line2);box-shadow:var(--shadow)}
+  .crit-sec.risk li::before{background:var(--cyan)}
+  .crit-sec.risk .crit-rule{background:var(--cyan-dim);color:var(--ink2)}
+  .crit-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+  .crit-pills span{font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;background:var(--cyan-dim);color:#1D4ED8;letter-spacing:-0.01em;white-space:nowrap}
   .crit-rule{margin-top:8px;padding:8px 11px;border-radius:10px;background:var(--bg2);font-size:10.5px;font-weight:700;color:var(--ink3);line-height:1.5}
   .crit-quote{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-size:10.5px;font-weight:700;color:var(--ink4);text-align:center}
 
@@ -4314,7 +4319,9 @@
   function critSecHtml(cls, icon, obj){
     if(!obj) return '';
     var h = '<div class="crit-sec ' + cls + '"><h3>' + icon + ' ' + esc(obj.title || '')
-      + (obj.order ? '<span class="ord">' + esc(obj.order) + '</span>' : '') + '</h3><ul>';
+      + (obj.order ? '<span class="ord">' + esc(obj.order) + '</span>' : '') + '</h3>';
+    if(obj.pills && obj.pills.length) h += '<div class="crit-pills">' + obj.pills.map(function(x){ return '<span>' + esc(x) + '</span>'; }).join('') + '</div>';
+    h += '<ul>';
     h += (obj.items || []).map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('');
     h += '</ul>';
     if(obj.rule) h += '<div class="crit-rule">' + esc(obj.rule) + '</div>';
@@ -4335,6 +4342,7 @@
       return '<div class="n"><div class="k">' + esc(n.k) + '</div><div class="v">' + esc(n.v) + '</div>'
         + '<div class="s">' + esc(n.s || '') + '</div></div>';
     }).join('') + '</div>';
+    h += critSecHtml('risk', '🛡️', c.risk);
     h += critSecHtml('see', '👀', c.see);
     h += critSecHtml('enter', '🚪', c.enter);
     h += critSecHtml('exit', '🚶', c.exit);
