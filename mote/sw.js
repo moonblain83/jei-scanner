@@ -1,5 +1,5 @@
 // jei-mote — 오프라인에서도 열리는 앱 셸 서비스 워커
-const CACHE = 'jei-mote-v1.0.0';
+const CACHE = 'jei-mote-v1.0.1';
 const ASSETS = [
   './',
   './index.html',

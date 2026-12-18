@@ -55,6 +55,11 @@ const entriesInMonth = (y, m) => state.entries.filter((e) => e.date.startsWith(`
 const entriesInYear = (y) => state.entries.filter((e) => e.date.startsWith(`${y}-`));
 
 // ---------------------------------------------------------------- init
+if ('serviceWorker' in navigator) {
+  // load 이벤트를 놓치지 않도록 모듈 평가 직후 바로 건다
+  navigator.serviceWorker.register('./sw.js').catch((err) => console.warn('SW', err));
+}
+
 async function init() {
   const t = new Date();
   $('#todayChip').textContent = `${t.getMonth() + 1}월 ${t.getDate()}일 ${WEEKDAYS[t.getDay()]}`;
@@ -74,12 +79,6 @@ async function init() {
   }
   renderAll();
   switchTab('calendar');
-
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch((err) => console.warn('SW', err));
-    });
-  }
 }
 
 function renderAll() {
