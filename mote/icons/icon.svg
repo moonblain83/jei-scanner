@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F3A6B4"/>
+      <stop offset="0.45" stop-color="#FACAA4"/>
+      <stop offset="1" stop-color="#FFE2A6"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F0A8A6"/>
+      <stop offset="0.35" stop-color="#AAA0C8"/>
+      <stop offset="1" stop-color="#5674AC"/>
+    </linearGradient>
+    <clipPath id="photo">
+      <rect x="156" y="120" width="200" height="200" rx="17"/>
+    </clipPath>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="7" stdDeviation="10" flood-color="#604428" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" fill="#FAF7F2"/>
+  <g fill="#BEA587" opacity="0.22">
+    <circle cx="64" cy="80" r="1.6"/><circle cx="430" cy="120" r="1.6"/><circle cx="88" cy="420" r="1.6"/>
+    <circle cx="440" cy="400" r="1.6"/><circle cx="250" cy="40" r="1.6"/><circle cx="470" cy="260" r="1.6"/>
+  </g>
+  <g transform="rotate(-7 256 256)" filter="url(#soft)">
+    <rect x="131" y="95" width="250" height="321" rx="33" fill="#FFFDF8" stroke="#E8DDCD" stroke-width="2"/>
+    <g clip-path="url(#photo)">
+      <rect x="156" y="120" width="200" height="124" fill="url(#sky)"/>
+      <rect x="156" y="244" width="200" height="76" fill="url(#sea)"/>
+      <circle cx="256" cy="208" r="36" fill="#FFF4D2"/>
+      <ellipse cx="204" cy="152" rx="20" ry="11" fill="#FFECE0" opacity="0.8"/>
+      <ellipse cx="312" cy="160" rx="17" ry="9" fill="#FFECE0" opacity="0.75"/>
+      <rect x="236" y="252" width="40" height="5" rx="2.5" fill="#FFE7AF" opacity="0.85"/>
+      <rect x="246" y="268" width="26" height="5" rx="2.5" fill="#FFE7AF" opacity="0.7"/>
+      <path d="M156 280 L156 320 L196 320 L178 268 Z" fill="#6E5C8E"/>
+    </g>
+    <text x="256" y="292" text-anchor="middle" font-family="'Gaegu','Apple SD Gothic Neo',sans-serif" font-weight="700" font-size="62" fill="#E9826A">mote</text>
+  </g>
+  <g fill="#F6B566">
+    <circle cx="410" cy="84" r="23"/><circle cx="408" cy="84" r="23"/><polygon points="388,88 432,88 410,124"/>
+  </g>
+</svg>
