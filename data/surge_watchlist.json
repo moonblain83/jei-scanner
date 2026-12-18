@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-18T13:24:14+09:00",
+ "updated_at": "2026-12-18T15:09:24+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
- "count": 123,
+ "count": 124,
  "items": [
   {
    "symbol": "XENE",
@@ -15,9 +15,8 @@
    "tv_ratio": 10.1,
    "above_ma20": true,
    "first_seen": "2026-12-17T05:36:53+09:00",
-   "updated_at": "2026-12-18T13:24:14+09:00",
-   "surge_days": 1,
-   "prev_detected_date": "2026-12-16"
+   "updated_at": "2026-12-18T15:09:24+09:00",
+   "surge_days": 1
   },
   {
    "symbol": "WNGRF",
@@ -56,7 +55,7 @@
    "tv_ratio": 3.3,
    "above_ma20": false,
    "first_seen": "2026-12-18T13:24:14+09:00",
-   "updated_at": "2026-12-18T13:24:14+09:00",
+   "updated_at": "2026-12-18T15:09:24+09:00",
    "surge_days": 1
   },
   {
@@ -69,7 +68,7 @@
    "tv_ratio": 3.6,
    "above_ma20": true,
    "first_seen": "2026-12-18T13:24:14+09:00",
-   "updated_at": "2026-12-18T13:24:14+09:00",
+   "updated_at": "2026-12-18T15:09:24+09:00",
    "surge_days": 1
   },
   {
@@ -82,7 +81,20 @@
    "tv_ratio": 14.1,
    "above_ma20": true,
    "first_seen": "2026-12-16T05:38:44+09:00",
-   "updated_at": "2026-12-18T13:24:14+09:00",
+   "updated_at": "2026-12-18T15:09:24+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "IFCZF",
+   "name": "IFCZF",
+   "market": "US",
+   "detected_date": "2026-12-17",
+   "close": 193.88,
+   "vol_ratio": 11.3,
+   "tv_ratio": 11.2,
+   "above_ma20": false,
+   "first_seen": "2026-12-18T15:09:24+09:00",
+   "updated_at": "2026-12-18T15:09:24+09:00",
    "surge_days": 1
   },
   {
