@@ -182,6 +182,34 @@
   .thchip.dn b{color:var(--red)}
   .thchip.us b{color:var(--cyan)}
 
+  /* ── 🇺🇸 미국 섹터 ETF 게이지 (관찰 전용 · 접힘 요약 + 12개 표) ── */
+  .sg{margin:0 0 8px;border-radius:16px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+  .sg>summary{list-style:none;display:block;padding:10px 12px 10px;cursor:pointer}
+  .sg>summary::-webkit-details-marker{display:none}
+  .sg-hd{display:flex;align-items:center;gap:6px;min-width:0}
+  .sg-ttl{font-size:12.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+  .sg-asof{flex:none;font-family:var(--num);font-size:9.5px;font-weight:800;color:var(--ink3);background:var(--bg2);padding:3px 6px;border-radius:7px;white-space:nowrap}
+  .sg-c3{margin-left:auto;flex:none;font-size:10px;color:var(--ink4);transition:transform .2s}
+  .sg[open]>summary .sg-c3{transform:rotate(180deg)}
+  .sg-rw{display:flex;align-items:center;gap:4px;margin-top:6px;min-width:0}
+  .sg-lbl{flex:none;width:62px;font-size:9px;font-weight:800;color:var(--ink3);letter-spacing:-.03em;white-space:nowrap}
+  .sg-list{display:flex;gap:4px;flex:1;min-width:0}
+  .sg-bg{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:4px 7px 5px;border-radius:9px;line-height:1.15;overflow:hidden}
+  .sg-bg .nm{max-width:100%;font-size:9.5px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sg-bg b{font-family:var(--num);font-size:11px;font-weight:800;letter-spacing:-.02em}
+  .sg-bg.up{background:var(--green-dim);color:#0B8A50}
+  .sg-bg.dn{background:var(--red-dim);color:#C62A36}
+  .sg-bg.na{background:var(--bg2);color:var(--ink3)}
+  .sg-body{padding:0 12px 10px;border-top:1px solid var(--line);margin-top:2px}
+  .sg-tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+  .sg-tbl th{font-size:8.5px;font-weight:800;color:var(--ink3);letter-spacing:-.02em;padding:7px 0 5px;text-align:right;white-space:nowrap}
+  .sg-tbl th:first-child,.sg-tbl td:first-child{text-align:left;width:29%}
+  .sg-tbl td{font-family:var(--num);font-size:10px;font-weight:700;color:var(--ink2);padding:5px 0;text-align:right;white-space:nowrap;border-top:1px dashed var(--line);letter-spacing:-.02em}
+  .sg-tbl td:first-child{font-family:inherit;font-size:10.5px;font-weight:800;color:var(--ink);letter-spacing:-.03em}
+  .sg-tbl td:first-child i{font-style:normal;font-family:var(--num);font-size:8.5px;font-weight:700;color:var(--ink3);margin-left:3px;letter-spacing:0}
+  .sg-tbl td.up{color:#0B8A50} .sg-tbl td.dn{color:#C62A36}
+  .sg-note{margin-top:6px;font-size:9.5px;font-weight:600;color:var(--ink3);line-height:1.45;letter-spacing:-.02em}
+
   /* ── 📊 보유 손절 ↔ 익절 진행 바 ── */
   .hg{margin-top:10px}
   .hg-trk{position:relative;height:8px;border-radius:99px;background:linear-gradient(90deg,rgba(240,68,82,.26),#EEF1F5 50%,rgba(18,183,106,.28))}
@@ -1056,6 +1084,8 @@
     <div id="homeTheme"></div>
     <!-- 🌟 오늘 할 것: 실전 픽 주문표 + 내 보유·리커버리 -->
     <div id="homeFocus"></div>
+    <!-- 🇺🇸 미국 섹터 ETF 게이지 — 관찰 전용(새 알림 없음) · 접힘 요약(Top3/Bottom3) + 12개 표 -->
+    <div id="homeSectorGauge"></div>
     <div id="homeHero"></div>
     <div id="homeTop"></div>
     <div id="homeScan"></div>
@@ -4277,6 +4307,56 @@
     h += '</div>';
     box.innerHTML = h;
   }
+  /* ── 🇺🇸 미국 섹터 ETF 게이지 — 관찰 전용(새 알림 없음) · 접힘 요약(Top3/Bottom3) + 12개 표 ── */
+  function renderSectorGauge(){
+    var box = $('#homeSectorGauge');
+    if(!box) return;
+    var sg = (DATA || {}).sectorGauge || null;
+    var items = (sg && sg.items) || [];
+    if(!sg || !items.length){ box.innerHTML = ''; return; }
+    function find(sym){ for(var i=0;i<items.length;i++){ if(items[i].symbol === sym) return items[i]; } return null; }
+    function badge(o, grp){
+      var x = (o && o.symbol ? find(o.symbol) : null) || o || {};
+      var v = (x.chg1 != null ? Number(x.chg1) : null);
+      /* Top 3은 초록 뱃지 · Bottom 3은 빨강(빠질 때)/회색(그래도 오를 땐 회색) 뱃지 */
+      var tone = grp === 'top' ? 'up' : ((v != null && v < 0) ? 'dn' : 'na');
+      var nm = x.short || x.name || x.symbol || '';
+      var tip = (x.name || nm) + (x.symbol ? ' (' + x.symbol + ')' : '') + ' · 1일 ' + signed(x.chg1, 2)
+        + ' · 5일 ' + signed(x.chg5, 2) + ' · 20일 ' + signed(x.chg20, 2)
+        + ' · QQQ대비 20일 ' + (x.rs20 != null ? (Number(x.rs20) > 0 ? '+' : '') + num(x.rs20, 1) + '%p' : '—');
+      return '<span class="sg-bg ' + tone + '" title="' + esc(tip) + '"><span class="nm">' + esc(nm) + '</span><b>'
+        + (v == null ? '—' : signed(v, 1)) + '</b></span>';
+    }
+    var top = sg.top3 || [], bot = sg.bottom3 || [];
+    var asof = sg.asOf ? String(sg.asOf).slice(5).replace('-', '/') : '—';
+    var live = !!sg.live;
+    var rows = items.slice().sort(function(a, b){ return (Number(b.chg1) || 0) - (Number(a.chg1) || 0); });
+    function pctCell(v){ var n = Number(v); var c = n > 0 ? 'up' : (n < 0 ? 'dn' : ''); return '<td class="' + c + '">' + signed(v, 2) + '</td>'; }
+    var h = '<details class="sg" id="sgFold"><summary>'
+      + '<div class="sg-hd"><span class="sg-ttl">🇺🇸 미국 섹터 ETF 게이지</span>'
+      + '<span class="sg-asof">' + esc(asof) + (live ? ' 장중' : ' 종가') + '</span><span class="sg-c3">▾</span></div>'
+      + '<div class="sg-rw"><span class="sg-lbl">🟢 들어오는 곳</span><div class="sg-list">' + top.map(function(o){ return badge(o, 'top'); }).join('') + '</div></div>'
+      + '<div class="sg-rw"><span class="sg-lbl">🔴 빠지는 곳</span><div class="sg-list">' + bot.map(function(o){ return badge(o, 'bot'); }).join('') + '</div></div>'
+      + '</summary><div class="sg-body">'
+      + '<table class="sg-tbl"><thead><tr><th>섹터</th><th>1일</th><th>5일</th><th>20일</th>'
+      + '<th title="QQQ 대비 20일 상대강도(%p)">QQQ대비</th>'
+      + '<th title="직전 20일 평균 대비 당일 거래량 배수">거래량</th></tr></thead><tbody>';
+    rows.forEach(function(x){
+      var rv = Number(x.rs20);
+      var rs = (x.rs20 != null) ? (Math.abs(rv) < 0.05 ? '0.0' : ((rv > 0 ? '+' : '') + num(rv, 1))) : '—';
+      var vr = (x.volRatio != null) ? num(x.volRatio, 2) + 'x' : '—';
+      var rsc = rv > 0.05 ? 'up' : (rv < -0.05 ? 'dn' : '');
+      h += '<tr><td>' + esc(x.name || x.symbol) + '<i>' + esc(x.symbol) + '</i></td>'
+        + pctCell(x.chg1) + pctCell(x.chg5) + pctCell(x.chg20)
+        + '<td class="' + rsc + '">' + rs + '</td><td>' + vr + '</td></tr>';
+    });
+    var benchTxt = sg.benchChg20 != null ? signed(sg.benchChg20, 1) : '—';
+    h += '</tbody></table>'
+      + '<p class="sg-note">오늘(1일) 등락률 순 · RS는 QQQ 20일 ' + benchTxt + ' 대비 상대강도(%p) · 거래량은 직전 20일 평균 대비 당일 배수'
+      + (live ? ' (장중이라 아직 덜 쌓여 낮게 보여요)' : '') + ' · 관찰용, 자동 알림 없음</p>'
+      + '</div></details>';
+    box.innerHTML = h;
+  }
   /* ══════════════ 🧯 급변·FUD 5문항 + 사실/해석/감정 3층 ══════════════ */
   /* 지수 ±3% · VIX +20% · VIX 35+ · 비상 스위치일 때만 켜진다(평시엔 아래 접힘 한 줄).
      『차트보다 먼저 보는 것』 3장·부록 ‘시장이 급변할 때 5문항’을 문구 그대로 쓴다. */
@@ -4381,6 +4461,7 @@
   function renderHome(){
     var d = DATA || {};
     renderThemeTop();
+    renderSectorGauge();
     var r = d.indexRegime || {}, sm = r.summary || {}, inds = r.indices || [];
     function idx(sym, name){
       for(var i = 0; i < inds.length; i++){
