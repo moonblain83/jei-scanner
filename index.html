@@ -264,6 +264,20 @@
   .pill.inst{color:#1D4ED8;background:#E3EEFF;font-weight:800}
   .pill.dsell{color:#C2410C;background:#FFEEDF;font-weight:800}
   .pill.lead{color:#0B6B5B;background:#E4F5F1;font-weight:800}
+  /* 📅 미국장 실적 — 7일 이내 임박 뱃지 · 종목 상세 창 실적 줄 */
+  .pill.earn{color:#B45309;background:var(--amber-dim);font-weight:800}
+  .pill.earn.today{color:#fff;background:var(--red);font-weight:800}
+  .cm-earn{margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:700;color:var(--ink2);line-height:1.45}
+  .cm-earn.hidden{display:none}
+  .cm-earn .er1{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .cm-earn .er-date{font-family:var(--num);font-weight:800;color:var(--tx)}
+  .cm-earn .er-tag{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:6px;color:#B45309;background:var(--amber-dim);white-space:nowrap}
+  .cm-earn .er-tag.hot{color:#C62A36;background:var(--red-dim)}
+  .cm-earn .er2{font-size:10.5px;color:var(--ink3);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .cm-earn .er2 b{font-family:var(--num);color:var(--ink2);font-weight:800}
+  .cm-earn .er2 b.up{color:var(--green)}
+  .cm-earn .er2 b.dn{color:var(--red)}
+  .cm-earn .er-sep{color:var(--line2)}
   .lbrow{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;min-width:0}
   .lbrow .pill{font-size:10.5px;padding:3px 7px;white-space:nowrap}
   /* 🗂️ 종목별 소속 테마 뱃지(네이버 테마 역맵 · 참고 표시 전용) · 🎯 증권사 컨센서스 뱃지(표시 전용) */
@@ -1325,6 +1339,7 @@
         <span class="chg flat hidden" id="cmChg"></span>
         <span class="cm-pos hidden" id="cmPos"></span>
       </div>
+      <div class="cm-earn hidden" id="cmEarn"></div>
       <div class="cm-tabs" id="cmTabs">
         <button type="button" data-dt="chart" aria-pressed="true">차트·자리</button>
         <button type="button" data-dt="past" aria-pressed="false">닮은 과거</button>
@@ -1547,6 +1562,67 @@
   }
   function pill(text, c){ return '<span class="pill '+(c||'')+'">'+esc(text)+'</span>'; }
 
+  /* ── 📅 미국장 실적 — 다음 발표일 · 최근 4분기 EPS 서프라이즈 · 선행 PER ──
+     DATA.earnings.items[symbol] (야후 파이낸스 · 24시간 캐시 · 화면 표시 전용) */
+  function earnOf(sym){
+    var E = (DATA && DATA.earnings) || {};
+    var it = (E.items || {})[sym];
+    if(!it) return null;
+    if(!it.nextDate && !it.epsCount && it.forwardPE == null) return null;
+    return it;
+  }
+  function earnDday(it){
+    if(!it || !it.nextDate) return null;
+    var m = String(it.nextDate).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if(!m) return null;
+    var now = new Date();
+    var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((Date.UTC(+m[1], +m[2] - 1, +m[3]) - today) / 86400000);
+  }
+  function earnTip(it, d){
+    var t = '다음 실적 발표 ' + it.nextDate + (it.estimate ? ' (예상일)' : '');
+    if(it.epsCount) t += ' · 최근 4분기 EPS ' + it.epsWins + '승 ' + it.epsLosses + '패';
+    if(it.lastSurprisePct != null) t += ' · 직전 서프라이즈 ' + (it.lastSurprisePct > 0 ? '+' : '') + num(it.lastSurprisePct, 1) + '%';
+    if(it.forwardPE != null) t += ' · 선행 PER ' + num(it.forwardPE, 1) + '배';
+    if(d != null && d >= 0 && d <= 7) t += '\n실적 발표 임박 — 변동성 주의(표시 전용 · 매매 신호 아님)';
+    return t;
+  }
+  /* 겉 목록엔 7일 이내 임박만 — 짧은 경고 뱃지 1개 */
+  function earnBadge(sym){
+    var it = earnOf(sym);
+    if(!it) return '';
+    var d = earnDday(it);
+    if(d == null || d < 0 || d > 7) return '';
+    return '<span class="pill earn' + (d === 0 ? ' today' : '') + '" title="' + esc(earnTip(it, d)) + '">'
+      + (d === 0 ? '📅 오늘실적' : '📅 실적 D-' + d) + '</span>';
+  }
+  /* 종목 상세 창 — 다음 실적일 · 4분기 EPS 서프라이즈 · 선행 PER 한두 줄 */
+  function renderEarn(sym){
+    var el = $('#cmEarn');
+    if(!el) return;
+    var it = earnOf(sym);
+    if(!it){ el.className = 'cm-earn hidden'; el.innerHTML = ''; return; }
+    var d = earnDday(it);
+    var rows = [];
+    if(it.nextDate){
+      var dtxt = String(it.nextDate).replace(/-/g, '.');
+      if(d != null && d > 0) dtxt += ' (D-' + d + ')';
+      else if(d === 0) dtxt += ' (오늘)';
+      rows.push('<span class="er1"><span>📅 다음 실적</span> <span class="er-date">' + esc(dtxt) + '</span>'
+        + (it.estimate ? ' <span class="er-tag">예상일</span>' : '')
+        + (d != null && d >= 0 && d <= 7 ? ' <span class="er-tag hot">임박</span>' : '') + '</span>');
+    }
+    var bits = [];
+    if(it.epsCount) bits.push('EPS <b>' + it.epsWins + '승 ' + it.epsLosses + '패</b>'
+      + (it.lastSurprisePct != null
+        ? ' · 직전 <b class="' + cls(it.lastSurprisePct) + '">' + signed(it.lastSurprisePct, 1) + '</b>' : ''));
+    if(it.forwardPE != null) bits.push('선행 PER <b>' + num(it.forwardPE, 1) + '배</b>');
+    if(bits.length) rows.push('<span class="er2">' + bits.join('<span class="er-sep">|</span>') + '</span>');
+    if(!rows.length){ el.className = 'cm-earn hidden'; el.innerHTML = ''; return; }
+    el.innerHTML = rows.join('');
+    el.className = 'cm-earn';
+  }
+
   /* ── 🗂️ 종목별 소속 테마 뱃지 (네이버 테마 역맵 · 참고 표시 전용 · 필터·알림에 쓰지 않음) ── */
   function themePills(x){
     var ths = (x && x.themes) || [];
@@ -1660,7 +1736,12 @@
     }
     return b;
   }
-  function lbRow(x){ var b = lbPills(x); return b.length ? '<div class="lbrow">' + b.join('') + '</div>' : ''; }
+  function lbRow(x){
+    var b = lbPills(x);
+    var eb = earnBadge(x && (x.symbol || x.code));
+    if(eb) b = [eb].concat(b);
+    return b.length ? '<div class="lbrow">' + b.join('') + '</div>' : '';
+  }
   function lbCopy(o, r){
     if(!o || !r) return o;
     ['instTrio2Plus','instTrioCount','avoidDualSell','leaderSetup','ma120Gap','ret3m','off52wHigh','ma20Gap','f5_eok','o5_eok','f20_eok','o20_eok']
@@ -2901,6 +2982,7 @@
         posEl.textContent = '';
       }
     }
+    renderEarn(t.sym);
     renderDetail(t.sym);
     $$('#cmIndSeg button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-i') === cmIndi)); });
     $$('#cmPeriodSeg button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-p') === cmPeriod)); });
@@ -3238,7 +3320,7 @@
       + '<div class="ab-bot">'+abPill((p.badge&&p.badge.text)||'감시', (p.badge&&p.badge.tone)||'cyan')
       + abGap(p)+abM5(p.m5)+'<span class="ab-next">'+esc(p.next||'')+'</span></div>'
       + themeRow(p)
-      + ((consensusPill(p.symbol, p.price)) ? '<div class="ab-badges">'+consensusPill(p.symbol, p.price)+'</div>' : '')
+      + ((earnBadge(p.symbol) || consensusPill(p.symbol, p.price)) ? '<div class="ab-badges">'+earnBadge(p.symbol)+consensusPill(p.symbol, p.price)+'</div>' : '')
       + holdGaugeBar(p.symbol)
       + (p.rule?'<div class="ab-rule">'+esc(p.rule)+'</div>':'')
       + '</article>';
@@ -3278,7 +3360,7 @@
       + '<div style="min-width:0;flex:1"><div class="ab-nm">'+esc(s.name)+'</div>'
       + '<div class="ab-sub">'+esc(s.symbol||'')+bsMini(s.symbol)+'</div></div>'
       + '<div class="ab-px">'+price(s.price, mkt)+abChg(s.chg)+'</div></div>'
-      + '<div class="ab-badges">'+star+gate+first+abM5(s.m5)+rsPill(s.symbol)+sigPb(s.symbol)+lbPills(s).join('')+consensusPill(s.symbol, s.price)+'</div>'
+      + '<div class="ab-badges">'+earnBadge(s.symbol)+star+gate+first+abM5(s.m5)+rsPill(s.symbol)+sigPb(s.symbol)+lbPills(s).join('')+consensusPill(s.symbol, s.price)+'</div>'
       + themeRow(s)
       + (s.line?'<div class="ab-line">'+esc(s.line)+'</div>':'')
       + det
@@ -3341,7 +3423,7 @@
       + '<div class="op-c tp"><span class="k">익절 목표</span><b>'+esc(p.target_label||'—')+'</b><span class="s">'+esc(tp+(p.target_note?' · '+p.target_note:''))+'</span></div>'
       + '<div class="op-c qty"><span class="k">100만 원 수량</span><b>'+esc(p.qty_label||'—')+'</b><span class="s">'+esc(p.amount_label||'')+'</span></div>'
       + '</div>'
-      + ((rrBadge(p) || pbBadge(p.pullback)) ? '<div class="op-tags">' + rrBadge(p) + pbBadge(p.pullback) + '</div>' : '')
+      + ((earnBadge(p.symbol) || rrBadge(p) || pbBadge(p.pullback)) ? '<div class="op-tags">' + earnBadge(p.symbol) + rrBadge(p) + pbBadge(p.pullback) + '</div>' : '')
       + themeRow(p)
       + (p.why ? '<div class="op-why">'+esc(p.why)+'</div>' : '')
       + (p.line ? '<details class="more"><summary>근거 지표 <span class="c3">▾</span></summary><div class="op-why"><span class="ln">'+esc(p.line)+'</span></div></details>' : '')
@@ -3402,7 +3484,7 @@
       + (tgt != null ? '<span class="ab-next">익절 ' + price(tgt, mkt) + (toTgt != null ? '까지 ' + signed(toTgt, 1) : '') + '</span>' : '')
       + '</div>'
       + themeRow(hv)
-      + ((consensusPill(hv.symbol, px)) ? '<div class="ab-badges">'+consensusPill(hv.symbol, px)+'</div>' : '')
+      + ((earnBadge(hv.symbol) || consensusPill(hv.symbol, px)) ? '<div class="ab-badges">'+earnBadge(hv.symbol)+consensusPill(hv.symbol, px)+'</div>' : '')
       + holdGaugeBar(hv.symbol)
       + '<details class="more"><summary>상세 지표 보기 <span class="c3">▾</span></summary><div class="hl-k">'
       + (next != null ? '<span>다음 분할 ' + (rh && rh.tranches ? (Number(rh.tranches) + 1) + '차' : '2차') + ' ' + price(next, mkt)
@@ -3646,6 +3728,7 @@
       + '<div class="vp-c vol"><span class="k">거래량 D0 대비</span><b>'+(pct!=null?pct+'%':'—')+'</b><span class="s">D0 ×'+num(x.d0_vol_ratio,1)+'배</span></div>'
       + '</div>'
       + '<div class="ab-badges">'
+      + earnBadge(x.symbol)
       + (ready?'<span class="pill on">🎯 타점 도달</span>':'<span class="pill warn">⏳ 눌림 대기</span>')
       + (x.vol_dry?'<span class="pill cyan">거래량 마름</span>':'')
       + (x.near?'<span class="pill violet">가격 눌림</span>':'')
@@ -3730,6 +3813,7 @@
       + '<span class="s">20일 평균 대비</span></div>'
       + '</div>'
       + '<div class="ab-badges">'
+      + earnBadge(x.symbol)
       + '<span class="pill '+badge+'">'+esc(x.entry_label||'')+'</span>'
       + (ready?'<span class="pill on">🎯 타점 도달</span>' : '<span class="pill wait">⏳ 수렴 대기</span>')
       + (x.vcp?'<span class="pill cyan">VCP 후보</span>':'')
@@ -3893,7 +3977,7 @@
       + '<span class="ld-s up">거래량 <b>'+vr+'</b></span>'
       + '<span class="ld-s">종가 5이평 <b>'+(x.ma5_gap_pct>0?'+':'')+num(x.ma5_gap_pct,2)+'%</b></span>'
       + '</div>'
-      + '<div class="ab-badges">'+stack+lbPills(x).join('')+abM5(x.m5)+'</div>'
+      + '<div class="ab-badges">'+earnBadge(x.symbol)+stack+lbPills(x).join('')+abM5(x.m5)+'</div>'
       + '<div class="ab-line">'+stackLine+'</div>'
       + ((x.miss&&x.miss.length)?'<div class="ld-miss">'+x.miss.map(function(k,i){return '<span>미충족 '+esc((x.missLabel||'').split(' · ')[i]||k)+'</span>';}).join('')+'</div>':'')
       + '</article>';
@@ -3912,7 +3996,7 @@
       + '<div style="min-width:0;flex:1"><div class="ab-nm">' + esc(x.name) + '</div>'
       + '<div class="ab-sub">' + esc(x.code || '') + ' · 120일선 ' + (x.ma120 != null ? price(x.ma120, mkt) : '—') + '</div></div>'
       + '<div class="ab-px">' + price(x.price, mkt) + abChg(x.chg) + '</div></div>'
-      + '<div class="ab-badges"><span class="pill ' + gcls + '" title="현재가와 120일 이동평균선의 이격도">120선 ' + gapTxt + '</span>'
+      + '<div class="ab-badges">'+earnBadge(x.symbol)+'<span class="pill ' + gcls + '" title="현재가와 120일 이동평균선의 이격도">120선 ' + gapTxt + '</span>'
       + lb.join('') + '</div>'
       + '<div class="metrics">'
       + '<div class="m"><span class="k">120일선 이격</span><span class="v ' + (gap != null && gap > 0 ? 'g' : 'r') + '">' + gapTxt + '</span></div>'
@@ -5160,7 +5244,7 @@
       + '<div style="min-width:0;flex:1"><div class="ab-nm">' + esc(x.name) + '</div>'
       + '<div class="ab-sub">' + esc(x.symbol) + ' · ' + esc(x.role || '') + bsMini(x.symbol) + '</div></div>'
       + '<div class="ab-px">' + price(x.price, mkt) + abChg(x.chg) + '</div></div>'
-      + '<div class="ab-badges"><span class="pill violet">🔍 관찰 · 자동 알림 없음</span>'
+      + '<div class="ab-badges">'+earnBadge(x.symbol)+'<span class="pill violet">🔍 관찰 · 자동 알림 없음</span>'
       + '<span class="pill ' + (d25 != null && d25 >= th ? 'warn' : 'wait') + '">25일 이격도 '
       + (d25 != null ? num(d25, 1) + '%' : '—') + '</span>'
       + '<span class="pill ' + (x.ma5Gap != null && x.ma5Gap >= 0 ? 'on' : 'warn') + '">5일선 '
@@ -5206,7 +5290,7 @@
       + '<div style="min-width:0;flex:1"><div class="ab-nm">' + esc(x.name) + '</div>'
       + '<div class="ab-sub">' + esc(x.symbol) + ' · ' + esc(x.role || '') + bsMini(x.symbol) + '</div></div>'
       + '<div class="ab-px">' + price(x.price, 'US') + abChg(x.chg) + '</div></div>'
-      + '<div class="ab-badges"><span class="pill violet">' + esc(badge) + '</span>'
+      + '<div class="ab-badges">'+earnBadge(x.symbol)+'<span class="pill violet">' + esc(badge) + '</span>'
       + bsPill(x.symbol)
       + '<span class="pill ' + (d == null ? 'wait' : (d >= 0 ? 'on' : 'warn')) + '">60일 RS '
       + (d != null ? signedP(d, 1) : '—') + '</span></div>'

@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updated_at": "2026-12-19T16:10:57+09:00",
- "updated_label": "2026-12-19 16:10 KST",
+ "updated_at": "2026-12-19T17:20:33+09:00",
+ "updated_label": "2026-12-19 17:20 KST",
  "market_date": "2026-12-18",
  "us_market_date": "2026-12-18",
  "market_note": "한국장 12/18 종가 · 미국장 12/18 마감",
@@ -2365,7 +2365,7 @@
    "2": 15,
    "3": 8
   },
-  "updated_at": "2026-12-19T16:10:57+09:00",
+  "updated_at": "2026-12-19T17:20:33+09:00",
   "session": {
    "KR": "09:00~15:30 KST",
    "US": "09:30~16:00 ET"
@@ -2721,7 +2721,7 @@
     "change_pct": 1.01,
     "trading_value_m": 192924000000,
     "trading_value_str": "1,929억원",
-    "news": "한준호, 블로그·유튜브 이어 페이스북·인스타 비공개 전환(종합)",
+    "news": "AI가 키운 '디지털 출처 증명' 시장…2033년 22조원으로 커진다",
     "supply": {
      "bizdate": "20261218",
      "f_today": 63983,
@@ -2799,7 +2799,7 @@
     "change_pct": 1.87,
     "trading_value_m": 191308000000,
     "trading_value_str": "1,913억원",
-    "news": "한때 세계 최고였는데 “어쩌다가”…이제 ‘이것’마저 韓에 주도권...",
+    "news": "[2026결산/금융] 이자장사 넘어 성장금융으로…금융지주, 체질개선 시...",
     "supply": {
      "bizdate": "20261218",
      "f_today": 38998,
@@ -2955,7 +2955,7 @@
     "change_pct": 3.58,
     "trading_value_m": 175646000000,
     "trading_value_str": "1,756억원",
-    "news": "주차 공간 찾아 헤맬 필요 없다…김포공항의 로봇 주차[출동!인턴]",
+    "news": "현대차·기아, 실적 회복할 수 있을까…북미·유럽 '영업 베테랑' 중용...",
     "supply": {
      "bizdate": "20261218",
      "f_today": 36938,
@@ -3033,7 +3033,7 @@
     "change_pct": 0.66,
     "trading_value_m": 145826000000,
     "trading_value_str": "1,458억원",
-    "news": "[주末머니]\"주가 급락한 ○○주 저점 매수 기회\"",
+    "news": "[2026결산/금융] 이자장사 넘어 성장금융으로…금융지주, 체질개선 시...",
     "supply": {
      "bizdate": "20261218",
      "f_today": -49162,
@@ -6410,7 +6410,7 @@
   ]
  },
  "indexRegime": {
-  "asOf": "2026-12-19 16:08 KST",
+  "asOf": "2026-12-19 17:18 KST",
   "label": "10거래일 뒤 종가 수익률 ≥ +1%",
   "rule": {
    "buy": 0.58,
@@ -8167,7 +8167,7 @@
      "source": "CNN (market_volatility_vix)"
     },
     "source": "https://production.dataviz.cnn.io/index/fearandgreed/graphdata",
-    "cached": true
+    "cached": false
    },
    "vix": {
     "level": 17.39,
@@ -8282,10 +8282,10 @@
      "symbol": "BTC-USD",
      "unit": "$",
      "dec": 0,
-     "price": 47049.41,
-     "prev": 44772.5352,
-     "chg": 2276.8748,
-     "chgPct": 5.09,
+     "price": 47359.55,
+     "prev": 45702.8281,
+     "chg": 1656.7219,
+     "chgPct": 3.62,
      "bp": null,
      "date": "2026-12-19",
      "source": "야후 파이낸스"
@@ -8457,7 +8457,7 @@
   }
  },
  "flow4": {
-  "asOf": "2026-12-19 16:10 KST",
+  "asOf": "2026-12-19 17:20 KST",
   "date": "2026-12-19",
   "rules": {
    "shortFloat": 10.0,
@@ -8474,8 +8474,8 @@
    "나스닥 옵션 체인 (P/C·IV)",
    "야후 파이낸스 (실현변동성)"
   ],
-  "count": 12,
-  "flagged": 3,
+  "count": 10,
+  "flagged": 0,
   "rows": [
    {
     "symbol": "PLTR",
@@ -8798,6 +8798,70 @@
     "leaderSetup": true
    },
    {
+    "symbol": "LUMN",
+    "price": 5.3,
+    "prevClose": 4.83,
+    "chg": 9.73,
+    "surgeDay": true,
+    "shortFloat": 6.46,
+    "daysToCover": 3.88,
+    "shortInterest": "61.19M",
+    "pcVolume": null,
+    "pcOI": null,
+    "iv": null,
+    "ivRank": null,
+    "pcRatio": null,
+    "flags": [
+     {
+      "key": "shortFloat",
+      "label": "공매도 비율",
+      "value": 6.46,
+      "unit": "%",
+      "rule": "≥ 10%",
+      "hit": false
+     },
+     {
+      "key": "daysToCover",
+      "label": "Days to Cover",
+      "value": 3.88,
+      "unit": "일",
+      "rule": "≥ 3",
+      "hit": true
+     },
+     {
+      "key": "pcRatio",
+      "label": "풋/콜",
+      "value": null,
+      "unit": "",
+      "rule": "≥ 1.2 또는 ≤ 0.5",
+      "hit": false
+     },
+     {
+      "key": "ivRank",
+      "label": "IV Rank",
+      "value": null,
+      "unit": "%",
+      "rule": "≥ 70%",
+      "hit": false
+     }
+    ],
+    "hits": 1,
+    "known": 2,
+    "missing": [
+     "풋/콜",
+     "IV Rank"
+    ],
+    "verdict": "1개 기준 초과",
+    "name": "Lumen Technologies",
+    "aboveMa120": false,
+    "ma120": 5.52,
+    "ma120Gap": -4,
+    "ret3m": -9.56,
+    "off52wHigh": -53.1,
+    "ma20Gap": 26.12,
+    "leaderSetup": false
+   },
+   {
     "symbol": "BB",
     "price": 12.72,
     "prevClose": 11.71,
@@ -8926,14 +8990,14 @@
     "leaderSetup": false
    },
    {
-    "symbol": "NCLH",
-    "price": 19.51,
-    "prevClose": 18.24,
-    "chg": 6.96,
+    "symbol": "CSCO",
+    "price": 130.97,
+    "prevClose": 125.22,
+    "chg": 4.59,
     "surgeDay": true,
-    "shortFloat": 16.11,
-    "daysToCover": 3.79,
-    "shortInterest": "73.16M",
+    "shortFloat": 1.84,
+    "daysToCover": 3.28,
+    "shortInterest": "72.40M",
     "pcVolume": null,
     "pcOI": null,
     "iv": null,
@@ -8943,71 +9007,7 @@
      {
       "key": "shortFloat",
       "label": "공매도 비율",
-      "value": 16.11,
-      "unit": "%",
-      "rule": "≥ 10%",
-      "hit": true
-     },
-     {
-      "key": "daysToCover",
-      "label": "Days to Cover",
-      "value": 3.79,
-      "unit": "일",
-      "rule": "≥ 3",
-      "hit": true
-     },
-     {
-      "key": "pcRatio",
-      "label": "풋/콜",
-      "value": null,
-      "unit": "",
-      "rule": "≥ 1.2 또는 ≤ 0.5",
-      "hit": false
-     },
-     {
-      "key": "ivRank",
-      "label": "IV Rank",
-      "value": null,
-      "unit": "%",
-      "rule": "≥ 70%",
-      "hit": false
-     }
-    ],
-    "hits": 2,
-    "known": 2,
-    "missing": [
-     "풋/콜",
-     "IV Rank"
-    ],
-    "verdict": "기계적 수급 가중 (정리자 판정선)",
-    "name": "Norwegian Cruise Line",
-    "aboveMa120": true,
-    "ma120": 17.31,
-    "ma120Gap": 12.71,
-    "ret3m": 37.49,
-    "off52wHigh": -22.36,
-    "ma20Gap": 7.67,
-    "leaderSetup": true
-   },
-   {
-    "symbol": "DRI",
-    "price": 245.37,
-    "prevClose": 231.51,
-    "chg": 5.99,
-    "surgeDay": true,
-    "shortFloat": 6.84,
-    "daysToCover": 6.97,
-    "shortInterest": "7.72M",
-    "pcVolume": null,
-    "pcOI": null,
-    "iv": null,
-    "ivRank": null,
-    "pcRatio": null,
-    "flags": [
-     {
-      "key": "shortFloat",
-      "label": "공매도 비율",
-      "value": 6.84,
+      "value": 1.84,
       "unit": "%",
       "rule": "≥ 10%",
       "hit": false
@@ -9015,7 +9015,7 @@
      {
       "key": "daysToCover",
       "label": "Days to Cover",
-      "value": 6.97,
+      "value": 3.28,
       "unit": "일",
       "rule": "≥ 3",
       "hit": true
@@ -9044,24 +9044,24 @@
      "IV Rank"
     ],
     "verdict": "1개 기준 초과",
-    "name": "Darden Restaurants",
+    "name": "Cisco Systems",
     "aboveMa120": true,
-    "ma120": 216.12,
-    "ma120Gap": 13.53,
-    "ret3m": 18.4,
-    "off52wHigh": -2.06,
-    "ma20Gap": 3.45,
+    "ma120": 110.11,
+    "ma120Gap": 18.94,
+    "ret3m": 22.44,
+    "off52wHigh": -1.02,
+    "ma20Gap": 19.71,
     "leaderSetup": false
    },
    {
-    "symbol": "COCO",
-    "price": 62.98,
-    "prevClose": 59.43,
-    "chg": 5.97,
+    "symbol": "CMCSA",
+    "price": 26.62,
+    "prevClose": 25.54,
+    "chg": 4.23,
     "surgeDay": true,
-    "shortFloat": 16.69,
-    "daysToCover": 6.28,
-    "shortInterest": "8.03M",
+    "shortFloat": 2.52,
+    "daysToCover": 2.83,
+    "shortInterest": "88.72M",
     "pcVolume": null,
     "pcOI": null,
     "iv": null,
@@ -9071,18 +9071,18 @@
      {
       "key": "shortFloat",
       "label": "공매도 비율",
-      "value": 16.69,
+      "value": 2.52,
       "unit": "%",
       "rule": "≥ 10%",
-      "hit": true
+      "hit": false
      },
      {
       "key": "daysToCover",
       "label": "Days to Cover",
-      "value": 6.28,
+      "value": 2.83,
       "unit": "일",
       "rule": "≥ 3",
-      "hit": true
+      "hit": false
      },
      {
       "key": "pcRatio",
@@ -9101,155 +9101,38 @@
       "hit": false
      }
     ],
-    "hits": 2,
+    "hits": 0,
     "known": 2,
     "missing": [
      "풋/콜",
      "IV Rank"
     ],
-    "verdict": "기계적 수급 가중 (정리자 판정선)",
-    "name": "The Vita Coco Company",
+    "verdict": "평소 범위",
+    "name": "Comcast",
     "aboveMa120": true,
-    "ma120": 61.77,
-    "ma120Gap": 1.97,
-    "ret3m": 6.44,
-    "off52wHigh": -26.62,
-    "ma20Gap": 5.34,
+    "ma120": 24.22,
+    "ma120Gap": 9.89,
+    "ret3m": 20.29,
+    "off52wHigh": -18.99,
+    "ma20Gap": 3.51,
     "leaderSetup": true
-   },
-   {
-    "symbol": "SUPN",
-    "price": 31.91,
-    "prevClose": 30.17,
-    "chg": 5.77,
-    "surgeDay": true,
-    "shortFloat": 15.51,
-    "daysToCover": 5.75,
-    "shortInterest": "18.77M",
-    "pcVolume": null,
-    "pcOI": null,
-    "iv": null,
-    "ivRank": null,
-    "pcRatio": null,
-    "flags": [
-     {
-      "key": "shortFloat",
-      "label": "공매도 비율",
-      "value": 15.51,
-      "unit": "%",
-      "rule": "≥ 10%",
-      "hit": true
-     },
-     {
-      "key": "daysToCover",
-      "label": "Days to Cover",
-      "value": 5.75,
-      "unit": "일",
-      "rule": "≥ 3",
-      "hit": true
-     },
-     {
-      "key": "pcRatio",
-      "label": "풋/콜",
-      "value": null,
-      "unit": "",
-      "rule": "≥ 1.2 또는 ≤ 0.5",
-      "hit": false
-     },
-     {
-      "key": "ivRank",
-      "label": "IV Rank",
-      "value": null,
-      "unit": "%",
-      "rule": "≥ 70%",
-      "hit": false
-     }
-    ],
-    "hits": 2,
-    "known": 2,
-    "missing": [
-     "풋/콜",
-     "IV Rank"
-    ],
-    "verdict": "기계적 수급 가중 (정리자 판정선)",
-    "name": "SUPN",
-    "aboveMa120": false,
-    "ma120": 34.95,
-    "ma120Gap": -8.71,
-    "ret3m": -11.36,
-    "off52wHigh": -25.46,
-    "ma20Gap": 5.94,
-    "leaderSetup": false
-   },
-   {
-    "symbol": "AAL",
-    "price": 12.35,
-    "prevClose": 12.01,
-    "chg": 2.83,
-    "surgeDay": false,
-    "shortFloat": 16.04,
-    "daysToCover": 1.69,
-    "shortInterest": "104.66M",
-    "pcVolume": null,
-    "pcOI": null,
-    "iv": null,
-    "ivRank": null,
-    "pcRatio": null,
-    "flags": [
-     {
-      "key": "shortFloat",
-      "label": "공매도 비율",
-      "value": 16.04,
-      "unit": "%",
-      "rule": "≥ 10%",
-      "hit": true
-     },
-     {
-      "key": "daysToCover",
-      "label": "Days to Cover",
-      "value": 1.69,
-      "unit": "일",
-      "rule": "≥ 3",
-      "hit": false
-     },
-     {
-      "key": "pcRatio",
-      "label": "풋/콜",
-      "value": null,
-      "unit": "",
-      "rule": "≥ 1.2 또는 ≤ 0.5",
-      "hit": false
-     },
-     {
-      "key": "ivRank",
-      "label": "IV Rank",
-      "value": null,
-      "unit": "%",
-      "rule": "≥ 70%",
-      "hit": false
-     }
-    ],
-    "hits": 1,
-    "known": 2,
-    "missing": [
-     "풋/콜",
-     "IV Rank"
-    ],
-    "verdict": "1개 기준 초과",
-    "name": "American Airlines Gro…",
-    "aboveMa120": false,
-    "ma120": 13.68,
-    "ma120Gap": -9.73,
-    "ret3m": -7.49,
-    "off52wHigh": -34.27,
-    "ma20Gap": 0.01,
-    "leaderSetup": false
    }
   ],
   "scanMovers": [
    {
+    "symbol": "LUMN",
+    "chg": 9.73,
+    "aboveMa120": false,
+    "ma120": 5.52,
+    "ma120Gap": -4,
+    "ret3m": -9.56,
+    "off52wHigh": -53.1,
+    "ma20Gap": 26.12,
+    "leaderSetup": false
+   },
+   {
     "symbol": "BB",
-    "chg": 10.76,
+    "chg": 8.63,
     "aboveMa120": true,
     "ma120": 9.05,
     "ma120Gap": 40.59,
@@ -9260,7 +9143,7 @@
    },
    {
     "symbol": "CCL",
-    "chg": 8.01,
+    "chg": 6.51,
     "aboveMa120": true,
     "ma120": 26.81,
     "ma120Gap": 16.54,
@@ -9270,59 +9153,26 @@
     "leaderSetup": false
    },
    {
-    "symbol": "NCLH",
-    "chg": 7.51,
+    "symbol": "CSCO",
+    "chg": 4.59,
     "aboveMa120": true,
-    "ma120": 17.31,
-    "ma120Gap": 12.71,
-    "ret3m": 37.49,
-    "off52wHigh": -22.36,
-    "ma20Gap": 7.67,
+    "ma120": 110.11,
+    "ma120Gap": 18.94,
+    "ret3m": 22.44,
+    "off52wHigh": -1.02,
+    "ma20Gap": 19.71,
+    "leaderSetup": false
+   },
+   {
+    "symbol": "CMCSA",
+    "chg": 4.23,
+    "aboveMa120": true,
+    "ma120": 24.22,
+    "ma120Gap": 9.89,
+    "ret3m": 20.29,
+    "off52wHigh": -18.99,
+    "ma20Gap": 3.51,
     "leaderSetup": true
-   },
-   {
-    "symbol": "DRI",
-    "chg": 7.11,
-    "aboveMa120": true,
-    "ma120": 216.12,
-    "ma120Gap": 13.53,
-    "ret3m": 18.4,
-    "off52wHigh": -2.06,
-    "ma20Gap": 3.45,
-    "leaderSetup": false
-   },
-   {
-    "symbol": "COCO",
-    "chg": 6.71,
-    "aboveMa120": true,
-    "ma120": 61.77,
-    "ma120Gap": 1.97,
-    "ret3m": 6.44,
-    "off52wHigh": -26.62,
-    "ma20Gap": 5.34,
-    "leaderSetup": true
-   },
-   {
-    "symbol": "SUPN",
-    "chg": 5.37,
-    "aboveMa120": false,
-    "ma120": 34.95,
-    "ma120Gap": -8.71,
-    "ret3m": -11.36,
-    "off52wHigh": -25.46,
-    "ma20Gap": 5.94,
-    "leaderSetup": false
-   },
-   {
-    "symbol": "AAL",
-    "chg": 4.16,
-    "aboveMa120": false,
-    "ma120": 13.68,
-    "ma120Gap": -9.73,
-    "ret3m": -7.49,
-    "off52wHigh": -34.27,
-    "ma20Gap": 0.01,
-    "leaderSetup": false
    }
   ]
  },
@@ -16742,6 +16592,23 @@
     "stop": 573.48,
     "near": false,
     "tv5_musd": 989.2,
+    "m5": {
+     "score": 2,
+     "total": 3,
+     "c1_vwap": true,
+     "c2_ema": true,
+     "c3_vol": false,
+     "vwap_gap_pct": 0.1,
+     "vol_ratio": 5.0,
+     "bar_time": "12/18 15:55 EST",
+     "whipsaw_warn": false,
+     "close": 658.1,
+     "vwap": 657.453,
+     "vol": 73126,
+     "avg_vol10": 14620.3,
+     "ema9": 657.5839,
+     "ema21": 657.5154
+    },
     "aboveMa120": true,
     "ma120": 633,
     "ma120Gap": 3.95,
@@ -19620,6 +19487,23 @@
     "stop": 309.27,
     "near": false,
     "tv5_musd": 15071.5,
+    "m5": {
+     "score": 2,
+     "total": 3,
+     "c1_vwap": true,
+     "c2_ema": true,
+     "c3_vol": false,
+     "vwap_gap_pct": 0.58,
+     "vol_ratio": 5.01,
+     "bar_time": "12/18 15:55 EST",
+     "whipsaw_warn": false,
+     "close": 391.36,
+     "vwap": 389.1165,
+     "vol": 2604137,
+     "avg_vol10": 519994.3,
+     "ema9": 390.9916,
+     "ema21": 390.6868
+    },
     "aboveMa120": true,
     "ma120": 358.38,
     "ma120Gap": 9.12,
@@ -19650,6 +19534,23 @@
     "stop": 225.57,
     "near": false,
     "tv5_musd": 1872.4,
+    "m5": {
+     "score": 2,
+     "total": 3,
+     "c1_vwap": true,
+     "c2_ema": true,
+     "c3_vol": false,
+     "vwap_gap_pct": 0.98,
+     "vol_ratio": 3.88,
+     "bar_time": "12/18 15:55 EST",
+     "whipsaw_warn": false,
+     "close": 293.35,
+     "vwap": 290.5098,
+     "vol": 331840,
+     "avg_vol10": 85449.6,
+     "ema9": 293.7854,
+     "ema21": 293.5651
+    },
     "aboveMa120": true,
     "ma120": 273.87,
     "ma120Gap": 7.11,
@@ -19880,16 +19781,16 @@
   ],
   "vol_ratio_min": 500.0,
   "as_of": "2026-12-18",
-  "universe": 2614,
+  "universe": 2523,
   "count": 1,
   "nearCount": 42,
   "summary": {
    "count": 1,
    "near": 42,
-   "universe": 2614,
+   "universe": 2523,
    "kr": 1,
    "us": 0,
-   "usUniverse": 86
+   "usUniverse": 81
   },
   "items": [
    {
@@ -20050,6 +19951,23 @@
     ],
     "missLabel": "등락률",
     "near": true,
+    "m5": {
+     "score": 0,
+     "total": 3,
+     "c1_vwap": false,
+     "c2_ema": false,
+     "c3_vol": false,
+     "vwap_gap_pct": -0.99,
+     "vol_ratio": 4.49,
+     "bar_time": "12/18 15:55 EST",
+     "whipsaw_warn": false,
+     "close": 32.88,
+     "vwap": 33.2077,
+     "vol": 540757,
+     "avg_vol10": 120322.0,
+     "ema9": 33.337,
+     "ema21": 33.3756
+    },
     "aboveMa120": true,
     "ma120Gap": 34.95,
     "ret3m": 36.6,
@@ -20159,6 +20077,23 @@
     ],
     "missLabel": "거래량",
     "near": true,
+    "m5": {
+     "score": 1,
+     "total": 3,
+     "c1_vwap": false,
+     "c2_ema": true,
+     "c3_vol": false,
+     "vwap_gap_pct": -2.0,
+     "vol_ratio": 4.73,
+     "bar_time": "12/18 15:55 EST",
+     "whipsaw_warn": false,
+     "close": 12.73,
+     "vwap": 12.9901,
+     "vol": 2492368,
+     "avg_vol10": 527132.6,
+     "ema9": 12.8291,
+     "ema21": 12.8135
+    },
     "aboveMa120": true,
     "ma120Gap": 40.59,
     "ret3m": 45.7,
@@ -20268,6 +20203,23 @@
     ],
     "missLabel": "거래량",
     "near": true,
+    "m5": {
+     "score": 2,
+     "total": 3,
+     "c1_vwap": true,
+     "c2_ema": true,
+     "c3_vol": false,
+     "vwap_gap_pct": 0.48,
+     "vol_ratio": 5.29,
+     "bar_time": "12/18 15:55 EST",
+     "whipsaw_warn": false,
+     "close": 44.18,
+     "vwap": 43.9675,
+     "vol": 311500,
+     "avg_vol10": 58917.9,
+     "ema9": 44.3866,
+     "ema21": 44.3287
+    },
     "aboveMa120": true,
     "ma120Gap": 48.61,
     "ret3m": 70.03,
@@ -20298,6 +20250,23 @@
     ],
     "missLabel": "거래량",
     "near": true,
+    "m5": {
+     "score": 1,
+     "total": 3,
+     "c1_vwap": true,
+     "c2_ema": false,
+     "c3_vol": false,
+     "vwap_gap_pct": 0.22,
+     "vol_ratio": 4.68,
+     "bar_time": "12/18 15:55 EST",
+     "whipsaw_warn": false,
+     "close": 31.245,
+     "vwap": 31.1768,
+     "vol": 2980113,
+     "avg_vol10": 636574.8,
+     "ema9": 31.5145,
+     "ema21": 31.5164
+    },
     "aboveMa120": true,
     "ma120Gap": 16.54,
     "ret3m": 43.41,
@@ -33357,7 +33326,7 @@
   "schema": 1,
   "active": false,
   "triggers": [],
-  "asOf": "2026-12-19 16:08 KST",
+  "asOf": "2026-12-19 17:18 KST",
   "vix": 17.39,
   "vixPct": 0.0,
   "questions": [
@@ -33570,10 +33539,6 @@
   "PANW": "팔로알토",
   "GEV": "GE버노바",
   "LLY": "일라이릴리",
-  "NCLH": "Norwegian Cruise Line",
-  "DRI": "Darden Restaurants",
-  "COCO": "The Vita Coco Company",
-  "AAL": "American Airlines Gro…",
   "000660.KS": "SK하이닉스",
   "122630.KS": "KODEX 레버리지",
   "USD": "반도체 2배",
@@ -33865,16 +33830,11 @@
   "017960.KS": "한국카본",
   "050120.KQ": "ES큐브",
   "058820.KQ": "CMG제약",
-  "ICE": "인터컨티넨탈거래소",
-  "ECL": "에코랩",
-  "ETN": "이튼",
   "121600.KQ": "나노신소재",
   "125490.KQ": "한라캐스트",
   "158430.KQ": "아톤",
   "263860.KQ": "지니언스",
   "443670.KQ": "에스피소프트",
-  "128940.KS": "한미약품",
-  "090430.KS": "아모레퍼시픽",
   "ZETA": "Zeta Global",
   "XENE": "Xenon Pharmaceuticals",
   "WNGRF": "Weston George Ltd. (C…",
@@ -33886,8 +33846,8 @@
  },
  "alertBoard": {
   "schema": 1,
-  "updated_at": "2026-12-19T16:11:46+09:00",
-  "updated_label": "12/19 16:11 KST",
+  "updated_at": "2026-12-19T17:21:00+09:00",
+  "updated_label": "12/19 17:21 KST",
   "rules": {
    "dup": "2개 이상 전략 동시 포착",
    "m5": "최근 완성 5분봉 ①종가>당일 누적 VWAP ②EMA(9)>EMA(21) ③양봉+직전 10봉 평균 거래량 1.2배",
@@ -35498,7 +35458,7 @@
    "rr_min": 2.0,
    "fx_usdkrw": 1347.0,
    "fx_source": "야후 파이낸스 KRW=X 2026-12-19",
-   "as_of": "2026-12-19 16:10 KST",
+   "as_of": "2026-12-19 17:20 KST",
    "picks": [
     {
      "symbol": "PLTR",
@@ -35754,7 +35714,7 @@
  },
  "signalLedger": {
   "schema": 2,
-  "updated_at": "2026-12-19 16:11",
+  "updated_at": "2026-12-19 17:21",
   "rule": {
    "target": 5.0,
    "target2": 7.0,
@@ -35790,9 +35750,9 @@
    "atrHitRate": 78.8,
    "atrAvgRet": 5.88,
    "riskDays": 26,
-   "meanDaily": 0.254,
-   "volAnnual": 22.65,
-   "sharpe": 2.82
+   "meanDaily": 0.248,
+   "volAnnual": 22.66,
+   "sharpe": 2.76
   },
   "strategies": [
    {
@@ -35973,113 +35933,113 @@
   ],
   "risk": {
    "days": 26,
-   "meanDaily": 0.254,
-   "volAnnual": 22.65,
-   "sharpe": 2.82,
+   "meanDaily": 0.248,
+   "volAnnual": 22.66,
+   "sharpe": 2.76,
    "daily": [
     {
      "date": "2026-11-13",
-     "ret": -0.248
+     "ret": -0.25
     },
     {
      "date": "2026-11-16",
-     "ret": -2.108
+     "ret": -2.221
     },
     {
      "date": "2026-11-17",
-     "ret": -1.645
+     "ret": -1.643
     },
     {
      "date": "2026-11-18",
-     "ret": 1.421
+     "ret": 1.325
     },
     {
      "date": "2026-11-19",
-     "ret": -0.322
+     "ret": -0.29
     },
     {
      "date": "2026-11-20",
-     "ret": -3.758
+     "ret": -3.778
     },
     {
      "date": "2026-11-23",
-     "ret": 0.77
+     "ret": 0.81
     },
     {
      "date": "2026-11-24",
-     "ret": 1.849
+     "ret": 1.743
     },
     {
      "date": "2026-11-25",
-     "ret": -0.034
+     "ret": -0.129
     },
     {
      "date": "2026-11-26",
-     "ret": 1.179
+     "ret": 1.122
     },
     {
      "date": "2026-11-27",
-     "ret": 2.585
+     "ret": 2.604
     },
     {
      "date": "2026-11-30",
-     "ret": 1.028
+     "ret": 1.02
     },
     {
      "date": "2026-12-01",
-     "ret": 0.059
+     "ret": 0.037
     },
     {
      "date": "2026-12-02",
-     "ret": 0.063
+     "ret": 0.074
     },
     {
      "date": "2026-12-03",
-     "ret": 2.384
+     "ret": 2.362
     },
     {
      "date": "2026-12-04",
-     "ret": -0.937
+     "ret": -0.805
     },
     {
      "date": "2026-12-07",
-     "ret": 0.69
+     "ret": 0.739
     },
     {
      "date": "2026-12-08",
-     "ret": 1.359
+     "ret": 1.45
     },
     {
      "date": "2026-12-09",
-     "ret": 0.229
+     "ret": 0.168
     },
     {
      "date": "2026-12-10",
-     "ret": -0.68
+     "ret": -0.675
     },
     {
      "date": "2026-12-11",
-     "ret": -0.914
+     "ret": -0.926
     },
     {
      "date": "2026-12-14",
-     "ret": 0.633
+     "ret": 0.673
     },
     {
      "date": "2026-12-15",
-     "ret": -0.657
+     "ret": -0.621
     },
     {
      "date": "2026-12-16",
-     "ret": 0.675
+     "ret": 0.723
     },
     {
      "date": "2026-12-17",
-     "ret": 1.608
+     "ret": 1.616
     },
     {
      "date": "2026-12-18",
-     "ret": 1.369
+     "ret": 1.329
     }
    ],
    "note": "일별 바스켓 수익률 = 신호일 다음 봉부터 결판일(또는 10거래일)까지 보유했을 때 그날 살아 있던 신호들의 종가→종가 수익률 단순평균. 연환산 √252 · 샤프는 무위험 0% 기준."
@@ -36777,19 +36737,12 @@
      "barrierPct": 6.34
     },
     "market": "US",
-    "source": "backfill",
-    "aboveMa120": false,
-    "ma120": 34.95,
-    "ma120Gap": -8.71,
-    "ret3m": -11.36,
-    "off52wHigh": -25.46,
-    "ma20Gap": 5.94,
-    "leaderSetup": false
+    "source": "backfill"
    }
   ],
   "counts": {
    "total": 2200,
-   "backfilled": 3570,
+   "backfilled": 3415,
    "live": 0
   }
  },
@@ -37366,9 +37319,9 @@
    "usdkrw": 1347.0,
    "src": "야후 파이낸스 KRW=X 2026-12-19"
   },
-  "universe": 2510,
+  "universe": 2505,
   "universeByMarket": {
-   "US": 89,
+   "US": 84,
    "KR": 2421
   },
   "usSource": "TradingView 스캐너(미국 전 종목) 후보 + 야후 일봉 검증",
@@ -37378,8 +37331,8 @@
   },
   "funnel": {
    "US": {
-    "rs": 47,
-    "dayTv": 44,
+    "rs": 45,
+    "dayTv": 42,
     "overheat": 4,
     "final": 5
    },
@@ -37790,7 +37743,7 @@
    "US": "2026-12-18",
    "KR": "2026-12-18"
   },
-  "updatedAt": "2026-12-19T16:11:51+09:00",
+  "updatedAt": "2026-12-19T17:21:07+09:00",
   "count": 31,
   "arrivedCount": 6,
   "waitToday": 0,
@@ -42474,12 +42427,12 @@
    }
   ],
   "rule": "섹터 ETF 12개의 1일·5일·20일 등락률과 QQQ 대비 20일 상대강도(RS), 직전 20거래일 평균 대비 당일 거래량 배수를 야후 일봉으로 계산한 관찰용 게이지예요. Top 3 / Bottom 3은 오늘(1일) 등락률 기준이고 자동 알림은 없어요.",
-  "calculatedAt": "2026-12-19T16:11:51+09:00"
+  "calculatedAt": "2026-12-19T17:21:07+09:00"
  },
  "leaderBadgeMeta": {
   "schema": 1,
   "title": "천화투자자문 2년 분기 주도주 4원칙 뱃지",
-  "updated_at": "2026-12-19T16:11:51+09:00",
+  "updated_at": "2026-12-19T17:21:07+09:00",
   "leaderSetup": {
    "label": "📈 120선↑·3M+",
    "rule": "120일선 위(종가>MA120) · 최근 60거래일 수익률 +5% 이상 · (52주 고점 대비 -35%~-10% 또는 20일선 부근/아래(이격 ≤ +0.5%))",
@@ -42492,7 +42445,7 @@
     "ma20Gap",
     "leaderSetup"
    ],
-   "count": 120
+   "count": 109
   },
   "instTrio": {
    "label": "🏦 기관2+",
@@ -42505,14 +42458,14 @@
    "label": "⚠️ 외인·기관매도",
    "rule": "최근 5거래일 누적 외국인 < 0 그리고 기관 < 0 (동반 순매도)",
    "source": "네이버 증권 종목 투자자 동향 v2 (최근 20거래일 · KRX)",
-   "count": 57
+   "count": 56
   },
   "counts": {
-   "rows": 671,
-   "krRows": 446,
-   "krRowsWithSupply": 420,
-   "leaderSetup": 120,
-   "avoidDualSell": 57
+   "rows": 639,
+   "krRows": 426,
+   "krRowsWithSupply": 402,
+   "leaderSetup": 109,
+   "avoidDualSell": 56
   }
  },
  "leaderWatch": {
@@ -43245,12 +43198,903 @@
  },
  "themeBadgeMeta": {
   "schema": 1,
-  "updated_at": "2026-12-19T16:11:51+09:00",
+  "updated_at": "2026-12-19T17:21:07+09:00",
   "themeMapUpdatedAt": "2026-12-19T15:59:48",
   "themes": 264,
   "mapStocks": 2322,
-  "krRows": 446,
-  "matched": 427,
+  "krRows": 442,
+  "matched": 423,
   "note": "네이버 테마 API 종목→테마 역맵(24시간 TTL) · 대표 소속 테마 = 등락률 높은 순 · 참고 표시 전용(필터·알림에 쓰지 않음)"
+ },
+ "earnings": {
+  "schema": 1,
+  "updatedAt": "2026-12-19T17:21:07+09:00",
+  "rule": "미국장 종목 다음 실적 발표일 · 최근 4분기 EPS 서프라이즈(예상 대비 실제) · 선행 PER — 야후 파이낸스 · 24시간 캐시 · 표시 전용(새 알림 없음)",
+  "badgeDays": 7,
+  "count": 82,
+  "items": {
+   "PTC": {
+    "nextDate": "2027-02-09",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 3.39,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 19.58,
+    "dday": 52
+   },
+   "BRK-B": {
+    "nextDate": "2027-03-01",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 2,
+    "epsLosses": 2,
+    "lastSurprisePct": -3.21,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 25.25,
+    "dday": 72
+   },
+   "RLI": {
+    "nextDate": "2027-01-20",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 61.12,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 22.0,
+    "dday": 32
+   },
+   "IDXX": {
+    "nextDate": "2027-02-01",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 7.98,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 42.1,
+    "dday": 44
+   },
+   "PAC": {
+    "nextDate": "2027-02-22",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 3,
+    "epsLosses": 1,
+    "lastSurprisePct": 7.6,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 17.93,
+    "dday": 65
+   },
+   "RBA": {
+    "nextDate": "2027-02-17",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 3,
+    "epsLosses": 1,
+    "lastSurprisePct": 3.14,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 18.82,
+    "dday": 60
+   },
+   "MRCY": {
+    "nextDate": "2027-02-02",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 3,
+    "epsLosses": 1,
+    "lastSurprisePct": 74.66,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 36.59,
+    "dday": 45
+   },
+   "GRMN": {
+    "nextDate": "2027-02-17",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 15.8,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 23.95,
+    "dday": 60
+   },
+   "MDLN": {
+    "nextDate": "2027-02-24",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 26.67,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 26.96,
+    "dday": 67
+   },
+   "LNG": {
+    "nextDate": "2027-02-25",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 1,
+    "epsLosses": 3,
+    "lastSurprisePct": -23.3,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 12.29,
+    "dday": 68
+   },
+   "ROIV": {
+    "nextDate": "2027-02-04",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 58.88,
+    "lastQuarter": "2026-09-30",
+    "dday": 47
+   },
+   "ARE": {
+    "nextDate": "2027-01-25",
+    "estimate": false,
+    "epsCount": 4,
+    "epsWins": 3,
+    "epsLosses": 1,
+    "lastSurprisePct": 0.0,
+    "lastQuarter": "2026-09-30",
+    "dday": 37
+   },
+   "MOS": {
+    "nextDate": "2027-02-23",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 0,
+    "epsLosses": 4,
+    "lastSurprisePct": -8.02,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 18.93,
+    "dday": 66
+   },
+   "KMB": {
+    "nextDate": "2027-02-02",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 2.45,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 14.47,
+    "dday": 45
+   },
+   "TGTX": {
+    "nextDate": "2027-03-01",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 1,
+    "epsLosses": 3,
+    "lastSurprisePct": 35.92,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 28.71,
+    "dday": 72
+   },
+   "SPCX": {
+    "nextDate": "2027-02-09",
+    "estimate": true,
+    "epsCount": 2,
+    "epsWins": 2,
+    "epsLosses": 0,
+    "lastSurprisePct": 112.49,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 46.27,
+    "dday": 52
+   },
+   "AVGO": {
+    "nextDate": "2027-03-03",
+    "estimate": false,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 2.14,
+    "lastQuarter": "2026-10-31",
+    "forwardPE": 12.74,
+    "dday": 74
+   },
+   "AMZN": {
+    "nextDate": "2027-02-04",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 2,
+    "epsLosses": 2,
+    "lastSurprisePct": -3.47,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 24.19,
+    "dday": 47
+   },
+   "PLTR": {
+    "nextDate": "2027-02-01",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 8.41,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 79.6,
+    "dday": 44
+   },
+   "CSCO": {
+    "nextDate": "2027-02-10",
+    "estimate": false,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 5.68,
+    "lastQuarter": "2026-10-31",
+    "forwardPE": 21.65,
+    "dday": 53
+   },
+   "TXN": {
+    "nextDate": "2027-01-26",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 3,
+    "epsLosses": 1,
+    "lastSurprisePct": 7.94,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 25.47,
+    "dday": 38
+   },
+   "VZ": {
+    "nextDate": "2027-01-28",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 2.8,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 9.42,
+    "dday": 40
+   },
+   "T": {
+    "nextDate": "2027-01-27",
+    "estimate": false,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 7.75,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 9.1,
+    "dday": 39
+   },
+   "MCHP": {
+    "nextDate": "2027-02-04",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 3.6,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 14.49,
+    "dday": 47
+   },
+   "CMCSA": {
+    "nextDate": "2027-01-28",
+    "estimate": false,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 8.45,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 7.53,
+    "dday": 40
+   },
+   "MGNI": {
+    "nextDate": "2027-02-24",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 2,
+    "epsLosses": 2,
+    "lastSurprisePct": 16.93,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 24.05,
+    "dday": 67
+   },
+   "CCL": {
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 8.03,
+    "lastQuarter": "2026-11-30",
+    "forwardPE": 10.22
+   },
+   "BB": {
+    "nextDate": "2027-04-08",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 92.84,
+    "lastQuarter": "2026-11-30",
+    "forwardPE": 52.07,
+    "dday": 110
+   },
+   "LUMN": {
+    "nextDate": "2027-02-02",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 3,
+    "epsLosses": 1,
+    "lastSurprisePct": 40.97,
+    "lastQuarter": "2026-09-30",
+    "dday": 45
+   },
+   "APH": {
+    "nextDate": "2027-01-27",
+    "estimate": false,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 9.46,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 21.42,
+    "dday": 39
+   },
+   "PANW": {
+    "nextDate": "2027-02-16",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 8.21,
+    "lastQuarter": "2026-10-31",
+    "forwardPE": 98.91,
+    "dday": 59
+   },
+   "GEV": {
+    "nextDate": "2027-01-27",
+    "estimate": false,
+    "epsCount": 4,
+    "epsWins": 3,
+    "epsLosses": 1,
+    "lastSurprisePct": 19.88,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 30.94,
+    "dday": 39
+   },
+   "LLY": {
+    "nextDate": "2027-02-03",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 17.88,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 25.73,
+    "dday": 46
+   },
+   "SSO": {
+    "forwardPE": 78.33
+   },
+   "TSM": {
+    "nextDate": "2027-01-14",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 1.67,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 15.16,
+    "dday": 26
+   },
+   "NVDA": {
+    "nextDate": "2027-02-24",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 8.28,
+    "lastQuarter": "2026-10-31",
+    "forwardPE": 8.5,
+    "dday": 67
+   },
+   "NBIS": {
+    "nextDate": "2027-02-11",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 3,
+    "epsLosses": 1,
+    "lastSurprisePct": 89.5,
+    "lastQuarter": "2026-09-30",
+    "dday": 54
+   },
+   "CRWD": {
+    "nextDate": "2027-03-02",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 9.18,
+    "lastQuarter": "2026-10-31",
+    "forwardPE": 153.73,
+    "dday": 73
+   },
+   "V": {
+    "nextDate": "2027-01-26",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 1.14,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 24.97,
+    "dday": 38
+   },
+   "KO": {
+    "nextDate": "2027-02-09",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 3.3,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 26.47,
+    "dday": 52
+   },
+   "XOM": {
+    "nextDate": "2027-01-29",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 3,
+    "epsLosses": 1,
+    "lastSurprisePct": 4.91,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 12.67,
+    "dday": 41
+   },
+   "WMT": {
+    "nextDate": "2027-02-18",
+    "estimate": false,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 2.16,
+    "lastQuarter": "2026-10-31",
+    "forwardPE": 37.74,
+    "dday": 61
+   },
+   "CAH": {
+    "nextDate": "2027-02-04",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 10.91,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 18.57,
+    "dday": 47
+   },
+   "ARM": {
+    "nextDate": "2027-02-03",
+    "estimate": false,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 9.33,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 63.12,
+    "dday": 46
+   },
+   "CEG": {
+    "nextDate": "2027-02-24",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 30.08,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 20.47,
+    "dday": 67
+   },
+   "ANET": {
+    "nextDate": "2027-02-09",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 10.99,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 37.29,
+    "dday": 52
+   },
+   "GE": {
+    "nextDate": "2027-01-21",
+    "estimate": false,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 11.39,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 36.4,
+    "dday": 33
+   },
+   "CDNS": {
+    "nextDate": "2027-02-18",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 2.77,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 32.9,
+    "dday": 61
+   },
+   "PWR": {
+    "nextDate": "2027-02-18",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 20.49,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 30.28,
+    "dday": 61
+   },
+   "COHR": {
+    "nextDate": "2027-02-03",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 5.99,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 18.58,
+    "dday": 46
+   },
+   "VRT": {
+    "nextDate": "2027-02-10",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 21.18,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 19.32,
+    "dday": 53
+   },
+   "MU": {
+    "nextDate": "2027-03-24",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 3.87,
+    "lastQuarter": "2026-11-30",
+    "forwardPE": 3.91,
+    "dday": 95
+   },
+   "VEEV": {
+    "nextDate": "2027-03-10",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 2.4,
+    "lastQuarter": "2026-10-31",
+    "forwardPE": 26.33,
+    "dday": 81
+   },
+   "TSLA": {
+    "nextDate": "2027-01-27",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 3,
+    "epsLosses": 1,
+    "lastSurprisePct": 6.4,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 182.58,
+    "dday": 39
+   },
+   "AAPL": {
+    "nextDate": "2027-01-28",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 5.8,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 31.95,
+    "dday": 40
+   },
+   "MSFT": {
+    "nextDate": "2027-01-27",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 3.59,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 18.63,
+    "dday": 39
+   },
+   "BLK": {
+    "nextDate": "2027-01-14",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 11.39,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 17.22,
+    "dday": 26
+   },
+   "COIN": {
+    "nextDate": "2027-02-11",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 1,
+    "epsLosses": 3,
+    "lastSurprisePct": 29.73,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 40.8,
+    "dday": 54
+   },
+   "WST": {
+    "nextDate": "2027-02-18",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 21.12,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 36.39,
+    "dday": 61
+   },
+   "ICE": {
+    "nextDate": "2027-02-04",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 2.5,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 19.74,
+    "dday": 47
+   },
+   "ECL": {
+    "nextDate": "2027-02-09",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 0.3,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 31.98,
+    "dday": 52
+   },
+   "ETN": {
+    "nextDate": "2027-02-02",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 3.71,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 20.5,
+    "dday": 45
+   },
+   "APP": {
+    "nextDate": "2027-02-10",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 6.68,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 23.43,
+    "dday": 53
+   },
+   "NTSK": {
+    "nextDate": "2027-03-10",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 70.86,
+    "lastQuarter": "2026-10-31",
+    "forwardPE": 1005.37,
+    "dday": 81
+   },
+   "RBRK": {
+    "nextDate": "2027-03-11",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 228.19,
+    "lastQuarter": "2026-10-31",
+    "forwardPE": 151.06,
+    "dday": 82
+   },
+   "CLF": {
+    "nextDate": "2027-02-08",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 19.94,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 4.91,
+    "dday": 51
+   },
+   "ATEN": {
+    "nextDate": "2027-02-03",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 14.81,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 34.69,
+    "dday": 46
+   },
+   "ALKS": {
+    "nextDate": "2027-02-24",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 130.87,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 57.35,
+    "dday": 67
+   },
+   "BSP": {
+    "nextDate": "2027-02-11",
+    "estimate": true,
+    "epsCount": 2,
+    "epsWins": 2,
+    "epsLosses": 0,
+    "lastSurprisePct": 38.53,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 21.29,
+    "dday": 54
+   },
+   "ENTG": {
+    "nextDate": "2027-02-04",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 20.09,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 28.23,
+    "dday": 47
+   },
+   "KMX": {
+    "nextDate": "2027-04-13",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 3,
+    "epsLosses": 1,
+    "lastSurprisePct": 46.24,
+    "lastQuarter": "2026-11-30",
+    "forwardPE": 15.96,
+    "dday": 115
+   },
+   "KOD": {
+    "nextDate": "2027-03-30",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 2,
+    "epsLosses": 2,
+    "lastSurprisePct": -3.89,
+    "lastQuarter": "2026-09-30",
+    "dday": 101
+   },
+   "LQDA": {
+    "nextDate": "2027-03-11",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 2,
+    "epsLosses": 2,
+    "lastSurprisePct": 25.27,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 15.8,
+    "dday": 82
+   },
+   "MANE": {
+    "nextDate": "2027-03-29",
+    "estimate": true,
+    "epsCount": 3,
+    "epsWins": 2,
+    "epsLosses": 1,
+    "lastSurprisePct": 18.83,
+    "lastQuarter": "2026-09-30",
+    "dday": 100
+   },
+   "MPWR": {
+    "nextDate": "2027-02-04",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 5.68,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 32.96,
+    "dday": 47
+   },
+   "NET": {
+    "nextDate": "2027-02-09",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 11.03,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 193.09,
+    "dday": 52
+   },
+   "ORKA": {
+    "nextDate": "2027-03-11",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 2,
+    "epsLosses": 2,
+    "lastSurprisePct": -1.89,
+    "lastQuarter": "2026-09-30",
+    "dday": 82
+   },
+   "P": {
+    "nextDate": "2027-02-24",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 10.85,
+    "lastQuarter": "2026-10-31",
+    "forwardPE": 31.15,
+    "dday": 67
+   },
+   "PRM": {
+    "nextDate": "2027-03-01",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 2,
+    "epsLosses": 2,
+    "lastSurprisePct": -11.05,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 18.21,
+    "dday": 72
+   },
+   "RLAY": {
+    "nextDate": "2027-02-25",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 2,
+    "epsLosses": 2,
+    "lastSurprisePct": 7.77,
+    "lastQuarter": "2026-09-30",
+    "dday": 68
+   },
+   "XENE": {
+    "nextDate": "2027-03-01",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 3,
+    "epsLosses": 1,
+    "lastSurprisePct": 3.42,
+    "lastQuarter": "2026-09-30",
+    "dday": 72
+   },
+   "ZETA": {
+    "nextDate": "2027-02-23",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 39.17,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 28.09,
+    "dday": 66
+   }
+  }
  }
 }
