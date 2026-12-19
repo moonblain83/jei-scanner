@@ -260,6 +260,13 @@
   .pill.wait{color:var(--ink2);background:#F2F4F6}
   .pill.wait b{font-family:var(--num);color:var(--cyan);font-weight:800}
   .pill.star{color:#fff;background:linear-gradient(135deg,#7C5CFF,#3182F6);font-weight:800}
+  /* 🏷️ 주도주 4원칙 뱃지 (2026-12-19) — 기관2+(파랑) · 외인·기관매도(주황 경고) · 120선↑·3M+(차분한 청록) */
+  .pill.inst{color:#1D4ED8;background:#E3EEFF;font-weight:800}
+  .pill.dsell{color:#C2410C;background:#FFEEDF;font-weight:800}
+  .pill.lead{color:#0B6B5B;background:#E4F5F1;font-weight:800}
+  .lbrow{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;min-width:0}
+  .lbrow .pill{font-size:10.5px;padding:3px 7px;white-space:nowrap}
+  .rsr .lbrow{grid-column:1/-1;margin-top:6px}
   .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
   .m{text-align:left;min-width:0}
   .m .k{font-size:10.5px;color:var(--ink3);font-weight:700;display:block;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1249,6 +1256,7 @@
 
     <!-- 👑 대장 · 꿈틀이 -->
     <div class="subpane" id="view-leader" data-sub="leader">
+      <div id="krLeaderWatch"></div>
       <div id="leaderWatch"></div>
       <div id="wiggleWatch"></div>
     </div>
@@ -1481,6 +1489,7 @@
     if(face.length) h += '<span class="faceb">'+face.join('')+'</span>';
     if(sym) h += '<span class="cico">📈 차트</span>';
     h += '</div>';
+    h += lbRow(s);
     if(metrics.length){
       h += '<div class="lvl">';
       metrics.slice(0,2).forEach(function(m){
@@ -1530,6 +1539,41 @@
   function gateRank(r, mk){
     if((mk || r.market) === 'KR') return r.above_240 === false ? 0 : 1;
     return r.above_200 === true ? 0 : 1;
+  }
+
+  /* ── 🏷️ 주도주 4원칙 뱃지 (2026-12-19 천화투자자문 2년 분기 주도주 · 화면 뱃지 전용) ──
+     ① 🏦 기관2+ (투신·사모·연기금 중 2곳↑ 순매수 — 세부 주체 데이터 확보 시 자동 표시)
+     ② ⚠️ 외인·기관매도 (최근 5거래일 외국인·기관 동반 순매도 · avoidDualSell)
+     ③ 📈 120선↑·3M+ (120일선 위 · 3개월 +5%↑ · 52주고 -10~-35% 또는 20일선 눌림 · leaderSetup) */
+  function lbPills(x){
+    if(!x) return [];
+    var b = [];
+    if(x.instTrio2Plus === true){
+      b.push('<span class="pill inst" title="투신·사모·연기금 중 '
+        + (x.instTrioCount != null ? x.instTrioCount : 2) + '곳 이상 최근 순매수">🏦 기관2+</span>');
+    }
+    if(x.avoidDualSell === true){
+      var d1 = '최근 5거래일 외국인·기관 동반 순매도 — 주도주 거르기용 경고';
+      if(x.f5_eok != null && x.o5_eok != null) d1 += '\n외인 ' + num(x.f5_eok, 0) + '억 · 기관 ' + num(x.o5_eok, 0) + '억';
+      if(x.f20_eok != null && x.o20_eok != null) d1 += '\n20일 누적 외인 ' + num(x.f20_eok, 0) + '억 · 기관 ' + num(x.o20_eok, 0) + '억';
+      b.push('<span class="pill dsell" title="' + esc(d1) + '">⚠️ 외인·기관매도</span>');
+    }
+    if(x.leaderSetup === true){
+      var d2 = '120일선 위 · 3개월+ 눌림 자리 (주도주 4원칙)';
+      if(x.ma120Gap != null) d2 += '\n120일선 이격 ' + (x.ma120Gap > 0 ? '+' : '') + num(x.ma120Gap, 1) + '%';
+      if(x.ret3m != null) d2 += '\n최근 3개월 ' + (x.ret3m > 0 ? '+' : '') + num(x.ret3m, 1) + '%';
+      if(x.off52wHigh != null) d2 += '\n52주 고점 대비 ' + num(x.off52wHigh, 1) + '%';
+      if(x.ma20Gap != null) d2 += '\n20일선 이격 ' + (x.ma20Gap > 0 ? '+' : '') + num(x.ma20Gap, 1) + '%';
+      b.push('<span class="pill lead" title="' + esc(d2) + '">📈 120선↑·3M+</span>');
+    }
+    return b;
+  }
+  function lbRow(x){ var b = lbPills(x); return b.length ? '<div class="lbrow">' + b.join('') + '</div>' : ''; }
+  function lbCopy(o, r){
+    if(!o || !r) return o;
+    ['instTrio2Plus','instTrioCount','avoidDualSell','leaderSetup','ma120Gap','ret3m','off52wHigh','ma20Gap','f5_eok','o5_eok','f20_eok','o20_eok']
+      .forEach(function(k){ if(r[k] !== undefined) o[k] = r[k]; });
+    return o;
   }
 
   /* ── renderers ── */
@@ -2054,7 +2098,7 @@
         {k:'등락', v:signed(r.change_pct)},
         {k:'시장', v:r.market||'KR'}
       ];
-      var o = {name:r.name, symbol:r.symbol||r.code, price:r.price, chg:r.change_pct, market:'KR', m5:r.m5};
+      var o = lbCopy({name:r.name, symbol:r.symbol||r.code, price:r.price, chg:r.change_pct, market:'KR', m5:r.m5}, r);
       var why = '거래대금 '+(r.trading_value_str||'—')+' · 등락 '+signed(r.change_pct);
       var cardHtml = stockCard(o, 'surge', metrics, badges, why);
       if(r.news && r.code !== '005930' && r.code !== '000660'){
@@ -2090,7 +2134,7 @@
     ];
     var why = '20일선 '+(r.above_ma20?'위':'아래')+' · 대금 '+tv(r.tv_unit, mk)
       + ((r.vol_ratio||0)>=5 ? ' · 거래량 폭발' : '');
-    var o = {name:r.name, symbol:r.symbol, price:r.close, chg:r.chg, market:mk, m5:r.m5};
+    var o = lbCopy({name:r.name, symbol:r.symbol, price:r.close, chg:r.chg, market:mk, m5:r.m5}, r);
     return stockCard(o, kind==='surge'?'surge':'pre', metrics, badges, why);
   }
 
@@ -2949,6 +2993,7 @@
       + '<div class="rss">'+sub+'</div></div>'
       + '<div class="rpx">'+price(x.price, mkt)+abChg(x.chg)+'</div>'
       + (s2.length ? '<div class="rss2 wide">'+s2.join(' · ')+'</div>' : '')
+      + lbRow(x)
       + '</article>';
   }
   function rsFunnel(L, html){
@@ -3032,6 +3077,7 @@
       + '<div class="rss">'+tag+(on ? 'D-'+num(x.daysLeft,0)+' 남음' : '')+'</div></div>'
       + '<div class="rpx">'+price(x.price, mkt)+abChg(x.chg)+'</div>'
       + '<div class="rss2 wide">'+s2.join(' · ')+'</div>'
+      + lbRow(x)
       + '</article>';
   }
   function renderRSPull(){
@@ -3138,7 +3184,7 @@
       + '<div style="min-width:0;flex:1"><div class="ab-nm">'+esc(s.name)+'</div>'
       + '<div class="ab-sub">'+esc(s.symbol||'')+bsMini(s.symbol)+'</div></div>'
       + '<div class="ab-px">'+price(s.price, mkt)+abChg(s.chg)+'</div></div>'
-      + '<div class="ab-badges">'+star+gate+first+abM5(s.m5)+rsPill(s.symbol)+sigPb(s.symbol)+'</div>'
+      + '<div class="ab-badges">'+star+gate+first+abM5(s.m5)+rsPill(s.symbol)+sigPb(s.symbol)+lbPills(s).join('')+'</div>'
       + (s.line?'<div class="ab-line">'+esc(s.line)+'</div>':'')
       + det
       + '</article>';
@@ -3671,7 +3717,7 @@
       + '<span class="wg-w stop">손절 <b>'+wgPx(x.stop, mkt)+'</b></span>'
       + '<span class="wg-w">20일선 <b>'+(gap>0?'+':'')+num(gap,2)+'%</b></span>'
       + '</div>'
-      + '<div class="ab-badges">'+(x.near?'<span class="pill on">지정가 근접</span>':'')+abM5(x.m5)+'</div>'
+      + '<div class="ab-badges">'+(x.near?'<span class="pill on">지정가 근접</span>':'')+lbPills(x).join('')+abM5(x.m5)+'</div>'
       + '<div class="ab-line">'+esc(line)+'</div>'
       + '</article>';
   }
@@ -3749,10 +3795,56 @@
       + '<span class="ld-s up">거래량 <b>'+vr+'</b></span>'
       + '<span class="ld-s">종가 5이평 <b>'+(x.ma5_gap_pct>0?'+':'')+num(x.ma5_gap_pct,2)+'%</b></span>'
       + '</div>'
-      + '<div class="ab-badges">'+stack+abM5(x.m5)+'</div>'
+      + '<div class="ab-badges">'+stack+lbPills(x).join('')+abM5(x.m5)+'</div>'
       + '<div class="ab-line">'+stackLine+'</div>'
       + ((x.miss&&x.miss.length)?'<div class="ld-miss">'+x.miss.map(function(k,i){return '<span>미충족 '+esc((x.missLabel||'').split(' · ')[i]||k)+'</span>';}).join('')+'</div>':'')
       + '</article>';
+  }
+
+  /* ── 📌 120선 주도주 관찰 16 — 제이님 공유 16종목(관찰 전용 · 자동 알림 없음) ── */
+  function lwCard(x){
+    var mkt = x.market || 'KR';
+    var gap = x.ma120Gap;
+    var gapTxt = gap != null ? ((gap > 0 ? '+' : '') + num(gap, 1) + '%') : '—';
+    var gcls = gap == null ? 'off' : (gap > 0 ? 'on' : 'warn');
+    var lb = lbPills(x);
+    var ret = x.ret3m, off = x.off52wHigh, g20 = x.ma20Gap;
+    return '<article class="card abg chartable"' + abAttr(x) + '>'
+      + '<div class="ab-top"><span class="mkt kr">KR</span>'
+      + '<div style="min-width:0;flex:1"><div class="ab-nm">' + esc(x.name) + '</div>'
+      + '<div class="ab-sub">' + esc(x.code || '') + ' · 120일선 ' + (x.ma120 != null ? price(x.ma120, mkt) : '—') + '</div></div>'
+      + '<div class="ab-px">' + price(x.price, mkt) + abChg(x.chg) + '</div></div>'
+      + '<div class="ab-badges"><span class="pill ' + gcls + '" title="현재가와 120일 이동평균선의 이격도">120선 ' + gapTxt + '</span>'
+      + lb.join('') + '</div>'
+      + '<div class="metrics">'
+      + '<div class="m"><span class="k">120일선 이격</span><span class="v ' + (gap != null && gap > 0 ? 'g' : 'r') + '">' + gapTxt + '</span></div>'
+      + '<div class="m"><span class="k">3개월 수익률</span><span class="v ' + ((ret || 0) >= 0 ? 'g' : 'r') + '">' + (ret != null ? ((ret > 0 ? '+' : '') + num(ret, 1) + '%') : '—') + '</span></div>'
+      + '<div class="m"><span class="k">52주 고점 대비</span><span class="v' + (off != null && off > -10 ? ' g' : '') + '">' + (off != null ? num(off, 1) + '%' : '—') + '</span></div>'
+      + '<div class="m"><span class="k">20일선 이격</span><span class="v">' + (g20 != null ? ((g20 > 0 ? '+' : '') + num(g20, 1) + '%') : '—') + '</span></div>'
+      + '<div class="m"><span class="k">외인 5일</span><span class="v ' + ((x.f5_eok || 0) >= 0 ? 'g' : 'r') + '">' + eok(x.f5_eok) + '</span></div>'
+      + '<div class="m"><span class="k">기관 5일</span><span class="v ' + ((x.o5_eok || 0) >= 0 ? 'g' : 'r') + '">' + eok(x.o5_eok) + '</span></div>'
+      + '</div>'
+      + '</article>';
+  }
+  function renderKrLeaderWatch(){
+    var box = $('#krLeaderWatch');
+    if(!box) return;
+    var w = (DATA && DATA.leaderWatch) || null;
+    var items = ((w && w.items) || []).filter(function(x){ return x && x.symbol; });
+    if(!items.length){ box.innerHTML = ''; return; }
+    var rows = items.filter(inQ);
+    if(!rows.length){ box.innerHTML = ''; return; }
+    var nSetup = rows.filter(function(x){ return x.leaderSetup === true; }).length;
+    var nDual = rows.filter(function(x){ return x.avoidDualSell === true; }).length;
+    var h = '<div class="card wg-note"><span class="rule">' + esc((w && w.rule) || '') + '</span>'
+      + '<span class="ln">' + esc((w && w.note) || '') + '</span>'
+      + '<span class="lead">관찰용 · 자동 알림 없음 · ' + esc((w && w.asOf) || '—') + ' 종가 기준</span></div>';
+    h += rows.map(lwCard).join('');
+    h += '<p class="note">뱃지 ① 🏦 기관2+(투신·사모·연기금 2곳↑ 순매수)는 세부 주체 데이터 미연동으로 아직 표시되지 않아요. '
+      + '⚠️ 외인·기관매도 = 최근 5거래일 외국인·기관 동반 순매도(네이버 증권) · '
+      + '📈 120선↑·3M+ = 120일선 위 + 최근 3개월 +5%↑ + (52주 고점 대비 -10~-35% 또는 20일선 부근/아래).</p>';
+    box.innerHTML = fold('📌 ' + esc((w && w.label) || '120선 주도주 관찰 16'),
+      rows.length + '종목 · 📈' + nSetup + (nDual ? ' · ⚠️' + nDual : ''), h, true);
   }
 
   function renderLeader(){
@@ -4615,6 +4707,7 @@
       + '<div class="m"><span class="k">오늘 등락</span><span class="v ' + (r.chg >= 0 ? 'r' : 'g') + '">' + signed(r.chg, 2) + '</span></div>'
       + '</div>'
       + ((r.tags && r.tags.length) ? '<div class="bm-ft">' + r.tags.map(function(t){ return pill(t, 'cyan'); }).join('') + '</div>' : '')
+      + lbRow(r)
       + (it ? gauge(it.pos, true) : '')
       + '</article>';
   }
@@ -5093,7 +5186,7 @@
   });
   $('#q').addEventListener('input', function(){
     state.q = this.value.trim();
-    renderVcp(); renderFib(); renderSurge(); renderAlerts(); renderLeader(); renderWiggle();
+    renderVcp(); renderFib(); renderSurge(); renderAlerts(); renderKrLeaderWatch(); renderLeader(); renderWiggle();
   });
 
   /* ── 종목 탭 → 차트 모달 바인딩 ── */
@@ -5125,7 +5218,7 @@
   function renderAll(){
     renderHome(); renderLedger(); renderBigMoney(); renderScanUni();
     renderVcp(); renderRegime(); renderSentiment(); renderMacro(); renderLiquidity(); renderFlow4();
-    renderFib(); renderSurge(); renderAlerts(); renderLeader(); renderWiggle(); renderBook(); setMeta();
+    renderFib(); renderSurge(); renderAlerts(); renderKrLeaderWatch(); renderLeader(); renderWiggle(); renderBook(); setMeta();
   }
   /* intel.json 도착 후 게이지·원장 카드만 다시 그린다 */
   function reRenderForIntel(){
