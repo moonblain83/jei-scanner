@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updated_at": "2026-12-19T17:20:33+09:00",
- "updated_label": "2026-12-19 17:20 KST",
+ "updated_at": "2026-12-19T17:56:55+09:00",
+ "updated_label": "2026-12-19 17:56 KST",
  "market_date": "2026-12-18",
  "us_market_date": "2026-12-18",
  "market_note": "한국장 12/18 종가 · 미국장 12/18 마감",
@@ -83,7 +83,10 @@
       "rise": 46,
       "total": 91
      }
-    ]
+    ],
+    "entryScore": 60,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "type": "VCP_SQUEEZE",
@@ -142,7 +145,10 @@
       "rise": 44,
       "total": 95
      }
-    ]
+    ],
+    "entryScore": 60,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 눌림 4/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "type": "VCP_SQUEEZE",
@@ -221,7 +227,10 @@
       "rise": 37,
       "total": 97
      }
-    ]
+    ],
+    "entryScore": 56,
+    "entryGrade": "PASS",
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
    },
    {
     "type": "VCP_SQUEEZE",
@@ -294,7 +303,10 @@
       "rise": 46,
       "total": 91
      }
-    ]
+    ],
+    "entryScore": 65,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 지지 근접 +15 · 5분봉 1/3 +5 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "type": "VCP_SQUEEZE",
@@ -373,7 +385,10 @@
       "rise": 7,
       "total": 16
      }
-    ]
+    ],
+    "entryScore": 61,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 1/3 +5 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
    },
    {
     "type": "VCP_SQUEEZE",
@@ -452,7 +467,10 @@
       "rise": 8,
       "total": 17
      }
-    ]
+    ],
+    "entryScore": 63,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
    },
    {
     "type": "VCP_SQUEEZE",
@@ -524,7 +542,10 @@
       "rise": 37,
       "total": 97
      }
-    ]
+    ],
+    "entryScore": 53,
+    "entryGrade": "PASS",
+    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 1/3 +5 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
    },
    {
     "type": "VCP_SQUEEZE",
@@ -603,7 +624,10 @@
       "rise": 16,
       "total": 35
      }
-    ]
+    ],
+    "entryScore": 56,
+    "entryGrade": "PASS",
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
    }
   ],
   "us": [
@@ -652,7 +676,10 @@
     "ret3m": 42.57,
     "off52wHigh": -0.63,
     "ma20Gap": -0.23,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "entryScore": 75,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    }
   ]
  },
@@ -724,7 +751,10 @@
      "rise": 17,
      "total": 27
     }
-   ]
+   ],
+   "entryScore": 60,
+   "entryGrade": "B",
+   "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
   },
   {
    "type": "RESISTANCE_COIL",
@@ -786,7 +816,10 @@
      "rise": 46,
      "total": 99
     }
-   ]
+   ],
+   "entryScore": 75,
+   "entryGrade": "B",
+   "entryBreakdown": "추격안전 +15 · 눌림 4/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
   },
   {
    "type": "RESISTANCE_COIL",
@@ -854,7 +887,10 @@
      "rise": 4,
      "total": 9
     }
-   ]
+   ],
+   "entryScore": 88,
+   "entryGrade": "A",
+   "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
   },
   {
    "type": "RESISTANCE_COIL",
@@ -915,7 +951,10 @@
      "rise": 62,
      "total": 89
     }
-   ]
+   ],
+   "entryScore": 88,
+   "entryGrade": "A",
+   "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
   },
   {
    "type": "RESISTANCE_COIL",
@@ -984,7 +1023,10 @@
      "rise": 17,
      "total": 36
     }
-   ]
+   ],
+   "entryScore": 72,
+   "entryGrade": "B",
+   "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 1/3 +5 · 중복 3 +10 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
   },
   {
    "type": "RESISTANCE_COIL",
@@ -1059,7 +1101,10 @@
      "rise": 46,
      "total": 91
     }
-   ]
+   ],
+   "entryScore": 88,
+   "entryGrade": "A",
+   "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 2/3 +10 · 중복 3 +10 · 120선↑ +15 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
   },
   {
    "type": "RESISTANCE_COIL",
@@ -1134,7 +1179,10 @@
      "rise": 14,
      "total": 24
     }
-   ]
+   ],
+   "entryScore": 73,
+   "entryGrade": "B",
+   "entryBreakdown": "추격안전 +15 · 눌림 4/5 +15 · 5분봉 2/3 +10 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
   },
   {
    "type": "RESISTANCE_COIL",
@@ -1209,7 +1257,10 @@
      "rise": 41,
      "total": 57
     }
-   ]
+   ],
+   "entryScore": 63,
+   "entryGrade": "B",
+   "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
   },
   {
    "type": "RESISTANCE_COIL",
@@ -1252,7 +1303,10 @@
    "ret3m": 14.05,
    "off52wHigh": -3.48,
    "ma20Gap": 0.85,
-   "leaderSetup": false
+   "leaderSetup": false,
+   "entryScore": 74,
+   "entryGrade": "B",
+   "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
   },
   {
    "type": "RESISTANCE_COIL",
@@ -1295,7 +1349,10 @@
    "ret3m": 8.37,
    "off52wHigh": -16.61,
    "ma20Gap": -8.05,
-   "leaderSetup": false
+   "leaderSetup": false,
+   "entryScore": 60,
+   "entryGrade": "B",
+   "entryBreakdown": "추격안전 +15 · 지지 근접 +15 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
   },
   {
    "type": "RESISTANCE_COIL",
@@ -1338,7 +1395,10 @@
    "ret3m": 38.44,
    "off52wHigh": -3.19,
    "ma20Gap": 0.42,
-   "leaderSetup": true
+   "leaderSetup": true,
+   "entryScore": 75,
+   "entryGrade": "B",
+   "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
   },
   {
    "type": "RESISTANCE_COIL",
@@ -1381,7 +1441,10 @@
    "ret3m": 5.57,
    "off52wHigh": -25.7,
    "ma20Gap": -0.8,
-   "leaderSetup": true
+   "leaderSetup": true,
+   "entryScore": 80,
+   "entryGrade": "A",
+   "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 1/3 +5 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
   },
   {
    "type": "RESISTANCE_COIL",
@@ -1424,7 +1487,10 @@
    "ret3m": 9.97,
    "off52wHigh": -24.01,
    "ma20Gap": -3.55,
-   "leaderSetup": false
+   "leaderSetup": false,
+   "entryScore": 65,
+   "entryGrade": "B",
+   "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 1/3 +5 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
   },
   {
    "type": "RESISTANCE_COIL",
@@ -1467,7 +1533,10 @@
    "ret3m": 4.99,
    "off52wHigh": -32.01,
    "ma20Gap": 4.8,
-   "leaderSetup": false
+   "leaderSetup": false,
+   "entryScore": 53,
+   "entryGrade": "PASS",
+   "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
   },
   {
    "type": "RESISTANCE_COIL",
@@ -1510,7 +1579,10 @@
    "ret3m": -6.95,
    "off52wHigh": -12.64,
    "ma20Gap": -2.35,
-   "leaderSetup": false
+   "leaderSetup": false,
+   "entryScore": 65,
+   "entryGrade": "B",
+   "entryBreakdown": "추격안전 +15 · 지지 근접 +15 · 5분봉 1/3 +5 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
   },
   {
    "type": "RESISTANCE_COIL",
@@ -1553,7 +1625,10 @@
    "ret3m": 20.6,
    "off52wHigh": -17.85,
    "ma20Gap": 4.46,
-   "leaderSetup": true
+   "leaderSetup": true,
+   "entryScore": 80,
+   "entryGrade": "A",
+   "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 1/3 +5 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
   }
  ],
  "surgeKosdaq": [],
@@ -1621,7 +1696,10 @@
      "rise": 46,
      "total": 99
     }
-   ]
+   ],
+   "entryScore": 69,
+   "entryGrade": "B",
+   "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 1/3 +5 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
   },
   {
    "symbol": "022100.KS",
@@ -1686,7 +1764,10 @@
      "rise": 17,
      "total": 36
     }
-   ]
+   ],
+   "entryScore": 72,
+   "entryGrade": "B",
+   "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 1/3 +5 · 중복 3 +10 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
   }
  ],
  "surgeUs": [
@@ -1727,7 +1808,10 @@
    "ret3m": 10.99,
    "off52wHigh": -7.29,
    "ma20Gap": -1.57,
-   "leaderSetup": true
+   "leaderSetup": true,
+   "entryScore": 79,
+   "entryGrade": "B",
+   "entryBreakdown": "추격안전 +15 · 눌림 4/5 +15 · 5분봉 0/3 0 · 중복 2 +7 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
   },
   {
    "symbol": "ROIV",
@@ -1766,7 +1850,10 @@
    "ret3m": 15.36,
    "off52wHigh": -12.51,
    "ma20Gap": -4.85,
-   "leaderSetup": true
+   "leaderSetup": true,
+   "entryScore": 89,
+   "entryGrade": "A",
+   "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 중복 2 +7 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
   },
   {
    "symbol": "ARE",
@@ -1805,7 +1892,10 @@
    "ret3m": -23.89,
    "off52wHigh": -35.71,
    "ma20Gap": -4.04,
-   "leaderSetup": false
+   "leaderSetup": false,
+   "entryScore": 64,
+   "entryGrade": "B",
+   "entryBreakdown": "추격안전 +15 · 지지 근접 +15 · 5분봉 0/3 0 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
   },
   {
    "symbol": "MOS",
@@ -1844,7 +1934,10 @@
    "ret3m": -9.62,
    "off52wHigh": -33.61,
    "ma20Gap": 3.05,
-   "leaderSetup": false
+   "leaderSetup": false,
+   "entryScore": 58,
+   "entryGrade": "PASS",
+   "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 1/3 +5 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
   },
   {
    "symbol": "KMB",
@@ -1883,7 +1976,10 @@
    "ret3m": 5.77,
    "off52wHigh": -11.98,
    "ma20Gap": -3.62,
-   "leaderSetup": false
+   "leaderSetup": false,
+   "entryScore": 64,
+   "entryGrade": "B",
+   "entryBreakdown": "추격안전 +15 · 지지 근접 +15 · 5분봉 0/3 0 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
   }
  ],
  "preSurge": {
@@ -1952,7 +2048,10 @@
       "rise": 46,
       "total": 99
      }
-    ]
+    ],
+    "entryScore": 69,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 1/3 +5 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "022100.KS",
@@ -2017,7 +2116,10 @@
       "rise": 17,
       "total": 36
      }
-    ]
+    ],
+    "entryScore": 72,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 1/3 +5 · 중복 3 +10 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "052690.KS",
@@ -2082,7 +2184,10 @@
       "rise": 23,
       "total": 37
      }
-    ]
+    ],
+    "entryScore": 45,
+    "entryGrade": "PASS",
+    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "086280.KS",
@@ -2153,7 +2258,10 @@
       "rise": 46,
       "total": 91
      }
-    ]
+    ],
+    "entryScore": 88,
+    "entryGrade": "A",
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 2/3 +10 · 중복 3 +10 · 120선↑ +15 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
    }
   ],
   "US": [
@@ -2194,7 +2302,10 @@
     "ret3m": 10.99,
     "off52wHigh": -7.29,
     "ma20Gap": -1.57,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "entryScore": 79,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 눌림 4/5 +15 · 5분봉 0/3 0 · 중복 2 +7 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "ROIV",
@@ -2233,7 +2344,10 @@
     "ret3m": 15.36,
     "off52wHigh": -12.51,
     "ma20Gap": -4.85,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "entryScore": 89,
+    "entryGrade": "A",
+    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 중복 2 +7 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "ARE",
@@ -2272,7 +2386,10 @@
     "ret3m": -23.89,
     "off52wHigh": -35.71,
     "ma20Gap": -4.04,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "entryScore": 64,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 지지 근접 +15 · 5분봉 0/3 0 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "KMB",
@@ -2311,7 +2428,10 @@
     "ret3m": 5.77,
     "off52wHigh": -11.98,
     "ma20Gap": -3.62,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "entryScore": 64,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 지지 근접 +15 · 5분봉 0/3 0 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "TGTX",
@@ -2350,7 +2470,10 @@
     "ret3m": 13.04,
     "off52wHigh": -9.33,
     "ma20Gap": -2.91,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "entryScore": 85,
+    "entryGrade": "A",
+    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    }
   ]
  },
@@ -2365,7 +2488,7 @@
    "2": 15,
    "3": 8
   },
-  "updated_at": "2026-12-19T17:20:33+09:00",
+  "updated_at": "2026-12-19T17:56:55+09:00",
   "session": {
    "KR": "09:00~15:30 KST",
    "US": "09:30~16:00 ET"
@@ -2721,7 +2844,7 @@
     "change_pct": 1.01,
     "trading_value_m": 192924000000,
     "trading_value_str": "1,929억원",
-    "news": "AI가 키운 '디지털 출처 증명' 시장…2033년 22조원으로 커진다",
+    "news": "해킹범 징역 최대10년→20년…피해은닉한 기업엔 매출 3% 과징금",
     "supply": {
      "bizdate": "20261218",
      "f_today": 63983,
@@ -3677,7 +3800,10 @@
     "ret3m": 4.03,
     "off52wHigh": -31.75,
     "ma20Gap": 11.23,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "entryScore": 55,
+    "entryGrade": "PASS",
+    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 2/3 +10 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "AVGO",
@@ -3737,7 +3863,10 @@
     "ret3m": 11.61,
     "off52wHigh": -21,
     "ma20Gap": 17.59,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "entryScore": 70,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "AMZN",
@@ -3797,7 +3926,10 @@
     "ret3m": 6.01,
     "off52wHigh": -7.95,
     "ma20Gap": 3.62,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "entryScore": 58,
+    "entryGrade": "PASS",
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 1/3 +5 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "PLTR",
@@ -3857,7 +3989,10 @@
     "ret3m": 6.06,
     "off52wHigh": -4.08,
     "ma20Gap": 15.43,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "entryScore": 60,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "CSCO",
@@ -3917,7 +4052,10 @@
     "ret3m": 22.44,
     "off52wHigh": -1.02,
     "ma20Gap": 19.71,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "entryScore": 55,
+    "entryGrade": "PASS",
+    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 2/3 +10 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "BRK-B",
@@ -3977,7 +4115,10 @@
     "ret3m": 14.05,
     "off52wHigh": -3.48,
     "ma20Gap": 0.85,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "entryScore": 74,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "TXN",
@@ -4037,7 +4178,10 @@
     "ret3m": 10.81,
     "off52wHigh": -10.22,
     "ma20Gap": 7.64,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "entryScore": 83,
+    "entryGrade": "A",
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 3/3 +15 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "012330.KS",
@@ -4138,7 +4282,10 @@
       "rise": 46,
       "total": 99
      }
-    ]
+    ],
+    "entryScore": 42,
+    "entryGrade": "PASS",
+    "entryBreakdown": "추격 +5.6% 0 · 과열·저항 0 · 5분봉 1/3 +5 · 중복 2 +7 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "VZ",
@@ -4198,7 +4345,10 @@
     "ret3m": 5.9,
     "off52wHigh": -3.04,
     "ma20Gap": 4.67,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "entryScore": 68,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "T",
@@ -4258,7 +4408,10 @@
     "ret3m": -7.19,
     "off52wHigh": -19.77,
     "ma20Gap": 3.77,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "entryScore": 68,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "MCHP",
@@ -4318,7 +4471,10 @@
     "ret3m": -13.63,
     "off52wHigh": -39.09,
     "ma20Gap": 6.97,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "entryScore": 63,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 2/3 +10 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "CMCSA",
@@ -4378,7 +4534,10 @@
     "ret3m": 20.29,
     "off52wHigh": -18.99,
     "ma20Gap": 3.51,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "entryScore": 78,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    }
   ],
   "cond2": [
@@ -4481,7 +4640,10 @@
       "rise": 16,
       "total": 35
      }
-    ]
+    ],
+    "entryScore": 46,
+    "entryGrade": "PASS",
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률미달 0 · 실적여유 +10"
    },
    {
     "symbol": "066570.KS",
@@ -4582,7 +4744,10 @@
       "rise": 34,
       "total": 81
      }
-    ]
+    ],
+    "entryScore": 51,
+    "entryGrade": "PASS",
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 1/3 +5 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률미달 0 · 실적여유 +10"
    },
    {
     "symbol": "012330.KS",
@@ -4683,7 +4848,10 @@
       "rise": 46,
       "total": 99
      }
-    ]
+    ],
+    "entryScore": 42,
+    "entryGrade": "PASS",
+    "entryBreakdown": "추격 +5.6% 0 · 과열·저항 0 · 5분봉 1/3 +5 · 중복 2 +7 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "373220.KS",
@@ -4784,7 +4952,10 @@
       "rise": 11,
       "total": 20
      }
-    ]
+    ],
+    "entryScore": 46,
+    "entryGrade": "PASS",
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률미달 0 · 실적여유 +10"
    },
    {
     "symbol": "017670.KS",
@@ -4885,7 +5056,10 @@
       "rise": 14,
       "total": 24
      }
-    ]
+    ],
+    "entryScore": 68,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률미달 0 · 실적여유 +10"
    },
    {
     "symbol": "059090.KQ",
@@ -4986,7 +5160,10 @@
       "rise": 8,
       "total": 17
      }
-    ]
+    ],
+    "entryScore": 63,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급OK +10 · 승률미달 0 · 실적여유 +10"
    },
    {
     "symbol": "051910.KS",
@@ -5087,7 +5264,10 @@
       "rise": 25,
       "total": 35
      }
-    ]
+    ],
+    "entryScore": 38,
+    "entryGrade": "PASS",
+    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률미달 0 · 실적여유 +10"
    },
    {
     "symbol": "232140.KQ",
@@ -5181,7 +5361,10 @@
       "rise": 37,
       "total": 97
      }
-    ]
+    ],
+    "entryScore": 68,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 120선↑ +15 · 수급OK +10 · 승률미달 0 · 실적여유 +10"
    },
    {
     "symbol": "122640.KQ",
@@ -5276,7 +5459,10 @@
       "rise": 4,
       "total": 11
      }
-    ]
+    ],
+    "entryScore": 35,
+    "entryGrade": "PASS",
+    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률미달 0 · 실적여유 +10"
    },
    {
     "symbol": "240810.KQ",
@@ -5377,7 +5563,10 @@
       "rise": 37,
       "total": 97
      }
-    ]
+    ],
+    "entryScore": 46,
+    "entryGrade": "PASS",
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률미달 0 · 실적여유 +10"
    },
    {
     "symbol": "356860.KQ",
@@ -5478,7 +5667,10 @@
       "rise": 11,
       "total": 30
      }
-    ]
+    ],
+    "entryScore": 68,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 120선↑ +15 · 수급OK +10 · 승률미달 0 · 실적여유 +10"
    },
    {
     "symbol": "086280.KS",
@@ -5579,7 +5771,10 @@
       "rise": 46,
       "total": 91
      }
-    ]
+    ],
+    "entryScore": 88,
+    "entryGrade": "A",
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 2/3 +10 · 중복 3 +10 · 120선↑ +15 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
    }
   ],
   "near": [
@@ -5821,7 +6016,10 @@
     "ret3m": 5.9,
     "off52wHigh": -3.04,
     "ma20Gap": 4.67,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "entryScore": 68,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "425420.KQ",
@@ -6070,7 +6268,10 @@
       "rise": 46,
       "total": 91
      }
-    ]
+    ],
+    "entryScore": 88,
+    "entryGrade": "A",
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 2/3 +10 · 중복 3 +10 · 120선↑ +15 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "T",
@@ -6130,7 +6331,10 @@
     "ret3m": -7.19,
     "off52wHigh": -19.77,
     "ma20Gap": 3.77,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "entryScore": 68,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "008930.KS",
@@ -6405,12 +6609,15 @@
     "ret3m": 6.01,
     "off52wHigh": -7.95,
     "ma20Gap": 3.62,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "entryScore": 58,
+    "entryGrade": "PASS",
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 1/3 +5 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    }
   ]
  },
  "indexRegime": {
-  "asOf": "2026-12-19 17:18 KST",
+  "asOf": "2026-12-19 17:55 KST",
   "label": "10거래일 뒤 종가 수익률 ≥ +1%",
   "rule": {
    "buy": 0.58,
@@ -8282,10 +8489,10 @@
      "symbol": "BTC-USD",
      "unit": "$",
      "dec": 0,
-     "price": 47359.55,
+     "price": 46936.67,
      "prev": 45702.8281,
-     "chg": 1656.7219,
-     "chgPct": 3.62,
+     "chg": 1233.8419,
+     "chgPct": 2.7,
      "bp": null,
      "date": "2026-12-19",
      "source": "야후 파이낸스"
@@ -8457,7 +8664,7 @@
   }
  },
  "flow4": {
-  "asOf": "2026-12-19 17:20 KST",
+  "asOf": "2026-12-19 17:56 KST",
   "date": "2026-12-19",
   "rules": {
    "shortFloat": 10.0,
@@ -16592,23 +16799,6 @@
     "stop": 573.48,
     "near": false,
     "tv5_musd": 989.2,
-    "m5": {
-     "score": 2,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": true,
-     "c3_vol": false,
-     "vwap_gap_pct": 0.1,
-     "vol_ratio": 5.0,
-     "bar_time": "12/18 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 658.1,
-     "vwap": 657.453,
-     "vol": 73126,
-     "avg_vol10": 14620.3,
-     "ema9": 657.5839,
-     "ema21": 657.5154
-    },
     "aboveMa120": true,
     "ma120": 633,
     "ma120Gap": 3.95,
@@ -19487,23 +19677,6 @@
     "stop": 309.27,
     "near": false,
     "tv5_musd": 15071.5,
-    "m5": {
-     "score": 2,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": true,
-     "c3_vol": false,
-     "vwap_gap_pct": 0.58,
-     "vol_ratio": 5.01,
-     "bar_time": "12/18 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 391.36,
-     "vwap": 389.1165,
-     "vol": 2604137,
-     "avg_vol10": 519994.3,
-     "ema9": 390.9916,
-     "ema21": 390.6868
-    },
     "aboveMa120": true,
     "ma120": 358.38,
     "ma120Gap": 9.12,
@@ -19534,23 +19707,6 @@
     "stop": 225.57,
     "near": false,
     "tv5_musd": 1872.4,
-    "m5": {
-     "score": 2,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": true,
-     "c3_vol": false,
-     "vwap_gap_pct": 0.98,
-     "vol_ratio": 3.88,
-     "bar_time": "12/18 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 293.35,
-     "vwap": 290.5098,
-     "vol": 331840,
-     "avg_vol10": 85449.6,
-     "ema9": 293.7854,
-     "ema21": 293.5651
-    },
     "aboveMa120": true,
     "ma120": 273.87,
     "ma120Gap": 7.11,
@@ -19781,13 +19937,13 @@
   ],
   "vol_ratio_min": 500.0,
   "as_of": "2026-12-18",
-  "universe": 2523,
+  "universe": 2604,
   "count": 1,
   "nearCount": 42,
   "summary": {
    "count": 1,
    "near": 42,
-   "universe": 2523,
+   "universe": 2604,
    "kr": 1,
    "us": 0,
    "usUniverse": 81
@@ -19951,23 +20107,6 @@
     ],
     "missLabel": "등락률",
     "near": true,
-    "m5": {
-     "score": 0,
-     "total": 3,
-     "c1_vwap": false,
-     "c2_ema": false,
-     "c3_vol": false,
-     "vwap_gap_pct": -0.99,
-     "vol_ratio": 4.49,
-     "bar_time": "12/18 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 32.88,
-     "vwap": 33.2077,
-     "vol": 540757,
-     "avg_vol10": 120322.0,
-     "ema9": 33.337,
-     "ema21": 33.3756
-    },
     "aboveMa120": true,
     "ma120Gap": 34.95,
     "ret3m": 36.6,
@@ -20077,23 +20216,6 @@
     ],
     "missLabel": "거래량",
     "near": true,
-    "m5": {
-     "score": 1,
-     "total": 3,
-     "c1_vwap": false,
-     "c2_ema": true,
-     "c3_vol": false,
-     "vwap_gap_pct": -2.0,
-     "vol_ratio": 4.73,
-     "bar_time": "12/18 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 12.73,
-     "vwap": 12.9901,
-     "vol": 2492368,
-     "avg_vol10": 527132.6,
-     "ema9": 12.8291,
-     "ema21": 12.8135
-    },
     "aboveMa120": true,
     "ma120Gap": 40.59,
     "ret3m": 45.7,
@@ -20203,23 +20325,6 @@
     ],
     "missLabel": "거래량",
     "near": true,
-    "m5": {
-     "score": 2,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": true,
-     "c3_vol": false,
-     "vwap_gap_pct": 0.48,
-     "vol_ratio": 5.29,
-     "bar_time": "12/18 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 44.18,
-     "vwap": 43.9675,
-     "vol": 311500,
-     "avg_vol10": 58917.9,
-     "ema9": 44.3866,
-     "ema21": 44.3287
-    },
     "aboveMa120": true,
     "ma120Gap": 48.61,
     "ret3m": 70.03,
@@ -20250,23 +20355,6 @@
     ],
     "missLabel": "거래량",
     "near": true,
-    "m5": {
-     "score": 1,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": false,
-     "c3_vol": false,
-     "vwap_gap_pct": 0.22,
-     "vol_ratio": 4.68,
-     "bar_time": "12/18 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 31.245,
-     "vwap": 31.1768,
-     "vol": 2980113,
-     "avg_vol10": 636574.8,
-     "ema9": 31.5145,
-     "ema21": 31.5164
-    },
     "aboveMa120": true,
     "ma120Gap": 16.54,
     "ret3m": 43.41,
@@ -33326,7 +33414,7 @@
   "schema": 1,
   "active": false,
   "triggers": [],
-  "asOf": "2026-12-19 17:18 KST",
+  "asOf": "2026-12-19 17:55 KST",
   "vix": 17.39,
   "vixPct": 0.0,
   "questions": [
@@ -33830,11 +33918,16 @@
   "017960.KS": "한국카본",
   "050120.KQ": "ES큐브",
   "058820.KQ": "CMG제약",
+  "ICE": "인터컨티넨탈거래소",
+  "ECL": "에코랩",
+  "ETN": "이튼",
   "121600.KQ": "나노신소재",
   "125490.KQ": "한라캐스트",
   "158430.KQ": "아톤",
   "263860.KQ": "지니언스",
   "443670.KQ": "에스피소프트",
+  "128940.KS": "한미약품",
+  "090430.KS": "아모레퍼시픽",
   "ZETA": "Zeta Global",
   "XENE": "Xenon Pharmaceuticals",
   "WNGRF": "Weston George Ltd. (C…",
@@ -33846,8 +33939,8 @@
  },
  "alertBoard": {
   "schema": 1,
-  "updated_at": "2026-12-19T17:21:00+09:00",
-  "updated_label": "12/19 17:21 KST",
+  "updated_at": "2026-12-19T17:57:40+09:00",
+  "updated_label": "12/19 17:57 KST",
   "rules": {
    "dup": "2개 이상 전략 동시 포착",
    "m5": "최근 완성 5분봉 ①종가>당일 누적 VWAP ②EMA(9)>EMA(21) ③양봉+직전 10봉 평균 거래량 1.2배",
@@ -34123,7 +34216,10 @@
       "rise": 17,
       "total": 36
      }
-    ]
+    ],
+    "entryScore": 72,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 1/3 +5 · 중복 3 +10 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "BRK-B",
@@ -34170,7 +34266,10 @@
     "ret3m": 14.05,
     "off52wHigh": -3.48,
     "ma20Gap": 0.85,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "entryScore": 74,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "ROIV",
@@ -34217,7 +34316,10 @@
     "ret3m": 15.36,
     "off52wHigh": -12.51,
     "ma20Gap": -4.85,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "entryScore": 89,
+    "entryGrade": "A",
+    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 중복 2 +7 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "012330.KS",
@@ -34296,7 +34398,10 @@
       "rise": 46,
       "total": 99
      }
-    ]
+    ],
+    "entryScore": 42,
+    "entryGrade": "PASS",
+    "entryBreakdown": "추격 +5.6% 0 · 과열·저항 0 · 5분봉 1/3 +5 · 중복 2 +7 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "047050.KS",
@@ -34369,7 +34474,10 @@
       "rise": 46,
       "total": 99
      }
-    ]
+    ],
+    "entryScore": 69,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 1/3 +5 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "LNG",
@@ -34416,7 +34524,10 @@
     "ret3m": 10.99,
     "off52wHigh": -7.29,
     "ma20Gap": -1.57,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "entryScore": 79,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 눌림 4/5 +15 · 5분봉 0/3 0 · 중복 2 +7 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "017670.KS",
@@ -34491,7 +34602,10 @@
       "rise": 14,
       "total": 24
      }
-    ]
+    ],
+    "entryScore": 68,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률미달 0 · 실적여유 +10"
    },
    {
     "symbol": "PLTR",
@@ -34534,7 +34648,10 @@
     "ret3m": 6.06,
     "off52wHigh": -4.08,
     "ma20Gap": 15.43,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "entryScore": 60,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "TXN",
@@ -34577,7 +34694,10 @@
     "ret3m": 10.81,
     "off52wHigh": -10.22,
     "ma20Gap": 7.64,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "entryScore": 83,
+    "entryGrade": "A",
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 3/3 +15 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "VZ",
@@ -34620,7 +34740,10 @@
     "ret3m": 5.9,
     "off52wHigh": -3.04,
     "ma20Gap": 4.67,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "entryScore": 68,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "032640.KS",
@@ -34695,7 +34818,10 @@
       "rise": 14,
       "total": 24
      }
-    ]
+    ],
+    "entryScore": 73,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 눌림 4/5 +15 · 5분봉 2/3 +10 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "326030.KS",
@@ -34756,7 +34882,10 @@
       "rise": 62,
       "total": 89
      }
-    ]
+    ],
+    "entryScore": 88,
+    "entryGrade": "A",
+    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "AVGO",
@@ -34799,7 +34928,10 @@
     "ret3m": 11.61,
     "off52wHigh": -21,
     "ma20Gap": 17.59,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "entryScore": 70,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "CMCSA",
@@ -34842,7 +34974,10 @@
     "ret3m": 20.29,
     "off52wHigh": -18.99,
     "ma20Gap": 3.51,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "entryScore": 78,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "CSCO",
@@ -34885,7 +35020,10 @@
     "ret3m": 22.44,
     "off52wHigh": -1.02,
     "ma20Gap": 19.71,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "entryScore": 55,
+    "entryGrade": "PASS",
+    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 2/3 +10 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "TGTX",
@@ -34928,7 +35066,10 @@
     "ret3m": 13.04,
     "off52wHigh": -9.33,
     "ma20Gap": -2.91,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "entryScore": 85,
+    "entryGrade": "A",
+    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "086280.KS",
@@ -35011,7 +35152,10 @@
       "rise": 46,
       "total": 91
      }
-    ]
+    ],
+    "entryScore": 88,
+    "entryGrade": "A",
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 2/3 +10 · 중복 3 +10 · 120선↑ +15 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "ARE",
@@ -35058,7 +35202,10 @@
     "ret3m": -23.89,
     "off52wHigh": -35.71,
     "ma20Gap": -4.04,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "entryScore": 64,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 지지 근접 +15 · 5분봉 0/3 0 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "KMB",
@@ -35105,7 +35252,10 @@
     "ret3m": 5.77,
     "off52wHigh": -11.98,
     "ma20Gap": -3.62,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "entryScore": 64,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 지지 근접 +15 · 5분봉 0/3 0 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "T",
@@ -35148,7 +35298,10 @@
     "ret3m": -7.19,
     "off52wHigh": -19.77,
     "ma20Gap": 3.77,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "entryScore": 68,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "059090.KQ",
@@ -35223,7 +35376,10 @@
       "rise": 8,
       "total": 17
      }
-    ]
+    ],
+    "entryScore": 63,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급OK +10 · 승률미달 0 · 실적여유 +10"
    },
    {
     "symbol": "161390.KS",
@@ -35291,7 +35447,10 @@
       "rise": 4,
       "total": 9
      }
-    ]
+    ],
+    "entryScore": 88,
+    "entryGrade": "A",
+    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "MCHP",
@@ -35334,7 +35493,10 @@
     "ret3m": -13.63,
     "off52wHigh": -39.09,
     "ma20Gap": 6.97,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "entryScore": 63,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 2/3 +10 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    },
    {
     "symbol": "SPCX",
@@ -35377,7 +35539,10 @@
     "ret3m": 4.03,
     "off52wHigh": -31.75,
     "ma20Gap": 11.23,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "entryScore": 55,
+    "entryGrade": "PASS",
+    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 2/3 +10 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
    }
   ],
   "watch": [
@@ -35458,7 +35623,7 @@
    "rr_min": 2.0,
    "fx_usdkrw": 1347.0,
    "fx_source": "야후 파이낸스 KRW=X 2026-12-19",
-   "as_of": "2026-12-19 17:20 KST",
+   "as_of": "2026-12-19 17:56 KST",
    "picks": [
     {
      "symbol": "PLTR",
@@ -35559,7 +35724,10 @@
      "ret3m": 6.06,
      "off52wHigh": -4.08,
      "ma20Gap": 15.43,
-     "leaderSetup": false
+     "leaderSetup": false,
+     "entryScore": 60,
+     "entryGrade": "B",
+     "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
     },
     {
      "symbol": "T",
@@ -35660,7 +35828,10 @@
      "ret3m": -7.19,
      "off52wHigh": -19.77,
      "ma20Gap": 3.77,
-     "leaderSetup": false
+     "leaderSetup": false,
+     "entryScore": 68,
+     "entryGrade": "B",
+     "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
     }
    ],
    "empty_reason": null,
@@ -35714,7 +35885,7 @@
  },
  "signalLedger": {
   "schema": 2,
-  "updated_at": "2026-12-19 17:21",
+  "updated_at": "2026-12-19 17:57",
   "rule": {
    "target": 5.0,
    "target2": 7.0,
@@ -35750,9 +35921,9 @@
    "atrHitRate": 78.8,
    "atrAvgRet": 5.88,
    "riskDays": 26,
-   "meanDaily": 0.248,
-   "volAnnual": 22.66,
-   "sharpe": 2.76
+   "meanDaily": 0.252,
+   "volAnnual": 22.85,
+   "sharpe": 2.78
   },
   "strategies": [
    {
@@ -35933,9 +36104,9 @@
   ],
   "risk": {
    "days": 26,
-   "meanDaily": 0.248,
-   "volAnnual": 22.66,
-   "sharpe": 2.76,
+   "meanDaily": 0.252,
+   "volAnnual": 22.85,
+   "sharpe": 2.78,
    "daily": [
     {
      "date": "2026-11-13",
@@ -35947,99 +36118,99 @@
     },
     {
      "date": "2026-11-17",
-     "ret": -1.643
+     "ret": -1.666
     },
     {
      "date": "2026-11-18",
-     "ret": 1.325
+     "ret": 1.397
     },
     {
      "date": "2026-11-19",
-     "ret": -0.29
+     "ret": -0.28
     },
     {
      "date": "2026-11-20",
-     "ret": -3.778
+     "ret": -3.76
     },
     {
      "date": "2026-11-23",
-     "ret": 0.81
+     "ret": 0.726
     },
     {
      "date": "2026-11-24",
-     "ret": 1.743
+     "ret": 1.866
     },
     {
      "date": "2026-11-25",
-     "ret": -0.129
+     "ret": -0.046
     },
     {
      "date": "2026-11-26",
-     "ret": 1.122
+     "ret": 1.179
     },
     {
      "date": "2026-11-27",
-     "ret": 2.604
+     "ret": 2.606
     },
     {
      "date": "2026-11-30",
-     "ret": 1.02
+     "ret": 1.03
     },
     {
      "date": "2026-12-01",
-     "ret": 0.037
+     "ret": 0.051
     },
     {
      "date": "2026-12-02",
-     "ret": 0.074
+     "ret": 0.054
     },
     {
      "date": "2026-12-03",
-     "ret": 2.362
+     "ret": 2.428
     },
     {
      "date": "2026-12-04",
-     "ret": -0.805
+     "ret": -0.948
     },
     {
      "date": "2026-12-07",
-     "ret": 0.739
+     "ret": 0.756
     },
     {
      "date": "2026-12-08",
-     "ret": 1.45
+     "ret": 1.404
     },
     {
      "date": "2026-12-09",
-     "ret": 0.168
+     "ret": 0.204
     },
     {
      "date": "2026-12-10",
-     "ret": -0.675
+     "ret": -0.647
     },
     {
      "date": "2026-12-11",
-     "ret": -0.926
+     "ret": -0.949
     },
     {
      "date": "2026-12-14",
-     "ret": 0.673
+     "ret": 0.662
     },
     {
      "date": "2026-12-15",
-     "ret": -0.621
+     "ret": -0.631
     },
     {
      "date": "2026-12-16",
-     "ret": 0.723
+     "ret": 0.678
     },
     {
      "date": "2026-12-17",
-     "ret": 1.616
+     "ret": 1.613
     },
     {
      "date": "2026-12-18",
-     "ret": 1.329
+     "ret": 1.29
     }
    ],
    "note": "일별 바스켓 수익률 = 신호일 다음 봉부터 결판일(또는 10거래일)까지 보유했을 때 그날 살아 있던 신호들의 종가→종가 수익률 단순평균. 연환산 √252 · 샤프는 무위험 0% 기준."
@@ -36742,7 +36913,7 @@
   ],
   "counts": {
    "total": 2200,
-   "backfilled": 3415,
+   "backfilled": 3514,
    "live": 0
   }
  },
@@ -37743,7 +37914,7 @@
    "US": "2026-12-18",
    "KR": "2026-12-18"
   },
-  "updatedAt": "2026-12-19T17:21:07+09:00",
+  "updatedAt": "2026-12-19T17:57:46+09:00",
   "count": 31,
   "arrivedCount": 6,
   "waitToday": 0,
@@ -42427,12 +42598,12 @@
    }
   ],
   "rule": "섹터 ETF 12개의 1일·5일·20일 등락률과 QQQ 대비 20일 상대강도(RS), 직전 20거래일 평균 대비 당일 거래량 배수를 야후 일봉으로 계산한 관찰용 게이지예요. Top 3 / Bottom 3은 오늘(1일) 등락률 기준이고 자동 알림은 없어요.",
-  "calculatedAt": "2026-12-19T17:21:07+09:00"
+  "calculatedAt": "2026-12-19T17:57:47+09:00"
  },
  "leaderBadgeMeta": {
   "schema": 1,
   "title": "천화투자자문 2년 분기 주도주 4원칙 뱃지",
-  "updated_at": "2026-12-19T17:21:07+09:00",
+  "updated_at": "2026-12-19T17:57:47+09:00",
   "leaderSetup": {
    "label": "📈 120선↑·3M+",
    "rule": "120일선 위(종가>MA120) · 최근 60거래일 수익률 +5% 이상 · (52주 고점 대비 -35%~-10% 또는 20일선 부근/아래(이격 ≤ +0.5%))",
@@ -42445,7 +42616,7 @@
     "ma20Gap",
     "leaderSetup"
    ],
-   "count": 109
+   "count": 118
   },
   "instTrio": {
    "label": "🏦 기관2+",
@@ -42458,14 +42629,14 @@
    "label": "⚠️ 외인·기관매도",
    "rule": "최근 5거래일 누적 외국인 < 0 그리고 기관 < 0 (동반 순매도)",
    "source": "네이버 증권 종목 투자자 동향 v2 (최근 20거래일 · KRX)",
-   "count": 56
+   "count": 57
   },
   "counts": {
-   "rows": 639,
-   "krRows": 426,
-   "krRowsWithSupply": 402,
-   "leaderSetup": 109,
-   "avoidDualSell": 56
+   "rows": 666,
+   "krRows": 446,
+   "krRowsWithSupply": 420,
+   "leaderSetup": 118,
+   "avoidDualSell": 57
   }
  },
  "leaderWatch": {
@@ -43198,17 +43369,17 @@
  },
  "themeBadgeMeta": {
   "schema": 1,
-  "updated_at": "2026-12-19T17:21:07+09:00",
+  "updated_at": "2026-12-19T17:57:47+09:00",
   "themeMapUpdatedAt": "2026-12-19T15:59:48",
   "themes": 264,
   "mapStocks": 2322,
-  "krRows": 442,
-  "matched": 423,
+  "krRows": 446,
+  "matched": 427,
   "note": "네이버 테마 API 종목→테마 역맵(24시간 TTL) · 대표 소속 테마 = 등락률 높은 순 · 참고 표시 전용(필터·알림에 쓰지 않음)"
  },
  "earnings": {
   "schema": 1,
-  "updatedAt": "2026-12-19T17:21:07+09:00",
+  "updatedAt": "2026-12-19T17:57:47+09:00",
   "rule": "미국장 종목 다음 실적 발표일 · 최근 4분기 EPS 서프라이즈(예상 대비 실제) · 선행 PER — 야후 파이낸스 · 24시간 캐시 · 표시 전용(새 알림 없음)",
   "badgeDays": 7,
   "count": 82,
@@ -43792,6 +43963,28 @@
     "forwardPE": 182.58,
     "dday": 39
    },
+   "ATEN": {
+    "nextDate": "2027-02-03",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 14.81,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 34.69,
+    "dday": 46
+   },
+   "NTSK": {
+    "nextDate": "2027-03-10",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 70.86,
+    "lastQuarter": "2026-10-31",
+    "forwardPE": 1005.37,
+    "dday": 81
+   },
    "AAPL": {
     "nextDate": "2027-01-28",
     "estimate": true,
@@ -43891,17 +44084,6 @@
     "forwardPE": 23.43,
     "dday": 53
    },
-   "NTSK": {
-    "nextDate": "2027-03-10",
-    "estimate": true,
-    "epsCount": 4,
-    "epsWins": 4,
-    "epsLosses": 0,
-    "lastSurprisePct": 70.86,
-    "lastQuarter": "2026-10-31",
-    "forwardPE": 1005.37,
-    "dday": 81
-   },
    "RBRK": {
     "nextDate": "2027-03-11",
     "estimate": true,
@@ -43923,17 +44105,6 @@
     "lastQuarter": "2026-09-30",
     "forwardPE": 4.91,
     "dday": 51
-   },
-   "ATEN": {
-    "nextDate": "2027-02-03",
-    "estimate": true,
-    "epsCount": 4,
-    "epsWins": 4,
-    "epsLosses": 0,
-    "lastSurprisePct": 14.81,
-    "lastQuarter": "2026-09-30",
-    "forwardPE": 34.69,
-    "dday": 46
    },
    "ALKS": {
     "nextDate": "2027-02-24",
@@ -44096,5 +44267,26 @@
     "dday": 66
    }
   }
+ },
+ "entryScoreMeta": {
+  "schema": 1,
+  "title": "🎯 100점 진입 점수 (A / B / PASS)",
+  "updated_at": "2026-12-19T17:57:47+09:00",
+  "rule": "자리 안전 30(당일 <+5% +15 · -5%↓ 급락 +5 · +5%↑ 추격 0 / 눌림·지지 +15 · 보통 +8 · 과열·저항 직전 0) · 신호 강도 25(5분봉 3/2/1 = 15/10/5 · 전략 중복 3+/2/1 = 10/7/3) · 수급·주도주 25(120선↑·3M+ +15 · 외인·기관 동반매도 아님 +10, 해당 없음 기본 +7) · 승률·일정 20(사후 채점 손익분기 초과 전략 +10 · 실적 임박(0~7일) 아님 +10)",
+  "grades": {
+   "A": "80점 이상 — 원칙 통과 · 검토",
+   "B": "60~79점 — 소액 · 눌림 대기",
+   "PASS": "60점 미만 — 보류 · 패스"
+  },
+  "breakEven": 66.7,
+  "belowBreakEven": [
+   "fib2"
+  ],
+  "counts": {
+   "A": 6,
+   "B": 15,
+   "PASS": 3
+  },
+  "note": "기존 스캔·일봉·사후채점·실적 데이터만 재사용(외부 API 추가 호출 0회) · 표시 전용 · 새 알림 없음"
  }
 }

@@ -267,6 +267,20 @@
   /* 📅 미국장 실적 — 7일 이내 임박 뱃지 · 종목 상세 창 실적 줄 */
   .pill.earn{color:#B45309;background:var(--amber-dim);font-weight:800}
   .pill.earn.today{color:#fff;background:var(--red);font-weight:800}
+  /* 🎯 100점 진입 점수 뱃지 — A급(초록↔파랑) · B급(노랑) · PASS(회색) */
+  .pill.esc-a{color:#fff;background:linear-gradient(135deg,#12B76A,#3182F6);font-weight:800;white-space:nowrap}
+  .pill.esc-b{color:#B45309;background:var(--amber-dim);font-weight:800;white-space:nowrap}
+  .pill.esc-pass{color:var(--ink3);background:#F2F4F6;font-weight:800;white-space:nowrap}
+  /* 종목 상세 창 — 진입 점수 1줄(점수·등급 + 가점/감점 사유) */
+  .cm-es{margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);font-size:10.5px;font-weight:700;color:var(--ink2);line-height:1.5;word-break:keep-all}
+  .cm-es.hidden{display:none}
+  .cm-es .es-h{font-size:11.5px;font-weight:800;color:var(--tx);white-space:nowrap;margin-right:4px}
+  .cm-es .es-h b{font-family:var(--num);font-weight:800;color:var(--tx)}
+  .cm-es .es-b{font-weight:800}
+  .cm-es .es-b.a{color:#0B5FBF}
+  .cm-es .es-b.b{color:#B45309}
+  .cm-es .es-b.p{color:var(--ink3)}
+  .cm-es .es-d{color:var(--ink3);font-weight:600}
   .cm-earn{margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:700;color:var(--ink2);line-height:1.45}
   .cm-earn.hidden{display:none}
   .cm-earn .er1{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
@@ -1340,6 +1354,7 @@
         <span class="cm-pos hidden" id="cmPos"></span>
       </div>
       <div class="cm-earn hidden" id="cmEarn"></div>
+      <div class="cm-es hidden" id="cmScore"></div>
       <div class="cm-tabs" id="cmTabs">
         <button type="button" data-dt="chart" aria-pressed="true">차트·자리</button>
         <button type="button" data-dt="past" aria-pressed="false">닮은 과거</button>
@@ -1515,7 +1530,9 @@
     metrics = metrics || [];
     var rsp = rsPill(sym);  /* 💪 지수 대비 강세 종목에만 붙는 배지 */
     if(rsp) badges = [rsp].concat(badges);
+    var esb = entryBadge(s);  /* 🎯 100점 진입 점수 — 겉면 뱃지 1개만 추가(감점 사유는 상세 창) */
     var face = badges.slice(0, 2), rest = badges.slice(2);
+    if(esb){ face = badges.length ? [badges[0], esb] : [esb]; rest = badges.slice(1); }
     var h = '<article class="card stock '+kind+(sym?' chartable':'')+'"'+data+'>';
     h += '<div class="srow1">';
     h += '<span class="mkt '+(mkt==='US'?'us':'kr')+'">'+(mkt==='US'?'US':'KR')+'</span>';
@@ -1621,6 +1638,52 @@
     if(!rows.length){ el.className = 'cm-earn hidden'; el.innerHTML = ''; return; }
     el.innerHTML = rows.join('');
     el.className = 'cm-earn';
+  }
+
+  /* ── 🎯 100점 진입 점수 — signals · 주문표 pick · 스캔 카드에 붙는 entryScore/entryGrade/entryBreakdown ──
+     A: 80점↑(원칙 통과·검토) · B: 60~79점(소액·눌림 대기) · PASS: 60점 미만(보류·패스) */
+  function entryGradeCls(g){ return g === 'A' ? 'esc-a' : (g === 'B' ? 'esc-b' : 'esc-pass'); }
+  function entryGradeTxt(g){ return g === 'A' ? 'A급' : (g === 'B' ? 'B급' : '패스'); }
+  function entryBadge(o){
+    if(!o || o.entryScore == null || isNaN(o.entryScore)) return '';
+    var g = (o.entryGrade === 'A' || o.entryGrade === 'B') ? o.entryGrade : 'PASS';
+    var sc = Math.round(Number(o.entryScore));
+    var txt = g === 'PASS' ? '🎯 ' + sc + '점 패스' : '🎯 ' + sc + '점 ' + g;
+    var tip = '진입 점수 ' + sc + '/100 · ' + entryGradeTxt(g)
+      + (g === 'A' ? ' (원칙 통과 · 검토)' : (g === 'B' ? ' (소액 · 눌림 대기)' : ' (보류 · 패스)'))
+      + (o.entryBreakdown ? ' — ' + o.entryBreakdown : '');
+    return '<span class="pill ' + entryGradeCls(g) + '" title="' + esc(tip) + '">' + esc(txt) + '</span>';
+  }
+  function entryOf(sym){
+    if(!sym || typeof DATA === 'undefined' || !DATA) return null;
+    var best = null;
+    function take(o){
+      if(o && o.symbol === sym && o.entryScore != null && (!best || Number(o.entryScore) > Number(best.entryScore))) best = o;
+    }
+    var ab = DATA.alertBoard || {};
+    (ab.signals || []).forEach(take);
+    ((ab.orderBoard && ab.orderBoard.picks) || []).forEach(take);
+    var vcp = DATA.vcp || {};
+    (vcp.kr || []).forEach(take); (vcp.us || []).forEach(take);
+    (DATA.coil || []).forEach(take);
+    ((DATA.surgeKosdaq) || []).forEach(take); ((DATA.surgeKospi) || []).forEach(take); ((DATA.surgeUs) || []).forEach(take);
+    var ps = DATA.preSurge || {};
+    Object.keys(ps).forEach(function(k){ (ps[k] || []).forEach(take); });
+    var fib = DATA.fibBB || {};
+    (fib.cond1 || []).forEach(take); (fib.cond2 || []).forEach(take);
+    return best;
+  }
+  function renderEntryScore(sym){
+    var el = $('#cmScore');
+    if(!el) return;
+    var o = entryOf(sym);
+    if(!o){ el.className = 'cm-es hidden'; el.innerHTML = ''; return; }
+    var g = (o.entryGrade === 'A' || o.entryGrade === 'B') ? o.entryGrade : 'PASS';
+    var gc = g === 'A' ? 'a' : (g === 'B' ? 'b' : 'p');
+    el.innerHTML = '<span class="es-h">🎯 진입 점수 <b>' + Math.round(Number(o.entryScore)) + '점</b>'
+      + ' <span class="es-b ' + gc + '">(' + entryGradeTxt(g) + ')</span></span>'
+      + (o.entryBreakdown ? ' <span class="es-d">— ' + esc(o.entryBreakdown) + '</span>' : '');
+    el.className = 'cm-es';
   }
 
   /* ── 🗂️ 종목별 소속 테마 뱃지 (네이버 테마 역맵 · 참고 표시 전용 · 필터·알림에 쓰지 않음) ── */
@@ -2983,6 +3046,7 @@
       }
     }
     renderEarn(t.sym);
+    renderEntryScore(t.sym);
     renderDetail(t.sym);
     $$('#cmIndSeg button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-i') === cmIndi)); });
     $$('#cmPeriodSeg button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-p') === cmPeriod)); });
@@ -3360,7 +3424,7 @@
       + '<div style="min-width:0;flex:1"><div class="ab-nm">'+esc(s.name)+'</div>'
       + '<div class="ab-sub">'+esc(s.symbol||'')+bsMini(s.symbol)+'</div></div>'
       + '<div class="ab-px">'+price(s.price, mkt)+abChg(s.chg)+'</div></div>'
-      + '<div class="ab-badges">'+earnBadge(s.symbol)+star+gate+first+abM5(s.m5)+rsPill(s.symbol)+sigPb(s.symbol)+lbPills(s).join('')+consensusPill(s.symbol, s.price)+'</div>'
+      + '<div class="ab-badges">'+entryBadge(s)+earnBadge(s.symbol)+star+gate+first+abM5(s.m5)+rsPill(s.symbol)+sigPb(s.symbol)+lbPills(s).join('')+consensusPill(s.symbol, s.price)+'</div>'
       + themeRow(s)
       + (s.line?'<div class="ab-line">'+esc(s.line)+'</div>':'')
       + det
@@ -3411,6 +3475,7 @@
     var mkt = p.market || 'KR';
     var sp = (p.stop_pct!=null && !isNaN(p.stop_pct)) ? signed(p.stop_pct,1) : '';
     var tp = (p.target_pct!=null && !isNaN(p.target_pct)) ? signed(p.target_pct,1) : '';
+    var esb = entryBadge(p);
     return '<article class="card op chartable"'+abAttr(p)+'>'
       + '<div class="op-top"><span class="op-rank">'+(i+1)+'픽</span>'
       + '<span class="mkt '+mkt.toLowerCase()+'">'+mkt+'</span>'
@@ -3423,7 +3488,7 @@
       + '<div class="op-c tp"><span class="k">익절 목표</span><b>'+esc(p.target_label||'—')+'</b><span class="s">'+esc(tp+(p.target_note?' · '+p.target_note:''))+'</span></div>'
       + '<div class="op-c qty"><span class="k">100만 원 수량</span><b>'+esc(p.qty_label||'—')+'</b><span class="s">'+esc(p.amount_label||'')+'</span></div>'
       + '</div>'
-      + ((earnBadge(p.symbol) || rrBadge(p) || pbBadge(p.pullback)) ? '<div class="op-tags">' + earnBadge(p.symbol) + rrBadge(p) + pbBadge(p.pullback) + '</div>' : '')
+      + ((earnBadge(p.symbol) || esb || rrBadge(p) || pbBadge(p.pullback)) ? '<div class="op-tags">' + esb + earnBadge(p.symbol) + rrBadge(p) + pbBadge(p.pullback) + '</div>' : '')
       + themeRow(p)
       + (p.why ? '<div class="op-why">'+esc(p.why)+'</div>' : '')
       + (p.line ? '<details class="more"><summary>근거 지표 <span class="c3">▾</span></summary><div class="op-why"><span class="ln">'+esc(p.line)+'</span></div></details>' : '')
