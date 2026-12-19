@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>블랙록 5분기 연속 매수 — 진짜 확신 종목</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&family=Noto+Sans+KR:wght@300;400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:#F5F0E8; --parch:#EDE8DC; --gold:#B8860B; --gold2:#DAA520; --gold-lt:#F5E099;
+  --ink:#1A1410; --ink2:#3D3328; --red:#8B1A1A; --green:#1A5C2A; --blue:#0D2545;
+  --copper:#B87333; --shadow:rgba(26,20,16,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--cream);color:var(--ink);font-family:'Noto Sans KR',sans-serif;font-size:14px;line-height:1.7;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.025'/%3E%3C/svg%3E");}
+
+/* ── HEADER ── */
+.hd{background:var(--ink);padding:52px 40px 44px;border-bottom:4px solid var(--gold);position:relative;overflow:hidden;}
+.hd::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 80px,rgba(184,134,11,.04) 80px,rgba(184,134,11,.04) 81px);}
+.hd-inner{max-width:980px;margin:0 auto;position:relative;}
+.hd-tag{font-size:11px;font-weight:700;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:16px;}
+h1{font-family:'Noto Serif KR',serif;font-size:clamp(26px,3.5vw,48px);font-weight:900;color:#fff;line-height:1.2;margin-bottom:14px;}
+h1 em{color:var(--gold2);font-style:normal;}
+.sub{font-size:15px;color:rgba(245,240,232,.7);border-left:3px solid var(--gold);padding-left:16px;max-width:640px;margin-bottom:28px;}
+.chips{display:flex;flex-wrap:wrap;gap:12px;}
+.chip{background:rgba(184,134,11,.18);border:1px solid rgba(184,134,11,.4);color:var(--gold-lt);padding:4px 14px;border-radius:2px;font-size:11px;letter-spacing:1px;}
+
+/* ── SUMMARY ROW ── */
+.sumrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));background:var(--parch);border-bottom:3px solid var(--gold);}
+.sum{padding:28px 20px;text-align:center;border-right:1px solid rgba(184,134,11,.2);}
+.sum:last-child{border-right:none;}
+.sum.dark{background:var(--ink);}
+.sv{font-family:'Bebas Neue',sans-serif;font-size:40px;color:var(--gold);line-height:1;margin-bottom:4px;}
+.sum.dark .sv{color:var(--gold2);}
+.sl{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ink2);}
+.sum.dark .sl{color:rgba(245,240,232,.65);}
+
+/* ── CONTAINER ── */
+.wrap{max-width:980px;margin:0 auto;padding:0 20px;}
+
+/* ── SECTION ── */
+.sec{padding:52px 0 36px;border-bottom:1px solid rgba(184,134,11,.18);}
+.sec-num{font-family:'Bebas Neue',sans-serif;font-size:72px;color:rgba(184,134,11,.1);line-height:1;margin-bottom:-18px;}
+.sec-title{font-family:'Noto Serif KR',serif;font-size:24px;font-weight:700;margin-bottom:6px;}
+.sec-title::after{content:'';display:block;width:44px;height:3px;background:var(--gold);margin-top:9px;}
+.sec-sub{font-size:13px;color:var(--ink2);margin:14px 0 24px;}
+
+/* ── ANALOGY ── */
+.ana{background:var(--gold-lt);border-left:5px solid var(--gold);padding:18px 22px;border-radius:0 4px 4px 0;margin:20px 0;font-size:13px;}
+.ana-t{font-weight:700;color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:7px;}
+/* ── CONVICTION TABLE ── */
+.tbl-wrap{overflow-x:auto;margin:20px 0;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+thead tr{background:var(--ink);color:var(--gold-lt);}
+thead th{padding:12px 14px;text-align:right;font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:1px;white-space:nowrap;}
+thead th:first-child{text-align:left;}
+tbody tr{border-bottom:1px solid rgba(184,134,11,.12);}
+tbody tr:nth-child(even){background:rgba(184,134,11,.04);}
+tbody tr:hover{background:var(--gold-lt);}
+td{padding:10px 14px;text-align:right;vertical-align:middle;}
+td:first-child{text-align:left;font-weight:500;}
+.sym{font-family:'Bebas Neue',sans-serif;font-size:15px;color:var(--gold);margin-right:6px;}
+.val-b{font-weight:700;color:var(--ink);}
+.up{color:var(--green);font-weight:700;}
+.accel{background:rgba(26,92,42,.15);color:var(--green);font-weight:700;padding:2px 8px;border-radius:3px;}
+.tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:2px;white-space:nowrap;display:inline-block;margin-top:2px;}
+.t-def{background:rgba(13,37,69,.1);color:var(--blue);}
+.t-nrg{background:rgba(139,74,10,.1);color:#8B4A0A;}
+.t-ai{background:rgba(44,62,6,.1);color:#2C3E06;}
+.t-reit{background:rgba(80,20,80,.1);color:#501450;}
+.t-min{background:rgba(184,115,51,.15);color:var(--copper);}
+.t-hc{background:rgba(0,100,100,.1);color:#006464;}
+
+/* ── CHART BARS (spark) ── */
+.spark{display:flex;align-items:flex-end;gap:2px;height:28px;padding:2px 0;}
+.bar{width:12px;background:var(--gold);border-radius:1px 1px 0 0;min-height:2px;position:relative;}
+.bar:last-child{background:var(--green);}
+
+/* ── THEME GRID ── */
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:24px 0;}
+.tc{background:#fff;border:1px solid rgba(184,134,11,.2);border-radius:4px;overflow:hidden;}
+.tc-head{padding:14px 18px;font-family:'Noto Serif KR',serif;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;}
+.tc-head.def{background:#0D2545;color:#fff;}
+.tc-head.nrg{background:#5A2A00;color:#fff;}
+.tc-head.ai{background:#1A3A00;color:#fff;}
+.tc-head.reit{background:#3A0050;color:#fff;}
+.tc-head.min{background:#5A3000;color:#fff;}
+.tc-body{padding:14px 18px;}
+.tc-item{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(184,134,11,.1);gap:8px;}
+.tc-item:last-child{border:none;}
+.tc-name{font-size:12px;font-weight:500;flex:1;}
+.tc-val{font-family:'Bebas Neue',sans-serif;font-size:14px;color:var(--gold);white-space:nowrap;}
+.tc-pct{font-size:11px;color:var(--green);font-weight:700;white-space:nowrap;}
+
+/* ── SIGNAL BOX ── */
+.sig-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:20px 0;}
+.sig{background:#fff;border-top:4px solid var(--gold);border:1px solid rgba(184,134,11,.2);border-top:4px solid var(--gold);padding:20px;border-radius:0 0 4px 4px;}
+.sig.red{border-top-color:var(--red);}
+.sig.green{border-top-color:var(--green);}
+.sig-title{font-family:'Noto Serif KR',serif;font-weight:700;font-size:15px;margin-bottom:8px;}
+.sig-num{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--green);}
+.sig.red .sig-num{color:var(--red);}
+.sig-desc{font-size:12px;color:var(--ink2);margin-top:6px;}
+
+/* ── ACCEL TABLE ── */
+.accel-wrap{margin:24px 0;}
+.accel-item{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#fff;border:1px solid rgba(184,134,11,.15);margin-bottom:8px;border-radius:3px;border-left:4px solid var(--green);}
+.accel-name{flex:1;font-weight:600;font-size:13px;}
+.accel-bars{display:flex;gap:4px;align-items:flex-end;height:24px;}
+.accel-bar{width:16px;background:rgba(184,134,11,.3);border-radius:2px 2px 0 0;}
+.accel-bar.last{background:var(--green);}
+.accel-q{font-size:11px;color:var(--ink2);white-space:nowrap;}
+.accel-big{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--green);}
+
+/* ── DISCLAIMER ── */
+.disc{background:var(--ink);color:rgba(245,240,232,.55);padding:24px 40px;font-size:12px;text-align:center;line-height:1.9;border-top:3px solid var(--gold);}
+@media(max-width:640px){.hd{padding:36px 18px;}.wrap{padding:0 14px;}.accel-item{flex-wrap:wrap;}}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <div class="hd-inner">
+    <div class="hd-tag">🎯 확신 매수 분석 | 블랙록 5분기 연속 | 2026.05.14</div>
+    <h1>작년 4분기 내내<br>이번 분기까지 — <em>단 한 번도 안 판 종목들</em></h1>
+    <p class="sub">Q1 2025 → Q2 → Q3 → Q4 → Q1 2026까지 5분기 연속 주수를 늘린 종목만 추려냈다. 이것이 블랙록의 진짜 "확신" 목록이다.</p>
+    <div class="chips">
+      <span class="chip">📊 5분기 전수 비교</span>
+      <span class="chip">✅ 연속 매수 확인</span>
+      <span class="chip">🔍 ETF 제외 실질 포지션</span>
+      <span class="chip">⚡️ Q1 2026 신규 데이터 적용</span>
+    </div>
+  </div>
+</div>
+
+<!-- SUMMARY -->
+<div class="sumrow">
+  <div class="sum dark"><div class="sv">583</div><div class="sl">전체 연속매수 종목</div></div>
+  <div class="sum"><div class="sv">81</div><div class="sl">$1B이상 핵심 종목</div></div>
+  <div class="sum dark"><div class="sv">5Q</div><div class="sl">단 한 번도 안 팔았다</div></div>
+  <div class="sum"><div class="sv">117%</div><div class="sl">SM Energy 5Q 누적 증가율</div></div>
+  <div class="sum dark"><div class="sv">+55%</div><div class="sl">Bloom Energy 5Q 누적</div></div>
+</div>
+
+<div class="wrap">
+
+<!-- SEC 01 -->
+<div class="sec">
+  <div class="sec-num">01</div>
+  <h2 class="sec-title">이게 왜 중요한가 — 5분기 연속의 의미</h2>
+  <p class="sec-sub">단순 보유 vs 지속 추가매수의 차이</p>
+
+  <div class="ana">
+    <div class="ana-t">💡 쉬운 비유</div>
+    <strong>5분기 연속 매수 = 식당에 5번 연속 찾아간 손님이다.</strong><br>
+    한 번 가는 건 우연일 수 있다. 두 번은 좋아하는 것. 하지만 분기마다 — 경기가 좋든 나쁘든, 주가가 오르든 내리든 — 매번 더 사는 것은 "이 종목은 장기 구조 수혜자"라는 기관의 공식 선언이다.<br><br>
+    2025년은 DeepSeek 쇼크, 관세 전쟁, 금리 불확실성이 모두 겹친 해였다. 그 모든 혼란 속에서도 단 한 분기도 빠짐없이 늘린 종목 — 그것이 블랙록의 <strong>진짜 확신 포지션</strong>이다.
+  </div>
+
+  <div class="sig-grid">
+    <div class="sig green">
+      <div class="sig-title">5분기 = 15개월 연속 추가매수</div>
+      <div class="sig-num">583종목</div>
+      <div class="sig-desc">전체 포트폴리오 중 583개 종목이 Q1 2025부터 Q1 2026까지 단 한 분기도 주수가 줄지 않았다. 이 중 ETF·인덱스 제외 $1B 이상 실질 포지션은 81개.</div>
+    </div>
+    <div class="sig">
+      <div class="sig-title">가장 공격적인 연속 매수</div>
+      <div class="sig-num">+3,651%</div>
+      <div class="sig-desc">CoreWeave (AI 클라우드) — Q1 2025 신규 진입 후 5분기 연속 추가. 단, 아직 소규모 포지션. 방향성 확인용.</div>
+    </div>
+    <div class="sig green">
+      <div class="sig-title">핵에너지 연속 매수 확인</div>
+      <div class="sig-num">+976%</div>
+      <div class="sig-desc">Oklo Inc (소형 원자로) — 5분기 연속 추가. NuScale도 +88.1% 연속. 원자력이 AI 전력 해법으로 부상하는 구조를 초기부터 포지셔닝.</div>
+    </div>
+    <div class="sig">
+      <div class="sig-title">비트코인 ETF도 5분기 연속</div>
+      <div class="sig-num">+137%</div>
+      <div class="sig-desc">iShares Bitcoin Trust (IBIT) — 블랙록이 자체 출시한 비트코인 ETF를 5분기 연속 추가매수. 디지털 달러 생태계 구축의 일환.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SEC 02 — THEME GRID -->
+<div class="sec">
+  <div class="sec-num">02</div>
+  <h2 class="sec-title">테마별 5분기 연속 매수 종목</h2>
+  <p class="sec-sub">$1B 이상 포지션만 | 5Q 누적 증가율 기준</p>
+
+  <div class="theme-grid">
+
+    <!-- 방위·항공우주 -->
+    <div class="tc">
+      <div class="tc-head def">🛡 방위·항공우주</div>
+      <div class="tc-body">
+        <div class="tc-item">
+          <div class="tc-name"><span class="sym">GEV</span>GE Aerospace</div>
+          <div>
+            <div class="tc-val">$25.8B</div>
+            <div class="tc-pct">5Q: +10.8%</div>
+          </div>
+        </div>
+        <div class="tc-item">
+          <div class="tc-name"><span class="sym">RTX</span>RTX Corporation</div>
+          <div>
+            <div class="tc-val">$21.0B</div>
+            <div class="tc-pct">5Q: +11.0%</div>
+          </div>
+        </div>
+        <div class="tc-item">
+          <div class="tc-name"><span class="sym">OSK</span>Oshkosh Corp — 군용차량·방위</div>
+          <div>
+            <div class="tc-val">$1.1B</div>
+            <div class="tc-pct">5Q: +21.1%</div>
+          </div>
+        </div>
+        <p style="font-size:12px;color:var(--ink2);margin-top:10px;">중동 분쟁 장기화 → 방위 예산 증가. GE Aerospace(엔진), RTX(미사일·레이더), Oshkosh(군용트럭) — 전쟁 3각 편대.</p>
+      </div>
+    </div>
+<!-- 에너지 인프라 -->
+    <div class="tc">
+      <div class="tc-head nrg">⚡️ 에너지 인프라·전력</div>
+      <div class="tc-body">
+        <div class="tc-item">
+          <div class="tc-name"><span class="sym">GEV</span>GE Vernova — AI전력 터빈</div>
+          <div><div class="tc-val">$18.2B</div><div class="tc-pct">5Q: +9.6%</div></div>
+        </div>
+        <div class="tc-item">
+          <div class="tc-name"><span class="sym">NEE</span>NextEra Energy</div>
+          <div><div class="tc-val">$16.6B</div><div class="tc-pct">5Q: +9.8%</div></div>
+        </div>
+        <div class="tc-item">
+          <div class="tc-name"><span class="sym">BE</span>Bloom Energy — 연료전지</div>
+          <div><div class="tc-val">$3.4B</div><div class="tc-pct">5Q: <strong style="color:var(--green)">+54.8%</strong></div></div>
+        </div>
+        <div class="tc-item">
+          <div class="tc-name"><span class="sym">DTE</span>DTE Energy</div>
+          <div><div class="tc-val">$3.3B</div><div class="tc-pct">5Q: +31.4%</div></div>
+        </div>
+        <div class="tc-item">
+          <div class="tc-name"><span class="sym">D</span>Dominion Energy</div>
+          <div><div class="tc-val">$5.0B</div><div class="tc-pct">5Q: +14.3%</div></div>
+        </div>
+        <p style="font-size:12px;color:var(--ink2);margin-top:10px;">AI 데이터센터 전력 수요 폭증 → 미국 전력 인프라 전 종목 동시 연속 매수. Bloom Energy는 수소 연료전지 — 신재생+분산발전.</p>
+      </div>
+    </div>
+
+    <!-- AI·사이버보안 -->
+    <div class="tc">
+      <div class="tc-head ai">🤖 AI·사이버보안·반도체</div>
+      <div class="tc-body">
+        <div class="tc-item">
+          <div class="tc-name"><span class="sym">PANW</span>Palo Alto Networks</div>
+          <div><div class="tc-val">$11.6B</div><div class="tc-pct">5Q: <strong style="color:var(--green)">+36.1%</strong></div></div>
+        </div>
+        <div class="tc-item">
+          <div class="tc-name"><span class="sym">CRWD</span>CrowdStrike</div>
+          <div><div class="tc-val">$8.3B</div><div class="tc-pct">5Q: +10.3%</div></div>
+        </div>
+        <div class="tc-item">
+          <div class="tc-name"><span class="sym">MPWR</span>Monolithic Power — AI 전원IC</div>
+          <div><div class="tc-val">$6.6B</div><div class="tc-pct">5Q: +23.6%</div></div>
+        </div>
+        <div class="tc-item">
+          <div class="tc-name"><span class="sym">DDOG</span>Datadog — AI 모니터링</div>
+          <div><div class="tc-val">$4.2B</div><div class="tc-pct">5Q: <strong style="color:var(--green)">+75.7%</strong></div></div>
+        </div>
+        <div class="tc-item">
+          <div class="tc-name"><span class="sym">MACOM</span>MACOM — RF 반도체</div>
+          <div><div class="tc-val">$1.9B</div><div class="tc-pct">5Q: +50.8%</div></div>
+        </div>
+        <p style="font-size:12px;color:var(--ink2);margin-top:10px;">Palo Alto·CrowdStrike: AI 시대 사이버보안 의무화. MPWR: AI 서버 전원 관리 칩 독점. Datadog: AI 인프라 모니터링.</p>
+      </div>
+    </div>
+<!-- 광물·에너지 생산 -->
+    <div class="tc">
+      <div class="tc-head min">🪨 광물·에너지 생산</div>
+      <div class="tc-body">
+        <div class="tc-item">
+          <div class="tc-name"><span class="sym">CDE</span>Coeur Mining — 금·은</div>
+          <div><div class="tc-val">$1.9B</div><div class="tc-pct">5Q: <strong style="color:var(--green)">+69.9%</strong></div></div>
+        </div>
+        <div class="tc-item">
+          <div class="tc-name"><span class="sym">SM</span>SM Energy — 셰일</div>
+          <div><div class="tc-val">$1.2B</div><div class="tc-pct">5Q: <strong style="color:var(--green)">+117%</strong></div></div>
+        </div>
+        <div class="tc-item">
+          <div class="tc-name"><span class="sym">OXY</span>Occidental Pete — 버핏 동행</div>
+          <div><div class="tc-val">$3.4B</div><div class="tc-pct">5Q: +22.2%</div></div>
+        </div>
+        <div class="tc-item">
+          <div class="tc-name"><span class="sym">CTRA</span>Coterra Energy — LNG</div>
+          <div><div class="tc-val">$2.2B</div><div class="tc-pct">5Q: +17.2%</div></div>
+        </div>
+        <p style="font-size:12px;color:var(--ink2);margin-top:10px;">SM Energy +117% — 5분기 내내 가장 공격적. 모두 미국산 에너지 주권 테마. OXY는 버핏도 동시 매집.</p>
+      </div>
+    </div>
+
+    <!-- 리츠 -->
+    <div class="tc">
+      <div class="tc-head reit">🏢 리츠·인프라 부동산</div>
+      <div class="tc-body">
+        <div class="tc-item">
+          <div class="tc-name"><span class="sym">WELL</span>Welltower — 의료 REIT</div>
+          <div><div class="tc-val">$14.6B</div><div class="tc-pct">5Q: +12.8%</div></div>
+        </div>
+        <div class="tc-item">
+          <div class="tc-name"><span class="sym">PLD</span>Prologis — 물류창고</div>
+          <div><div class="tc-val">$13.3B</div><div class="tc-pct">5Q: +8.4%</div></div>
+        </div>
+        <div class="tc-item">
+          <div class="tc-name"><span class="sym">DLR</span>Digital Realty — 데이터센터</div>
+          <div><div class="tc-val">$7.1B</div><div class="tc-pct">5Q: +9.3%</div></div>
+        </div>
+        <div class="tc-item">
+          <div class="tc-name"><span class="sym">O</span>Realty Income</div>
+          <div><div class="tc-val">$6.6B</div><div class="tc-pct">5Q: +16.3%</div></div>
+        </div>
+        <p style="font-size:12px;color:var(--ink2);margin-top:10px;">고령화(의료REIT) + 이커머스(물류) + AI 데이터센터(DLR) — 세 가지 구조 트렌드의 물리 인프라 수혜.</p>
+      </div>
+    </div>
+
+    <!-- 특이 종목 -->
+    <div class="tc">
+      <div class="tc-head" style="background:#4A1A00;color:#fff;">⭐️ 특이 주목 종목</div>
+      <div class="tc-body">
+        <div class="tc-item">
+          <div class="tc-name"><span class="sym">WESC</span>WESCO International — 전기·데이터센터 유통</div>
+          <div><div class="tc-val">$2.6B</div><div class="tc-pct">5Q: +111%</div></div>
+        </div>
+        <div class="tc-item">
+          <div class="tc-name"><span class="sym">J</span>Jacobs Solutions — 인프라 EPC</div>
+          <div><div class="tc-val">$1.3B</div><div class="tc-pct">5Q: +23.2%</div></div>
+        </div>
+        <div class="tc-item">
+          <div class="tc-name"><span class="sym">CHART</span>Chart Industries — LNG 장비</div>
+          <div><div class="tc-val">$1.5B</div><div class="tc-pct">5Q: +40.7%</div></div>
+        </div>
+        <div class="tc-item">
+          <div class="tc-name"><span class="sym">RDDT</span>Reddit Inc</div>
+          <div><div class="tc-val">$1.0B</div><div class="tc-pct">5Q: +77.4%</div></div>
+        </div>
+        <p style="font-size:12px;color:var(--ink2);margin-top:10px;">WESCO: 전기배선·데이터센터 케이블 유통사 — AI 인프라 물류망 핵심. Chart: LNG 냉각·저장 탱크 → 에너지 수출 수혜.</p>
+      </div>
+    </div>
+
+  </div><!-- /theme-grid -->
+</div>
+
+<!-- SEC 03 — ACCELERATION TABLE -->
+<div class="sec">
+  <div class="sec-num">03</div>
+  <h2 class="sec-title">가속 신호 — 마지막 분기에 가장 크게 산 종목들</h2>
+  <p class="sec-sub">5분기 연속이면서 Q4→Q1 2026 증가율이 가장 높은 종목 = "지금 이 순간 가장 급하게 사고 있는 것"</p>
+
+  <div class="ana">
+    <div class="ana-t">💡 왜 가속이 중요한가</div>
+    5분기 연속 매수도 중요하지만, <strong>최근 분기에 더 크게 사고 있는 것</strong>이 더 의미 있다. 투자자가 확신이 높아질수록 비중을 늘린다. 아래는 "이미 1-4분기 내내 샀는데 마지막 분기에 가장 크게 베팅한" 종목들이다.
+  </div>
+<div class="accel-wrap">
+
+    <div class="accel-item" style="border-left-color:#B8860B;">
+      <div class="accel-name"><span class="sym">CDE</span>Coeur Mining <span class="tag t-min">금·은 광산</span></div>
+      <div class="accel-bars">
+        <div class="accel-bar" style="height:5px;" title="Q1→Q2 +1.8%"></div>
+        <div class="accel-bar" style="height:40px;" title="Q2→Q3 +15%"></div>
+        <div class="accel-bar" style="height:3px;" title="Q3→Q4 +0.2%"></div>
+        <div class="accel-bar last" style="height:60px;" title="Q4→Q1 +44.8%"></div>
+      </div>
+      <div class="accel-q">Q1→Q2 +1.8% / Q2→Q3 +15.0% / Q3→Q4 +0.2%</div>
+      <div class="accel-big">Q4→Q1 ↑+44.8%</div>
+    </div>
+
+    <div class="accel-item">
+      <div class="accel-name"><span class="sym">PANW</span>Palo Alto Networks <span class="tag t-ai">AI 사이버보안</span></div>
+      <div class="accel-bars">
+        <div class="accel-bar" style="height:4px;"></div>
+        <div class="accel-bar" style="height:14px;"></div>
+        <div class="accel-bar" style="height:35px;"></div>
+        <div class="accel-bar last" style="height:60px;"></div>
+      </div>
+      <div class="accel-q">Q1→Q2 +0.9% / Q2→Q3 +3.2% / Q3→Q4 +7.7%</div>
+      <div class="accel-big">Q4→Q1 ↑+21.3%</div>
+    </div>
+
+    <div class="accel-item">
+      <div class="accel-name"><span class="sym">DDOG</span>Datadog <span class="tag t-ai">AI 모니터링·관측</span></div>
+      <div class="accel-bars">
+        <div class="accel-bar" style="height:4px;"></div>
+        <div class="accel-bar" style="height:60px;"></div>
+        <div class="accel-bar" style="height:10px;"></div>
+        <div class="accel-bar last" style="height:55px;"></div>
+      </div>
+      <div class="accel-q">Q1→Q2 +3.3% / Q2→Q3 +31.4% / Q3→Q4 +4.0%</div>
+      <div class="accel-big">Q4→Q1 ↑+24.4%</div>
+    </div>
+
+    <div class="accel-item" style="border-left-color:#5A2A00;">
+      <div class="accel-name"><span class="sym">DTE</span>DTE Energy <span class="tag t-nrg">전력 유틸리티</span></div>
+      <div class="accel-bars">
+        <div class="accel-bar" style="height:3px;"></div>
+        <div class="accel-bar" style="height:3px;"></div>
+        <div class="accel-bar" style="height:22px;"></div>
+        <div class="accel-bar last" style="height:52px;"></div>
+      </div>
+      <div class="accel-q">Q1→Q2 +1.2% / Q2→Q3 +0.6% / Q3→Q4 +8.1%</div>
+      <div class="accel-big">Q4→Q1 ↑+19.5%</div>
+    </div>
+
+    <div class="accel-item" style="border-left-color:#5A2A00;">
+      <div class="accel-name"><span class="sym">EVGY</span>Evergy Inc <span class="tag t-nrg">전력 유틸리티</span></div>
+      <div class="accel-bars">
+        <div class="accel-bar" style="height:44px;"></div>
+        <div class="accel-bar" style="height:20px;"></div>
+        <div class="accel-bar" style="height:12px;"></div>
+        <div class="accel-bar last" style="height:30px;"></div>
+      </div>
+      <div class="accel-q">Q1→Q2 +16.4% / Q2→Q3 +7.3% / Q3→Q4 +4.6%</div>
+      <div class="accel-big">Q4→Q1 ↑+11.4%</div>
+    </div>
+
+    <div class="accel-item">
+      <div class="accel-name"><span class="sym">MACOM</span>MACOM Tech Solutions <span class="tag t-ai">RF·광통신 반도체</span></div>
+      <div class="accel-bars">
+        <div class="accel-bar" style="height:5px;"></div>
+        <div class="accel-bar" style="height:40px;"></div>
+        <div class="accel-bar" style="height:13px;"></div>
+        <div class="accel-bar last" style="height:27px;"></div>
+      </div>
+      <div class="accel-q">Q1→Q2 +2.8% / Q2→Q3 +20.8% / Q3→Q4 +6.7%</div>
+      <div class="accel-big">Q4→Q1 ↑+13.8%</div>
+    </div>
+<div class="accel-item">
+      <div class="accel-name"><span class="sym">KEYS</span>Keysight Technologies <span class="tag t-ai">테스트·측정 장비</span></div>
+      <div class="accel-bars">
+        <div class="accel-bar" style="height:22px;"></div>
+        <div class="accel-bar" style="height:10px;"></div>
+        <div class="accel-bar" style="height:16px;"></div>
+        <div class="accel-bar last" style="height:36px;"></div>
+      </div>
+      <div class="accel-q">Q1→Q2 +4.3% / Q2→Q3 +1.9% / Q3→Q4 +3.2%</div>
+      <div class="accel-big">Q4→Q1 ↑+7.0%</div>
+    </div>
+
+    <div class="accel-item" style="border-left-color:#5A2A00;">
+      <div class="accel-name"><span class="sym">SM</span>SM Energy <span class="tag t-min">셰일 오일·가스</span></div>
+      <div class="accel-bars">
+        <div class="accel-bar" style="height:20px;"></div>
+        <div class="accel-bar" style="height:4px;"></div>
+        <div class="accel-bar" style="height:4px;"></div>
+        <div class="accel-bar last" style="height:60px;"></div>
+      </div>
+      <div class="accel-q">Q1→Q2 +12.4% / Q2→Q3 +2.4% / Q3→Q4 +2.7%</div>
+      <div class="accel-big">Q4→Q1 ↑+83.6%</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SEC 04 — FULL TABLE TOP 50 -->
+<div class="sec">
+  <div class="sec-num">04</div>
+  <h2 class="sec-title">전체 상위 50개 리스트</h2>
+  <p class="sec-sub">ETF 제외 $1B 이상 | Q1 2026 현재 잔고 기준 정렬</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="text-align:left;">종목명</th>
+          <th>잔고($B)</th>
+          <th>5Q 누적</th>
+          <th>Q1→Q2</th>
+          <th>Q2→Q3</th>
+          <th>Q3→Q4</th>
+          <th>Q4→Q1↑</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SEC 05 — INTERPRETATION -->
+<div class="sec">
+  <div class="sec-num">05</div>
+  <h2 class="sec-title">엘리트 해석 — 5분기 연속이 말하는 것</h2>
+
+  <div class="sig-grid">
+    <div class="sig green">
+      <div class="sig-title">🛡 방위 = 장기 구조 테마 확정</div>
+      <div class="sig-num" style="font-size:22px;">GE Aerospace + RTX</div>
+      <div class="sig-desc">2025년 내내 분쟁이 심화됐고 2026년에도 지속. 방위 예산 증가는 1-2년 이슈가 아니다. 5분기 연속은 "이 전쟁이 길다"는 블랙록의 판단.</div>
+    </div>
+    <div class="sig">
+      <div class="sig-title">⚡️ 전력 인프라 = AI + 에너지 주권 교차점</div>
+      <div class="sig-num" style="font-size:22px;">10개 전력주 동시</div>
+      <div class="sig-desc">NextEra·Duke·Dominion·DTE·Xcel·WEC·CMS·FirstEnergy·AEP·Ameren — 전력 유틸리티를 거의 전부 5분기 연속 사고 있다. AI 데이터센터는 전기가 먼저다.</div>
+    </div>
+    <div class="sig green">
+      <div class="sig-title">🔒 AI 보안 = 의무 지출 구조</div>
+      <div class="sig-num" style="font-size:22px;">Palo Alto +36%</div>
+      <div class="sig-desc">기업이 AI를 도입할수록 사이버 공격 표면이 커진다. 사이버보안 지출은 불경기에도 줄지 않는 "필수 지출". 5분기 연속은 이 구조를 이해한 결과.</div>
+    </div>
+    <div class="sig">
+      <div class="sig-title">🪨 에너지 생산 = 미국 에너지 주권의 핏줄</div>
+      <div class="sig-num" style="font-size:22px;">SM +117% 5분기</div>
+      <div class="sig-desc">SM Energy, Occidental, Coterra — 미국 국내 에너지 생산주를 5분기 내내 샀다. 이것은 "중동 의존에서 탈출"하는 미국 에너지 독립 정책의 수혜 포지션이다.</div>
+    </div>
+  </div>
+
+  <div class="ana" style="margin-top:24px;">
+    <div class="ana-t">🎯 결론 — 5분기 연속이 말하는 한 문장</div>
+    블랙록의 5분기 연속 매수 목록은 <strong>"AI가 작동하려면 필요한 모든 것"</strong>과 <strong>"전쟁이 길어질수록 필요한 모든 것"</strong>으로 정확히 나뉜다.<br><br>
+    전력(유틸리티) + 방위(RTX·GE Aerospace) + 냉각·전원(Monolithic Power·MACOM) + 데이터센터 모니터링(Datadog) + 에너지 생산(SM·OXY) + 물리 인프라 유통(WESCO) — 이 모두가 5분기 한 번도 빠짐없이 산 것들이다.<br><br>
+    <strong>그들은 AI를 "소프트웨어 혁명"이 아닌 "물리 인프라 혁명"으로 보고 있다.</strong>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<div class="disc">
+  본 분석은 SEC 13F 공시 데이터(Q1 2025 ~ Q1 2026) 기반 구조적 분석이며 투자 조언이 아닙니다.<br>
+  13F는 분기 종료 후 45일 내 공시 기준으로 실시간 포지션과 다를 수 있습니다. 모든 투자는 본인 책임하에.<br>
+  <strong style="color:var(--gold-lt)">엘리트 브레인 | 460 원칙 코덱스 | 2026.05.14</strong>
+</div>
+<script>
+const data = [
+  {n:"AMAZON COM INC",v:153.4,p:4.7,g1:1.4,g2:1.3,g3:1.8,g4:0.2,tag:"빅테크"},
+  {n:"BROADCOM INC",v:119.5,p:3.9,g1:1.4,g2:0.4,g3:0.5,g4:1.5,tag:"반도체"},
+  {n:"BERKSHIRE HATHAWAY",v:58.1,p:8.6,g1:1.8,g2:1.0,g3:5.7,g4:0.0,tag:"복합"},
+  {n:"EXXON MOBIL CORP",v:54.8,p:6.7,g1:1.5,g2:0.9,g3:0.5,g4:3.7,tag:"에너지"},
+  {n:"JOHNSON & JOHNSON",v:52.2,p:7.0,g1:2.2,g2:1.7,g3:0.7,g4:2.2,tag:"헬스케어"},
+  {n:"WALMART INC",v:44.0,p:3.3,g1:0.8,g2:0.1,g3:1.3,g4:1.0,tag:"리테일"},
+  {n:"GE AEROSPACE",v:25.8,p:10.8,g1:1.9,g2:5.3,g3:2.5,g4:0.7,tag:"🛡방위"},
+  {n:"COCA COLA CO",v:25.4,p:6.7,g1:0.2,g2:1.0,g3:0.7,g4:4.7,tag:"소비재"},
+  {n:"RTX CORPORATION",v:21.0,p:11.0,g1:0.1,g2:2.8,g3:3.7,g4:3.9,tag:"🛡방위"},
+  {n:"KLA CORP",v:18.5,p:7.0,g1:0.3,g2:0.2,g3:4.7,g4:1.7,tag:"반도체장비"},
+  {n:"GE VERNOVA INC",v:18.2,p:9.6,g1:3.4,g2:1.8,g3:4.0,g4:0.0,tag:"⚡️전력"},
+  {n:"NEXTERA ENERGY INC",v:16.6,p:9.8,g1:3.7,g2:1.4,g3:3.2,g4:1.1,tag:"⚡️전력"},
+  {n:"WELLTOWER INC",v:14.6,p:12.8,g1:1.4,g2:4.3,g3:4.8,g4:1.7,tag:"🏢REIT"},
+  {n:"PROLOGIS INC",v:13.3,p:8.4,g1:0.7,g2:3.3,g3:3.2,g4:1.0,tag:"🏢REIT"},
+  {n:"PALO ALTO NETWORKS",v:11.6,p:36.1,g1:0.9,g2:3.2,g3:7.7,g4:21.3,tag:"🤖사이버"},
+  {n:"VERTEX PHARMA",v:10.7,p:10.0,g1:0.4,g2:1.7,g3:6.7,g4:0.9,tag:"바이오"},
+  {n:"DUKE ENERGY CORP",v:9.1,p:9.1,g1:5.2,g2:0.6,g3:2.4,g4:0.6,tag:"⚡️전력"},
+  {n:"CROWDSTRIKE HLDGS",v:8.3,p:10.3,g1:4.8,g2:1.8,g3:2.3,g4:1.0,tag:"🤖사이버"},
+  {n:"DIGITAL REALTY TR",v:7.1,p:9.3,g1:3.3,g2:1.6,g3:2.3,g4:1.8,tag:"🏢데이터"},
+  {n:"MONOLITHIC POWER",v:6.6,p:23.6,g1:6.4,g2:9.5,g3:4.1,g4:1.8,tag:"🤖AI전원"},
+  {n:"REALTY INCOME CORP",v:6.6,p:16.3,g1:0.9,g2:7.2,g3:5.4,g4:2.0,tag:"🏢REIT"},
+  {n:"AMERICAN ELEC PWR",v:6.3,p:8.3,g1:1.6,g2:2.3,g3:0.8,g4:3.3,tag:"⚡️전력"},
+  {n:"EMERSON ELEC CO",v:5.5,p:9.7,g1:1.7,g2:3.1,g3:1.6,g4:2.9,tag:"산업"},
+  {n:"KEYSIGHT TECH",v:5.3,p:17.3,g1:4.3,g2:1.9,g3:3.2,g4:7.0,tag:"🤖테스트"},
+  {n:"DOMINION ENERGY",v:5.0,p:14.3,g1:4.7,g2:5.6,g3:2.7,g4:0.7,tag:"⚡️전력"},
+  {n:"DATADOG INC",v:4.2,p:75.7,g1:3.3,g2:31.4,g3:4.0,g4:24.4,tag:"🤖AI모니터"},
+  {n:"WEC ENERGY GROUP",v:3.8,p:12.3,g1:1.3,g2:1.8,g3:8.3,g4:0.4,tag:"⚡️전력"},
+  {n:"CROWN CASTLE INC",v:3.8,p:5.0,g1:1.6,g2:0.5,g3:2.2,g4:0.7,tag:"타워"},
+  {n:"TAKE-TWO INTERACT",v:3.8,p:32.2,g1:17.4,g2:4.6,g3:6.0,g4:1.5,tag:"게임"},
+  {n:"METLIFE INC",v:3.6,p:9.5,g1:1.2,g2:2.2,g3:3.1,g4:2.8,tag:"보험"},
+  {n:"OCCIDENTAL PETE",v:3.4,p:22.2,g1:10.9,g2:3.4,g3:2.4,g4:4.0,tag:"🪨에너지"},
+  {n:"BLOOM ENERGY CORP",v:3.4,p:54.8,g1:27.3,g2:0.3,g3:16.9,g4:3.7,tag:"⚡️연료전지"},
+  {n:"DTE ENERGY CO",v:3.3,p:31.4,g1:1.2,g2:0.6,g3:8.1,g4:19.5,tag:"⚡️전력"},
+  {n:"ATMOS ENERGY CORP",v:3.2,p:23.4,g1:1.4,g2:1.5,g3:16.9,g4:2.5,tag:"가스"},
+  {n:"DOLLAR GEN CORP",v:3.0,p:18.1,g1:5.7,g2:5.1,g3:5.0,g4:1.2,tag:"리테일"},
+  {n:"KIMBERLY-CLARK",v:2.9,p:15.2,g1:2.4,g2:4.7,g3:2.2,g4:5.1,tag:"소비재"},
+  {n:"FIDELITY NATL INFO",v:2.7,p:17.1,g1:0.3,g2:10.3,g3:1.0,g4:4.9,tag:"핀테크"},
+  {n:"AMEREN CORP",v:2.6,p:15.5,g1:4.0,g2:1.5,g3:5.6,g4:3.6,tag:"⚡️전력"},
+  {n:"WORKDAY INC",v:2.6,p:12.7,g1:5.4,g2:4.6,g3:1.5,g4:0.7,tag:"SaaS"},
+  {n:"WESCO INTL INC",v:2.6,p:110.8,g1:8.8,g2:23.2,g3:34.3,g4:17.1,tag:"⚡️전기유통"},
+  {n:"FIRSTENERGY CORP",v:2.5,p:10.1,g1:1.1,g2:1.3,g3:5.6,g4:1.8,tag:"⚡️전력"},
+  {n:"PPL CORP",v:2.4,p:6.6,g1:1.5,g2:0.6,g3:4.4,g4:0.0,tag:"⚡️전력"},
+  {n:"HASBRO INC",v:2.4,p:52.8,g1:18.9,g2:23.9,g3:0.9,g4:2.8,tag:"소비"},
+  {n:"CARNIVAL CORP",v:2.3,p:28.3,g1:8.0,g2:4.6,g3:5.7,g4:7.5,tag:"크루즈"},
+  {n:"COTERRA ENERGY",v:2.2,p:17.2,g1:1.7,g2:2.7,g3:7.5,g4:4.4,tag:"🪨LNG"},
+  {n:"EVERGY INC",v:2.1,p:45.6,g1:16.4,g2:7.3,g3:4.6,g4:11.4,tag:"⚡️전력"},
+  {n:"COEUR MINING INC",v:1.9,p:69.9,g1:1.8,g2:15.0,g3:0.2,g4:44.8,tag:"🪨금·은"},
+  {n:"MACOM TECH SOLUTIONS",v:1.9,p:50.8,g1:2.8,g2:20.8,g3:6.7,g4:13.8,tag:"🤖RF반도체"},
+  {n:"CHART INDUSTRIES",v:1.5,p:40.7,g1:4.9,g2:25.5,g3:5.9,g4:0.8,tag:"⚡️LNG장비"},
+  {n:"SM ENERGY CO",v:1.2,p:117.0,g1:12.4,g2:2.4,g3:2.7,g4:83.6,tag:"🪨셰일"},
+  {n:"JACOBS SOLUTIONS",v:1.3,p:23.2,g1:3.0,g2:4.1,g3:5.4,g4:9.0,tag:"인프라EPC"},
+];
+const tbody = document.getElementById('tbody');
+data.forEach((r,i) => {
+  const g4cls = r.g4 >= 10 ? 'accel' : r.g4 >= 5 ? 'up' : '';
+  tbody.innerHTML += `<tr>
+    <td style="min-width:200px"><strong>${i+1}.</strong> ${r.n}<br><span class="tag t-ai" style="opacity:.8">${r.tag}</span></td>
+    <td class="val-b">$${r.v.toFixed(1)}B</td>
+    <td class="up">+${r.p.toFixed(1)}%</td>
+    <td>${r.g1.toFixed(1)}%</td>
+    <td>${r.g2.toFixed(1)}%</td>
+    <td>${r.g3.toFixed(1)}%</td>
+    <td><span class="${g4cls}">+${r.g4.toFixed(1)}%</span></td>
+  </tr>`;
+});
+</script>
+
+</body>
+</html>
