@@ -266,6 +266,15 @@
   .pill.lead{color:#0B6B5B;background:#E4F5F1;font-weight:800}
   .lbrow{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;min-width:0}
   .lbrow .pill{font-size:10.5px;padding:3px 7px;white-space:nowrap}
+  /* 🗂️ 종목별 소속 테마 뱃지(네이버 테마 역맵 · 참고 표시 전용) · 🎯 증권사 컨센서스 뱃지(표시 전용) */
+  .pill.thm{color:#6B21A8;background:#F3E8FF;font-weight:800}
+  .pill.thm b{font-family:var(--num);margin-left:3px}
+  .pill.thm.up b{color:#0B8A50}
+  .pill.thm.dn b{color:var(--red)}
+  .pill.cs{color:#1D4ED8;background:#E3EEFF;font-weight:800}
+  .pill.cs b{font-family:var(--num);font-weight:800}
+  .thmrow{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;min-width:0}
+  .thmrow .pill{font-size:10.5px;padding:3px 7px;white-space:nowrap}
   .rsr .lbrow{grid-column:1/-1;margin-top:6px}
   .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
   .m{text-align:left;min-width:0}
@@ -666,6 +675,21 @@
   .sbar .track i.w{background:var(--green)} .sbar .track i.l{background:var(--red)} .sbar .track i.e{background:#E3E7EC}
   .sbar .sv{font-family:var(--num);font-size:13px;font-weight:800;text-align:right;white-space:nowrap;display:flex;align-items:baseline;gap:6px;justify-content:flex-end}
   .sbar .sv em{font-style:normal;font-size:10.5px;color:var(--ink3);font-weight:700}
+  /* 📒 사후 채점 고도화 — 손익분기 승률 기준선 · 연환산 변동성/샤프 · ATR 비례 장벽 병기 */
+  .led-be{margin-top:9px;padding:8px 10px;border-radius:10px;background:var(--amber-dim);font-size:10.5px;font-weight:700;color:#7C4A03;line-height:1.45}
+  .led-be b{font-family:var(--num);font-size:12px;font-weight:800}
+  .led-be em{display:block;font-style:normal;color:var(--ink3);font-weight:700;margin-top:1px}
+  .led-risk{margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--bg2);font-size:10.5px;font-weight:700;color:var(--ink2);line-height:1.45}
+  .led-risk b{font-family:var(--num);font-size:12px;font-weight:800}
+  .led-risk em,.led-atr em{font-style:normal;color:var(--ink3);font-weight:700;margin-left:4px}
+  .led-atr{grid-column:1/-1;font-size:10.5px;font-weight:700;color:var(--ink3);margin-top:2px}
+  .sbar .sbe,.sbar .satr{grid-column:1/-1;font-size:10.5px;font-weight:700;color:var(--ink3);margin-top:-3px}
+  .sbar .sbe.up{color:#0B8A50}
+  .sbar .sbe.dn{color:var(--red)}
+  .cs-rep{margin-top:7px;font-size:10.5px;font-weight:700;color:var(--ink2);line-height:1.45}
+  .cs-rep.off{color:var(--ink4)}
+  .cs-rep em{font-style:normal;color:var(--ink3);font-weight:700}
+  .ww-v b.up{color:#0B8A50} .ww-v b.dn{color:var(--red)}
   .lrow{display:grid;grid-template-columns:auto 1fr auto;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}
   .lrow:last-child{border-bottom:0}
   .lrow .dt{font-family:var(--num);font-size:10.5px;color:var(--ink3);font-weight:700;width:38px}
@@ -1490,6 +1514,7 @@
     if(sym) h += '<span class="cico">📈 차트</span>';
     h += '</div>';
     h += lbRow(s);
+    h += themeRow(s);
     if(metrics.length){
       h += '<div class="lvl">';
       metrics.slice(0,2).forEach(function(m){
@@ -1503,9 +1528,10 @@
     det += m5Block(s.m5);
     det += gaugeSym(sym, true);
     var extra = [];
-    var bsg = bsPill(sym), heat = heatPill(sym);
+    var bsg = bsPill(sym), heat = heatPill(sym), csp = consensusPill(sym, s.price);
     if(bsg) extra.push(bsg);
     if(heat) extra.push(heat);
+    if(csp) extra.push(csp);
     extra = extra.concat(rest);
     if(extra.length) det += '<div class="badges">'+extra.join('')+'</div>';
     if(metrics.length > 2){
@@ -1520,6 +1546,72 @@
     return h;
   }
   function pill(text, c){ return '<span class="pill '+(c||'')+'">'+esc(text)+'</span>'; }
+
+  /* ── 🗂️ 종목별 소속 테마 뱃지 (네이버 테마 역맵 · 참고 표시 전용 · 필터·알림에 쓰지 않음) ── */
+  function themePills(x){
+    var ths = (x && x.themes) || [];
+    if(!ths.length) return '';
+    return ths.slice(0, 2).map(function(t){
+      var c = (t.chg == null || isNaN(t.chg)) ? null : Number(t.chg);
+      var tone = c == null ? '' : (c > 0 ? ' up' : (c < 0 ? ' dn' : ''));
+      var tip = (t.name || '') + (c != null ? ' ' + signed(c, 2) : '')
+        + (t.rise != null && t.total != null ? ' · 상승 ' + t.rise + '/' + t.total + '종목' : '')
+        + ' — 네이버 테마 역맵 · 참고 표시 전용';
+      return '<span class="pill thm' + tone + '" title="' + esc(tip) + '">' + esc(t.name || '테마')
+        + (c != null ? '<b>' + signed(c, 1) + '</b>' : '') + '</span>';
+    }).join('');
+  }
+  function themeRow(x){
+    var p = themePills(x);
+    return p ? '<div class="thmrow">' + p + '</div>' : '';
+  }
+  /* ── 🎯 증권사 컨센서스 목표주가·투자의견 (네이버 금융 integration 응답 · 표시 전용 · 매매 신호 아님) ── */
+  function vConsensus(it, curPrice){
+    var v = (it && it.value) || {};
+    var tgt = (v.targetMean != null && !isNaN(v.targetMean)) ? Number(v.targetMean) : null;
+    var op = (v.recommMean != null && !isNaN(v.recommMean)) ? Number(v.recommMean) : null;
+    var px = (curPrice != null && !isNaN(curPrice)) ? Number(curPrice)
+      : ((v.price != null && !isNaN(v.price)) ? Number(v.price) : ((it && it.close != null) ? Number(it.close) : null));
+    var up = (tgt != null && px != null && px > 0) ? (tgt / px - 1) * 100 : null;
+    return {tgt: tgt, op: op, up: up, px: px, date: v.consensusDate || null, report: v.latestReport || null};
+  }
+  function vTgt(v, mkt){
+    if(v == null || isNaN(v)) return '—';
+    return (mkt === 'US') ? price(v, 'US') : num(v, 0) + '원';
+  }
+  function consensusPill(sym, curPrice){
+    var it = intelOf(sym);
+    if(!it) return '';
+    var c = vConsensus(it, (curPrice != null ? curPrice : it.close));
+    if(c.tgt == null && c.op == null) return '';
+    var mkt = it.market || 'KR';
+    var tip = '증권사 컨센서스 목표주가 ' + vTgt(c.tgt, mkt)
+      + (c.up != null ? ' · 현재가 대비 ' + signed(c.up, 1) : '')
+      + ' · 투자의견 ' + (c.op != null ? num(c.op, 2) : '—') + ' (1~5)'
+      + (c.date ? ' · ' + c.date : '') + ' — 표시 전용, 매매 신호 아님';
+    return '<span class="pill cs" title="' + esc(tip) + '">🎯 컨센 ' + esc(vTgt(c.tgt, mkt))
+      + (c.up != null ? ' <b>' + signed(c.up, 1) + '</b>' : '')
+      + (c.op != null ? ' · ' + num(c.op, 2) : '') + '</span>';
+  }
+  function consensusCells(it, curPrice){
+    var c = vConsensus(it, curPrice);
+    var mkt = (it && it.market) || 'KR';
+    var upTxt = (c.up == null) ? '—' : signed(c.up, 1);
+    var upCls = (c.up == null) ? '' : (c.up >= 0 ? 'up' : 'dn');
+    return '<div class="ww-v"><span class="k">컨센 목표가</span><b>' + esc(vTgt(c.tgt, mkt)) + '</b></div>'
+      + '<div class="ww-v"><span class="k">상승여력</span><b class="' + upCls + '">' + upTxt + '</b></div>'
+      + '<div class="ww-v"><span class="k">투자의견(1~5)</span><b>' + (c.op != null ? num(c.op, 2) : '—') + '</b></div>';
+  }
+  function consensusReport(it){
+    var c = vConsensus(it);
+    if(!c.report){
+      return '<div class="cs-rep off">📄 최근 리포트 — · 컨센서스 ' + (c.date ? esc(c.date) : '—') + '</div>';
+    }
+    var r = c.report;
+    return '<div class="cs-rep">📄 최근 리포트 <b>' + esc(r.broker || '—') + '</b> '
+      + esc(String(r.date || '').slice(2).replace(/-/g, '.')) + ' · ' + esc(r.title || '')
+      + (c.date ? ' <em>컨센서스 ' + esc(c.date) + ' 기준</em>' : '') + '</div>';
+  }
 
   /* ── 이동평균선 게이트 배지 — 시장별 분기 (2026-12-14 국장 240선 백테스트 승인) ──
      KR: 240선 아래가 성적이 나은 자리(🟢) · 240선 위는 추격주의(⚠️) — 신호는 숨기지 않는다
@@ -2134,7 +2226,7 @@
     ];
     var why = '20일선 '+(r.above_ma20?'위':'아래')+' · 대금 '+tv(r.tv_unit, mk)
       + ((r.vol_ratio||0)>=5 ? ' · 거래량 폭발' : '');
-    var o = lbCopy({name:r.name, symbol:r.symbol, price:r.close, chg:r.chg, market:mk, m5:r.m5}, r);
+    var o = lbCopy({name:r.name, symbol:r.symbol, price:r.close, chg:r.chg, market:mk, m5:r.m5, themes:r.themes}, r);
     return stockCard(o, kind==='surge'?'surge':'pre', metrics, badges, why);
   }
 
@@ -3145,6 +3237,8 @@
       + '<div class="ab-px">'+price(p.price, mkt)+abChg(p.chg)+'</div></div>'
       + '<div class="ab-bot">'+abPill((p.badge&&p.badge.text)||'감시', (p.badge&&p.badge.tone)||'cyan')
       + abGap(p)+abM5(p.m5)+'<span class="ab-next">'+esc(p.next||'')+'</span></div>'
+      + themeRow(p)
+      + ((consensusPill(p.symbol, p.price)) ? '<div class="ab-badges">'+consensusPill(p.symbol, p.price)+'</div>' : '')
       + holdGaugeBar(p.symbol)
       + (p.rule?'<div class="ab-rule">'+esc(p.rule)+'</div>':'')
       + '</article>';
@@ -3184,7 +3278,8 @@
       + '<div style="min-width:0;flex:1"><div class="ab-nm">'+esc(s.name)+'</div>'
       + '<div class="ab-sub">'+esc(s.symbol||'')+bsMini(s.symbol)+'</div></div>'
       + '<div class="ab-px">'+price(s.price, mkt)+abChg(s.chg)+'</div></div>'
-      + '<div class="ab-badges">'+star+gate+first+abM5(s.m5)+rsPill(s.symbol)+sigPb(s.symbol)+lbPills(s).join('')+'</div>'
+      + '<div class="ab-badges">'+star+gate+first+abM5(s.m5)+rsPill(s.symbol)+sigPb(s.symbol)+lbPills(s).join('')+consensusPill(s.symbol, s.price)+'</div>'
+      + themeRow(s)
       + (s.line?'<div class="ab-line">'+esc(s.line)+'</div>':'')
       + det
       + '</article>';
@@ -3247,6 +3342,7 @@
       + '<div class="op-c qty"><span class="k">100만 원 수량</span><b>'+esc(p.qty_label||'—')+'</b><span class="s">'+esc(p.amount_label||'')+'</span></div>'
       + '</div>'
       + ((rrBadge(p) || pbBadge(p.pullback)) ? '<div class="op-tags">' + rrBadge(p) + pbBadge(p.pullback) + '</div>' : '')
+      + themeRow(p)
       + (p.why ? '<div class="op-why">'+esc(p.why)+'</div>' : '')
       + (p.line ? '<details class="more"><summary>근거 지표 <span class="c3">▾</span></summary><div class="op-why"><span class="ln">'+esc(p.line)+'</span></div></details>' : '')
       + ((p.pullback && p.pullback.parts) ? '<details class="more"><summary>일봉 눌림 품질 5칸 <span class="c3">▾</span></summary><div class="op-why"><span class="ln">'
@@ -3305,6 +3401,8 @@
       + '<span class="ab-gap">평단 대비 <b class="' + cls(hv.pct) + '">' + (hv.pct != null ? signed(hv.pct, 1) : '—') + '</b></span>'
       + (tgt != null ? '<span class="ab-next">익절 ' + price(tgt, mkt) + (toTgt != null ? '까지 ' + signed(toTgt, 1) : '') + '</span>' : '')
       + '</div>'
+      + themeRow(hv)
+      + ((consensusPill(hv.symbol, px)) ? '<div class="ab-badges">'+consensusPill(hv.symbol, px)+'</div>' : '')
       + holdGaugeBar(hv.symbol)
       + '<details class="more"><summary>상세 지표 보기 <span class="c3">▾</span></summary><div class="hl-k">'
       + (next != null ? '<span>다음 분할 ' + (rh && rh.tranches ? (Number(rh.tranches) + 1) + '차' : '2차') + ' ' + price(next, mkt)
@@ -4154,6 +4252,10 @@
     var v = it.value || {}, rs = it.rs || {};
     var cells = [['PER', vPer(v.per)], ['선행 PER', vPer(v.forwardPer)],
                  ['PBR', vPbr(v.pbr)], ['ROE', vRoe(v.roe)]];
+    var cv = vConsensus(it, it.close);
+    cells.push(['컨센 목표가', vTgt(cv.tgt, it.market)]);
+    cells.push(['상승여력', cv.up != null ? signed(cv.up, 1) : '—']);
+    cells.push(['투자의견(1~5)', cv.op != null ? num(cv.op, 2) : '—']);
     var h = '<div class="bs-sec">밸류에이션</div><div class="bs-val">';
     cells.forEach(function(c){
       h += '<div class="bs-v"><span class="k">' + c[0] + '</span><b>' + c[1] + '</b></div>';
@@ -4165,6 +4267,7 @@
       h += '<div class="bs-src">' + esc(v.source)
         + (v.asOf ? ' · ' + esc(String(v.asOf).slice(2).replace(/-/g, '.')) : '') + ' 기준</div>';
     }
+    h += consensusReport(it);
     var d = rs.diff;
     h += '<div class="bs-sec">시장 대비 60일 상대강도</div>';
     h += '<div class="bs-rs"><b class="' + (d == null ? '' : (d >= 0 ? 'up' : 'dn')) + '">'
@@ -4294,6 +4397,22 @@
       + '<div class="led-side"><b style="color:' + ((lsm.avgRet || 0) >= 0 ? 'var(--pos)' : 'var(--neg)') + '">평균 '
       + (lsm.avgRet != null ? signed(lsm.avgRet, 2) : '—') + '</b>'
       + '<span>결판 ' + num(lsm.closed || 0, 0) + '건 · +7% 도달 ' + (lsm.hit7 != null ? num(lsm.hit7, 0) : '—') + '%</span></div></div>';
+    var be = (lsm.breakEven != null ? lsm.breakEven : 66.7);
+    h += '<div class="led-be"><span>손익분기 승률 <b>' + num(be, 1) + '%</b></span> — 기준 +5% / −10% · 이 기준선을 넘어야 손익이 플러스예요<em>현재 승률 '
+      + (lsm.hitRate != null ? num(lsm.hitRate, 1) + '% (' + (lsm.vsBreakEven != null ? (lsm.vsBreakEven >= 0 ? '기준 초과 +' : '기준 미달 ') + num(lsm.vsBreakEven, 1) + 'p' : '—') + ')' : '—') + '</em></div>';
+    if(lsm.volAnnual != null || lsm.sharpe != null){
+      h += '<div class="led-risk">📈 일별 바스켓 수익률 ' + num(lsm.riskDays || 0, 0) + '거래일 기준 · 연환산 변동성 <b>'
+        + (lsm.volAnnual != null ? num(lsm.volAnnual, 1) + '%' : '—') + '</b> · 샤프 <b>'
+        + (lsm.sharpe != null ? num(lsm.sharpe, 2) : '—') + '</b><em>무위험 0% · 일평균 '
+        + (lsm.meanDaily != null ? signed(lsm.meanDaily, 3) : '—') + '</em></div>';
+    }
+    if(lsm.atrN){
+      h += '<div class="led-risk">📏 ATR ±1.5× 장벽 병기 — 승률 <b>'
+        + (lsm.atrHitRate != null ? num(lsm.atrHitRate, 1) + '%' : '—') + '</b> · 평균 <b>'
+        + (lsm.atrAvgRet != null ? signed(lsm.atrAvgRet, 2) : '—') + '</b> · 결판 ' + num(lsm.atrClosed || 0, 0) + '건'
+        + (lsm.atrAmbiguous ? ' · 같은봉 충돌 손절 ' + num(lsm.atrAmbiguous, 0) + '건' : '')
+        + '<em>기존 +5/−10은 그대로, atr_score 별도 비교</em></div>';
+    }
     h += '<div class="led-legend">'
       + '<span class="lg w"><i></i>적중 <b>' + num(lsm.win || 0, 0) + '</b></span>'
       + '<span class="lg l"><i></i>손절 <b>' + num(lsm.loss || 0, 0) + '</b></span>'
@@ -4317,17 +4436,24 @@
     var badge = (lsm.hitRate != null ? '승률 ' + num(lsm.hitRate, 0) + '%' : '승률 —') + ' · 최근 ' + recent.length + '건';
     var h = '<div class="card led">' + ledgerHead(lsm);
     h += '<div style="margin-top:14px">';
+    var be = (lsm.breakEven != null ? lsm.breakEven : 66.7);
     strat.forEach(function(s){
       if(!s.n) return;
       var w = s.win || 0, l = s.loss || 0, e = s.expired || 0;
       var tot = Math.max(1, w + l + e);
+      var okBe = (s.hitRate != null && s.hitRate >= be);
+      var vs = (s.hitRate != null) ? (s.hitRate - be) : null;
       h += '<div class="sbar"><span class="sn">' + s.emoji + ' ' + esc(s.name) + '<em>' + (s.closed || 0) + '건</em></span>'
-        + '<span class="sv" style="color:' + (s.hitRate == null ? 'var(--ink3)' : (s.hitRate >= 55 ? 'var(--pos)' : (s.hitRate < 45 ? 'var(--neg)' : 'var(--tx)'))) + '">'
-        + (s.hitRate != null ? num(s.hitRate, 0) + '%' : '—')
+        + '<span class="sv" style="color:' + (s.hitRate == null ? 'var(--ink3)' : (okBe ? 'var(--pos)' : 'var(--neg)')) + '">'
+        + (s.hitRate != null ? num(s.hitRate, 1) + '%' : '—')
         + '<em style="color:' + ((s.avgRet || 0) >= 0 ? 'var(--pos)' : 'var(--neg)') + '">' + (s.avgRet != null ? signed(s.avgRet, 1) : '—') + '</em></span>'
         + '<span class="track"><i class="w" style="width:' + (w / tot * 100).toFixed(1) + '%"></i>'
         + '<i class="l" style="width:' + (l / tot * 100).toFixed(1) + '%"></i>'
-        + '<i class="e" style="width:' + (e / tot * 100).toFixed(1) + '%"></i></span></div>';
+        + '<i class="e" style="width:' + (e / tot * 100).toFixed(1) + '%"></i></span>'
+        + (vs != null ? '<span class="sbe ' + (okBe ? 'up' : 'dn') + '">손익분기 ' + num(be, 1) + '% ' + (okBe ? '기준 초과 +' + num(vs, 1) + 'p' : '기준 미달 ' + num(vs, 1) + 'p') + '</span>' : '')
+        + (s.atrN ? '<span class="satr">ATR ±1.5× · 승률 ' + (s.atrHitRate != null ? num(s.atrHitRate, 1) + '%' : '—')
+            + ' · 평균 ' + (s.atrAvgRet != null ? signed(s.atrAvgRet, 2) : '—') + ' · 결판 ' + num(s.atrClosed || 0, 0) + '건</span>' : '')
+        + '</div>';
     });
     h += '</div>';
     var SNAME = {};
@@ -4346,10 +4472,15 @@
         var st = LSTATUS[r.status] || LSTATUS.open;
         var emoji = '';
         strat.forEach(function(s){ if(s.key === r.strategy) emoji = s.emoji; });
+        var atr = r.atr_score || null, atrTxt = '';
+        if(atr && atr.status){
+          var asT = ({win:'적중', stoploss:'손절', expired:'만료', open:'진행'})[atr.status] || atr.status;
+          atrTxt = ' · ATR ' + asT + (atr.done && atr.exit_pct != null ? ' ' + signed(atr.exit_pct, 1) : '');
+        }
         h += '<div class="lrow" data-sym="' + esc(r.symbol) + '" data-nm="' + esc(rname(r)) + '" role="button" tabindex="0">'
           + '<span class="dt">' + esc(String(r.date || '').slice(5).replace('-', '/')) + '</span>'
           + '<span style="min-width:0"><span class="nm2">' + esc(rname(r)) + '</span>'
-          + '<span class="st">' + emoji + ' ' + esc(sname(r)) + ' · ' + st.t + '</span></span>'
+          + '<span class="st">' + emoji + ' ' + esc(sname(r)) + ' · ' + st.t + esc(atrTxt) + '</span></span>'
           + '<span class="rt ' + st.c + '">' + (r.status === 'open' ? '진행' : (r.exit_pct != null ? signed(r.exit_pct, 1) : '—'))
           + '<small>' + (r.source === 'live' ? '오늘 신호' : '') + '</small></span></div>';
       });
@@ -5023,6 +5154,7 @@
     var th = (x.disp25Th != null ? x.disp25Th : 112);
     var d25 = (x.disp25 != null) ? x.disp25 : null;
     var pos = x.pos || null;
+    var itw = intelOf(x.symbol) || {value: x.value, close: x.price, market: mkt};
     return '<article class="card abg chartable"' + abAttr(x) + '>'
       + '<div class="ab-top"><span class="mkt ' + mkt.toLowerCase() + '">' + mkt + '</span>'
       + '<div style="min-width:0;flex:1"><div class="ab-nm">' + esc(x.name) + '</div>'
@@ -5033,11 +5165,14 @@
       + (d25 != null ? num(d25, 1) + '%' : '—') + '</span>'
       + '<span class="pill ' + (x.ma5Gap != null && x.ma5Gap >= 0 ? 'on' : 'warn') + '">5일선 '
       + (x.ma5Gap != null ? signed(x.ma5Gap, 1) : '—') + '</span></div>'
+      + themeRow(x)
       + '<div class="ww-val">'
       + '<div class="ww-v"><span class="k">5일선 가격</span><b>' + (x.ma5 != null ? price(x.ma5, mkt) : '—') + '</b></div>'
       + '<div class="ww-v"><span class="k">20일선 이격</span><b>' + (x.ma20Gap != null ? signed(x.ma20Gap, 1) : '—') + '</b></div>'
       + '<div class="ww-v"><span class="k">25일 상위</span><b>' + (x.disp25Pct != null ? num(100 - x.disp25Pct, 0) + '%' : '—') + '</b></div>'
+      + consensusCells(itw, x.price)
       + '</div>'
+      + consensusReport(itw)
       + (pos ? gauge(pos, true) : '')
       + '<div class="ab-line">' + esc(x.memo || '') + '</div>'
       + '</article>';
@@ -5075,12 +5210,15 @@
       + bsPill(x.symbol)
       + '<span class="pill ' + (d == null ? 'wait' : (d >= 0 ? 'on' : 'warn')) + '">60일 RS '
       + (d != null ? signedP(d, 1) : '—') + '</span></div>'
+      + themeRow(x)
       + '<div class="ww-val">'
       + '<div class="ww-v"><span class="k">PER</span><b>' + vPer(v.per) + '</b></div>'
       + '<div class="ww-v"><span class="k">선행 PER</span><b>' + vPer(v.forwardPer) + '</b></div>'
       + '<div class="ww-v"><span class="k">PBR</span><b>' + vPbr(v.pbr) + '</b></div>'
       + '<div class="ww-v"><span class="k">ROE</span><b>' + vRoe(v.roe) + '</b></div>'
+      + consensusCells(it, x.price)
       + '</div>'
+      + consensusReport(it)
       + '<div class="ab-line">' + esc(x.why || '')
       + (b && b.zone ? ' · 1년 위치 ' + (b.pos52w != null ? num(b.pos52w, 0) + '%' : '—') + ' (' + esc(b.zone) + ')' : '')
       + (b && b.shortRebound ? ' · ' + esc(b.shortRebound.label) : '') + '</div>'
