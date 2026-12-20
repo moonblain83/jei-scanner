@@ -335,6 +335,23 @@
   .cm-wma.bull .wm-gap{color:#0B8A50;background:var(--green-dim)}
   .cm-wma.bear .wm-gap{color:#C62A36;background:var(--red-dim)}
   .cm-wma .wm-num{font-family:var(--num);font-size:10.5px;font-weight:700;color:var(--ink3);white-space:nowrap}
+  /* 🃏 원펀치 0.875 참고 레벨 — 표시 전용(알림·주문표 아님) · 상세 창 블록 + 🃏 0.875 도착 배지 (2026-12-20) */
+  .pill.op{color:#6D28D9;background:var(--violet-dim);font-weight:800;white-space:nowrap}
+  .cm-op{margin:12px 18px 0;padding:10px 12px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);font-size:11px;font-weight:700;color:var(--ink2);line-height:1.45}
+  .cm-op.hidden{display:none}
+  .cm-op .op-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:800;color:var(--tx)}
+  .cm-op .op-h .op-tag{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:6px;color:#6D28D9;background:var(--violet-dim);white-space:nowrap}
+  .cm-op .op-h .op-near{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:6px;color:#0B8A50;background:var(--green-dim);white-space:nowrap}
+  .cm-op .op-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+  .cm-op .op-c{background:var(--bg2);border-radius:10px;padding:7px 3px;text-align:center;min-width:0}
+  .cm-op .op-c .k{display:block;font-size:9.5px;font-weight:700;color:var(--ink3);white-space:nowrap}
+  .cm-op .op-c b{display:block;font-family:var(--num);font-size:12px;font-weight:800;color:var(--tx);white-space:nowrap;letter-spacing:-.03em}
+  .cm-op .op-c.entry{background:#F3E8FF}
+  .cm-op .op-c.entry .k{color:#6D28D9}
+  .cm-op .op-c.entry b{color:#6D28D9}
+  .cm-op .op-c.stop b{color:var(--red)}
+  .cm-op .op-sub{margin-top:7px;font-size:10px;color:var(--ink3);font-weight:600;line-height:1.5;word-break:keep-all}
+  .cm-op .op-sub b{font-family:var(--num);font-weight:800;color:var(--ink2)}
   .lbrow{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;min-width:0}
   .lbrow .pill{font-size:10.5px;padding:3px 7px;white-space:nowrap}
   /* 🗂️ 종목별 소속 테마 뱃지(네이버 테마 역맵 · 참고 표시 전용) · 🎯 증권사 컨센서스 뱃지(표시 전용) */
@@ -1581,6 +1598,7 @@
       </div>
     </div>
     <div class="cm-body">
+      <div class="cm-op hidden" id="cmOp"></div>
       <div class="cm-pane on" id="dp-chart">
         <div class="cm-tf">
           <span class="cm-indl">봉</span>
@@ -1965,6 +1983,62 @@
     el.className = 'cm-wma ' + (bull ? 'bull' : (flat ? 'flat' : 'bear'));
   }
 
+  /* ── 🃏 원펀치 0.875 참고 레벨 — 표시 전용(새 알림·실전 픽 주문표 승격 없음 · 2026-12-20 승인) ──
+     DATA.onePunch[symbol] = {anchorL, highH, lv0875, lv0625, lv025, near0875, cutoffType, ...} | 없음
+     0.875 = L + 0.125(H−L) 참고가 · 손절 L · 0.625(1차) · 0.25(2차) */
+  function onePunchOf(sym){
+    var P = (DATA && DATA.onePunch) || {};
+    var o = sym ? P[sym] : null;
+    return (o && o.lv0875 != null) ? o : null;
+  }
+  function opPx(v, mkt){
+    if(v == null || isNaN(v)) return '—';
+    return mkt === 'US' ? '$' + num(v, 2) : num(Math.round(v), 0) + '원';
+  }
+  function opModeTxt(o){
+    if(!o) return '';
+    return o.mode === 'swing' ? '직전 스윙 기준(기준봉 고가)' : '2차 상승 확인';
+  }
+  /* 겉 카드 — near0875(현재가가 0.875 ±2% 또는 0.875~L 구간)인 종목에만 작은 배지 1개 */
+  function opBadge(sym){
+    var o = onePunchOf(sym);
+    if(!o || !o.near0875) return '';
+    var mkt = o.market || (String(sym || '').match(/\.(KS|KQ)$/) ? 'KR' : 'US');
+    var tip = '🃏 원펀치 0.875 도착 — 0.875 참고가 ' + opPx(o.lv0875, mkt)
+      + ' · 손절 L ' + opPx(o.anchorL, mkt)
+      + ' · 0.625 ' + opPx(o.lv0625, mkt) + ' / 0.25 ' + opPx(o.lv025, mkt)
+      + (o.cutoffType ? ' · ' + o.cutoffType : '') + ' — 표시 전용(알림·주문표 아님)';
+    return '<span class="pill op" title="' + esc(tip) + '">🃏 0.875 도착</span>';
+  }
+  /* 종목 상세 창 — 🃏 원펀치 참고 레벨 (표시 전용) 블록 */
+  function renderOnePunch(sym){
+    var el = $('#cmOp');
+    if(!el) return;
+    var o = onePunchOf(sym);
+    if(!o){ el.className = 'cm-op hidden'; el.innerHTML = ''; return; }
+    var mkt = o.market || (String(sym || '').match(/\.(KS|KQ)$/) ? 'KR' : 'US');
+    var dist = (o.dist0875Pct != null && !isNaN(o.dist0875Pct))
+      ? ((o.dist0875Pct > 0 ? '+' : '') + num(o.dist0875Pct, 1) + '%') : '—';
+    el.innerHTML = '<div class="op-h">🃏 원펀치 참고 레벨 <span class="op-tag">표시 전용</span>'
+      + (o.near0875 ? '<span class="op-near">🃏 0.875 도착</span>' : '') + '</div>'
+      + '<div class="op-grid">'
+      + '<div class="op-c entry"><span class="k">0.875 참고가</span><b>' + opPx(o.lv0875, mkt) + '</b></div>'
+      + '<div class="op-c stop"><span class="k">손절(L)</span><b>' + opPx(o.anchorL, mkt) + '</b></div>'
+      + '<div class="op-c"><span class="k">0.625 (1차)</span><b>' + opPx(o.lv0625, mkt) + '</b></div>'
+      + '<div class="op-c"><span class="k">0.25 (2차)</span><b>' + opPx(o.lv025, mkt) + '</b></div>'
+      + '</div>'
+      + '<div class="op-sub">기준봉 <b>' + esc(o.baseDate || '—') + '</b>'
+      + ' · 고점 H <b>' + opPx(o.highH, mkt) + '</b>'
+      + (o.cutoffType ? ' · <b>' + esc(o.cutoffType) + '</b>' : '')
+      + ' · ' + esc(opModeTxt(o))
+      + (o.secondDate && o.mode !== 'swing' ? ' <b>' + esc(o.secondDate) + '</b>' : '')
+      + ' · 현재 0.875 대비 <b>' + esc(dist) + '</b>'
+      + (o.daysLeft != null ? ' · 만료까지 <b>' + num(o.daysLeft, 0) + '거래일</b>' : '')
+      + '</div>'
+      + '<div class="op-sub">표시 전용 · 새 알림·주문표 아님 — 0.875는 최대 60거래일 지정가 대기 참고, L 이탈 시 무효</div>';
+    el.className = 'cm-op';
+  }
+
   /* ── 🎯 100점 진입 점수 — signals · 주문표 pick · 스캔 카드에 붙는 entryScore/entryGrade/entryBreakdown ──
      A: 80점↑(원칙 통과·검토) · B: 60~79점(소액·눌림 대기) · PASS: 60점 미만(보류·패스) */
   function entryGradeCls(g){ return g === 'A' ? 'esc-a' : (g === 'B' ? 'esc-b' : 'esc-pass'); }
@@ -2128,6 +2202,8 @@
     var b = lbPills(x);
     var eb = earnBadge(x && (x.symbol || x.code));
     if(eb) b = [eb].concat(b);
+    var opb = opBadge(x && (x.symbol || x.code));
+    if(opb) b = [opb].concat(b);
     return b.length ? '<div class="lbrow">' + b.join('') + '</div>' : '';
   }
   function lbCopy(o, r){
@@ -3559,6 +3635,7 @@
     renderEntryScore(t.sym);
     renderWeeklyRsi(t.sym);
     renderWeeklyMa(t.sym);
+    renderOnePunch(t.sym);
     renderDetail(t.sym);
     $$('#cmIndSeg button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-i') === cmIndi)); });
     $$('#cmPeriodSeg button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-p') === cmPeriod)); });
@@ -4306,6 +4383,7 @@
       + '</div>'
       + '<div class="ab-badges">'
       + earnBadge(x.symbol)
+      + opBadge(x.symbol)
       + (ready?'<span class="pill on">🎯 타점 도달</span>':'<span class="pill warn">⏳ 눌림 대기</span>')
       + (x.vol_dry?'<span class="pill cyan">거래량 마름</span>':'')
       + (x.near?'<span class="pill violet">가격 눌림</span>':'')
@@ -4391,6 +4469,7 @@
       + '</div>'
       + '<div class="ab-badges">'
       + earnBadge(x.symbol)
+      + opBadge(x.symbol)
       + '<span class="pill '+badge+'">'+esc(x.entry_label||'')+'</span>'
       + (ready?'<span class="pill on">🎯 타점 도달</span>' : '<span class="pill wait">⏳ 수렴 대기</span>')
       + (x.vcp?'<span class="pill cyan">VCP 후보</span>':'')
@@ -4476,7 +4555,7 @@
       + '<span class="wg-w stop">손절 <b>'+wgPx(x.stop, mkt)+'</b></span>'
       + '<span class="wg-w">20일선 <b>'+(gap>0?'+':'')+num(gap,2)+'%</b></span>'
       + '</div>'
-      + '<div class="ab-badges">'+(x.near?'<span class="pill on">지정가 근접</span>':'')+wmaBadge(x.symbol)+lbPills(x).join('')+abM5(x.m5)+'</div>'
+      + '<div class="ab-badges">'+(x.near?'<span class="pill on">지정가 근접</span>':'')+wmaBadge(x.symbol)+opBadge(x.symbol)+lbPills(x).join('')+abM5(x.m5)+'</div>'
       + '<div class="ab-line">'+esc(line)+'</div>'
       + '</article>';
   }
@@ -4554,7 +4633,7 @@
       + '<span class="ld-s up">거래량 <b>'+vr+'</b></span>'
       + '<span class="ld-s">종가 5이평 <b>'+(x.ma5_gap_pct>0?'+':'')+num(x.ma5_gap_pct,2)+'%</b></span>'
       + '</div>'
-      + '<div class="ab-badges">'+wmaBadge(x.symbol)+earnBadge(x.symbol)+stack+lbPills(x).join('')+abM5(x.m5)+'</div>'
+      + '<div class="ab-badges">'+wmaBadge(x.symbol)+opBadge(x.symbol)+earnBadge(x.symbol)+stack+lbPills(x).join('')+abM5(x.m5)+'</div>'
       + '<div class="ab-line">'+stackLine+'</div>'
       + ((x.miss&&x.miss.length)?'<div class="ld-miss">'+x.miss.map(function(k,i){return '<span>미충족 '+esc((x.missLabel||'').split(' · ')[i]||k)+'</span>';}).join('')+'</div>':'')
       + '</article>';
@@ -4573,7 +4652,7 @@
       + '<div style="min-width:0;flex:1"><div class="ab-nm">' + esc(x.name) + '</div>'
       + '<div class="ab-sub">' + esc(x.code || '') + ' · 120일선 ' + (x.ma120 != null ? price(x.ma120, mkt) : '—') + '</div></div>'
       + '<div class="ab-px">' + price(x.price, mkt) + abChg(x.chg) + '</div></div>'
-      + '<div class="ab-badges">'+wmaBadge(x.symbol)+earnBadge(x.symbol)+'<span class="pill ' + gcls + '" title="현재가와 120일 이동평균선의 이격도">120선 ' + gapTxt + '</span>'
+      + '<div class="ab-badges">'+wmaBadge(x.symbol)+opBadge(x.symbol)+earnBadge(x.symbol)+'<span class="pill ' + gcls + '" title="현재가와 120일 이동평균선의 이격도">120선 ' + gapTxt + '</span>'
       + lb.join('') + '</div>'
       + '<div class="metrics">'
       + '<div class="m"><span class="k">120일선 이격</span><span class="v ' + (gap != null && gap > 0 ? 'g' : 'r') + '">' + gapTxt + '</span></div>'
