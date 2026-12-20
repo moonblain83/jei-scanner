@@ -17159,23 +17159,6 @@
     "stop": 573.48,
     "near": false,
     "tv5_musd": 989.2,
-    "m5": {
-     "score": 2,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": true,
-     "c3_vol": false,
-     "vwap_gap_pct": 0.1,
-     "vol_ratio": 5.0,
-     "bar_time": "12/18 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 658.1,
-     "vwap": 657.453,
-     "vol": 73126,
-     "avg_vol10": 14620.3,
-     "ema9": 657.5839,
-     "ema21": 657.5154
-    },
     "aboveMa120": true,
     "ma120": 633,
     "ma120Gap": 3.95,
@@ -20054,23 +20037,6 @@
     "stop": 309.27,
     "near": false,
     "tv5_musd": 15071.5,
-    "m5": {
-     "score": 2,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": true,
-     "c3_vol": false,
-     "vwap_gap_pct": 0.58,
-     "vol_ratio": 5.01,
-     "bar_time": "12/18 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 391.36,
-     "vwap": 389.1165,
-     "vol": 2604137,
-     "avg_vol10": 519994.3,
-     "ema9": 390.9916,
-     "ema21": 390.6868
-    },
     "aboveMa120": true,
     "ma120": 358.38,
     "ma120Gap": 9.12,
@@ -20101,23 +20067,6 @@
     "stop": 225.57,
     "near": false,
     "tv5_musd": 1872.4,
-    "m5": {
-     "score": 2,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": true,
-     "c3_vol": false,
-     "vwap_gap_pct": 0.98,
-     "vol_ratio": 3.88,
-     "bar_time": "12/18 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 293.35,
-     "vwap": 290.5098,
-     "vol": 331840,
-     "avg_vol10": 85449.6,
-     "ema9": 293.7854,
-     "ema21": 293.5651
-    },
     "aboveMa120": true,
     "ma120": 273.87,
     "ma120Gap": 7.11,
@@ -20348,13 +20297,13 @@
   ],
   "vol_ratio_min": 500.0,
   "as_of": "2026-12-18",
-  "universe": 2523,
+  "universe": 2604,
   "count": 1,
   "nearCount": 42,
   "summary": {
    "count": 1,
    "near": 42,
-   "universe": 2523,
+   "universe": 2604,
    "kr": 1,
    "us": 0,
    "usUniverse": 81
@@ -20518,23 +20467,6 @@
     ],
     "missLabel": "등락률",
     "near": true,
-    "m5": {
-     "score": 0,
-     "total": 3,
-     "c1_vwap": false,
-     "c2_ema": false,
-     "c3_vol": false,
-     "vwap_gap_pct": -0.99,
-     "vol_ratio": 4.49,
-     "bar_time": "12/18 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 32.88,
-     "vwap": 33.2077,
-     "vol": 540757,
-     "avg_vol10": 120322.0,
-     "ema9": 33.337,
-     "ema21": 33.3756
-    },
     "aboveMa120": true,
     "ma120Gap": 34.95,
     "ret3m": 36.6,
@@ -20644,23 +20576,6 @@
     ],
     "missLabel": "거래량",
     "near": true,
-    "m5": {
-     "score": 1,
-     "total": 3,
-     "c1_vwap": false,
-     "c2_ema": true,
-     "c3_vol": false,
-     "vwap_gap_pct": -2.0,
-     "vol_ratio": 4.73,
-     "bar_time": "12/18 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 12.73,
-     "vwap": 12.9901,
-     "vol": 2492368,
-     "avg_vol10": 527132.6,
-     "ema9": 12.8291,
-     "ema21": 12.8135
-    },
     "aboveMa120": true,
     "ma120Gap": 40.59,
     "ret3m": 45.7,
@@ -20770,23 +20685,6 @@
     ],
     "missLabel": "거래량",
     "near": true,
-    "m5": {
-     "score": 2,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": true,
-     "c3_vol": false,
-     "vwap_gap_pct": 0.48,
-     "vol_ratio": 5.29,
-     "bar_time": "12/18 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 44.18,
-     "vwap": 43.9675,
-     "vol": 311500,
-     "avg_vol10": 58917.9,
-     "ema9": 44.3866,
-     "ema21": 44.3287
-    },
     "aboveMa120": true,
     "ma120Gap": 48.61,
     "ret3m": 70.03,
@@ -20817,23 +20715,6 @@
     ],
     "missLabel": "거래량",
     "near": true,
-    "m5": {
-     "score": 1,
-     "total": 3,
-     "c1_vwap": true,
-     "c2_ema": false,
-     "c3_vol": false,
-     "vwap_gap_pct": 0.22,
-     "vol_ratio": 4.68,
-     "bar_time": "12/18 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 31.245,
-     "vwap": 31.1768,
-     "vol": 2980113,
-     "avg_vol10": 636574.8,
-     "ema9": 31.5145,
-     "ema21": 31.5164
-    },
     "aboveMa120": true,
     "ma120Gap": 16.54,
     "ret3m": 43.41,
@@ -34457,6 +34338,9 @@
   "017960.KS": "한국카본",
   "050120.KQ": "ES큐브",
   "058820.KQ": "CMG제약",
+  "ICE": "인터컨티넨탈거래소",
+  "ECL": "에코랩",
+  "ETN": "이튼",
   "121600.KQ": "나노신소재",
   "125490.KQ": "한라캐스트",
   "158430.KQ": "아톤",
@@ -34475,8 +34359,8 @@
  },
  "alertBoard": {
   "schema": 1,
-  "updated_at": "2026-12-20T13:42:05+09:00",
-  "updated_label": "12/20 13:42 KST",
+  "updated_at": "2026-12-20T15:01:48+09:00",
+  "updated_label": "12/20 15:01 KST",
   "rules": {
    "dup": "2개 이상 전략 동시 포착",
    "m5": "최근 완성 5분봉 ①종가>당일 누적 VWAP ②EMA(9)>EMA(21) ③양봉+직전 10봉 평균 거래량 1.2배",
@@ -36433,7 +36317,7 @@
  },
  "signalLedger": {
   "schema": 2,
-  "updated_at": "2026-12-20 13:42",
+  "updated_at": "2026-12-20 15:01",
   "rule": {
    "target": 5.0,
    "target2": 7.0,
@@ -38462,7 +38346,7 @@
    "US": "2026-12-18",
    "KR": "2026-12-18"
   },
-  "updatedAt": "2026-12-20T13:42:13+09:00",
+  "updatedAt": "2026-12-20T15:01:55+09:00",
   "count": 31,
   "arrivedCount": 6,
   "waitToday": 0,
@@ -43264,12 +43148,12 @@
    }
   ],
   "rule": "미국 섹터 ETF 13개와 금(GLD)의 1일·5일·20일 등락률, QQQ 대비 20일 상대강도(RS), 직전 20거래일 평균 대비 당일 거래량 배수, 청팀(성장)·백팀(방어·실물) 팀 평균을 야후 일봉으로 계산한 관찰용 게이지예요. Top 3 / Bottom 3은 오늘(1일) 등락률 기준이고 자동 알림은 없어요.",
-  "calculatedAt": "2026-12-20T13:42:13+09:00"
+  "calculatedAt": "2026-12-20T15:01:56+09:00"
  },
  "leaderBadgeMeta": {
   "schema": 1,
   "title": "천화투자자문 2년 분기 주도주 4원칙 뱃지",
-  "updated_at": "2026-12-20T13:42:13+09:00",
+  "updated_at": "2026-12-20T15:01:56+09:00",
   "leaderSetup": {
    "label": "📈 120선↑·3M+",
    "rule": "120일선 위(종가>MA120) · 최근 60거래일 수익률 +5% 이상 · (52주 고점 대비 -35%~-10% 또는 20일선 부근/아래(이격 ≤ +0.5%))",
@@ -43282,7 +43166,7 @@
     "ma20Gap",
     "leaderSetup"
    ],
-   "count": 112
+   "count": 118
   },
   "instTrio": {
    "label": "🏦 기관2+",
@@ -43295,14 +43179,14 @@
    "label": "⚠️ 외인·기관매도",
    "rule": "최근 5거래일 누적 외국인 < 0 그리고 기관 < 0 (동반 순매도)",
    "source": "네이버 증권 종목 투자자 동향 v2 (최근 20거래일 · KRX)",
-   "count": 58
+   "count": 59
   },
   "counts": {
-   "rows": 650,
-   "krRows": 430,
-   "krRowsWithSupply": 430,
-   "leaderSetup": 112,
-   "avoidDualSell": 58
+   "rows": 666,
+   "krRows": 446,
+   "krRowsWithSupply": 446,
+   "leaderSetup": 118,
+   "avoidDualSell": 59
   }
  },
  "leaderWatch": {
@@ -44035,7 +43919,7 @@
  },
  "themeBadgeMeta": {
   "schema": 1,
-  "updated_at": "2026-12-20T13:42:13+09:00",
+  "updated_at": "2026-12-20T15:01:56+09:00",
   "themeMapUpdatedAt": "2026-12-19T15:59:48",
   "themes": 264,
   "mapStocks": 2322,
@@ -44045,7 +43929,7 @@
  },
  "earnings": {
   "schema": 1,
-  "updatedAt": "2026-12-20T13:42:13+09:00",
+  "updatedAt": "2026-12-20T15:01:56+09:00",
   "rule": "미국장 종목 다음 실적 발표일 · 최근 4분기 EPS 서프라이즈(예상 대비 실제) · 선행 PER — 야후 파이낸스 · 24시간 캐시 · 표시 전용(새 알림 없음)",
   "badgeDays": 7,
   "count": 82,
@@ -44629,6 +44513,28 @@
     "forwardPE": 182.58,
     "dday": 38
    },
+   "ATEN": {
+    "nextDate": "2027-02-03",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 14.81,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 34.69,
+    "dday": 45
+   },
+   "NTSK": {
+    "nextDate": "2027-03-10",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 4,
+    "epsLosses": 0,
+    "lastSurprisePct": 70.86,
+    "lastQuarter": "2026-10-31",
+    "forwardPE": 1005.37,
+    "dday": 80
+   },
    "AAPL": {
     "nextDate": "2027-01-28",
     "estimate": true,
@@ -44728,17 +44634,6 @@
     "forwardPE": 23.43,
     "dday": 52
    },
-   "NTSK": {
-    "nextDate": "2027-03-10",
-    "estimate": true,
-    "epsCount": 4,
-    "epsWins": 4,
-    "epsLosses": 0,
-    "lastSurprisePct": 70.86,
-    "lastQuarter": "2026-10-31",
-    "forwardPE": 1005.37,
-    "dday": 80
-   },
    "RBRK": {
     "nextDate": "2027-03-11",
     "estimate": true,
@@ -44760,17 +44655,6 @@
     "lastQuarter": "2026-09-30",
     "forwardPE": 4.91,
     "dday": 50
-   },
-   "ATEN": {
-    "nextDate": "2027-02-03",
-    "estimate": true,
-    "epsCount": 4,
-    "epsWins": 4,
-    "epsLosses": 0,
-    "lastSurprisePct": 14.81,
-    "lastQuarter": "2026-09-30",
-    "forwardPE": 34.69,
-    "dday": 45
    },
    "ALKS": {
     "nextDate": "2027-02-24",
@@ -44937,7 +44821,7 @@
  "entryScoreMeta": {
   "schema": 1,
   "title": "🎯 100점 진입 점수 (A / B / PASS)",
-  "updated_at": "2026-12-20T13:42:14+09:00",
+  "updated_at": "2026-12-20T15:01:56+09:00",
   "rule": "자리 안전 30(당일 <+5% +15 · -5%↓ 급락 +5 · +5%↑ 추격 0 / 눌림·지지 +15 · 보통 +8 · 과열·저항 직전 0) · 신호 강도 25(5분봉 3/2/1 = 15/10/5 · 전략 중복 3+/2/1 = 10/7/3) · 수급·주도주 25(120선↑·3M+ +15 · 외인·기관 동반매도 아님 +10, 해당 없음 기본 +7) · 승률·일정 20(사후 채점 손익분기 초과 전략 +10 · 실적 임박(0~7일) 아님 +10)",
   "grades": {
    "A": "80점 이상 — 원칙 통과 · 검토",
@@ -44954,5 +44838,70 @@
    "PASS": 3
   },
   "note": "기존 스캔·일봉·사후채점·실적 데이터만 재사용(외부 API 추가 호출 0회) · 표시 전용 · 새 알림 없음"
+ },
+ "keySchedule": {
+  "schema": 1,
+  "title": "이번 주 핵심 일정",
+  "windowDays": 7,
+  "max": 4,
+  "source": "한미증시 패권자(greencalendar.pages.dev) + 청백·양도세 일정",
+  "rule": "KST 오늘부터 +7일 이내 다가오는 일정을 날짜순으로 최대 4건",
+  "items": [
+   {
+    "date": "2026-12-21",
+    "title": "청백 1차 진입",
+    "detail": "눌린 6종목"
+   },
+   {
+    "date": "2026-12-22",
+    "title": "미 PJM 용량시장 경매 결과",
+    "detail": "GEV 연관"
+   },
+   {
+    "date": "2026-12-23",
+    "title": "미 11월 PCE · Q3 GDP",
+    "detail": "22:30"
+   },
+   {
+    "date": "2026-12-24",
+    "title": "미 증시 조기폐장",
+    "detail": "새벽 3시"
+   },
+   {
+    "date": "2026-12-25",
+    "title": "한·미 성탄절 휴장",
+    "detail": ""
+   },
+   {
+    "date": "2026-12-26",
+    "title": "청백 2차 체크 · PANW 교체 확정",
+    "detail": ""
+   },
+   {
+    "date": "2026-12-28",
+    "title": "한 대주주 양도세 기준 · 미 국채 2/5년 입찰",
+    "detail": "해외양도세 손익 마감"
+   },
+   {
+    "date": "2026-12-29",
+    "title": "한국 배당락 · 미 국채 7년 입찰",
+    "detail": ""
+   },
+   {
+    "date": "2026-12-30",
+    "title": "한국 납회일 · FOMC 의사록",
+    "detail": ""
+   },
+   {
+    "date": "2026-12-31",
+    "title": "한·미 연말 휴장 · 미 국채 결제 $207B",
+    "detail": ""
+   },
+   {
+    "date": "2027-01-02",
+    "title": "청백 3차 체크",
+    "detail": ""
+   }
+  ]
  }
 }

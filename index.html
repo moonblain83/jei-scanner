@@ -657,6 +657,20 @@
   .rchk-cri{margin-top:2px;padding-left:19px;font-size:9px;font-weight:600;color:var(--ink3);line-height:1.4;word-break:keep-all}
   .rchk-ft{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line2);font-size:9.5px;font-weight:600;color:var(--ink3);line-height:1.55;word-break:keep-all}
 
+  /* 📅 이번 주 핵심 일정 (🚦 지수 신호등 안 · KST 오늘~+7일 2~4건 자동 표시 · 관찰 전용 · 알림 없음) */
+  .ksch{margin:0 0 10px;padding:13px 14px;background:linear-gradient(180deg,#F3F8FF,#fff 55%)}
+  .ksch-hd{display:flex;align-items:baseline;gap:6px}
+  .ksch-t{font-size:12.5px;font-weight:800;color:var(--ink2);letter-spacing:-.03em;white-space:nowrap}
+  .ksch-as{margin-left:auto;font-family:var(--num);font-size:10px;color:var(--ink3);font-weight:700;white-space:nowrap}
+  .ksch-list{margin-top:8px;display:grid;gap:5px}
+  .ksch-it{display:flex;align-items:baseline;gap:6px;min-width:0}
+  .ksch-d{flex:none;font-family:var(--num);font-size:10.5px;font-weight:800;color:#1B64DA;background:var(--cyan-dim);padding:2px 6px;border-radius:7px;white-space:nowrap;letter-spacing:-.02em}
+  .ksch-d.today{color:#fff;background:var(--cyan)}
+  .ksch-x{flex:1;min-width:0;font-size:11.5px;font-weight:700;color:var(--tx);letter-spacing:-.02em;line-height:1.4;word-break:keep-all}
+  .ksch-x em{font-style:normal;font-weight:600;color:var(--ink3);font-size:10.5px;margin-left:5px}
+  .ksch-dd{flex:none;font-family:var(--num);font-size:9.5px;font-weight:800;color:var(--ink3);white-space:nowrap}
+  .ksch-dd.soon{color:#1B64DA}
+
   /* 공포탐욕 · VIX */
   .fng{margin:10px 0 0;padding:16px}
   .fng-hd{display:flex;align-items:baseline;gap:6px}
@@ -1253,6 +1267,7 @@
       <summary><span class="ft">🚦 지수 신호등 · 매크로 · 수급</span><span class="fb" id="rxFoldBadge">—</span><span class="c3">▾</span></summary>
       <div class="togb">
     <div id="view-regime" class="pane">
+      <div id="keySchedule"></div>
       <div id="regimeGuide" class="card rx-guide"></div>
       <div id="regimeCheck"></div>
       <div id="regimeSentiment"></div>
@@ -2428,6 +2443,53 @@
     if(fb) fb.textContent = (s.label || '—') + ((s.buys != null) ? ' · 매수 ' + s.buys : '');
     var nr = $('#nRegime');
     if(nr) nr.textContent = '매수 ' + ((s.buys != null) ? s.buys : list.filter(function(x){ return x.signal === 'buy'; }).length);
+  }
+
+  /* ── 📅 이번 주 핵심 일정 — KST 오늘부터 +7일 이내 다가오는 2~4건만 자동 표시(관찰 전용 · 알림 없음) ── */
+  function renderKeySchedule(){
+    var box = $('#keySchedule');
+    if(!box) return;
+    var ks = (DATA && DATA.keySchedule) || null;
+    var items = (ks && ks.items) || [];
+    if(!items.length){ box.innerHTML = ''; return; }
+    var win = Number(ks.windowDays); if(isNaN(win)) win = 7;
+    var max = Number(ks.max); if(isNaN(max) || max < 1) max = 4;
+    var now = new Date();
+    var kst = new Date(now.getTime() + 9 * 3600 * 1000); /* KST 벽시계 날짜를 UTC 자리로 읽는다 */
+    var todayMs = Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate());
+    var DAY = 86400000;
+    var WD = ['일','월','화','수','목','금','토'];
+    var rows = [];
+    items.forEach(function(it){
+      var p = String((it && it.date) || '').split('-');
+      if(p.length !== 3) return;
+      var dms = Date.UTC(+p[0], +p[1] - 1, +p[2]);
+      var diff = Math.round((dms - todayMs) / DAY);
+      if(diff < 0 || diff > win) return;
+      rows.push({d: dms, diff: diff, it: it});
+    });
+    rows.sort(function(a,b){ return a.d - b.d; });
+    if(!rows.length){ box.innerHTML = ''; return; }
+    var shown = rows.slice(0, max);
+    var md = function(ms){ var d = new Date(ms); return (d.getUTCMonth()+1) + '/' + d.getUTCDate(); };
+    var h = '<div class="card ksch">';
+    h += '<div class="ksch-hd"><span class="ksch-t">📅 이번 주 핵심 일정</span>'
+      + '<span class="ksch-as">' + md(shown[0].d) + '~' + md(shown[shown.length-1].d)
+      + (rows.length > shown.length ? ' · 외 ' + (rows.length - shown.length) + '건' : '') + '</span></div>';
+    h += '<div class="ksch-list">';
+    shown.forEach(function(r){
+      var d = new Date(r.d);
+      var dd = r.diff === 0 ? '오늘' : (r.diff === 1 ? '내일' : 'D-' + r.diff);
+      var det = r.it.detail ? '<em>' + esc(r.it.detail) + '</em>' : '';
+      h += '<div class="ksch-it">'
+        + '<span class="ksch-d' + (r.diff === 0 ? ' today' : '') + '">'
+        + (d.getUTCMonth()+1) + '/' + d.getUTCDate() + ' ' + WD[d.getUTCDay()] + '</span>'
+        + '<span class="ksch-x">' + esc(r.it.title || '') + det + '</span>'
+        + '<span class="ksch-dd' + (r.diff <= 1 ? ' soon' : '') + '">' + dd + '</span>'
+        + '</div>';
+    });
+    h += '</div></div>';
+    box.innerHTML = h;
   }
 
   /* ── ⚖️ 장세판정 체크리스트 (옵티머스 그린 매뉴얼 11신호 응용 · 관찰 전용 · 자동 알림 없음) ── */
@@ -5769,7 +5831,7 @@
 
   function renderAll(){
     renderHome(); renderLedger(); renderBigMoney(); renderScanUni();
-    renderVcp(); renderRegime(); renderRegimeCheck(); renderSentiment(); renderMacro(); renderLiquidity(); renderMacroGuard(); renderFlow4();
+    renderVcp(); renderRegime(); renderKeySchedule(); renderRegimeCheck(); renderSentiment(); renderMacro(); renderLiquidity(); renderMacroGuard(); renderFlow4();
     renderFib(); renderSurge(); renderAlerts(); renderKrLeaderWatch(); renderLeader(); renderWiggle(); renderBook(); setMeta();
   }
   /* intel.json 도착 후 게이지·원장 카드만 다시 그린다 */
