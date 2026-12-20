@@ -658,6 +658,39 @@
   .lq-spark svg{display:block;width:100%;height:28px}
   .lq-na{margin-top:9px;font-size:12px;color:var(--ink3);font-weight:700;line-height:1.55}
 
+  /* 🧭 매크로 보강 4종 (실질금리·CCC/HY·NFCI·H.4.1) — 빨강=긴축 압력, 초록=완화 */
+  .mg{margin:10px 0 0;padding:16px}
+  .mg-hd{display:flex;align-items:baseline;gap:6px}
+  .mg-t{font-size:12.5px;font-weight:800;color:var(--ink2);white-space:nowrap}
+  .mg-as{margin-left:auto;font-family:var(--num);font-size:9.5px;color:var(--ink3);font-weight:700;white-space:nowrap}
+  .mg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
+  .mg-c{padding:9px 10px;border-radius:12px;background:var(--bg2);min-width:0}
+  .mg-n{display:block;font-size:10px;color:var(--ink3);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mg-n i{font-style:normal;font-family:var(--num);font-size:8.5px;color:var(--ink4);font-weight:700;margin-left:5px}
+  .mg-v{display:block;font-family:var(--num);font-size:16px;font-weight:800;letter-spacing:-0.03em;margin-top:3px;white-space:nowrap}
+  .mg-v em{font-style:normal;font-size:10px;color:var(--ink3);font-weight:800;margin-left:2px}
+  .mg-d{display:block;font-family:var(--num);font-size:9.5px;font-weight:800;margin-top:2px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mg-d.bad{color:var(--red)} .mg-d.good{color:#0B8A50}
+  .mg-d small{font-size:8.5px;color:var(--ink4);font-weight:700;margin-left:2px}
+  .mg-tag{display:inline-block;margin-top:4px;font-size:8.5px;font-weight:800;padding:1px 6px;border-radius:6px}
+  .mg-tag.ease{color:#0B8A50;background:var(--green-dim)} .mg-tag.tight{color:var(--red);background:var(--red-dim)}
+  .mg-h41{margin-top:11px;padding-top:10px;border-top:1px solid var(--line)}
+  .mg-h41h{display:flex;align-items:baseline;gap:6px;font-size:11px;font-weight:800;color:var(--ink2);white-space:nowrap}
+  .mg-h41h span{margin-left:auto;font-family:var(--num);font-size:9.5px;color:var(--ink3);font-weight:700}
+  .mg-h41g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:7px}
+  .mg-h41c{padding:8px;border-radius:11px;background:var(--bg2);min-width:0}
+  .mg-h41c .k{display:block;font-size:9px;color:var(--ink3);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mg-h41c .v{display:block;font-family:var(--num);font-size:11.5px;font-weight:800;margin-top:2px;white-space:nowrap}
+  .mg-h41c .d{display:block;font-family:var(--num);font-size:9px;font-weight:800;margin-top:1px;color:var(--ink3);white-space:nowrap}
+  .mg-h41c .d.good{color:#0B8A50} .mg-h41c .d.bad{color:var(--red)}
+  .mg-imp{display:flex;align-items:center;gap:8px;margin-top:7px;padding:9px 11px;border-radius:12px;background:var(--bg2)}
+  .mg-imp .k{font-size:10px;color:var(--ink2);font-weight:800}
+  .mg-imp .v{margin-left:auto;font-family:var(--num);font-size:13px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap}
+  .mg-imp.good .v{color:#0B8A50} .mg-imp.bad .v{color:var(--red)}
+  .mg-ft{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line2);font-size:10px;color:var(--ink3);font-weight:700;line-height:1.55}
+  .mg-ft b{color:var(--ink2)}
+  .mg-na{margin-top:7px;font-size:10.5px;color:var(--ink3);font-weight:700;line-height:1.5}
+
   /* 수급 4숫자 */
   .f4{margin:9px 0;padding:14px 16px}
   .f4-h{display:flex;align-items:center;gap:7px;min-width:0}
@@ -1166,6 +1199,7 @@
       <div id="regimeSentiment"></div>
       <div id="regimeMacro"></div>
       <div id="regimeLiquidity"></div>
+      <div id="regimeMacroGuard"></div>
       <div class="sec"><h2>🚦 지수 신호등</h2><span class="cnt" id="cRegime">0</span><span class="hint">상승 확률 · Breadth</span></div>
       <div id="marketNote" class="hidden"></div>
       <div id="regimeList"></div>
@@ -1185,6 +1219,9 @@
       <p class="note">
         <b>🌊 글로벌 매크로 흐름</b>은 원/달러·달러인덱스·금·은·WTI·구리·비트코인·미10년물의 전일 대비입니다.
         <b>💧 연준 순유동성</b>은 <b>Fed 자산 − TGA − ON RRP</b>로, 시장에 남는 달러 유동성의 크기예요.
+        <b>🧭 매크로 보강 4종</b>은 GORDON 금요지표에서 참고한 <b>10Y 실질금리(DFII10)</b>·<b>CCC 이하 스프레드(BAMLH0A3HYC)</b>·
+        <b>하이일드 스프레드(BAMLH0A0HYM2)</b>·<b>시카고 연은 금융여건지수(NFCI)</b>와 <b>연준 H.4.1 주간 변동</b>(Fed 자산·지준·TGA → Δ지준−ΔTGA)이에요.
+        모두 <b>1주 전 대비</b>이고, 빨강은 <b>긴축 압력</b>·초록은 <b>완화</b>입니다. NFCI는 음수일수록 완화이고 0 이상이면 긴축 경고예요.
       </p>
     </div>
       </div>
@@ -2185,6 +2222,84 @@
     if(l.hy && l.hy.value != null) ft.push('HY 스프레드 ' + num(l.hy.value, 2) + '%p');
     if(l.source) ft.push('출처 ' + l.source);
     h += '<div class="lq-ft">' + ft.join(' · ') + '</div></div>';
+    box.innerHTML = h;
+  }
+
+  /* ── 🧭 매크로 보강 4종 (GORDON 금요지표 참고: 실질금리·CCC/HY·NFCI·H.4.1) ── */
+  function mgDelta(v, unit){
+    if(v == null || isNaN(v)) return '—';
+    var n = Number(v);
+    if(unit === 'bp'){
+      var a = Math.abs(n);
+      if(a < 0.5) return '0bp';
+      return (n > 0 ? '▲ +' : '▼ −') + num(a, a < 10 ? 1 : 0).replace(/\.0$/, '') + 'bp';
+    }
+    if(unit === 'pt'){
+      if(Math.abs(n) < 0.0005) return '0pt';
+      return (n > 0 ? '▲ +' : '▼ −') + Math.abs(n).toFixed(3) + 'pt';
+    }
+    return sdNum(n, 2);
+  }
+  function renderMacroGuard(){
+    var box = $('#regimeMacroGuard');
+    if(!box) return;
+    var g = ((DATA && DATA.indexRegime) || {}).macroGuard || {};
+    var items = g.items || [];
+    var h41 = g.h41 || null;
+    if(!items.length && !h41){ box.innerHTML = ''; return; }
+    var asof = g.asOf ? String(g.asOf).slice(5).replace('-', '/') : '';
+    var h = '<div class="card mg">';
+    h += '<div class="mg-hd"><span class="mg-t">🧭 매크로 보강 4종</span>'
+      + '<span class="mg-as">' + (asof ? esc(asof) + ' 기준 · ' : '') + '1주 전 대비</span></div>';
+    if(items.length){
+      h += '<div class="mg-grid">';
+      items.forEach(function(it){
+        var ok = it.value != null;
+        var v = '—';
+        if(ok){
+          if(it.unit === '%') v = num(it.value, 2) + '<em>%</em>';
+          else if(it.unit === 'bp') v = num(it.value, 0) + '<em>bp</em>';
+          else v = num(it.value, 3);
+        }
+        /* 위험 지표라 상승 = 긴축 압력(빨강), 하락 = 완화(초록) */
+        var tone = it.weekChg == null ? 'flat' : (it.weekChg > 0 ? 'bad' : (it.weekChg < 0 ? 'good' : 'flat'));
+        var tag = (it.tag && it.tag.label) ? '<span class="mg-tag ' + esc(it.tag.level || '') + '">' + esc(it.tag.label) + '</span>' : '';
+        h += '<div class="mg-c">'
+          + '<span class="mg-n">' + esc(it.name) + (it.series ? '<i>' + esc(it.series) + '</i>' : '') + '</span>'
+          + '<span class="mg-v">' + v + '</span>'
+          + '<span class="mg-d ' + tone + '">' + (ok ? mgDelta(it.weekChg, it.weekChgUnit) : '미확인')
+          + (it.date ? '<small>' + esc(String(it.date).slice(5).replace('-', '/')) + '</small>' : '')
+          + (it.cached ? '<small>캐시</small>' : '') + '</span>'
+          + tag + '</div>';
+      });
+      h += '</div>';
+    }
+    if(h41 && h41.asOf){
+      h += '<div class="mg-h41"><div class="mg-h41h">🏦 연준 H.4.1 주간 변동'
+        + '<span>' + esc(String(h41.asOf).slice(5).replace('-', '/')) + ' (수) 기준</span></div>';
+      h += '<div class="mg-h41g">';
+      function hc(name, val, chg, goodWhenUp){
+        var tone = chg == null ? 'flat' : (chg === 0 ? 'flat' : ((chg > 0) === !!goodWhenUp ? 'good' : 'bad'));
+        var d = chg == null ? '—' : ((chg > 0 ? '+' : (chg < 0 ? '−' : '')) + num(Math.abs(chg), 1) + 'B');
+        return '<div class="mg-h41c"><span class="k">' + esc(name) + '</span>'
+          + '<span class="v">' + (val == null ? '—' : num(val, 1) + '<i class="lq-u">B</i>') + '</span>'
+          + '<span class="d ' + tone + '">' + d + '</span></div>';
+      }
+      h += hc('Fed 자산 WALCL', h41.walcl, h41.walclChg, true);
+      h += hc('지준 WRESBAL', h41.wresbal, h41.wresbalChg, true);
+      h += hc('재무부 TGA', h41.tga, h41.tgaChg, false);
+      h += '</div>';
+      if(h41.reserveImpulse != null){
+        var ic = h41.reserveImpulse > 0 ? 'good' : (h41.reserveImpulse < 0 ? 'bad' : 'flat');
+        var sg = h41.reserveImpulse > 0 ? '+' : (h41.reserveImpulse < 0 ? '−' : '');
+        h += '<div class="mg-imp ' + ic + '"><span class="k">주간 순유동성 Δ지준 − ΔTGA</span>'
+          + '<span class="v">' + sg + num(Math.abs(h41.reserveImpulse), 1) + 'B</span></div>';
+      }
+      if(h41.cached) h += '<div class="mg-na">H.4.1 조회 실패 — 직전 캐시 기준값입니다.</div>';
+      h += '</div>';
+    }
+    h += '<div class="mg-ft">빨강 = <b>긴축 압력</b> · 초록 = <b>완화</b> — 실질금리↑ 성장주 할인율 압박 · CCC·HY 스프레드↑ 신용 경계 · NFCI 음수=완화(0 이상 긴축 경고) · 100bp = 1%p</div>';
+    h += '</div>';
     box.innerHTML = h;
   }
 
@@ -5504,7 +5619,7 @@
 
   function renderAll(){
     renderHome(); renderLedger(); renderBigMoney(); renderScanUni();
-    renderVcp(); renderRegime(); renderSentiment(); renderMacro(); renderLiquidity(); renderFlow4();
+    renderVcp(); renderRegime(); renderSentiment(); renderMacro(); renderLiquidity(); renderMacroGuard(); renderFlow4();
     renderFib(); renderSurge(); renderAlerts(); renderKrLeaderWatch(); renderLeader(); renderWiggle(); renderBook(); setMeta();
   }
   /* intel.json 도착 후 게이지·원장 카드만 다시 그린다 */
