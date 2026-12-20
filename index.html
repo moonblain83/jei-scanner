@@ -321,6 +321,20 @@
   .cm-wrsi.hot .wr-h b{color:#C2410C}
   .cm-wrsi.hot .wr-tag{color:#C2410C;background:#FFEEDF}
   .cm-wrsi.cool .wr-tag{color:var(--cyan);background:var(--cyan-dim)}
+  /* 📊 주봉 SMA 5/20 정·역배열 — 상세 창 1줄 + 보유·관심 카드 작은 뱃지 (2026-12-20) */
+  .pill.wma{font-weight:800;white-space:nowrap}
+  .pill.wma.bull{color:#0B8A50;background:var(--green-dim)}
+  .pill.wma.bear{color:#C62A36;background:var(--red-dim)}
+  .cm-wma{margin-top:6px;padding:8px 10px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;font-weight:700;color:var(--ink2);line-height:1.45}
+  .cm-wma.hidden{display:none}
+  .cm-wma .wm-h{font-size:11.5px;font-weight:800;color:var(--tx);white-space:nowrap}
+  .cm-wma .wm-h b{font-family:var(--num);font-weight:800}
+  .cm-wma.bull .wm-h b{color:#0B8A50}
+  .cm-wma.bear .wm-h b{color:#C62A36}
+  .cm-wma .wm-gap{font-family:var(--num);font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:6px;white-space:nowrap;color:var(--ink2);background:var(--bg2)}
+  .cm-wma.bull .wm-gap{color:#0B8A50;background:var(--green-dim)}
+  .cm-wma.bear .wm-gap{color:#C62A36;background:var(--red-dim)}
+  .cm-wma .wm-num{font-family:var(--num);font-size:10.5px;font-weight:700;color:var(--ink3);white-space:nowrap}
   .lbrow{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;min-width:0}
   .lbrow .pill{font-size:10.5px;padding:3px 7px;white-space:nowrap}
   /* 🗂️ 종목별 소속 테마 뱃지(네이버 테마 역맵 · 참고 표시 전용) · 🎯 증권사 컨센서스 뱃지(표시 전용) */
@@ -1477,6 +1491,7 @@
       <div class="cm-earn hidden" id="cmEarn"></div>
       <div class="cm-es hidden" id="cmScore"></div>
       <div class="cm-wrsi hidden" id="cmWrsi"></div>
+      <div class="cm-wma hidden" id="cmWma"></div>
       <div class="cm-tabs" id="cmTabs">
         <button type="button" data-dt="chart" aria-pressed="true">차트·자리</button>
         <button type="button" data-dt="past" aria-pressed="false">닮은 과거</button>
@@ -1796,6 +1811,59 @@
     el.innerHTML = '<span class="wr-h">📈 주봉 RSI(14) <b>' + (v == null ? '—' : num(v, 1)) + '</b></span>'
       + '<span class="wr-tag">' + esc(wrsiLabel(v)) + '</span>';
     el.className = 'cm-wrsi' + zone;
+  }
+
+  /* ── 📊 주봉 SMA 5/20 정·역배열 — 주봉 추세 표시 · 표시 전용(새 알림·매매 신호 아님) ──
+     DATA.weeklyMa[symbol] (latest.json) = {sma5, sma20, bull, gapPct} | null
+     bull = SMA5 > SMA20(정배열) · bear = SMA5 < SMA20(역배열) · 20주 미만은 null */
+  function weeklyMaOf(sym){
+    var M = (DATA && DATA.weeklyMa) || {};
+    var o = sym ? M[sym] : null;
+    if(!o || o.sma5 == null || o.sma20 == null) return null;
+    return o;
+  }
+  function wmaFlat(o){ return Math.abs(Number(o.sma5) - Number(o.sma20)) < 1e-9; }
+  function wmaWord(o){
+    if(!o) return '데이터 부족(20주 미만)';
+    if(wmaFlat(o)) return '5=20';
+    return o.bull ? '정배열' : '역배열';
+  }
+  function wmaGapTxt(o){
+    if(!o || o.gapPct == null || isNaN(o.gapPct)) return '';
+    var g = Number(o.gapPct);
+    return (g > 0 ? '+' : '') + num(g, 1) + '%';
+  }
+  /* 겉면 — 보유·관심 카드에만 작은 뱃지 1개: 주봉 5>20 / 주봉 5<20 */
+  function wmaBadge(sym){
+    var o = weeklyMaOf(sym);
+    if(!o) return '';
+    var flat = wmaFlat(o);
+    var bull = !flat && !!o.bull;
+    var gap = wmaGapTxt(o);
+    var tip = '주봉 5/20 ' + wmaWord(o) + (gap ? ' · 이격 ' + gap : '')
+      + ' — SMA5 ' + num(o.sma5, 2) + ' · SMA20 ' + num(o.sma20, 2)
+      + ' (표시 전용 · 매매 신호 아님)';
+    return '<span class="pill wma ' + (bull ? 'bull' : (flat ? 'wait' : 'bear')) + '" title="' + esc(tip) + '">'
+      + (flat ? '주봉 5=20' : (bull ? '주봉 5>20' : '주봉 5<20')) + '</span>';
+  }
+  /* 종목 상세 창 — 모든 종목에서 주봉 5/20 상태 한 줄 (📈 정배열(+4.6%) / 📉 역배열(-10.5%)) */
+  function renderWeeklyMa(sym){
+    var el = $('#cmWma');
+    if(!el) return;
+    var o = weeklyMaOf(sym);
+    if(!o){
+      el.innerHTML = '<span class="wm-h">📊 주봉 5/20 <b>—</b></span>'
+        + '<span class="wm-gap">데이터 부족(20주 미만)</span>';
+      el.className = 'cm-wma';
+      return;
+    }
+    var flat = wmaFlat(o);
+    var bull = !flat && !!o.bull;
+    var gap = wmaGapTxt(o);
+    el.innerHTML = '<span class="wm-h">' + (bull ? '📈' : (flat ? '➖' : '📉')) + ' 주봉 5/20 <b>' + wmaWord(o) + '</b></span>'
+      + '<span class="wm-gap">' + (gap ? '(' + esc(gap) + ')' : '—') + '</span>'
+      + '<span class="wm-num">SMA5 ' + num(o.sma5, 2) + ' · SMA20 ' + num(o.sma20, 2) + '</span>';
+    el.className = 'cm-wma ' + (bull ? 'bull' : (flat ? 'flat' : 'bear'));
   }
 
   /* ── 🎯 100점 진입 점수 — signals · 주문표 pick · 스캔 카드에 붙는 entryScore/entryGrade/entryBreakdown ──
@@ -3391,6 +3459,7 @@
     renderEarn(t.sym);
     renderEntryScore(t.sym);
     renderWeeklyRsi(t.sym);
+    renderWeeklyMa(t.sym);
     renderDetail(t.sym);
     $$('#cmIndSeg button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-i') === cmIndi)); });
     $$('#cmPeriodSeg button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-p') === cmPeriod)); });
@@ -3728,7 +3797,7 @@
       + '<div class="ab-bot">'+abPill((p.badge&&p.badge.text)||'감시', (p.badge&&p.badge.tone)||'cyan')
       + abGap(p)+abM5(p.m5)+'<span class="ab-next">'+esc(p.next||'')+'</span></div>'
       + themeRow(p)
-      + ((wrsiBadge(p.symbol) || earnBadge(p.symbol) || consensusPill(p.symbol, p.price)) ? '<div class="ab-badges">'+wrsiBadge(p.symbol)+earnBadge(p.symbol)+consensusPill(p.symbol, p.price)+'</div>' : '')
+      + ((wmaBadge(p.symbol) || wrsiBadge(p.symbol) || earnBadge(p.symbol) || consensusPill(p.symbol, p.price)) ? '<div class="ab-badges">'+wmaBadge(p.symbol)+wrsiBadge(p.symbol)+earnBadge(p.symbol)+consensusPill(p.symbol, p.price)+'</div>' : '')
       + holdGaugeBar(p.symbol)
       + (p.rule?'<div class="ab-rule">'+esc(p.rule)+'</div>':'')
       + '</article>';
@@ -3790,7 +3859,7 @@
     var mkt = w.market || 'KR';
     return '<article class="card ab-watch chartable"'+abAttr(w)+'>'
       + '<span class="wl">'+esc(w.label)+'</span>'
-      + '<div style="min-width:0"><div class="wn">'+esc(w.name)+'</div><div class="wd">'+esc(w.detail||'')+'</div></div>'
+      + '<div style="min-width:0"><div class="wn">'+esc(w.name)+' '+wmaBadge(w.symbol)+'</div><div class="wd">'+esc(w.detail||'')+'</div></div>'
       + '<span class="wp">'+price(w.price, mkt)+'</span>'
       + '</article>';
   }
@@ -3893,7 +3962,7 @@
       + (tgt != null ? '<span class="ab-next">익절 ' + price(tgt, mkt) + (toTgt != null ? '까지 ' + signed(toTgt, 1) : '') + '</span>' : '')
       + '</div>'
       + themeRow(hv)
-      + ((wrsiBadge(hv.symbol) || earnBadge(hv.symbol) || consensusPill(hv.symbol, px)) ? '<div class="ab-badges">'+wrsiBadge(hv.symbol)+earnBadge(hv.symbol)+consensusPill(hv.symbol, px)+'</div>' : '')
+      + ((wmaBadge(hv.symbol) || wrsiBadge(hv.symbol) || earnBadge(hv.symbol) || consensusPill(hv.symbol, px)) ? '<div class="ab-badges">'+wmaBadge(hv.symbol)+wrsiBadge(hv.symbol)+earnBadge(hv.symbol)+consensusPill(hv.symbol, px)+'</div>' : '')
       + holdGaugeBar(hv.symbol)
       + '<details class="more"><summary>상세 지표 보기 <span class="c3">▾</span></summary><div class="hl-k">'
       + (next != null ? '<span>다음 분할 ' + (rh && rh.tranches ? (Number(rh.tranches) + 1) + '차' : '2차') + ' ' + price(next, mkt)
@@ -4013,7 +4082,7 @@
         + '" data-px="' + esc(r.price) + '" data-chg="' + (r.chg != null ? esc(r.chg) : '') + '" title="' + esc(r.name) + ' 차트 보기">'
         + '<span class="nm">' + esc(r.name) + (r.name && r.name !== r.symbol ? '<i>' + esc(r.symbol) + '</i>' : '') + '</span>'
         + '<span class="pv">' + price(r.price, mkt) + '</span>'
-        + '<span class="kv">' + esc((r.reasons || []).join(' · ')) + '</span>'
+        + '<span class="kv">' + esc((r.reasons || []).join(' · ')) + ' ' + wmaBadge(r.symbol) + '</span>'
         + '<span class="ab">200선 ' + signed(r.abovePct, 1) + '</span></div>';
     }).join('');
     if(!items.length) inner = '<div class="osd-foot">지금 조건(200일선 위 + 단기 과매도)에 맞는 종목이 없어요 — 30분 스캔마다 다시 봅니다</div>';
@@ -4308,7 +4377,7 @@
       + '<span class="wg-w stop">손절 <b>'+wgPx(x.stop, mkt)+'</b></span>'
       + '<span class="wg-w">20일선 <b>'+(gap>0?'+':'')+num(gap,2)+'%</b></span>'
       + '</div>'
-      + '<div class="ab-badges">'+(x.near?'<span class="pill on">지정가 근접</span>':'')+lbPills(x).join('')+abM5(x.m5)+'</div>'
+      + '<div class="ab-badges">'+(x.near?'<span class="pill on">지정가 근접</span>':'')+wmaBadge(x.symbol)+lbPills(x).join('')+abM5(x.m5)+'</div>'
       + '<div class="ab-line">'+esc(line)+'</div>'
       + '</article>';
   }
@@ -4386,7 +4455,7 @@
       + '<span class="ld-s up">거래량 <b>'+vr+'</b></span>'
       + '<span class="ld-s">종가 5이평 <b>'+(x.ma5_gap_pct>0?'+':'')+num(x.ma5_gap_pct,2)+'%</b></span>'
       + '</div>'
-      + '<div class="ab-badges">'+earnBadge(x.symbol)+stack+lbPills(x).join('')+abM5(x.m5)+'</div>'
+      + '<div class="ab-badges">'+wmaBadge(x.symbol)+earnBadge(x.symbol)+stack+lbPills(x).join('')+abM5(x.m5)+'</div>'
       + '<div class="ab-line">'+stackLine+'</div>'
       + ((x.miss&&x.miss.length)?'<div class="ld-miss">'+x.miss.map(function(k,i){return '<span>미충족 '+esc((x.missLabel||'').split(' · ')[i]||k)+'</span>';}).join('')+'</div>':'')
       + '</article>';
@@ -4405,7 +4474,7 @@
       + '<div style="min-width:0;flex:1"><div class="ab-nm">' + esc(x.name) + '</div>'
       + '<div class="ab-sub">' + esc(x.code || '') + ' · 120일선 ' + (x.ma120 != null ? price(x.ma120, mkt) : '—') + '</div></div>'
       + '<div class="ab-px">' + price(x.price, mkt) + abChg(x.chg) + '</div></div>'
-      + '<div class="ab-badges">'+earnBadge(x.symbol)+'<span class="pill ' + gcls + '" title="현재가와 120일 이동평균선의 이격도">120선 ' + gapTxt + '</span>'
+      + '<div class="ab-badges">'+wmaBadge(x.symbol)+earnBadge(x.symbol)+'<span class="pill ' + gcls + '" title="현재가와 120일 이동평균선의 이격도">120선 ' + gapTxt + '</span>'
       + lb.join('') + '</div>'
       + '<div class="metrics">'
       + '<div class="m"><span class="k">120일선 이격</span><span class="v ' + (gap != null && gap > 0 ? 'g' : 'r') + '">' + gapTxt + '</span></div>'
@@ -4552,7 +4621,7 @@
           + ' data-px="'+(x.price!=null?esc(x.price):'')+'" data-chg="'+(x.chg!=null?esc(x.chg):'')+'"'
           + ' role="button" tabindex="0" title="'+esc(x.name)+' 차트 보기">'
           + '<span class="team '+(x.team==='청'?'c1':'c2')+'">'+esc(x.team)+'</span>'
-          + '<div><div class="hn">'+esc(x.name)+' <span class="cico">📈</span></div><div class="ht">'+esc(x.symbol)+'</div></div>'
+          + '<div><div class="hn">'+esc(x.name)+' '+wmaBadge(x.symbol)+' <span class="cico">📈</span></div><div class="ht">'+esc(x.symbol)+'</div></div>'
           + '<span class="hs">'+esc(x.shares||'')+'</span>'
           + '<span class="hw">'+(x.weight!=null?x.weight+'%':'')+'</span>'
           + '</div>';
@@ -4574,7 +4643,7 @@
           + '<div style="min-width:0"><div class="td">' + esc(x.name) + ' '
           + (x.shares ? num(x.shares, 0) + '주' : '') + ' <span class="cico">📈</span></div>'
           + '<div class="hs2">' + esc(x.strategy || '') + ' · 평단 ' + price(x.avg, mkt)
-          + ' → ' + price(x.price, mkt) + '</div>'
+          + ' → ' + price(x.price, mkt) + ' ' + wmaBadge(x.symbol) + '</div>'
           + holdGaugeBar(x.symbol, true) + '</div>'
           + '<span class="tp2" style="color:' + ((x.pnl || 0) >= 0 ? 'var(--pos)' : 'var(--neg)') + '">'
           + (x.pnl != null ? ((x.pnl >= 0 ? '+' : '') + num(x.pnl, 0) + '원') : '—')
@@ -5684,7 +5753,7 @@
       + '<div style="min-width:0;flex:1"><div class="ab-nm">' + esc(x.name) + '</div>'
       + '<div class="ab-sub">' + esc(x.symbol) + ' · ' + esc(x.role || '') + bsMini(x.symbol) + '</div></div>'
       + '<div class="ab-px">' + price(x.price, mkt) + abChg(x.chg) + '</div></div>'
-      + '<div class="ab-badges">'+earnBadge(x.symbol)+'<span class="pill violet">🔍 관찰 · 자동 알림 없음</span>'
+      + '<div class="ab-badges">'+wmaBadge(x.symbol)+earnBadge(x.symbol)+'<span class="pill violet">🔍 관찰 · 자동 알림 없음</span>'
       + '<span class="pill ' + (d25 != null && d25 >= th ? 'warn' : 'wait') + '">25일 이격도 '
       + (d25 != null ? num(d25, 1) + '%' : '—') + '</span>'
       + '<span class="pill ' + (x.ma5Gap != null && x.ma5Gap >= 0 ? 'on' : 'warn') + '">5일선 '
@@ -5730,7 +5799,7 @@
       + '<div style="min-width:0;flex:1"><div class="ab-nm">' + esc(x.name) + '</div>'
       + '<div class="ab-sub">' + esc(x.symbol) + ' · ' + esc(x.role || '') + bsMini(x.symbol) + '</div></div>'
       + '<div class="ab-px">' + price(x.price, 'US') + abChg(x.chg) + '</div></div>'
-      + '<div class="ab-badges">'+earnBadge(x.symbol)+'<span class="pill violet">' + esc(badge) + '</span>'
+      + '<div class="ab-badges">'+wmaBadge(x.symbol)+earnBadge(x.symbol)+'<span class="pill violet">' + esc(badge) + '</span>'
       + bsPill(x.symbol)
       + '<span class="pill ' + (d == null ? 'wait' : (d >= 0 ? 'on' : 'warn')) + '">60일 RS '
       + (d != null ? signedP(d, 1) : '—') + '</span></div>'
