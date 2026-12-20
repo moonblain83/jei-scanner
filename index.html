@@ -311,6 +311,16 @@
   .cm-earn .er2 b.up{color:var(--green)}
   .cm-earn .er2 b.dn{color:var(--red)}
   .cm-earn .er-sep{color:var(--line2)}
+  /* 📈 주봉 RSI(14) — 70+ 과열 주의 뱃지(겉면) · 상세 창 주봉 RSI 1줄 (2026-12-20) */
+  .pill.wrsi{color:#C2410C;background:#FFEEDF;font-weight:800;white-space:nowrap}
+  .cm-wrsi{margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;font-weight:700;color:var(--ink2);line-height:1.45}
+  .cm-wrsi.hidden{display:none}
+  .cm-wrsi .wr-h{font-size:11.5px;font-weight:800;color:var(--tx);white-space:nowrap}
+  .cm-wrsi .wr-h b{font-family:var(--num);font-weight:800;color:var(--tx)}
+  .cm-wrsi .wr-tag{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:6px;white-space:nowrap;color:var(--ink2);background:var(--bg2)}
+  .cm-wrsi.hot .wr-h b{color:#C2410C}
+  .cm-wrsi.hot .wr-tag{color:#C2410C;background:#FFEEDF}
+  .cm-wrsi.cool .wr-tag{color:var(--cyan);background:var(--cyan-dim)}
   .lbrow{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;min-width:0}
   .lbrow .pill{font-size:10.5px;padding:3px 7px;white-space:nowrap}
   /* 🗂️ 종목별 소속 테마 뱃지(네이버 테마 역맵 · 참고 표시 전용) · 🎯 증권사 컨센서스 뱃지(표시 전용) */
@@ -1466,6 +1476,7 @@
       </div>
       <div class="cm-earn hidden" id="cmEarn"></div>
       <div class="cm-es hidden" id="cmScore"></div>
+      <div class="cm-wrsi hidden" id="cmWrsi"></div>
       <div class="cm-tabs" id="cmTabs">
         <button type="button" data-dt="chart" aria-pressed="true">차트·자리</button>
         <button type="button" data-dt="past" aria-pressed="false">닮은 과거</button>
@@ -1641,6 +1652,8 @@
     metrics = metrics || [];
     var rsp = rsPill(sym);  /* 💪 지수 대비 강세 종목에만 붙는 배지 */
     if(rsp) badges = [rsp].concat(badges);
+    var wrb = wrsiBadge(sym);  /* 📈 주봉 RSI 70+ 과열 주의 — 겉면에 1개만 */
+    if(wrb) badges = [wrb].concat(badges);
     var esb = entryBadge(s);  /* 🎯 100점 진입 점수 — 겉면 뱃지 1개만 추가(감점 사유는 상세 창) */
     var face = badges.slice(0, 2), rest = badges.slice(2);
     if(esb){ face = badges.length ? [badges[0], esb] : [esb]; rest = badges.slice(1); }
@@ -1749,6 +1762,40 @@
     if(!rows.length){ el.className = 'cm-earn hidden'; el.innerHTML = ''; return; }
     el.innerHTML = rows.join('');
     el.className = 'cm-earn';
+  }
+
+  /* ── 📈 주봉 RSI(14) — 매수 전 주봉 과열(70 부근 꺾임) 체크 · 표시 전용(새 알림·매매 신호 아님) ──
+     DATA.weeklyRsi[symbol] (latest.json · 일봉 종가 → 주 단위 리샘플 Wilder RSI(14) · 소수 1자리)
+     70+ 과열 · 30 이하 과매도 · 그 사이 중립/적정 · 15주 미만은 null */
+  function weeklyRsiOf(sym){
+    var W = (DATA && DATA.weeklyRsi) || {};
+    var v = sym ? W[sym] : null;
+    if(v == null) return null;
+    var n = Number(v);
+    return isNaN(n) ? null : n;
+  }
+  function wrsiLabel(v){
+    if(v == null) return '데이터 부족(15주 미만)';
+    if(v >= 70) return '70+ 과열 · 추격주의';
+    if(v <= 30) return '30 이하 과매도';
+    return '중립/적정';
+  }
+  /* 겉 목록(카드) — 70 이상 과열 종목에만 작은 주의 뱃지 1개 */
+  function wrsiBadge(sym){
+    var v = weeklyRsiOf(sym);
+    if(v == null || v < 70) return '';
+    var tip = '주봉 RSI(14) ' + num(v, 1) + ' — 70 이상 과열 · 추격주의(표시 전용 · 매매 신호 아님)';
+    return '<span class="pill wrsi" title="' + esc(tip) + '">⚠️ 주봉RSI ' + Math.round(v) + '</span>';
+  }
+  /* 종목 상세 창 — 모든 종목에서 주봉 RSI 숫자 + 구간 라벨 한 줄 */
+  function renderWeeklyRsi(sym){
+    var el = $('#cmWrsi');
+    if(!el) return;
+    var v = weeklyRsiOf(sym);
+    var zone = (v == null) ? '' : (v >= 70 ? ' hot' : (v <= 30 ? ' cool' : ''));
+    el.innerHTML = '<span class="wr-h">📈 주봉 RSI(14) <b>' + (v == null ? '—' : num(v, 1)) + '</b></span>'
+      + '<span class="wr-tag">' + esc(wrsiLabel(v)) + '</span>';
+    el.className = 'cm-wrsi' + zone;
   }
 
   /* ── 🎯 100점 진입 점수 — signals · 주문표 pick · 스캔 카드에 붙는 entryScore/entryGrade/entryBreakdown ──
@@ -3343,6 +3390,7 @@
     }
     renderEarn(t.sym);
     renderEntryScore(t.sym);
+    renderWeeklyRsi(t.sym);
     renderDetail(t.sym);
     $$('#cmIndSeg button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-i') === cmIndi)); });
     $$('#cmPeriodSeg button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-p') === cmPeriod)); });
@@ -3680,7 +3728,7 @@
       + '<div class="ab-bot">'+abPill((p.badge&&p.badge.text)||'감시', (p.badge&&p.badge.tone)||'cyan')
       + abGap(p)+abM5(p.m5)+'<span class="ab-next">'+esc(p.next||'')+'</span></div>'
       + themeRow(p)
-      + ((earnBadge(p.symbol) || consensusPill(p.symbol, p.price)) ? '<div class="ab-badges">'+earnBadge(p.symbol)+consensusPill(p.symbol, p.price)+'</div>' : '')
+      + ((wrsiBadge(p.symbol) || earnBadge(p.symbol) || consensusPill(p.symbol, p.price)) ? '<div class="ab-badges">'+wrsiBadge(p.symbol)+earnBadge(p.symbol)+consensusPill(p.symbol, p.price)+'</div>' : '')
       + holdGaugeBar(p.symbol)
       + (p.rule?'<div class="ab-rule">'+esc(p.rule)+'</div>':'')
       + '</article>';
@@ -3720,7 +3768,7 @@
       + '<div style="min-width:0;flex:1"><div class="ab-nm">'+esc(s.name)+'</div>'
       + '<div class="ab-sub">'+esc(s.symbol||'')+bsMini(s.symbol)+'</div></div>'
       + '<div class="ab-px">'+price(s.price, mkt)+abChg(s.chg)+'</div></div>'
-      + '<div class="ab-badges">'+entryBadge(s)+earnBadge(s.symbol)+star+gate+first+abM5(s.m5)+rsPill(s.symbol)+sigPb(s.symbol)+lbPills(s).join('')+consensusPill(s.symbol, s.price)+'</div>'
+      + '<div class="ab-badges">'+entryBadge(s)+wrsiBadge(s.symbol)+earnBadge(s.symbol)+star+gate+first+abM5(s.m5)+rsPill(s.symbol)+sigPb(s.symbol)+lbPills(s).join('')+consensusPill(s.symbol, s.price)+'</div>'
       + themeRow(s)
       + (s.line?'<div class="ab-line">'+esc(s.line)+'</div>':'')
       + det
@@ -3784,7 +3832,7 @@
       + '<div class="op-c tp"><span class="k">익절 목표</span><b>'+esc(p.target_label||'—')+'</b><span class="s">'+esc(tp+(p.target_note?' · '+p.target_note:''))+'</span></div>'
       + '<div class="op-c qty"><span class="k">100만 원 수량</span><b>'+esc(p.qty_label||'—')+'</b><span class="s">'+esc(p.amount_label||'')+'</span></div>'
       + '</div>'
-      + ((earnBadge(p.symbol) || esb || rrBadge(p) || pbBadge(p.pullback)) ? '<div class="op-tags">' + esb + earnBadge(p.symbol) + rrBadge(p) + pbBadge(p.pullback) + '</div>' : '')
+      + ((earnBadge(p.symbol) || esb || rrBadge(p) || pbBadge(p.pullback) || wrsiBadge(p.symbol)) ? '<div class="op-tags">' + esb + wrsiBadge(p.symbol) + earnBadge(p.symbol) + rrBadge(p) + pbBadge(p.pullback) + '</div>' : '')
       + themeRow(p)
       + (p.why ? '<div class="op-why">'+esc(p.why)+'</div>' : '')
       + (p.line ? '<details class="more"><summary>근거 지표 <span class="c3">▾</span></summary><div class="op-why"><span class="ln">'+esc(p.line)+'</span></div></details>' : '')
@@ -3845,7 +3893,7 @@
       + (tgt != null ? '<span class="ab-next">익절 ' + price(tgt, mkt) + (toTgt != null ? '까지 ' + signed(toTgt, 1) : '') + '</span>' : '')
       + '</div>'
       + themeRow(hv)
-      + ((earnBadge(hv.symbol) || consensusPill(hv.symbol, px)) ? '<div class="ab-badges">'+earnBadge(hv.symbol)+consensusPill(hv.symbol, px)+'</div>' : '')
+      + ((wrsiBadge(hv.symbol) || earnBadge(hv.symbol) || consensusPill(hv.symbol, px)) ? '<div class="ab-badges">'+wrsiBadge(hv.symbol)+earnBadge(hv.symbol)+consensusPill(hv.symbol, px)+'</div>' : '')
       + holdGaugeBar(hv.symbol)
       + '<details class="more"><summary>상세 지표 보기 <span class="c3">▾</span></summary><div class="hl-k">'
       + (next != null ? '<span>다음 분할 ' + (rh && rh.tranches ? (Number(rh.tranches) + 1) + '차' : '2차') + ' ' + price(next, mkt)

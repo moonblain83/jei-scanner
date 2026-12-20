@@ -94,7 +94,8 @@
     ],
     "entryScore": 63,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 66.3
    },
    {
     "type": "VCP_SQUEEZE",
@@ -162,7 +163,8 @@
     ],
     "entryScore": 53,
     "entryGrade": "PASS",
-    "entryBreakdown": "추격안전 +15 · 눌림 4/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 외인·기관매도 0 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 눌림 4/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 외인·기관매도 0 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 58.4
    },
    {
     "type": "VCP_SQUEEZE",
@@ -244,7 +246,8 @@
     ],
     "entryScore": 56,
     "entryGrade": "PASS",
-    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 48.0
    },
    {
     "type": "VCP_SQUEEZE",
@@ -326,7 +329,8 @@
     ],
     "entryScore": 68,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 지지 근접 +15 · 5분봉 1/3 +5 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 지지 근접 +15 · 5분봉 1/3 +5 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 33.4
    },
    {
     "type": "VCP_SQUEEZE",
@@ -408,7 +412,8 @@
     ],
     "entryScore": 61,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 1/3 +5 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 1/3 +5 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 39.9
    },
    {
     "type": "VCP_SQUEEZE",
@@ -490,7 +495,8 @@
     ],
     "entryScore": 63,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 41.8
    },
    {
     "type": "VCP_SQUEEZE",
@@ -565,7 +571,8 @@
     ],
     "entryScore": 53,
     "entryGrade": "PASS",
-    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 1/3 +5 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 1/3 +5 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 46.6
    },
    {
     "type": "VCP_SQUEEZE",
@@ -647,7 +654,8 @@
     ],
     "entryScore": 56,
     "entryGrade": "PASS",
-    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 47.7
    }
   ],
   "us": [
@@ -699,7 +707,8 @@
     "leaderSetup": true,
     "entryScore": 75,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 68.8
    }
   ]
  },
@@ -780,7 +789,8 @@
    ],
    "entryScore": 63,
    "entryGrade": "B",
-   "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+   "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+   "weeklyRsi": 49.2
   },
   {
    "type": "RESISTANCE_COIL",
@@ -851,7 +861,8 @@
    ],
    "entryScore": 78,
    "entryGrade": "B",
-   "entryBreakdown": "추격안전 +15 · 눌림 4/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 120선↑ +15 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+   "entryBreakdown": "추격안전 +15 · 눌림 4/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 120선↑ +15 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+   "weeklyRsi": 51.7
   },
   {
    "type": "RESISTANCE_COIL",
@@ -922,7 +933,8 @@
    ],
    "entryScore": 88,
    "entryGrade": "A",
-   "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+   "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+   "weeklyRsi": 52.5
   },
   {
    "type": "RESISTANCE_COIL",
@@ -986,7 +998,8 @@
    ],
    "entryScore": 88,
    "entryGrade": "A",
-   "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+   "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+   "weeklyRsi": 49.2
   },
   {
    "type": "RESISTANCE_COIL",
@@ -1064,7 +1077,8 @@
    ],
    "entryScore": 75,
    "entryGrade": "B",
-   "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 1/3 +5 · 중복 3 +10 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+   "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 1/3 +5 · 중복 3 +10 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+   "weeklyRsi": 55.9
   },
   {
    "type": "RESISTANCE_COIL",
@@ -1142,7 +1156,8 @@
    ],
    "entryScore": 88,
    "entryGrade": "A",
-   "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 2/3 +10 · 중복 3 +10 · 120선↑ +15 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+   "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 2/3 +10 · 중복 3 +10 · 120선↑ +15 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+   "weeklyRsi": 58.7
   },
   {
    "type": "RESISTANCE_COIL",
@@ -1220,7 +1235,8 @@
    ],
    "entryScore": 73,
    "entryGrade": "B",
-   "entryBreakdown": "추격안전 +15 · 눌림 4/5 +15 · 5분봉 2/3 +10 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+   "entryBreakdown": "추격안전 +15 · 눌림 4/5 +15 · 5분봉 2/3 +10 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+   "weeklyRsi": 49.8
   },
   {
    "type": "RESISTANCE_COIL",
@@ -1298,7 +1314,8 @@
    ],
    "entryScore": 63,
    "entryGrade": "B",
-   "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+   "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+   "weeklyRsi": 49.9
   },
   {
    "type": "RESISTANCE_COIL",
@@ -1344,7 +1361,8 @@
    "leaderSetup": false,
    "entryScore": 74,
    "entryGrade": "B",
-   "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+   "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+   "weeklyRsi": 64.1
   },
   {
    "type": "RESISTANCE_COIL",
@@ -1390,7 +1408,8 @@
    "leaderSetup": false,
    "entryScore": 60,
    "entryGrade": "B",
-   "entryBreakdown": "추격안전 +15 · 지지 근접 +15 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+   "entryBreakdown": "추격안전 +15 · 지지 근접 +15 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+   "weeklyRsi": 46.5
   },
   {
    "type": "RESISTANCE_COIL",
@@ -1436,7 +1455,8 @@
    "leaderSetup": true,
    "entryScore": 75,
    "entryGrade": "B",
-   "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+   "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+   "weeklyRsi": 68.4
   },
   {
    "type": "RESISTANCE_COIL",
@@ -1482,7 +1502,8 @@
    "leaderSetup": true,
    "entryScore": 80,
    "entryGrade": "A",
-   "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 1/3 +5 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+   "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 1/3 +5 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+   "weeklyRsi": 49.0
   },
   {
    "type": "RESISTANCE_COIL",
@@ -1528,7 +1549,8 @@
    "leaderSetup": false,
    "entryScore": 65,
    "entryGrade": "B",
-   "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 1/3 +5 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+   "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 1/3 +5 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+   "weeklyRsi": 46.1
   },
   {
    "type": "RESISTANCE_COIL",
@@ -1574,7 +1596,8 @@
    "leaderSetup": false,
    "entryScore": 53,
    "entryGrade": "PASS",
-   "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+   "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+   "weeklyRsi": 51.0
   },
   {
    "type": "RESISTANCE_COIL",
@@ -1620,7 +1643,8 @@
    "leaderSetup": false,
    "entryScore": 65,
    "entryGrade": "B",
-   "entryBreakdown": "추격안전 +15 · 지지 근접 +15 · 5분봉 1/3 +5 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+   "entryBreakdown": "추격안전 +15 · 지지 근접 +15 · 5분봉 1/3 +5 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+   "weeklyRsi": 50.5
   },
   {
    "type": "RESISTANCE_COIL",
@@ -1666,7 +1690,8 @@
    "leaderSetup": true,
    "entryScore": 80,
    "entryGrade": "A",
-   "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 1/3 +5 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+   "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 1/3 +5 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+   "weeklyRsi": 57.4
   }
  ],
  "surgeKosdaq": [],
@@ -1743,7 +1768,8 @@
    ],
    "entryScore": 72,
    "entryGrade": "B",
-   "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 1/3 +5 · 중복 2 +7 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+   "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 1/3 +5 · 중복 2 +7 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+   "weeklyRsi": 44.5
   },
   {
    "symbol": "022100.KS",
@@ -1817,7 +1843,8 @@
    ],
    "entryScore": 75,
    "entryGrade": "B",
-   "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 1/3 +5 · 중복 3 +10 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+   "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 1/3 +5 · 중복 3 +10 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+   "weeklyRsi": 55.9
   }
  ],
  "surgeUs": [
@@ -1861,7 +1888,8 @@
    "leaderSetup": true,
    "entryScore": 79,
    "entryGrade": "B",
-   "entryBreakdown": "추격안전 +15 · 눌림 4/5 +15 · 5분봉 0/3 0 · 중복 2 +7 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+   "entryBreakdown": "추격안전 +15 · 눌림 4/5 +15 · 5분봉 0/3 0 · 중복 2 +7 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+   "weeklyRsi": 56.3
   },
   {
    "symbol": "ROIV",
@@ -1903,7 +1931,8 @@
    "leaderSetup": true,
    "entryScore": 89,
    "entryGrade": "A",
-   "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 중복 2 +7 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+   "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 중복 2 +7 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+   "weeklyRsi": 59.3
   },
   {
    "symbol": "ARE",
@@ -1945,7 +1974,8 @@
    "leaderSetup": false,
    "entryScore": 64,
    "entryGrade": "B",
-   "entryBreakdown": "추격안전 +15 · 지지 근접 +15 · 5분봉 0/3 0 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+   "entryBreakdown": "추격안전 +15 · 지지 근접 +15 · 5분봉 0/3 0 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+   "weeklyRsi": 38.9
   },
   {
    "symbol": "MOS",
@@ -1987,7 +2017,8 @@
    "leaderSetup": false,
    "entryScore": 58,
    "entryGrade": "PASS",
-   "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 1/3 +5 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+   "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 1/3 +5 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+   "weeklyRsi": 48.7
   },
   {
    "symbol": "KMB",
@@ -2029,7 +2060,8 @@
    "leaderSetup": false,
    "entryScore": 64,
    "entryGrade": "B",
-   "entryBreakdown": "추격안전 +15 · 지지 근접 +15 · 5분봉 0/3 0 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+   "entryBreakdown": "추격안전 +15 · 지지 근접 +15 · 5분봉 0/3 0 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+   "weeklyRsi": 46.1
   }
  ],
  "preSurge": {
@@ -2107,7 +2139,8 @@
     ],
     "entryScore": 72,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 1/3 +5 · 중복 2 +7 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 1/3 +5 · 중복 2 +7 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 44.5
    },
    {
     "symbol": "022100.KS",
@@ -2181,7 +2214,8 @@
     ],
     "entryScore": 75,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 1/3 +5 · 중복 3 +10 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 1/3 +5 · 중복 3 +10 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 55.9
    },
    {
     "symbol": "052690.KS",
@@ -2255,7 +2289,8 @@
     ],
     "entryScore": 48,
     "entryGrade": "PASS",
-    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 42.7
    },
    {
     "symbol": "086280.KS",
@@ -2329,7 +2364,8 @@
     ],
     "entryScore": 88,
     "entryGrade": "A",
-    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 2/3 +10 · 중복 3 +10 · 120선↑ +15 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 2/3 +10 · 중복 3 +10 · 120선↑ +15 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 58.7
    }
   ],
   "US": [
@@ -2373,7 +2409,8 @@
     "leaderSetup": true,
     "entryScore": 79,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 눌림 4/5 +15 · 5분봉 0/3 0 · 중복 2 +7 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 눌림 4/5 +15 · 5분봉 0/3 0 · 중복 2 +7 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 56.3
    },
    {
     "symbol": "ROIV",
@@ -2415,7 +2452,8 @@
     "leaderSetup": true,
     "entryScore": 89,
     "entryGrade": "A",
-    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 중복 2 +7 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 중복 2 +7 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 59.3
    },
    {
     "symbol": "ARE",
@@ -2457,7 +2495,8 @@
     "leaderSetup": false,
     "entryScore": 64,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 지지 근접 +15 · 5분봉 0/3 0 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 지지 근접 +15 · 5분봉 0/3 0 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 38.9
    },
    {
     "symbol": "KMB",
@@ -2499,7 +2538,8 @@
     "leaderSetup": false,
     "entryScore": 64,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 지지 근접 +15 · 5분봉 0/3 0 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 지지 근접 +15 · 5분봉 0/3 0 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 46.1
    },
    {
     "symbol": "TGTX",
@@ -2541,7 +2581,8 @@
     "leaderSetup": true,
     "entryScore": 85,
     "entryGrade": "A",
-    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 62.3
    }
   ]
  },
@@ -3871,7 +3912,8 @@
     "leaderSetup": false,
     "entryScore": 55,
     "entryGrade": "PASS",
-    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 2/3 +10 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 2/3 +10 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 56.9
    },
    {
     "symbol": "AVGO",
@@ -3934,7 +3976,8 @@
     "leaderSetup": true,
     "entryScore": 70,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 57.3
    },
    {
     "symbol": "AMZN",
@@ -3997,7 +4040,8 @@
     "leaderSetup": false,
     "entryScore": 58,
     "entryGrade": "PASS",
-    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 1/3 +5 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 1/3 +5 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 55.4
    },
    {
     "symbol": "PLTR",
@@ -4060,7 +4104,8 @@
     "leaderSetup": false,
     "entryScore": 60,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 59.8
    },
    {
     "symbol": "CSCO",
@@ -4123,7 +4168,8 @@
     "leaderSetup": false,
     "entryScore": 55,
     "entryGrade": "PASS",
-    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 2/3 +10 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 2/3 +10 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 66.1
    },
    {
     "symbol": "BRK-B",
@@ -4186,7 +4232,8 @@
     "leaderSetup": false,
     "entryScore": 74,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 64.1
    },
    {
     "symbol": "TXN",
@@ -4249,7 +4296,8 @@
     "leaderSetup": true,
     "entryScore": 83,
     "entryGrade": "A",
-    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 3/3 +15 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 3/3 +15 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 56.3
    },
    {
     "symbol": "012330.KS",
@@ -4353,7 +4401,8 @@
     ],
     "entryScore": 42,
     "entryGrade": "PASS",
-    "entryBreakdown": "추격 +5.6% 0 · 과열·저항 0 · 5분봉 1/3 +5 · 중복 2 +7 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격 +5.6% 0 · 과열·저항 0 · 5분봉 1/3 +5 · 중복 2 +7 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 51.6
    },
    {
     "symbol": "VZ",
@@ -4416,7 +4465,8 @@
     "leaderSetup": false,
     "entryScore": 68,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 60.3
    },
    {
     "symbol": "T",
@@ -4479,7 +4529,8 @@
     "leaderSetup": false,
     "entryScore": 68,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 50.4
    },
    {
     "symbol": "MCHP",
@@ -4542,7 +4593,8 @@
     "leaderSetup": false,
     "entryScore": 63,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 2/3 +10 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 2/3 +10 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 44.3
    },
    {
     "symbol": "CMCSA",
@@ -4605,7 +4657,8 @@
     "leaderSetup": true,
     "entryScore": 78,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 57.2
    }
   ],
   "cond2": [
@@ -4711,7 +4764,8 @@
     ],
     "entryScore": 46,
     "entryGrade": "PASS",
-    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률미달 0 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률미달 0 · 실적여유 +10",
+    "weeklyRsi": 44.1
    },
    {
     "symbol": "066570.KS",
@@ -4815,7 +4869,8 @@
     ],
     "entryScore": 51,
     "entryGrade": "PASS",
-    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 1/3 +5 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률미달 0 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 1/3 +5 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률미달 0 · 실적여유 +10",
+    "weeklyRsi": 48.5
    },
    {
     "symbol": "012330.KS",
@@ -4919,7 +4974,8 @@
     ],
     "entryScore": 42,
     "entryGrade": "PASS",
-    "entryBreakdown": "추격 +5.6% 0 · 과열·저항 0 · 5분봉 1/3 +5 · 중복 2 +7 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격 +5.6% 0 · 과열·저항 0 · 5분봉 1/3 +5 · 중복 2 +7 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 51.6
    },
    {
     "symbol": "373220.KS",
@@ -5023,7 +5079,8 @@
     ],
     "entryScore": 46,
     "entryGrade": "PASS",
-    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률미달 0 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률미달 0 · 실적여유 +10",
+    "weeklyRsi": 49.3
    },
    {
     "symbol": "017670.KS",
@@ -5127,7 +5184,8 @@
     ],
     "entryScore": 68,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률미달 0 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률미달 0 · 실적여유 +10",
+    "weeklyRsi": 42.7
    },
    {
     "symbol": "059090.KQ",
@@ -5231,7 +5289,8 @@
     ],
     "entryScore": 63,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급OK +10 · 승률미달 0 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급OK +10 · 승률미달 0 · 실적여유 +10",
+    "weeklyRsi": 60.0
    },
    {
     "symbol": "051910.KS",
@@ -5335,7 +5394,8 @@
     ],
     "entryScore": 38,
     "entryGrade": "PASS",
-    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률미달 0 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률미달 0 · 실적여유 +10",
+    "weeklyRsi": 51.0
    },
    {
     "symbol": "232140.KQ",
@@ -5432,7 +5492,8 @@
     ],
     "entryScore": 68,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 120선↑ +15 · 수급OK +10 · 승률미달 0 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 120선↑ +15 · 수급OK +10 · 승률미달 0 · 실적여유 +10",
+    "weeklyRsi": 56.9
    },
    {
     "symbol": "122640.KQ",
@@ -5536,7 +5597,8 @@
     ],
     "entryScore": 38,
     "entryGrade": "PASS",
-    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률미달 0 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률미달 0 · 실적여유 +10",
+    "weeklyRsi": 56.0
    },
    {
     "symbol": "240810.KQ",
@@ -5640,7 +5702,8 @@
     ],
     "entryScore": 46,
     "entryGrade": "PASS",
-    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률미달 0 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 0/3 0 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률미달 0 · 실적여유 +10",
+    "weeklyRsi": 42.3
    },
    {
     "symbol": "356860.KQ",
@@ -5744,7 +5807,8 @@
     ],
     "entryScore": 68,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 120선↑ +15 · 수급OK +10 · 승률미달 0 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 0/3 0 · 단일전략 +3 · 120선↑ +15 · 수급OK +10 · 승률미달 0 · 실적여유 +10",
+    "weeklyRsi": 55.1
    },
    {
     "symbol": "086280.KS",
@@ -5848,7 +5912,8 @@
     ],
     "entryScore": 88,
     "entryGrade": "A",
-    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 2/3 +10 · 중복 3 +10 · 120선↑ +15 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 2/3 +10 · 중복 3 +10 · 120선↑ +15 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 58.7
    }
   ],
   "near": [
@@ -5910,7 +5975,8 @@
     "ret3m": 36.6,
     "off52wHigh": -2.55,
     "ma20Gap": 12.61,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 69.0
    },
    {
     "symbol": "CCL",
@@ -5970,7 +6036,8 @@
     "ret3m": 43.41,
     "off52wHigh": -8.17,
     "ma20Gap": 8.32,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 61.7
    },
    {
     "symbol": "BB",
@@ -6030,7 +6097,8 @@
     "ret3m": 45.7,
     "off52wHigh": -6.61,
     "ma20Gap": 24.23,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 70.1
    },
    {
     "symbol": "VZ",
@@ -6090,7 +6158,8 @@
     "ret3m": 5.9,
     "off52wHigh": -3.04,
     "ma20Gap": 4.67,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 60.3
    },
    {
     "symbol": "425420.KQ",
@@ -6184,7 +6253,8 @@
       "rise": 37,
       "total": 97
      }
-    ]
+    ],
+    "weeklyRsi": 51.9
    },
    {
     "symbol": "LUMN",
@@ -6244,7 +6314,8 @@
     "ret3m": -9.56,
     "off52wHigh": -53.1,
     "ma20Gap": 26.12,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 48.0
    },
    {
     "symbol": "086280.KS",
@@ -6345,7 +6416,8 @@
       "rise": 46,
       "total": 91
      }
-    ]
+    ],
+    "weeklyRsi": 58.7
    },
    {
     "symbol": "T",
@@ -6405,7 +6477,8 @@
     "ret3m": -7.19,
     "off52wHigh": -19.77,
     "ma20Gap": 3.77,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 50.4
    },
    {
     "symbol": "008930.KS",
@@ -6506,7 +6579,8 @@
       "rise": 46,
       "total": 91
      }
-    ]
+    ],
+    "weeklyRsi": 66.3
    },
    {
     "symbol": "SMH",
@@ -6566,7 +6640,8 @@
     "ret3m": -21.63,
     "off52wHigh": -29.95,
     "ma20Gap": 7.58,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 45.0
    },
    {
     "symbol": "QQQM",
@@ -6626,7 +6701,8 @@
     "ret3m": -8.55,
     "off52wHigh": -11.16,
     "ma20Gap": 4.52,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 49.1
    },
    {
     "symbol": "AMZN",
@@ -6686,7 +6762,8 @@
     "ret3m": 6.01,
     "off52wHigh": -7.95,
     "ma20Gap": 3.62,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 55.4
    }
   ]
  },
@@ -11114,7 +11191,8 @@
     "ret3m": 6.06,
     "off52wHigh": -4.08,
     "ma20Gap": 15.43,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 59.8
    },
    {
     "team": "청",
@@ -11130,7 +11208,8 @@
     "ret3m": -5.37,
     "off52wHigh": -12.58,
     "ma20Gap": 3.03,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 51.2
    },
    {
     "team": "청",
@@ -11146,7 +11225,8 @@
     "ret3m": 25.01,
     "off52wHigh": -3.19,
     "ma20Gap": 15.42,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 66.4
    },
    {
     "team": "청",
@@ -11162,7 +11242,8 @@
     "ret3m": -14.38,
     "off52wHigh": -31.63,
     "ma20Gap": 8.73,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 46.8
    },
    {
     "team": "청",
@@ -11178,7 +11259,8 @@
     "ret3m": 11.26,
     "off52wHigh": -10.86,
     "ma20Gap": -4.67,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "weeklyRsi": 55.0
    },
    {
     "team": "백",
@@ -11194,7 +11276,8 @@
     "ret3m": -0.33,
     "off52wHigh": -0.45,
     "ma20Gap": -0.25,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 41.5
    },
    {
     "team": "백",
@@ -11210,7 +11293,8 @@
     "ret3m": -14.67,
     "off52wHigh": -34.28,
     "ma20Gap": -0.82,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 36.9
    },
    {
     "team": "백",
@@ -11226,7 +11310,8 @@
     "ret3m": -4.83,
     "off52wHigh": -18.14,
     "ma20Gap": -2.17,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 46.2
    },
    {
     "team": "백",
@@ -11242,7 +11327,8 @@
     "ret3m": 13.19,
     "off52wHigh": -9.9,
     "ma20Gap": -3.47,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "weeklyRsi": 53.1
    },
    {
     "team": "백",
@@ -11258,7 +11344,8 @@
     "ret3m": 20.47,
     "off52wHigh": -6.32,
     "ma20Gap": -0.83,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "weeklyRsi": 60.7
    }
   ]
  },
@@ -11792,7 +11879,8 @@
       "rise": 10,
       "total": 21
      }
-    ]
+    ],
+    "weeklyRsi": 41.0
    },
    {
     "symbol": "350520.KS",
@@ -11857,7 +11945,8 @@
       "rise": 10,
       "total": 21
      }
-    ]
+    ],
+    "weeklyRsi": 37.3
    },
    {
     "symbol": "136480.KQ",
@@ -11936,7 +12025,8 @@
       "rise": 7,
       "total": 9
      }
-    ]
+    ],
+    "weeklyRsi": 39.8
    },
    {
     "symbol": "003100.KQ",
@@ -12001,7 +12091,8 @@
       "rise": 12,
       "total": 16
      }
-    ]
+    ],
+    "weeklyRsi": 46.5
    },
    {
     "symbol": "072870.KQ",
@@ -12066,7 +12157,8 @@
       "rise": 17,
       "total": 24
      }
-    ]
+    ],
+    "weeklyRsi": 46.2
    },
    {
     "symbol": "002700.KS",
@@ -12145,7 +12237,8 @@
       "rise": 6,
       "total": 12
      }
-    ]
+    ],
+    "weeklyRsi": 41.8
    },
    {
     "symbol": "088910.KQ",
@@ -12224,7 +12317,8 @@
       "rise": 7,
       "total": 9
      }
-    ]
+    ],
+    "weeklyRsi": 36.5
    },
    {
     "symbol": "051500.KQ",
@@ -12289,7 +12383,8 @@
       "rise": 32,
       "total": 66
      }
-    ]
+    ],
+    "weeklyRsi": 40.9
    },
    {
     "symbol": "038390.KQ",
@@ -12361,7 +12456,8 @@
       "rise": 1,
       "total": 4
      }
-    ]
+    ],
+    "weeklyRsi": 46.1
    },
    {
     "symbol": "293480.KS",
@@ -12426,7 +12522,8 @@
       "rise": 62,
       "total": 89
      }
-    ]
+    ],
+    "weeklyRsi": 42.1
    },
    {
     "symbol": "005440.KS",
@@ -12498,7 +12595,8 @@
       "rise": 50,
       "total": 127
      }
-    ]
+    ],
+    "weeklyRsi": 46.0
    },
    {
     "symbol": "003300.KS",
@@ -12563,7 +12661,8 @@
       "rise": 50,
       "total": 127
      }
-    ]
+    ],
+    "weeklyRsi": 47.7
    },
    {
     "symbol": "330350.KQ",
@@ -12642,7 +12741,8 @@
       "rise": 21,
       "total": 29
      }
-    ]
+    ],
+    "weeklyRsi": 44.6
    },
    {
     "symbol": "003220.KS",
@@ -12721,7 +12821,8 @@
       "rise": 60,
       "total": 95
      }
-    ]
+    ],
+    "weeklyRsi": 43.3
    },
    {
     "symbol": "067000.KQ",
@@ -12800,7 +12901,8 @@
       "rise": 24,
       "total": 36
      }
-    ]
+    ],
+    "weeklyRsi": 34.9
    },
    {
     "symbol": "090470.KQ",
@@ -12879,7 +12981,8 @@
       "rise": 37,
       "total": 97
      }
-    ]
+    ],
+    "weeklyRsi": 39.0
    },
    {
     "symbol": "089850.KQ",
@@ -12958,7 +13061,8 @@
       "rise": 4,
       "total": 12
      }
-    ]
+    ],
+    "weeklyRsi": 45.8
    },
    {
     "symbol": "001200.KS",
@@ -13030,7 +13134,8 @@
       "rise": 10,
       "total": 21
      }
-    ]
+    ],
+    "weeklyRsi": 37.9
    },
    {
     "symbol": "001630.KS",
@@ -13102,7 +13207,8 @@
       "rise": 50,
       "total": 127
      }
-    ]
+    ],
+    "weeklyRsi": 40.1
    },
    {
     "symbol": "207940.KS",
@@ -13181,7 +13287,8 @@
       "rise": 3,
       "total": 6
      }
-    ]
+    ],
+    "weeklyRsi": 48.6
    },
    {
     "symbol": "389470.KQ",
@@ -13260,7 +13367,8 @@
       "rise": 34,
       "total": 51
      }
-    ]
+    ],
+    "weeklyRsi": 38.0
    },
    {
     "symbol": "460860.KS",
@@ -13325,7 +13433,8 @@
       "rise": 6,
       "total": 11
      }
-    ]
+    ],
+    "weeklyRsi": 43.0
    },
    {
     "symbol": "004840.KS",
@@ -13390,7 +13499,8 @@
       "rise": 50,
       "total": 127
      }
-    ]
+    ],
+    "weeklyRsi": 43.2
    },
    {
     "symbol": "194370.KS",
@@ -13462,7 +13572,8 @@
       "rise": 32,
       "total": 59
      }
-    ]
+    ],
+    "weeklyRsi": 44.4
    },
    {
     "symbol": "005750.KS",
@@ -13527,7 +13638,8 @@
       "rise": 11,
       "total": 24
      }
-    ]
+    ],
+    "weeklyRsi": 41.1
    },
    {
     "symbol": "000210.KS",
@@ -13592,7 +13704,8 @@
       "rise": 50,
       "total": 127
      }
-    ]
+    ],
+    "weeklyRsi": 45.1
    },
    {
     "symbol": "065710.KQ",
@@ -13648,7 +13761,8 @@
     "o20_eok": 0.1,
     "avoidDualSell": false,
     "supplyDays": 20,
-    "supplyDate": "2026-12-18"
+    "supplyDate": "2026-12-18",
+    "weeklyRsi": 47.6
    },
    {
     "symbol": "012630.KS",
@@ -13720,7 +13834,8 @@
       "rise": 1,
       "total": 8
      }
-    ]
+    ],
+    "weeklyRsi": 47.6
    },
    {
     "symbol": "010960.KS",
@@ -13785,7 +13900,8 @@
       "rise": 14,
       "total": 27
      }
-    ]
+    ],
+    "weeklyRsi": 44.3
    },
    {
     "symbol": "033920.KS",
@@ -13857,7 +13973,8 @@
       "rise": 42,
       "total": 84
      }
-    ]
+    ],
+    "weeklyRsi": 41.2
    },
    {
     "symbol": "023910.KQ",
@@ -13929,7 +14046,8 @@
       "rise": 62,
       "total": 89
      }
-    ]
+    ],
+    "weeklyRsi": 46.0
    },
    {
     "symbol": "443060.KS",
@@ -14008,7 +14126,8 @@
       "rise": 46,
       "total": 91
      }
-    ]
+    ],
+    "weeklyRsi": 45.8
    },
    {
     "symbol": "088130.KQ",
@@ -14073,7 +14192,8 @@
       "rise": 34,
       "total": 81
      }
-    ]
+    ],
+    "weeklyRsi": 43.0
    },
    {
     "symbol": "072020.KQ",
@@ -14145,7 +14265,8 @@
       "rise": 20,
       "total": 30
      }
-    ]
+    ],
+    "weeklyRsi": 49.3
    },
    {
     "symbol": "009520.KQ",
@@ -14217,7 +14338,8 @@
       "rise": 9,
       "total": 25
      }
-    ]
+    ],
+    "weeklyRsi": 44.3
    },
    {
     "symbol": "122450.KQ",
@@ -14296,7 +14418,8 @@
       "rise": 42,
       "total": 84
      }
-    ]
+    ],
+    "weeklyRsi": 42.8
    },
    {
     "symbol": "237690.KQ",
@@ -14375,7 +14498,8 @@
       "rise": 6,
       "total": 14
      }
-    ]
+    ],
+    "weeklyRsi": 41.3
    },
    {
     "symbol": "049520.KQ",
@@ -14440,7 +14564,8 @@
       "rise": 31,
       "total": 61
      }
-    ]
+    ],
+    "weeklyRsi": 50.2
    },
    {
     "symbol": "073560.KQ",
@@ -14505,7 +14630,8 @@
       "rise": 20,
       "total": 30
      }
-    ]
+    ],
+    "weeklyRsi": 42.2
    },
    {
     "symbol": "095570.KS",
@@ -14561,7 +14687,8 @@
     "o20_eok": -1.1,
     "avoidDualSell": false,
     "supplyDays": 20,
-    "supplyDate": "2026-12-18"
+    "supplyDate": "2026-12-18",
+    "weeklyRsi": 47.2
    },
    {
     "symbol": "002100.KS",
@@ -14640,7 +14767,8 @@
       "rise": 13,
       "total": 23
      }
-    ]
+    ],
+    "weeklyRsi": 41.3
    },
    {
     "symbol": "001060.KS",
@@ -14719,7 +14847,8 @@
       "rise": 25,
       "total": 35
      }
-    ]
+    ],
+    "weeklyRsi": 46.2
    },
    {
     "symbol": "064260.KQ",
@@ -14798,7 +14927,8 @@
       "rise": 15,
       "total": 23
      }
-    ]
+    ],
+    "weeklyRsi": 40.5
    },
    {
     "symbol": "003470.KS",
@@ -14870,7 +15000,8 @@
       "rise": 10,
       "total": 21
      }
-    ]
+    ],
+    "weeklyRsi": 44.7
    },
    {
     "symbol": "032830.KS",
@@ -14942,7 +15073,8 @@
       "rise": 1,
       "total": 4
      }
-    ]
+    ],
+    "weeklyRsi": 47.1
    },
    {
     "symbol": "078140.KQ",
@@ -15014,7 +15146,8 @@
       "rise": 44,
       "total": 95
      }
-    ]
+    ],
+    "weeklyRsi": 42.7
    },
    {
     "symbol": "013120.KQ",
@@ -15079,7 +15212,8 @@
       "rise": 14,
       "total": 27
      }
-    ]
+    ],
+    "weeklyRsi": 42.9
    },
    {
     "symbol": "215000.KQ",
@@ -15151,7 +15285,8 @@
       "rise": 11,
       "total": 22
      }
-    ]
+    ],
+    "weeklyRsi": 40.6
    },
    {
     "symbol": "249420.KS",
@@ -15230,7 +15365,8 @@
       "rise": 48,
       "total": 69
      }
-    ]
+    ],
+    "weeklyRsi": 39.0
    },
    {
     "symbol": "033270.KS",
@@ -15295,7 +15431,8 @@
       "rise": 62,
       "total": 89
      }
-    ]
+    ],
+    "weeklyRsi": 47.8
    },
    {
     "symbol": "053210.KS",
@@ -15360,7 +15497,8 @@
       "rise": 9,
       "total": 12
      }
-    ]
+    ],
+    "weeklyRsi": 45.6
    },
    {
     "symbol": "440320.KQ",
@@ -15425,7 +15563,8 @@
       "rise": 6,
       "total": 9
      }
-    ]
+    ],
+    "weeklyRsi": 37.6
    },
    {
     "symbol": "003550.KS",
@@ -15504,7 +15643,8 @@
       "rise": 16,
       "total": 38
      }
-    ]
+    ],
+    "weeklyRsi": 49.8
    },
    {
     "symbol": "001530.KS",
@@ -15583,7 +15723,8 @@
       "rise": 9,
       "total": 25
      }
-    ]
+    ],
+    "weeklyRsi": 50.6
    },
    {
     "symbol": "053080.KQ",
@@ -15662,7 +15803,8 @@
       "rise": 3,
       "total": 7
      }
-    ]
+    ],
+    "weeklyRsi": 45.3
    },
    {
     "symbol": "004150.KS",
@@ -15741,7 +15883,8 @@
       "rise": 3,
       "total": 10
      }
-    ]
+    ],
+    "weeklyRsi": 51.3
    },
    {
     "symbol": "015750.KQ",
@@ -15820,7 +15963,8 @@
       "rise": 51,
       "total": 141
      }
-    ]
+    ],
+    "weeklyRsi": 42.7
    },
    {
     "symbol": "000320.KS",
@@ -15892,7 +16036,8 @@
       "rise": 50,
       "total": 127
      }
-    ]
+    ],
+    "weeklyRsi": 43.9
    },
    {
     "symbol": "309960.KQ",
@@ -15971,7 +16116,8 @@
       "rise": 4,
       "total": 11
      }
-    ]
+    ],
+    "weeklyRsi": 42.8
    },
    {
     "symbol": "002240.KS",
@@ -16050,7 +16196,8 @@
       "rise": 6,
       "total": 11
      }
-    ]
+    ],
+    "weeklyRsi": 43.8
    },
    {
     "symbol": "084680.KS",
@@ -16122,7 +16269,8 @@
       "rise": 4,
       "total": 6
      }
-    ]
+    ],
+    "weeklyRsi": 26.9
    },
    {
     "symbol": "185750.KS",
@@ -16201,7 +16349,8 @@
       "rise": 17,
       "total": 21
      }
-    ]
+    ],
+    "weeklyRsi": 44.4
    },
    {
     "symbol": "439260.KS",
@@ -16266,7 +16415,8 @@
       "rise": 6,
       "total": 6
      }
-    ]
+    ],
+    "weeklyRsi": 35.7
    },
    {
     "symbol": "461300.KQ",
@@ -16331,7 +16481,8 @@
       "rise": 17,
       "total": 24
      }
-    ]
+    ],
+    "weeklyRsi": 52.8
    },
    {
     "symbol": "049720.KQ",
@@ -16387,7 +16538,8 @@
     "o20_eok": -1.0,
     "avoidDualSell": false,
     "supplyDays": 20,
-    "supplyDate": "2026-12-18"
+    "supplyDate": "2026-12-18",
+    "weeklyRsi": 49.4
    },
    {
     "symbol": "002450.KS",
@@ -16459,7 +16611,8 @@
       "rise": 13,
       "total": 23
      }
-    ]
+    ],
+    "weeklyRsi": 47.3
    },
    {
     "symbol": "170900.KS",
@@ -16538,7 +16691,8 @@
       "rise": 34,
       "total": 51
      }
-    ]
+    ],
+    "weeklyRsi": 50.1
    },
    {
     "symbol": "001460.KS",
@@ -16617,7 +16771,8 @@
       "rise": 10,
       "total": 22
      }
-    ]
+    ],
+    "weeklyRsi": 49.5
    },
    {
     "symbol": "459100.KQ",
@@ -16689,7 +16844,8 @@
       "rise": 5,
       "total": 12
      }
-    ]
+    ],
+    "weeklyRsi": 44.1
    },
    {
     "symbol": "067900.KQ",
@@ -16761,7 +16917,8 @@
       "rise": 4,
       "total": 6
      }
-    ]
+    ],
+    "weeklyRsi": 50.9
    },
    {
     "symbol": "072710.KS",
@@ -16826,7 +16983,8 @@
       "rise": 50,
       "total": 127
      }
-    ]
+    ],
+    "weeklyRsi": 54.1
    },
    {
     "symbol": "161390.KS",
@@ -16898,7 +17056,8 @@
       "rise": 4,
       "total": 9
      }
-    ]
+    ],
+    "weeklyRsi": 52.5
    },
    {
     "symbol": "013870.KS",
@@ -16977,7 +17136,8 @@
       "rise": 82,
       "total": 147
      }
-    ]
+    ],
+    "weeklyRsi": 50.6
    },
    {
     "symbol": "018880.KS",
@@ -17056,7 +17216,8 @@
       "rise": 53,
       "total": 96
      }
-    ]
+    ],
+    "weeklyRsi": 50.5
    },
    {
     "symbol": "047310.KQ",
@@ -17135,7 +17296,8 @@
       "rise": 15,
       "total": 26
      }
-    ]
+    ],
+    "weeklyRsi": 47.0
    },
    {
     "symbol": "PWR",
@@ -17165,7 +17327,8 @@
     "ret3m": 2.25,
     "off52wHigh": -16.58,
     "ma20Gap": 6.71,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 53.4
    },
    {
     "symbol": "123410.KQ",
@@ -17237,7 +17400,8 @@
       "rise": 82,
       "total": 147
      }
-    ]
+    ],
+    "weeklyRsi": 50.5
    },
    {
     "symbol": "408900.KQ",
@@ -17302,7 +17466,8 @@
       "rise": 18,
       "total": 31
      }
-    ]
+    ],
+    "weeklyRsi": 39.0
    },
    {
     "symbol": "282880.KQ",
@@ -17381,7 +17546,8 @@
       "rise": 16,
       "total": 46
      }
-    ]
+    ],
+    "weeklyRsi": 47.4
    },
    {
     "symbol": "206560.KQ",
@@ -17460,7 +17626,8 @@
       "rise": 30,
       "total": 46
      }
-    ]
+    ],
+    "weeklyRsi": 37.6
    },
    {
     "symbol": "285490.KQ",
@@ -17539,7 +17706,8 @@
       "rise": 13,
       "total": 25
      }
-    ]
+    ],
+    "weeklyRsi": 44.1
    },
    {
     "symbol": "039240.KQ",
@@ -17604,7 +17772,8 @@
       "rise": 24,
       "total": 36
      }
-    ]
+    ],
+    "weeklyRsi": 48.4
    },
    {
     "symbol": "017370.KS",
@@ -17683,7 +17852,8 @@
       "rise": 82,
       "total": 147
      }
-    ]
+    ],
+    "weeklyRsi": 43.5
    },
    {
     "symbol": "036560.KQ",
@@ -17739,7 +17909,8 @@
     "o20_eok": 0.2,
     "avoidDualSell": false,
     "supplyDays": 20,
-    "supplyDate": "2026-12-18"
+    "supplyDate": "2026-12-18",
+    "weeklyRsi": 53.7
    },
    {
     "symbol": "108380.KQ",
@@ -17818,7 +17989,8 @@
       "rise": 18,
       "total": 40
      }
-    ]
+    ],
+    "weeklyRsi": 46.4
    },
    {
     "symbol": "001270.KS",
@@ -17883,7 +18055,8 @@
       "rise": 10,
       "total": 21
      }
-    ]
+    ],
+    "weeklyRsi": 45.2
    },
    {
     "symbol": "014130.KS",
@@ -17955,7 +18128,8 @@
       "rise": 9,
       "total": 13
      }
-    ]
+    ],
+    "weeklyRsi": 54.1
    },
    {
     "symbol": "204320.KS",
@@ -18034,7 +18208,8 @@
       "rise": 53,
       "total": 96
      }
-    ]
+    ],
+    "weeklyRsi": 45.8
    },
    {
     "symbol": "039980.KQ",
@@ -18113,7 +18288,8 @@
       "rise": 32,
       "total": 59
      }
-    ]
+    ],
+    "weeklyRsi": 47.2
    },
    {
     "symbol": "099750.KQ",
@@ -18185,7 +18361,8 @@
       "rise": 18,
       "total": 22
      }
-    ]
+    ],
+    "weeklyRsi": 55.5
    },
    {
     "symbol": "011700.KS",
@@ -18257,7 +18434,8 @@
       "rise": 16,
       "total": 38
      }
-    ]
+    ],
+    "weeklyRsi": 44.7
    },
    {
     "symbol": "059270.KQ",
@@ -18322,7 +18500,8 @@
       "rise": 23,
       "total": 82
      }
-    ]
+    ],
+    "weeklyRsi": 44.7
    },
    {
     "symbol": "035600.KQ",
@@ -18401,7 +18580,8 @@
       "rise": 14,
       "total": 26
      }
-    ]
+    ],
+    "weeklyRsi": 56.3
    },
    {
     "symbol": "170920.KQ",
@@ -18480,7 +18660,8 @@
       "rise": 23,
       "total": 73
      }
-    ]
+    ],
+    "weeklyRsi": 50.6
    },
    {
     "symbol": "007340.KS",
@@ -18552,7 +18733,8 @@
       "rise": 50,
       "total": 127
      }
-    ]
+    ],
+    "weeklyRsi": 53.7
    },
    {
     "symbol": "019210.KQ",
@@ -18617,7 +18799,8 @@
       "rise": 5,
       "total": 14
      }
-    ]
+    ],
+    "weeklyRsi": 44.7
    },
    {
     "symbol": "038070.KQ",
@@ -18689,7 +18872,8 @@
       "rise": 9,
       "total": 13
      }
-    ]
+    ],
+    "weeklyRsi": 47.1
    },
    {
     "symbol": "002380.KS",
@@ -18768,7 +18952,8 @@
       "rise": 42,
       "total": 84
      }
-    ]
+    ],
+    "weeklyRsi": 51.4
    },
    {
     "symbol": "100250.KS",
@@ -18833,7 +19018,8 @@
       "rise": 50,
       "total": 127
      }
-    ]
+    ],
+    "weeklyRsi": 64.0
    },
    {
     "symbol": "011390.KS",
@@ -18912,7 +19098,8 @@
       "rise": 3,
       "total": 9
      }
-    ]
+    ],
+    "weeklyRsi": 50.2
    },
    {
     "symbol": "267260.KS",
@@ -18991,7 +19178,8 @@
       "rise": 46,
       "total": 91
      }
-    ]
+    ],
+    "weeklyRsi": 42.1
    },
    {
     "symbol": "094480.KQ",
@@ -19070,7 +19258,8 @@
       "rise": 7,
       "total": 10
      }
-    ]
+    ],
+    "weeklyRsi": 50.5
    },
    {
     "symbol": "131370.KQ",
@@ -19149,7 +19338,8 @@
       "rise": 16,
       "total": 28
      }
-    ]
+    ],
+    "weeklyRsi": 52.1
    },
    {
     "symbol": "191420.KQ",
@@ -19214,7 +19404,8 @@
       "rise": 11,
       "total": 17
      }
-    ]
+    ],
+    "weeklyRsi": 51.2
    },
    {
     "symbol": "000370.KS",
@@ -19279,7 +19470,8 @@
       "rise": 5,
       "total": 8
      }
-    ]
+    ],
+    "weeklyRsi": 58.6
    },
    {
     "symbol": "332570.KQ",
@@ -19358,7 +19550,8 @@
       "rise": 21,
       "total": 38
      }
-    ]
+    ],
+    "weeklyRsi": 52.8
    },
    {
     "symbol": "380550.KQ",
@@ -19430,7 +19623,8 @@
       "rise": 60,
       "total": 95
      }
-    ]
+    ],
+    "weeklyRsi": 41.4
    },
    {
     "symbol": "062970.KQ",
@@ -19509,7 +19703,8 @@
       "rise": 35,
       "total": 48
      }
-    ]
+    ],
+    "weeklyRsi": 48.2
    },
    {
     "symbol": "025550.KQ",
@@ -19581,7 +19776,8 @@
       "rise": 5,
       "total": 9
      }
-    ]
+    ],
+    "weeklyRsi": 51.4
    },
    {
     "symbol": "382150.KQ",
@@ -19646,7 +19842,8 @@
       "rise": 24,
       "total": 28
      }
-    ]
+    ],
+    "weeklyRsi": 46.8
    },
    {
     "symbol": "023590.KS",
@@ -19718,7 +19915,8 @@
       "rise": 16,
       "total": 30
      }
-    ]
+    ],
+    "weeklyRsi": 54.7
    },
    {
     "symbol": "101730.KQ",
@@ -19790,7 +19988,8 @@
       "rise": 24,
       "total": 36
      }
-    ]
+    ],
+    "weeklyRsi": 55.7
    },
    {
     "symbol": "099390.KQ",
@@ -19869,7 +20068,8 @@
       "rise": 18,
       "total": 31
      }
-    ]
+    ],
+    "weeklyRsi": 58.6
    },
    {
     "symbol": "230240.KQ",
@@ -19941,7 +20141,8 @@
       "rise": 41,
       "total": 57
      }
-    ]
+    ],
+    "weeklyRsi": 43.2
    },
    {
     "symbol": "424760.KQ",
@@ -20013,7 +20214,8 @@
       "rise": 12,
       "total": 21
      }
-    ]
+    ],
+    "weeklyRsi": 52.2
    },
    {
     "symbol": "AVGO",
@@ -20043,7 +20245,8 @@
     "ret3m": 11.61,
     "off52wHigh": -21,
     "ma20Gap": 17.59,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "weeklyRsi": 57.3
    },
    {
     "symbol": "COHR",
@@ -20073,7 +20276,8 @@
     "ret3m": 0.94,
     "off52wHigh": -33.33,
     "ma20Gap": 20.94,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 54.1
    },
    {
     "symbol": "115180.KQ",
@@ -20138,7 +20342,8 @@
       "rise": 29,
       "total": 36
      }
-    ]
+    ],
+    "weeklyRsi": 52.2
    },
    {
     "symbol": "453450.KQ",
@@ -20217,7 +20422,8 @@
       "rise": 20,
       "total": 43
      }
-    ]
+    ],
+    "weeklyRsi": 51.5
    },
    {
     "symbol": "021040.KQ",
@@ -20282,7 +20488,8 @@
       "rise": 24,
       "total": 36
      }
-    ]
+    ],
+    "weeklyRsi": 65.9
    }
   ]
  },
@@ -20297,13 +20504,13 @@
   ],
   "vol_ratio_min": 500.0,
   "as_of": "2026-12-18",
-  "universe": 2604,
+  "universe": 2685,
   "count": 1,
   "nearCount": 42,
   "summary": {
    "count": 1,
    "near": 42,
-   "universe": 2604,
+   "universe": 2685,
    "kr": 1,
    "us": 0,
    "usUniverse": 81
@@ -20384,7 +20591,8 @@
       "rise": 29,
       "total": 72
      }
-    ]
+    ],
+    "weeklyRsi": 73.2
    }
   ],
   "near": [
@@ -20442,7 +20650,8 @@
     "o20_eok": 6.2,
     "avoidDualSell": false,
     "supplyDays": 20,
-    "supplyDate": "2026-12-18"
+    "supplyDate": "2026-12-18",
+    "weeklyRsi": 70.2
    },
    {
     "symbol": "MGNI",
@@ -20472,7 +20681,8 @@
     "ret3m": 36.6,
     "off52wHigh": -2.55,
     "ma20Gap": 12.61,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 69.0
    },
    {
     "symbol": "236810.KQ",
@@ -20551,7 +20761,8 @@
       "rise": 4,
       "total": 6
      }
-    ]
+    ],
+    "weeklyRsi": 69.9
    },
    {
     "symbol": "BB",
@@ -20581,7 +20792,8 @@
     "ret3m": 45.7,
     "off52wHigh": -6.61,
     "ma20Gap": 24.23,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 70.1
    },
    {
     "symbol": "052460.KQ",
@@ -20660,7 +20872,8 @@
       "rise": 16,
       "total": 30
      }
-    ]
+    ],
+    "weeklyRsi": 75.5
    },
    {
     "symbol": "ATEN",
@@ -20690,7 +20903,8 @@
     "ret3m": 70.03,
     "off52wHigh": -1.21,
     "ma20Gap": 23.24,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 76.6
    },
    {
     "symbol": "CCL",
@@ -20720,7 +20934,8 @@
     "ret3m": 43.41,
     "off52wHigh": -8.17,
     "ma20Gap": 8.32,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 61.7
    },
    {
     "symbol": "058400.KQ",
@@ -20785,7 +21000,8 @@
       "rise": 9,
       "total": 12
      }
-    ]
+    ],
+    "weeklyRsi": 59.0
    },
    {
     "symbol": "054920.KQ",
@@ -20864,7 +21080,8 @@
       "rise": 15,
       "total": 24
      }
-    ]
+    ],
+    "weeklyRsi": 69.3
    },
    {
     "symbol": "028050.KS",
@@ -20936,7 +21153,8 @@
       "rise": 24,
       "total": 40
      }
-    ]
+    ],
+    "weeklyRsi": 64.7
    },
    {
     "symbol": "066310.KQ",
@@ -20998,7 +21216,8 @@
       "rise": 30,
       "total": 46
      }
-    ]
+    ],
+    "weeklyRsi": 50.5
    },
    {
     "symbol": "456160.KQ",
@@ -21053,7 +21272,8 @@
       "rise": 34,
       "total": 51
      }
-    ]
+    ],
+    "weeklyRsi": 58.5
    },
    {
     "symbol": "NTSK",
@@ -21083,7 +21303,8 @@
     "ret3m": 111.58,
     "off52wHigh": -3.58,
     "ma20Gap": 22.56,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 76.8
    },
    {
     "symbol": "494120.KQ",
@@ -21131,7 +21352,8 @@
       "rise": 60,
       "total": 95
      }
-    ]
+    ],
+    "weeklyRsi": 70.7
    },
    {
     "symbol": "388870.KQ",
@@ -21179,7 +21401,8 @@
       "rise": 24,
       "total": 28
      }
-    ]
+    ],
+    "weeklyRsi": 64.9
    },
    {
     "symbol": "088280.KQ",
@@ -21234,7 +21457,8 @@
       "rise": 41,
       "total": 57
      }
-    ]
+    ],
+    "weeklyRsi": 58.7
    },
    {
     "symbol": "203650.KQ",
@@ -21296,7 +21520,8 @@
       "rise": 17,
       "total": 19
      }
-    ]
+    ],
+    "weeklyRsi": 65.5
    },
    {
     "symbol": "318020.KQ",
@@ -21335,7 +21560,8 @@
     "o20_eok": 1.2,
     "avoidDualSell": false,
     "supplyDays": 20,
-    "supplyDate": "2026-12-18"
+    "supplyDate": "2026-12-18",
+    "weeklyRsi": 72.5
    },
    {
     "symbol": "134580.KQ",
@@ -21383,7 +21609,8 @@
       "rise": 9,
       "total": 14
      }
-    ]
+    ],
+    "weeklyRsi": 59.3
    },
    {
     "symbol": "053300.KQ",
@@ -21445,7 +21672,8 @@
       "rise": 15,
       "total": 24
      }
-    ]
+    ],
+    "weeklyRsi": 84.5
    },
    {
     "symbol": "468530.KQ",
@@ -21484,7 +21712,8 @@
     "o20_eok": 353.0,
     "avoidDualSell": false,
     "supplyDays": 20,
-    "supplyDate": "2026-12-18"
+    "supplyDate": "2026-12-18",
+    "weeklyRsi": 72.9
    },
    {
     "symbol": "394800.KQ",
@@ -21539,7 +21768,8 @@
       "rise": 32,
       "total": 41
      }
-    ]
+    ],
+    "weeklyRsi": 70.3
    },
    {
     "symbol": "384470.KQ",
@@ -21594,7 +21824,8 @@
       "rise": 60,
       "total": 95
      }
-    ]
+    ],
+    "weeklyRsi": 42.8
    },
    {
     "symbol": "007570.KS",
@@ -21649,7 +21880,8 @@
       "rise": 62,
       "total": 89
      }
-    ]
+    ],
+    "weeklyRsi": 38.9
    },
    {
     "symbol": "389020.KQ",
@@ -21711,7 +21943,8 @@
       "rise": 41,
       "total": 57
      }
-    ]
+    ],
+    "weeklyRsi": 33.5
    },
    {
     "symbol": "293780.KQ",
@@ -21773,7 +22006,8 @@
       "rise": 48,
       "total": 69
      }
-    ]
+    ],
+    "weeklyRsi": 38.7
    },
    {
     "symbol": "371950.KQ",
@@ -21828,7 +22062,8 @@
       "rise": 34,
       "total": 81
      }
-    ]
+    ],
+    "weeklyRsi": 46.7
    },
    {
     "symbol": "051780.KQ",
@@ -21890,7 +22125,8 @@
       "rise": 17,
       "total": 31
      }
-    ]
+    ],
+    "weeklyRsi": 53.0
    },
    {
     "symbol": "297890.KQ",
@@ -21945,7 +22181,8 @@
       "rise": 8,
       "total": 25
      }
-    ]
+    ],
+    "weeklyRsi": 53.3
    },
    {
     "symbol": "388050.KQ",
@@ -22007,7 +22244,8 @@
       "rise": 21,
       "total": 34
      }
-    ]
+    ],
+    "weeklyRsi": 47.1
    },
    {
     "symbol": "040350.KQ",
@@ -22046,7 +22284,8 @@
     "o20_eok": -0.0,
     "avoidDualSell": false,
     "supplyDays": 20,
-    "supplyDate": "2026-12-18"
+    "supplyDate": "2026-12-18",
+    "weeklyRsi": 31.5
    },
    {
     "symbol": "046970.KQ",
@@ -22108,7 +22347,8 @@
       "rise": 41,
       "total": 57
      }
-    ]
+    ],
+    "weeklyRsi": 52.2
    },
    {
     "symbol": "090850.KQ",
@@ -22156,7 +22396,8 @@
       "rise": 42,
       "total": 84
      }
-    ]
+    ],
+    "weeklyRsi": 33.1
    },
    {
     "symbol": "009240.KS",
@@ -22211,7 +22452,8 @@
       "rise": 46,
       "total": 99
      }
-    ]
+    ],
+    "weeklyRsi": 43.6
    },
    {
     "symbol": "100700.KQ",
@@ -22273,7 +22515,8 @@
       "rise": 17,
       "total": 29
      }
-    ]
+    ],
+    "weeklyRsi": 63.3
    },
    {
     "symbol": "032850.KQ",
@@ -22335,7 +22578,8 @@
       "rise": 17,
       "total": 24
      }
-    ]
+    ],
+    "weeklyRsi": 65.8
    },
    {
     "symbol": "338220.KQ",
@@ -22390,7 +22634,8 @@
       "rise": 60,
       "total": 95
      }
-    ]
+    ],
+    "weeklyRsi": 50.5
    },
    {
     "symbol": "220180.KQ",
@@ -22438,7 +22683,8 @@
       "rise": 17,
       "total": 36
      }
-    ]
+    ],
+    "weeklyRsi": 55.9
    },
    {
     "symbol": "320000.KQ",
@@ -22500,7 +22746,8 @@
       "rise": 16,
       "total": 46
      }
-    ]
+    ],
+    "weeklyRsi": 32.1
    },
    {
     "symbol": "017960.KS",
@@ -22562,7 +22809,8 @@
       "rise": 18,
       "total": 27
      }
-    ]
+    ],
+    "weeklyRsi": 24.3
    },
    {
     "symbol": "050120.KQ",
@@ -22601,7 +22849,8 @@
     "o20_eok": 0.0,
     "avoidDualSell": false,
     "supplyDays": 20,
-    "supplyDate": "2026-12-18"
+    "supplyDate": "2026-12-18",
+    "weeklyRsi": 59.1
    },
    {
     "symbol": "058820.KQ",
@@ -22649,7 +22898,8 @@
       "rise": 62,
       "total": 89
      }
-    ]
+    ],
+    "weeklyRsi": 20.2
    }
   ],
   "overheat": 10
@@ -34359,8 +34609,8 @@
  },
  "alertBoard": {
   "schema": 1,
-  "updated_at": "2026-12-20T15:01:48+09:00",
-  "updated_label": "12/20 15:01 KST",
+  "updated_at": "2026-12-20T15:14:12+09:00",
+  "updated_label": "12/20 15:14 KST",
   "rules": {
    "dup": "2개 이상 전략 동시 포착",
    "m5": "최근 완성 5분봉 ①종가>당일 누적 VWAP ②EMA(9)>EMA(21) ③양봉+직전 10봉 평균 거래량 1.2배",
@@ -34448,7 +34698,8 @@
       "rise": 25,
       "total": 35
      }
-    ]
+    ],
+    "weeklyRsi": 38.6
    },
    {
     "id": "swing-KO",
@@ -34476,7 +34727,8 @@
     "ret3m": 5.99,
     "off52wHigh": -7.14,
     "ma20Gap": -1.99,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "weeklyRsi": 57.8
    },
    {
     "id": "swing-AAPL",
@@ -34504,7 +34756,8 @@
     "ret3m": 0.55,
     "off52wHigh": -6.39,
     "ma20Gap": -2.07,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 54.5
    },
    {
     "id": "swing-352820.KS",
@@ -34557,7 +34810,8 @@
       "rise": 17,
       "total": 31
      }
-    ]
+    ],
+    "weeklyRsi": 43.6
    }
   ],
   "signals": [
@@ -34645,7 +34899,8 @@
     ],
     "entryScore": 75,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 1/3 +5 · 중복 3 +10 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 1/3 +5 · 중복 3 +10 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 55.9
    },
    {
     "symbol": "BRK-B",
@@ -34695,7 +34950,8 @@
     "leaderSetup": false,
     "entryScore": 74,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 64.1
    },
    {
     "symbol": "ROIV",
@@ -34745,7 +35001,8 @@
     "leaderSetup": true,
     "entryScore": 89,
     "entryGrade": "A",
-    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 중복 2 +7 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 중복 2 +7 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 59.3
    },
    {
     "symbol": "012330.KS",
@@ -34827,7 +35084,8 @@
     ],
     "entryScore": 42,
     "entryGrade": "PASS",
-    "entryBreakdown": "추격 +5.6% 0 · 과열·저항 0 · 5분봉 1/3 +5 · 중복 2 +7 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격 +5.6% 0 · 과열·저항 0 · 5분봉 1/3 +5 · 중복 2 +7 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 51.6
    },
    {
     "symbol": "047050.KS",
@@ -34909,7 +35167,8 @@
     ],
     "entryScore": 72,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 1/3 +5 · 중복 2 +7 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 1/3 +5 · 중복 2 +7 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 44.5
    },
    {
     "symbol": "LNG",
@@ -34959,7 +35218,8 @@
     "leaderSetup": true,
     "entryScore": 79,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 눌림 4/5 +15 · 5분봉 0/3 0 · 중복 2 +7 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 눌림 4/5 +15 · 5분봉 0/3 0 · 중복 2 +7 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 56.3
    },
    {
     "symbol": "017670.KS",
@@ -35037,7 +35297,8 @@
     ],
     "entryScore": 68,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률미달 0 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률미달 0 · 실적여유 +10",
+    "weeklyRsi": 42.7
    },
    {
     "symbol": "PLTR",
@@ -35083,7 +35344,8 @@
     "leaderSetup": false,
     "entryScore": 60,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 59.8
    },
    {
     "symbol": "TXN",
@@ -35129,7 +35391,8 @@
     "leaderSetup": true,
     "entryScore": 83,
     "entryGrade": "A",
-    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 3/3 +15 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 3/3 +15 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 56.3
    },
    {
     "symbol": "VZ",
@@ -35175,7 +35438,8 @@
     "leaderSetup": false,
     "entryScore": 68,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 60.3
    },
    {
     "symbol": "032640.KS",
@@ -35253,7 +35517,8 @@
     ],
     "entryScore": 73,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 눌림 4/5 +15 · 5분봉 2/3 +10 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 눌림 4/5 +15 · 5분봉 2/3 +10 · 단일전략 +3 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 49.8
    },
    {
     "symbol": "326030.KS",
@@ -35317,7 +35582,8 @@
     ],
     "entryScore": 88,
     "entryGrade": "A",
-    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 49.2
    },
    {
     "symbol": "AVGO",
@@ -35363,7 +35629,8 @@
     "leaderSetup": true,
     "entryScore": 70,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 57.3
    },
    {
     "symbol": "CMCSA",
@@ -35409,7 +35676,8 @@
     "leaderSetup": true,
     "entryScore": 78,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 57.2
    },
    {
     "symbol": "CSCO",
@@ -35455,7 +35723,8 @@
     "leaderSetup": false,
     "entryScore": 55,
     "entryGrade": "PASS",
-    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 2/3 +10 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 2/3 +10 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 66.1
    },
    {
     "symbol": "TGTX",
@@ -35501,7 +35770,8 @@
     "leaderSetup": true,
     "entryScore": 85,
     "entryGrade": "A",
-    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 62.3
    },
    {
     "symbol": "086280.KS",
@@ -35587,7 +35857,8 @@
     ],
     "entryScore": 88,
     "entryGrade": "A",
-    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 2/3 +10 · 중복 3 +10 · 120선↑ +15 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 2/3 +10 · 중복 3 +10 · 120선↑ +15 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 58.7
    },
    {
     "symbol": "ARE",
@@ -35637,7 +35908,8 @@
     "leaderSetup": false,
     "entryScore": 64,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 지지 근접 +15 · 5분봉 0/3 0 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 지지 근접 +15 · 5분봉 0/3 0 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 38.9
    },
    {
     "symbol": "KMB",
@@ -35687,7 +35959,8 @@
     "leaderSetup": false,
     "entryScore": 64,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 지지 근접 +15 · 5분봉 0/3 0 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 지지 근접 +15 · 5분봉 0/3 0 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 46.1
    },
    {
     "symbol": "T",
@@ -35733,7 +36006,8 @@
     "leaderSetup": false,
     "entryScore": 68,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 50.4
    },
    {
     "symbol": "059090.KQ",
@@ -35811,7 +36085,8 @@
     ],
     "entryScore": 63,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급OK +10 · 승률미달 0 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급OK +10 · 승률미달 0 · 실적여유 +10",
+    "weeklyRsi": 60.0
    },
    {
     "symbol": "161390.KS",
@@ -35882,7 +36157,8 @@
     ],
     "entryScore": 88,
     "entryGrade": "A",
-    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 2/3 +10 · 단일전략 +3 · 120선↑ +15 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 52.5
    },
    {
     "symbol": "MCHP",
@@ -35928,7 +36204,8 @@
     "leaderSetup": false,
     "entryScore": 63,
     "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 2/3 +10 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 2/3 +10 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 44.3
    },
    {
     "symbol": "SPCX",
@@ -35974,7 +36251,8 @@
     "leaderSetup": false,
     "entryScore": 55,
     "entryGrade": "PASS",
-    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 2/3 +10 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 2/3 +10 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 56.9
    }
   ],
   "watch": [
@@ -36025,7 +36303,8 @@
       "rise": 46,
       "total": 91
      }
-    ]
+    ],
+    "weeklyRsi": 43.6
    },
    {
     "symbol": "LLY",
@@ -36042,7 +36321,8 @@
     "ret3m": 11.26,
     "off52wHigh": -10.86,
     "ma20Gap": -4.67,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "weeklyRsi": 55.0
    }
   ],
   "orderBoard": {
@@ -36159,7 +36439,8 @@
      "leaderSetup": false,
      "entryScore": 60,
      "entryGrade": "B",
-     "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+     "entryBreakdown": "추격안전 +15 · 과열·저항 0 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+     "weeklyRsi": 59.8
     },
     {
      "symbol": "T",
@@ -36263,7 +36544,8 @@
      "leaderSetup": false,
      "entryScore": 68,
      "entryGrade": "B",
-     "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+     "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+     "weeklyRsi": 50.4
     }
    ],
    "empty_reason": null,
@@ -36317,7 +36599,7 @@
  },
  "signalLedger": {
   "schema": 2,
-  "updated_at": "2026-12-20 15:01",
+  "updated_at": "2026-12-20 15:14",
   "rule": {
    "target": 5.0,
    "target2": 7.0,
@@ -37468,7 +37750,8 @@
     "ret3m": 12.35,
     "off52wHigh": -4.67,
     "ma20Gap": -0.51,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "weeklyRsi": 60.9
    },
    {
     "symbol": "VRT",
@@ -37582,7 +37865,8 @@
     "ret3m": -21.81,
     "off52wHigh": -49.51,
     "ma20Gap": 5.03,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 43.3
    },
    {
     "symbol": "ECL",
@@ -37696,7 +37980,8 @@
     "ret3m": 9.68,
     "off52wHigh": -5.3,
     "ma20Gap": -1.1,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "weeklyRsi": 56.9
    },
    {
     "symbol": "ETN",
@@ -37810,7 +38095,8 @@
     "ret3m": -23.79,
     "off52wHigh": -29.85,
     "ma20Gap": 1.87,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 40.8
    }
   ]
  },
@@ -37899,7 +38185,8 @@
       "rise": 20,
       "total": 43
      }
-    ]
+    ],
+    "weeklyRsi": 62.5
    }
   ]
  },
@@ -38026,7 +38313,8 @@
     "ret3m": 70.03,
     "off52wHigh": -1.21,
     "ma20Gap": 23.24,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 76.6
    },
    {
     "symbol": "BB",
@@ -38057,7 +38345,8 @@
     "ret3m": 45.7,
     "off52wHigh": -6.61,
     "ma20Gap": 24.23,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 70.1
    },
    {
     "symbol": "BSP",
@@ -38081,7 +38370,8 @@
     "tv_unit": "M",
     "run60": 40.0,
     "indexDownStockUp": false,
-    "rank": 3
+    "rank": 3,
+    "weeklyRsi": 64.1
    },
    {
     "symbol": "RBRK",
@@ -38112,7 +38402,8 @@
     "ret3m": 15.33,
     "off52wHigh": -6.2,
     "ma20Gap": 17.56,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 61.4
    },
    {
     "symbol": "CLF",
@@ -38143,7 +38434,8 @@
     "ret3m": -4.72,
     "off52wHigh": -22.41,
     "ma20Gap": 5.83,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 50.4
    }
   ],
   "pool": [
@@ -38176,7 +38468,8 @@
     "ret3m": 70.03,
     "off52wHigh": -1.21,
     "ma20Gap": 23.24,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 76.6
    },
    {
     "symbol": "BB",
@@ -38207,7 +38500,8 @@
     "ret3m": 45.7,
     "off52wHigh": -6.61,
     "ma20Gap": 24.23,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 70.1
    },
    {
     "symbol": "BSP",
@@ -38231,7 +38525,8 @@
     "tv_unit": "M",
     "run60": 40.0,
     "indexDownStockUp": false,
-    "rank": 3
+    "rank": 3,
+    "weeklyRsi": 64.1
    },
    {
     "symbol": "RBRK",
@@ -38262,7 +38557,8 @@
     "ret3m": 15.33,
     "off52wHigh": -6.2,
     "ma20Gap": 17.56,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 61.4
    },
    {
     "symbol": "CLF",
@@ -38293,7 +38589,8 @@
     "ret3m": -4.72,
     "off52wHigh": -22.41,
     "ma20Gap": 5.83,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 50.4
    }
   ],
   "bySymbol": {
@@ -38346,7 +38643,7 @@
    "US": "2026-12-18",
    "KR": "2026-12-18"
   },
-  "updatedAt": "2026-12-20T15:01:55+09:00",
+  "updatedAt": "2026-12-20T15:14:19+09:00",
   "count": 31,
   "arrivedCount": 6,
   "waitToday": 0,
@@ -38395,7 +38692,8 @@
     "ret3m": 10.16,
     "off52wHigh": -19.02,
     "ma20Gap": 4.37,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "weeklyRsi": 52.7
    },
    {
     "symbol": "LQDA",
@@ -38437,7 +38735,8 @@
     "ret3m": -9.26,
     "off52wHigh": -31.23,
     "ma20Gap": 4.97,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 56.3
    },
    {
     "symbol": "010170.KQ",
@@ -38511,7 +38810,8 @@
       "rise": 40,
       "total": 73
      }
-    ]
+    ],
+    "weeklyRsi": 52.9
    },
    {
     "symbol": "018260.KS",
@@ -38586,7 +38886,8 @@
       "rise": 17,
       "total": 36
      }
-    ]
+    ],
+    "weeklyRsi": 65.3
    },
    {
     "symbol": "437730.KQ",
@@ -38660,7 +38961,8 @@
       "rise": 82,
       "total": 147
      }
-    ]
+    ],
+    "weeklyRsi": 71.5
    },
    {
     "symbol": "263860.KQ",
@@ -38720,7 +39022,8 @@
       "rise": 30,
       "total": 53
      }
-    ]
+    ],
+    "weeklyRsi": 81.6
    },
    {
     "symbol": "ATEN",
@@ -38760,7 +39063,8 @@
     "ret3m": 70.03,
     "off52wHigh": -1.21,
     "ma20Gap": 23.24,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 76.6
    },
    {
     "symbol": "BB",
@@ -38800,7 +39104,8 @@
     "ret3m": 45.7,
     "off52wHigh": -6.61,
     "ma20Gap": 24.23,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 70.1
    },
    {
     "symbol": "BSP",
@@ -38833,7 +39138,8 @@
     "nearest": null,
     "daysSince": 0,
     "daysLeft": 10,
-    "lastBar": "2026-12-18"
+    "lastBar": "2026-12-18",
+    "weeklyRsi": 64.1
    },
    {
     "symbol": "CCL",
@@ -38873,7 +39179,8 @@
     "ret3m": 43.41,
     "off52wHigh": -8.17,
     "ma20Gap": 8.32,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 61.7
    },
    {
     "symbol": "CLF",
@@ -38913,7 +39220,8 @@
     "ret3m": -4.72,
     "off52wHigh": -22.41,
     "ma20Gap": 5.83,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 50.4
    },
    {
     "symbol": "KMX",
@@ -38953,7 +39261,8 @@
     "ret3m": 6.9,
     "off52wHigh": -7.71,
     "ma20Gap": 17.53,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 59.2
    },
    {
     "symbol": "ZETA",
@@ -38993,7 +39302,8 @@
     "ret3m": 31.62,
     "off52wHigh": -0.31,
     "ma20Gap": 13.07,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 64.7
    },
    {
     "symbol": "ALKS",
@@ -39033,7 +39343,8 @@
     "ret3m": 70.58,
     "off52wHigh": -0.32,
     "ma20Gap": 29.42,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 81.1
    },
    {
     "symbol": "ANET",
@@ -39073,7 +39384,8 @@
     "ret3m": 9.97,
     "off52wHigh": -1.52,
     "ma20Gap": 18.61,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 62.6
    },
    {
     "symbol": "ENTG",
@@ -39113,7 +39425,8 @@
     "ret3m": 7.62,
     "off52wHigh": -14.44,
     "ma20Gap": 10.02,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "weeklyRsi": 54.6
    },
    {
     "symbol": "MPWR",
@@ -39153,7 +39466,8 @@
     "ret3m": 15.13,
     "off52wHigh": -10.29,
     "ma20Gap": 15.26,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "weeklyRsi": 59.6
    },
    {
     "symbol": "P",
@@ -39193,7 +39507,8 @@
     "ret3m": 9.67,
     "off52wHigh": -15.17,
     "ma20Gap": 22.18,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "weeklyRsi": 59.4
    },
    {
     "symbol": "XENE",
@@ -39233,7 +39548,8 @@
     "ret3m": 36.99,
     "off52wHigh": -28.24,
     "ma20Gap": 22.28,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "weeklyRsi": 57.7
    },
    {
     "symbol": "KOD",
@@ -39273,7 +39589,8 @@
     "ret3m": 264.48,
     "off52wHigh": -17.28,
     "ma20Gap": 3.1,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "weeklyRsi": 74.6
    },
    {
     "symbol": "MANE",
@@ -39313,7 +39630,8 @@
     "ret3m": 26.3,
     "off52wHigh": -6.68,
     "ma20Gap": 9.56,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 61.5
    },
    {
     "symbol": "NET",
@@ -39353,7 +39671,8 @@
     "ret3m": 4.46,
     "off52wHigh": -3.64,
     "ma20Gap": 12.59,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 59.0
    },
    {
     "symbol": "RBRK",
@@ -39393,7 +39712,8 @@
     "ret3m": 15.33,
     "off52wHigh": -6.2,
     "ma20Gap": 17.56,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 61.4
    },
    {
     "symbol": "RLAY",
@@ -39433,7 +39753,8 @@
     "ret3m": 41.06,
     "off52wHigh": -0.64,
     "ma20Gap": 26.34,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 70.3
    },
    {
     "symbol": "ORKA",
@@ -39473,7 +39794,8 @@
     "ret3m": 39.91,
     "off52wHigh": -3.88,
     "ma20Gap": 14.17,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 64.0
    },
    {
     "symbol": "125490.KQ",
@@ -39545,7 +39867,8 @@
       "rise": 82,
       "total": 147
      }
-    ]
+    ],
+    "weeklyRsi": 57.4
    },
    {
     "symbol": "053300.KQ",
@@ -39617,7 +39940,8 @@
       "rise": 15,
       "total": 24
      }
-    ]
+    ],
+    "weeklyRsi": 84.5
    },
    {
     "symbol": "053800.KQ",
@@ -39682,7 +40006,8 @@
       "rise": 17,
       "total": 36
      }
-    ]
+    ],
+    "weeklyRsi": 89.1
    },
    {
     "symbol": "054920.KQ",
@@ -39754,7 +40079,8 @@
       "rise": 15,
       "total": 24
      }
-    ]
+    ],
+    "weeklyRsi": 69.3
    },
    {
     "symbol": "158430.KQ",
@@ -39826,7 +40152,8 @@
       "rise": 15,
       "total": 24
      }
-    ]
+    ],
+    "weeklyRsi": 61.7
    },
    {
     "symbol": "443670.KQ",
@@ -39898,7 +40225,8 @@
       "rise": 17,
       "total": 36
      }
-    ]
+    ],
+    "weeklyRsi": 65.3
    }
   ],
   "arrived": [
@@ -39943,7 +40271,8 @@
     "ret3m": 10.16,
     "off52wHigh": -19.02,
     "ma20Gap": 4.37,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "weeklyRsi": 52.7
    },
    {
     "symbol": "LQDA",
@@ -39985,7 +40314,8 @@
     "ret3m": -9.26,
     "off52wHigh": -31.23,
     "ma20Gap": 4.97,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 56.3
    },
    {
     "symbol": "010170.KQ",
@@ -40059,7 +40389,8 @@
       "rise": 40,
       "total": 73
      }
-    ]
+    ],
+    "weeklyRsi": 52.9
    },
    {
     "symbol": "018260.KS",
@@ -40134,7 +40465,8 @@
       "rise": 17,
       "total": 36
      }
-    ]
+    ],
+    "weeklyRsi": 65.3
    },
    {
     "symbol": "437730.KQ",
@@ -40208,7 +40540,8 @@
       "rise": 82,
       "total": 147
      }
-    ]
+    ],
+    "weeklyRsi": 71.5
    },
    {
     "symbol": "263860.KQ",
@@ -40268,7 +40601,8 @@
       "rise": 30,
       "total": 53
      }
-    ]
+    ],
+    "weeklyRsi": 81.6
    }
   ],
   "waiting": [
@@ -40310,7 +40644,8 @@
     "ret3m": 70.03,
     "off52wHigh": -1.21,
     "ma20Gap": 23.24,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 76.6
    },
    {
     "symbol": "BB",
@@ -40350,7 +40685,8 @@
     "ret3m": 45.7,
     "off52wHigh": -6.61,
     "ma20Gap": 24.23,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 70.1
    },
    {
     "symbol": "BSP",
@@ -40383,7 +40719,8 @@
     "nearest": null,
     "daysSince": 0,
     "daysLeft": 10,
-    "lastBar": "2026-12-18"
+    "lastBar": "2026-12-18",
+    "weeklyRsi": 64.1
    },
    {
     "symbol": "CCL",
@@ -40423,7 +40760,8 @@
     "ret3m": 43.41,
     "off52wHigh": -8.17,
     "ma20Gap": 8.32,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 61.7
    },
    {
     "symbol": "CLF",
@@ -40463,7 +40801,8 @@
     "ret3m": -4.72,
     "off52wHigh": -22.41,
     "ma20Gap": 5.83,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 50.4
    },
    {
     "symbol": "KMX",
@@ -40503,7 +40842,8 @@
     "ret3m": 6.9,
     "off52wHigh": -7.71,
     "ma20Gap": 17.53,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 59.2
    },
    {
     "symbol": "ZETA",
@@ -40543,7 +40883,8 @@
     "ret3m": 31.62,
     "off52wHigh": -0.31,
     "ma20Gap": 13.07,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 64.7
    },
    {
     "symbol": "ALKS",
@@ -40583,7 +40924,8 @@
     "ret3m": 70.58,
     "off52wHigh": -0.32,
     "ma20Gap": 29.42,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 81.1
    },
    {
     "symbol": "ANET",
@@ -40623,7 +40965,8 @@
     "ret3m": 9.97,
     "off52wHigh": -1.52,
     "ma20Gap": 18.61,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 62.6
    },
    {
     "symbol": "ENTG",
@@ -40663,7 +41006,8 @@
     "ret3m": 7.62,
     "off52wHigh": -14.44,
     "ma20Gap": 10.02,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "weeklyRsi": 54.6
    },
    {
     "symbol": "MPWR",
@@ -40703,7 +41047,8 @@
     "ret3m": 15.13,
     "off52wHigh": -10.29,
     "ma20Gap": 15.26,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "weeklyRsi": 59.6
    },
    {
     "symbol": "P",
@@ -40743,7 +41088,8 @@
     "ret3m": 9.67,
     "off52wHigh": -15.17,
     "ma20Gap": 22.18,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "weeklyRsi": 59.4
    },
    {
     "symbol": "XENE",
@@ -40783,7 +41129,8 @@
     "ret3m": 36.99,
     "off52wHigh": -28.24,
     "ma20Gap": 22.28,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "weeklyRsi": 57.7
    },
    {
     "symbol": "KOD",
@@ -40823,7 +41170,8 @@
     "ret3m": 264.48,
     "off52wHigh": -17.28,
     "ma20Gap": 3.1,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "weeklyRsi": 74.6
    },
    {
     "symbol": "MANE",
@@ -40863,7 +41211,8 @@
     "ret3m": 26.3,
     "off52wHigh": -6.68,
     "ma20Gap": 9.56,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 61.5
    },
    {
     "symbol": "NET",
@@ -40903,7 +41252,8 @@
     "ret3m": 4.46,
     "off52wHigh": -3.64,
     "ma20Gap": 12.59,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 59.0
    },
    {
     "symbol": "RBRK",
@@ -40943,7 +41293,8 @@
     "ret3m": 15.33,
     "off52wHigh": -6.2,
     "ma20Gap": 17.56,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 61.4
    },
    {
     "symbol": "RLAY",
@@ -40983,7 +41334,8 @@
     "ret3m": 41.06,
     "off52wHigh": -0.64,
     "ma20Gap": 26.34,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 70.3
    },
    {
     "symbol": "ORKA",
@@ -41023,7 +41375,8 @@
     "ret3m": 39.91,
     "off52wHigh": -3.88,
     "ma20Gap": 14.17,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 64.0
    },
    {
     "symbol": "125490.KQ",
@@ -41095,7 +41448,8 @@
       "rise": 82,
       "total": 147
      }
-    ]
+    ],
+    "weeklyRsi": 57.4
    },
    {
     "symbol": "053300.KQ",
@@ -41167,7 +41521,8 @@
       "rise": 15,
       "total": 24
      }
-    ]
+    ],
+    "weeklyRsi": 84.5
    },
    {
     "symbol": "053800.KQ",
@@ -41232,7 +41587,8 @@
       "rise": 17,
       "total": 36
      }
-    ]
+    ],
+    "weeklyRsi": 89.1
    },
    {
     "symbol": "054920.KQ",
@@ -41304,7 +41660,8 @@
       "rise": 15,
       "total": 24
      }
-    ]
+    ],
+    "weeklyRsi": 69.3
    },
    {
     "symbol": "158430.KQ",
@@ -41376,7 +41733,8 @@
       "rise": 15,
       "total": 24
      }
-    ]
+    ],
+    "weeklyRsi": 61.7
    },
    {
     "symbol": "443670.KQ",
@@ -41448,7 +41806,8 @@
       "rise": 17,
       "total": 36
      }
-    ]
+    ],
+    "weeklyRsi": 65.3
    }
   ],
   "marketCount": {
@@ -41897,7 +42256,8 @@
     "ret3m": -56.44,
     "off52wHigh": -63.74,
     "ma20Gap": -1.93,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 37.9
    },
    {
     "symbol": "122630.KS",
@@ -41925,7 +42285,8 @@
     "o20_eok": 1309.7,
     "avoidDualSell": false,
     "supplyDays": 20,
-    "supplyDate": "2026-12-18"
+    "supplyDate": "2026-12-18",
+    "weeklyRsi": 36.9
    },
    {
     "symbol": "NBIS",
@@ -41944,7 +42305,8 @@
     "ret3m": -56.39,
     "off52wHigh": -64.59,
     "ma20Gap": 12.26,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 39.8
    }
   ],
   "waiting": [
@@ -41997,7 +42359,8 @@
       "rise": 25,
       "total": 35
      }
-    ]
+    ],
+    "weeklyRsi": 38.6
    },
    {
     "symbol": "TECL",
@@ -42016,7 +42379,8 @@
     "ret3m": -56.44,
     "off52wHigh": -63.74,
     "ma20Gap": -1.93,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 37.9
    },
    {
     "symbol": "122630.KS",
@@ -42044,7 +42408,8 @@
     "o20_eok": 1309.7,
     "avoidDualSell": false,
     "supplyDays": 20,
-    "supplyDate": "2026-12-18"
+    "supplyDate": "2026-12-18",
+    "weeklyRsi": 36.9
    },
    {
     "symbol": "NBIS",
@@ -42063,7 +42428,8 @@
     "ret3m": -56.39,
     "off52wHigh": -64.59,
     "ma20Gap": 12.26,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 39.8
    },
    {
     "symbol": "000660.KS",
@@ -42114,7 +42480,8 @@
       "rise": 46,
       "total": 91
      }
-    ]
+    ],
+    "weeklyRsi": 43.6
    },
    {
     "symbol": "UPRO",
@@ -42133,7 +42500,8 @@
     "ret3m": -19.21,
     "off52wHigh": -23.61,
     "ma20Gap": 3.51,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 44.3
    },
    {
     "symbol": "VRT",
@@ -42152,7 +42520,8 @@
     "ret3m": -21.81,
     "off52wHigh": -49.51,
     "ma20Gap": 5.03,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 43.3
    },
    {
     "symbol": "042700.KS",
@@ -42203,7 +42572,8 @@
       "rise": 16,
       "total": 35
      }
-    ]
+    ],
+    "weeklyRsi": 44.1
    },
    {
     "symbol": "SOXL",
@@ -42222,7 +42592,8 @@
     "ret3m": -69.06,
     "off52wHigh": -85.01,
     "ma20Gap": 22.02,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 39.2
    },
    {
     "symbol": "MU",
@@ -42241,7 +42612,8 @@
     "ret3m": -25.37,
     "off52wHigh": -35.75,
     "ma20Gap": 12.7,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 50.0
    },
    {
     "symbol": "GE",
@@ -42260,7 +42632,8 @@
     "ret3m": 6.15,
     "off52wHigh": -12.7,
     "ma20Gap": 2.45,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "weeklyRsi": 54.0
    },
    {
     "symbol": "233740.KS",
@@ -42288,7 +42661,8 @@
     "o20_eok": 1864.2,
     "avoidDualSell": false,
     "supplyDays": 20,
-    "supplyDate": "2026-12-18"
+    "supplyDate": "2026-12-18",
+    "weeklyRsi": 38.7
    },
    {
     "symbol": "CRWD",
@@ -42307,7 +42681,8 @@
     "ret3m": -1.74,
     "off52wHigh": -11.1,
     "ma20Gap": 7.94,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 57.4
    },
    {
     "symbol": "CDNS",
@@ -42326,7 +42701,8 @@
     "ret3m": 0.72,
     "off52wHigh": -22.17,
     "ma20Gap": 6.79,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 50.9
    },
    {
     "symbol": "PWR",
@@ -42345,7 +42721,8 @@
     "ret3m": 2.25,
     "off52wHigh": -16.58,
     "ma20Gap": 6.71,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 53.4
    },
    {
     "symbol": "TQQQ",
@@ -42364,7 +42741,8 @@
     "ret3m": -31.43,
     "off52wHigh": -38.84,
     "ma20Gap": 12.03,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 44.4
    },
    {
     "symbol": "CEG",
@@ -42383,7 +42761,8 @@
     "ret3m": 4.61,
     "off52wHigh": -27.7,
     "ma20Gap": 11.03,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 51.6
    },
    {
     "symbol": "ARM",
@@ -42402,7 +42781,8 @@
     "ret3m": -36.26,
     "off52wHigh": -56.87,
     "ma20Gap": 17.14,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 45.9
    },
    {
     "symbol": "COHR",
@@ -42421,7 +42801,8 @@
     "ret3m": 0.94,
     "off52wHigh": -33.33,
     "ma20Gap": 20.94,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 54.1
    },
    {
     "symbol": "PLTR",
@@ -42440,7 +42821,8 @@
     "ret3m": 6.06,
     "off52wHigh": -4.08,
     "ma20Gap": 15.43,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 59.8
    },
    {
     "symbol": "ANET",
@@ -42459,7 +42841,8 @@
     "ret3m": 9.97,
     "off52wHigh": -1.52,
     "ma20Gap": 18.61,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 62.6
    },
    {
     "symbol": "PANW",
@@ -42478,7 +42861,8 @@
     "ret3m": 25.01,
     "off52wHigh": -3.19,
     "ma20Gap": 15.42,
-    "leaderSetup": false
+    "leaderSetup": false,
+    "weeklyRsi": 66.4
    }
   ],
   "heldCount": 0,
@@ -42515,7 +42899,8 @@
     "ret3m": 11.26,
     "off52wHigh": -10.86,
     "ma20Gap": -4.67,
-    "leaderSetup": true
+    "leaderSetup": true,
+    "weeklyRsi": 55.0
    }
   ]
  },
@@ -43148,12 +43533,12 @@
    }
   ],
   "rule": "미국 섹터 ETF 13개와 금(GLD)의 1일·5일·20일 등락률, QQQ 대비 20일 상대강도(RS), 직전 20거래일 평균 대비 당일 거래량 배수, 청팀(성장)·백팀(방어·실물) 팀 평균을 야후 일봉으로 계산한 관찰용 게이지예요. Top 3 / Bottom 3은 오늘(1일) 등락률 기준이고 자동 알림은 없어요.",
-  "calculatedAt": "2026-12-20T15:01:56+09:00"
+  "calculatedAt": "2026-12-20T15:14:19+09:00"
  },
  "leaderBadgeMeta": {
   "schema": 1,
   "title": "천화투자자문 2년 분기 주도주 4원칙 뱃지",
-  "updated_at": "2026-12-20T15:01:56+09:00",
+  "updated_at": "2026-12-20T15:14:19+09:00",
   "leaderSetup": {
    "label": "📈 120선↑·3M+",
    "rule": "120일선 위(종가>MA120) · 최근 60거래일 수익률 +5% 이상 · (52주 고점 대비 -35%~-10% 또는 20일선 부근/아래(이격 ≤ +0.5%))",
@@ -43243,7 +43628,8 @@
       "rise": 17,
       "total": 36
      }
-    ]
+    ],
+    "weeklyRsi": 65.3
    },
    {
     "symbol": "064400.KS",
@@ -43290,7 +43676,8 @@
       "rise": 17,
       "total": 36
      }
-    ]
+    ],
+    "weeklyRsi": 66.1
    },
    {
     "symbol": "307950.KS",
@@ -43337,7 +43724,8 @@
       "rise": 15,
       "total": 48
      }
-    ]
+    ],
+    "weeklyRsi": 52.5
    },
    {
     "symbol": "068270.KS",
@@ -43377,7 +43765,8 @@
       "rise": 42,
       "total": 84
      }
-    ]
+    ],
+    "weeklyRsi": 59.5
    },
    {
     "symbol": "128940.KS",
@@ -43424,7 +43813,8 @@
       "rise": 30,
       "total": 41
      }
-    ]
+    ],
+    "weeklyRsi": 51.5
    },
    {
     "symbol": "326030.KS",
@@ -43457,7 +43847,8 @@
       "rise": 62,
       "total": 89
      }
-    ]
+    ],
+    "weeklyRsi": 49.2
    },
    {
     "symbol": "373220.KS",
@@ -43504,7 +43895,8 @@
       "rise": 11,
       "total": 20
      }
-    ]
+    ],
+    "weeklyRsi": 49.3
    },
    {
     "symbol": "003670.KS",
@@ -43551,7 +43943,8 @@
       "rise": 29,
       "total": 72
      }
-    ]
+    ],
+    "weeklyRsi": 50.8
    },
    {
     "symbol": "012330.KS",
@@ -43598,7 +43991,8 @@
       "rise": 46,
       "total": 99
      }
-    ]
+    ],
+    "weeklyRsi": 51.6
    },
    {
     "symbol": "272210.KS",
@@ -43645,7 +44039,8 @@
       "rise": 22,
       "total": 42
      }
-    ]
+    ],
+    "weeklyRsi": 46.5
    },
    {
     "symbol": "028050.KS",
@@ -43685,7 +44080,8 @@
       "rise": 24,
       "total": 40
      }
-    ]
+    ],
+    "weeklyRsi": 64.7
    },
    {
     "symbol": "277810.KQ",
@@ -43725,7 +44121,8 @@
       "rise": 23,
       "total": 82
      }
-    ]
+    ],
+    "weeklyRsi": 55.9
    },
    {
     "symbol": "051910.KS",
@@ -43772,7 +44169,8 @@
       "rise": 25,
       "total": 35
      }
-    ]
+    ],
+    "weeklyRsi": 51.0
    },
    {
     "symbol": "086280.KS",
@@ -43819,7 +44217,8 @@
       "rise": 46,
       "total": 91
      }
-    ]
+    ],
+    "weeklyRsi": 58.7
    },
    {
     "symbol": "090430.KS",
@@ -43866,7 +44265,8 @@
       "rise": 46,
       "total": 91
      }
-    ]
+    ],
+    "weeklyRsi": 52.0
    },
    {
     "symbol": "011200.KS",
@@ -43913,13 +44313,14 @@
       "rise": 0,
       "total": 6
      }
-    ]
+    ],
+    "weeklyRsi": 55.1
    }
   ]
  },
  "themeBadgeMeta": {
   "schema": 1,
-  "updated_at": "2026-12-20T15:01:56+09:00",
+  "updated_at": "2026-12-20T15:14:19+09:00",
   "themeMapUpdatedAt": "2026-12-19T15:59:48",
   "themes": 264,
   "mapStocks": 2322,
@@ -43929,7 +44330,7 @@
  },
  "earnings": {
   "schema": 1,
-  "updatedAt": "2026-12-20T15:01:56+09:00",
+  "updatedAt": "2026-12-20T15:14:19+09:00",
   "rule": "미국장 종목 다음 실적 발표일 · 최근 4분기 EPS 서프라이즈(예상 대비 실제) · 선행 PER — 야후 파이낸스 · 24시간 캐시 · 표시 전용(새 알림 없음)",
   "badgeDays": 7,
   "count": 82,
@@ -44821,7 +45222,7 @@
  "entryScoreMeta": {
   "schema": 1,
   "title": "🎯 100점 진입 점수 (A / B / PASS)",
-  "updated_at": "2026-12-20T15:01:56+09:00",
+  "updated_at": "2026-12-20T15:14:20+09:00",
   "rule": "자리 안전 30(당일 <+5% +15 · -5%↓ 급락 +5 · +5%↑ 추격 0 / 눌림·지지 +15 · 보통 +8 · 과열·저항 직전 0) · 신호 강도 25(5분봉 3/2/1 = 15/10/5 · 전략 중복 3+/2/1 = 10/7/3) · 수급·주도주 25(120선↑·3M+ +15 · 외인·기관 동반매도 아님 +10, 해당 없음 기본 +7) · 승률·일정 20(사후 채점 손익분기 초과 전략 +10 · 실적 임박(0~7일) 아님 +10)",
   "grades": {
    "A": "80점 이상 — 원칙 통과 · 검토",
@@ -44903,5 +45304,383 @@
     "detail": ""
    }
   ]
+ },
+ "weeklyRsi": {
+  "008930.KS": 66.3,
+  "161890.KS": 58.4,
+  "403870.KQ": 48.0,
+  "034220.KS": 33.4,
+  "267270.KS": 39.9,
+  "086520.KQ": 41.8,
+  "095610.KQ": 46.6,
+  "098460.KQ": 47.7,
+  "PTC": 68.8,
+  "006360.KS": 49.2,
+  "030000.KS": 51.7,
+  "161390.KS": 52.5,
+  "326030.KS": 49.2,
+  "022100.KS": 55.9,
+  "086280.KS": 58.7,
+  "032640.KS": 49.8,
+  "069540.KQ": 49.9,
+  "BRK-B": 64.1,
+  "RLI": 46.5,
+  "IDXX": 68.4,
+  "PAC": 49.0,
+  "RBA": 46.1,
+  "MRCY": 51.0,
+  "GRMN": 50.5,
+  "MDLN": 57.4,
+  "047050.KS": 44.5,
+  "LNG": 56.3,
+  "ROIV": 59.3,
+  "ARE": 38.9,
+  "MOS": 48.7,
+  "KMB": 46.1,
+  "052690.KS": 42.7,
+  "TGTX": 62.3,
+  "0012G0.KQ": null,
+  "009150.KS": 45.6,
+  "053800.KQ": 89.1,
+  "012330.KS": 51.6,
+  "028050.KS": 64.7,
+  "035420.KS": 31.1,
+  "086790.KS": 40.3,
+  "034020.KS": 38.9,
+  "005380.KS": 33.2,
+  "105560.KS": 37.4,
+  "136540.KQ": 91.2,
+  "010120.KS": 47.2,
+  "066570.KS": 48.5,
+  "329180.KS": 31.0,
+  "017670.KS": 42.7,
+  "SPCX": 56.9,
+  "AVGO": 57.3,
+  "AMZN": 55.4,
+  "PLTR": 59.8,
+  "CSCO": 66.1,
+  "TXN": 56.3,
+  "VZ": 60.3,
+  "T": 50.4,
+  "MCHP": 44.3,
+  "CMCSA": 57.2,
+  "042700.KS": 44.1,
+  "373220.KS": 49.3,
+  "059090.KQ": 60.0,
+  "051910.KS": 51.0,
+  "232140.KQ": 56.9,
+  "122640.KQ": 56.0,
+  "240810.KQ": 42.3,
+  "356860.KQ": 55.1,
+  "MGNI": 69.0,
+  "CCL": 61.7,
+  "BB": 70.1,
+  "425420.KQ": 51.9,
+  "LUMN": 48.0,
+  "SMH": 45.0,
+  "QQQM": 49.1,
+  "^KS11": 39.1,
+  "^KQ11": 44.6,
+  "^GSPC": 47.4,
+  "^IXIC": 48.6,
+  "APH": 51.2,
+  "PANW": 66.4,
+  "GEV": 46.8,
+  "LLY": 55.0,
+  "000660.KS": 43.6,
+  "122630.KS": 36.9,
+  "USD": 38.7,
+  "SSO": 45.6,
+  "TSM": 43.5,
+  "069500.KS": 39.6,
+  "005930.KS": 38.6,
+  "298040.KS": 46.7,
+  "068270.KS": 59.5,
+  "267260.KS": 42.1,
+  "SPY": 47.3,
+  "UPRO": 44.3,
+  "NVDA": 36.5,
+  "NBIS": 39.8,
+  "QLD": 46.5,
+  "IWM": 43.8,
+  "CRWD": 57.4,
+  "V": 67.8,
+  "KO": 57.8,
+  "XOM": 46.2,
+  "WMT": 53.1,
+  "CAH": 60.7,
+  "TQQQ": 44.4,
+  "SOXL": 39.2,
+  "ARM": 45.9,
+  "TECL": 37.9,
+  "CEG": 51.6,
+  "ANET": 62.6,
+  "GE": 54.0,
+  "CDNS": 50.9,
+  "PWR": 53.4,
+  "COHR": 54.1,
+  "VRT": 43.3,
+  "MU": 50.0,
+  "233740.KS": 38.7,
+  "SGOV": 41.5,
+  "GLDM": 36.9,
+  "VEEV": 53.8,
+  "TSLA": 52.4,
+  "000140.KS": 41.0,
+  "350520.KS": 37.3,
+  "136480.KQ": 39.8,
+  "003100.KQ": 46.5,
+  "072870.KQ": 46.2,
+  "002700.KS": 41.8,
+  "088910.KQ": 36.5,
+  "051500.KQ": 40.9,
+  "038390.KQ": 46.1,
+  "293480.KS": 42.1,
+  "005440.KS": 46.0,
+  "003300.KS": 47.7,
+  "330350.KQ": 44.6,
+  "003220.KS": 43.3,
+  "067000.KQ": 34.9,
+  "090470.KQ": 39.0,
+  "089850.KQ": 45.8,
+  "001200.KS": 37.9,
+  "001630.KS": 40.1,
+  "207940.KS": 48.6,
+  "389470.KQ": 38.0,
+  "460860.KS": 43.0,
+  "004840.KS": 43.2,
+  "194370.KS": 44.4,
+  "005750.KS": 41.1,
+  "000210.KS": 45.1,
+  "065710.KQ": 47.6,
+  "012630.KS": 47.6,
+  "010960.KS": 44.3,
+  "033920.KS": 41.2,
+  "023910.KQ": 46.0,
+  "443060.KS": 45.8,
+  "088130.KQ": 43.0,
+  "072020.KQ": 49.3,
+  "009520.KQ": 44.3,
+  "122450.KQ": 42.8,
+  "237690.KQ": 41.3,
+  "049520.KQ": 50.2,
+  "073560.KQ": 42.2,
+  "095570.KS": 47.2,
+  "002100.KS": 41.3,
+  "001060.KS": 46.2,
+  "064260.KQ": 40.5,
+  "003470.KS": 44.7,
+  "032830.KS": 47.1,
+  "078140.KQ": 42.7,
+  "013120.KQ": 42.9,
+  "215000.KQ": 40.6,
+  "249420.KS": 39.0,
+  "033270.KS": 47.8,
+  "053210.KS": 45.6,
+  "440320.KQ": 37.6,
+  "003550.KS": 49.8,
+  "001530.KS": 50.6,
+  "053080.KQ": 45.3,
+  "004150.KS": 51.3,
+  "015750.KQ": 42.7,
+  "000320.KS": 43.9,
+  "309960.KQ": 42.8,
+  "002240.KS": 43.8,
+  "084680.KS": 26.9,
+  "185750.KS": 44.4,
+  "439260.KS": 35.7,
+  "461300.KQ": 52.8,
+  "049720.KQ": 49.4,
+  "002450.KS": 47.3,
+  "170900.KS": 50.1,
+  "001460.KS": 49.5,
+  "459100.KQ": 44.1,
+  "067900.KQ": 50.9,
+  "072710.KS": 54.1,
+  "013870.KS": 50.6,
+  "018880.KS": 50.5,
+  "047310.KQ": 47.0,
+  "123410.KQ": 50.5,
+  "408900.KQ": 39.0,
+  "282880.KQ": 47.4,
+  "206560.KQ": 37.6,
+  "285490.KQ": 44.1,
+  "039240.KQ": 48.4,
+  "017370.KS": 43.5,
+  "036560.KQ": 53.7,
+  "108380.KQ": 46.4,
+  "001270.KS": 45.2,
+  "014130.KS": 54.1,
+  "204320.KS": 45.8,
+  "039980.KQ": 47.2,
+  "099750.KQ": 55.5,
+  "011700.KS": 44.7,
+  "059270.KQ": 44.7,
+  "035600.KQ": 56.3,
+  "170920.KQ": 50.6,
+  "007340.KS": 53.7,
+  "019210.KQ": 44.7,
+  "038070.KQ": 47.1,
+  "002380.KS": 51.4,
+  "100250.KS": 64.0,
+  "011390.KS": 50.2,
+  "094480.KQ": 50.5,
+  "131370.KQ": 52.1,
+  "191420.KQ": 51.2,
+  "000370.KS": 58.6,
+  "332570.KQ": 52.8,
+  "380550.KQ": 41.4,
+  "062970.KQ": 48.2,
+  "025550.KQ": 51.4,
+  "382150.KQ": 46.8,
+  "023590.KS": 54.7,
+  "101730.KQ": 55.7,
+  "099390.KQ": 58.6,
+  "230240.KQ": 43.2,
+  "424760.KQ": 52.2,
+  "115180.KQ": 52.2,
+  "453450.KQ": 51.5,
+  "021040.KQ": 65.9,
+  "049480.KQ": 73.2,
+  "024090.KS": 70.2,
+  "236810.KQ": 69.9,
+  "052460.KQ": 75.5,
+  "058400.KQ": 59.0,
+  "054920.KQ": 69.3,
+  "066310.KQ": 50.5,
+  "456160.KQ": 58.5,
+  "494120.KQ": 70.7,
+  "388870.KQ": 64.9,
+  "088280.KQ": 58.7,
+  "203650.KQ": 65.5,
+  "318020.KQ": 72.5,
+  "134580.KQ": 59.3,
+  "053300.KQ": 84.5,
+  "468530.KQ": 72.9,
+  "394800.KQ": 70.3,
+  "384470.KQ": 42.8,
+  "007570.KS": 38.9,
+  "389020.KQ": 33.5,
+  "293780.KQ": 38.7,
+  "371950.KQ": 46.7,
+  "051780.KQ": 53.0,
+  "297890.KQ": 53.3,
+  "388050.KQ": 47.1,
+  "040350.KQ": 31.5,
+  "046970.KQ": 52.2,
+  "090850.KQ": 33.1,
+  "009240.KS": 43.6,
+  "100700.KQ": 63.3,
+  "032850.KQ": 65.8,
+  "338220.KQ": 50.5,
+  "220180.KQ": 55.9,
+  "320000.KQ": 32.1,
+  "017960.KS": 24.3,
+  "050120.KQ": 59.1,
+  "058820.KQ": 20.2,
+  "AAPL": 54.5,
+  "QQQ": 49.2,
+  "MSFT": 44.0,
+  "BLK": 49.7,
+  "COIN": 30.1,
+  "121600.KQ": 62.5,
+  "WST": 55.5,
+  "352820.KS": 43.6,
+  "ICE": 60.9,
+  "ECL": 56.9,
+  "ETN": 40.8,
+  "APP": 61.2,
+  "NTSK": 76.8,
+  "RBRK": 61.4,
+  "CLF": 50.4,
+  "ATEN": 76.6,
+  "010170.KQ": 52.9,
+  "018260.KS": 65.3,
+  "125490.KQ": 57.4,
+  "158430.KQ": 61.7,
+  "263860.KQ": 81.6,
+  "437730.KQ": 71.5,
+  "443670.KQ": 65.3,
+  "ALKS": 81.1,
+  "BSP": 64.1,
+  "ENTG": 54.6,
+  "KMX": 59.2,
+  "KOD": 74.6,
+  "LQDA": 56.3,
+  "MANE": 61.5,
+  "MPWR": 59.6,
+  "NET": 59.0,
+  "ORKA": 64.0,
+  "P": 59.4,
+  "PRM": 52.7,
+  "RLAY": 70.3,
+  "XENE": 57.7,
+  "ZETA": 64.7,
+  "064400.KS": 66.1,
+  "307950.KS": 52.5,
+  "128940.KS": 51.5,
+  "003670.KS": 50.8,
+  "272210.KS": 46.5,
+  "277810.KQ": 55.9,
+  "090430.KS": 52.0,
+  "011200.KS": 55.1
+ },
+ "weeklyRsiMeta": {
+  "schema": 1,
+  "title": "📈 주봉 RSI(14) — 매수 전 주봉 과열 체크",
+  "updated_at": "2026-12-20T15:14:20+09:00",
+  "rule": "주봉 Wilder RSI(14) — 일봉 종가를 주 단위 마지막 종가(월~금)로 리샘플한 뒤 Wilder 평활. 70 이상 과열(추격주의) · 30 이하 과매도 · 그 사이 중립/적정 · 주봉 15개 미만은 null · 표시 전용(새 알림·매매 신호 아님)",
+  "period": 14,
+  "minWeeks": 15,
+  "overheat": 70.0,
+  "oversold": 30.0,
+  "counts": {
+   "total": 318,
+   "overheat": 18,
+   "oversold": 3,
+   "neutral": 296,
+   "insufficient": 1
+  },
+  "overheatSymbols": [
+   "024090.KS",
+   "049480.KQ",
+   "052460.KQ",
+   "053300.KQ",
+   "053800.KQ",
+   "136540.KQ",
+   "263860.KQ",
+   "318020.KQ",
+   "394800.KQ",
+   "437730.KQ",
+   "468530.KQ",
+   "494120.KQ",
+   "ALKS",
+   "ATEN",
+   "BB",
+   "KOD",
+   "NTSK",
+   "RLAY"
+  ],
+  "screenHotSymbols": [
+   "024090.KS",
+   "049480.KQ",
+   "052460.KQ",
+   "053300.KQ",
+   "053800.KQ",
+   "263860.KQ",
+   "318020.KQ",
+   "394800.KQ",
+   "437730.KQ",
+   "468530.KQ",
+   "494120.KQ",
+   "ALKS",
+   "ATEN",
+   "BB",
+   "KOD",
+   "NTSK",
+   "RLAY"
+  ],
+  "source": "repos/jei-scanner/data/charts.json daily OHLCV → weekly resample (Mon–Fri, last close)",
+  "note": "표시 전용 · 새 알림·스케줄 없음 · 겉 카드는 70+만 ⚠️ 뱃지, 상세 창은 전 종목 한 줄"
  }
 }
