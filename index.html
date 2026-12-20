@@ -1070,6 +1070,88 @@
   .mw-ann{font-size:10px;font-weight:700;color:var(--ink3);margin-top:9px}
   .mw-ann em{font-style:normal;color:var(--ink4)}
   .mw-why{font-size:10.5px;font-weight:600;color:var(--ink3);line-height:1.55;margin-top:8px;padding-top:9px;border-top:1px solid var(--line);word-break:keep-all}
+  /* ── 📸 월별 총자산 스냅샷 (2026-12-20) ── */
+  .asw{padding:14px 15px}
+  .asw-top{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+  .asw-top .t{font-size:11.5px;font-weight:800;color:var(--ink2)}
+  .asw-top .as{margin-left:auto;font-family:var(--num);font-size:10px;font-weight:700;color:var(--ink4);white-space:nowrap}
+  .asw-main{display:flex;align-items:flex-end;gap:8px;margin-top:7px;flex-wrap:wrap}
+  .asw-big{font-family:var(--num);font-size:30px;font-weight:900;letter-spacing:-0.05em;line-height:1;white-space:nowrap;color:var(--tx)}
+  .asw-big small{font-size:12.5px;font-weight:800;color:var(--ink4);margin-left:2px}
+  .asw-won{font-family:var(--num);font-size:10px;font-weight:700;color:var(--ink4);margin-top:4px}
+  .asw-mom{margin-left:auto;text-align:right;display:flex;flex-direction:column;gap:2px;min-width:0}
+  .asw-mom .k{font-size:9.5px;font-weight:800;color:var(--ink3)}
+  .asw-mom b{font-family:var(--num);font-size:12.5px;font-weight:800;white-space:nowrap}
+  .asw-mom b.up{color:var(--pos)} .asw-mom b.dn{color:var(--neg)} .asw-mom b.na{color:var(--ink3)}
+  .asw-mom em{font-style:normal;font-family:var(--num);font-size:9.5px;font-weight:700;color:var(--ink4)}
+  .asw-goal{margin-top:10px;padding:9px 10px;border-radius:11px;background:var(--bg2)}
+  .asw-goal .gl{display:flex;align-items:baseline;gap:6px;font-size:10.5px;font-weight:700;color:var(--ink3);flex-wrap:wrap}
+  .asw-goal .gl b{font-family:var(--num);font-size:11px;color:var(--ink2)}
+  .asw-goal .gl button{margin-left:auto;border:0;background:transparent;color:var(--cyan);font-family:inherit;font-size:10.5px;font-weight:800;cursor:pointer;padding:0;white-space:nowrap}
+  .asw-goal .gbar{height:7px;border-radius:99px;background:var(--line);margin-top:6px;overflow:hidden}
+  .asw-goal .gbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--violet))}
+  .asw-goal .gs{font-size:9.5px;font-weight:700;color:var(--ink4);margin-top:5px}
+  .asw-chart{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line)}
+  .asw-row{display:flex;align-items:center;gap:7px;margin-top:5px}
+  .asw-row:first-child{margin-top:0}
+  .asw-row .ym{font-family:var(--num);font-size:10px;font-weight:800;color:var(--ink3);width:44px;flex:none}
+  .asw-row .trk{flex:1;min-width:0;height:12px;border-radius:4px;background:var(--bg2);overflow:hidden}
+  .asw-row .bar{height:100%;display:flex;border-radius:4px;overflow:hidden;min-width:2px}
+  .asw-row .bar i{display:block;height:100%}
+  .asw-row .bar .s1{background:var(--cyan)} .asw-row .bar .s2{background:var(--violet)} .asw-row .bar .s3{background:var(--amber)}
+  .asw-row .tv{font-family:var(--num);font-size:10px;font-weight:800;color:var(--ink2);width:54px;text-align:right;flex:none;white-space:nowrap}
+  .asw-lg{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:8px;font-size:9px;font-weight:700;color:var(--ink3)}
+  .asw-lg span{display:inline-flex;align-items:center;gap:4px}
+  .asw-lg i{width:7px;height:7px;border-radius:2px;display:inline-block}
+  .asw-tip{font-size:9.5px;font-weight:600;color:var(--ink4);margin-top:6px;line-height:1.5;word-break:keep-all}
+  .asw-act{display:flex;gap:6px;margin-top:11px}
+  .asw-add{flex:1;border:0;border-radius:11px;background:var(--cyan-dim);color:#1D4ED8;font-family:inherit;font-size:12px;font-weight:800;padding:11px 8px;cursor:pointer}
+  .asw-add:active{transform:translateY(1px)}
+  .asw-tools{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+  .asw-tools button{flex:1;border:1px solid var(--line2);border-radius:9px;background:var(--card);color:var(--ink3);font-family:inherit;font-size:10px;font-weight:800;padding:7px 4px;cursor:pointer;white-space:nowrap}
+  .asw-list{margin-top:10px}
+  .asw-m{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-top:7px}
+  .asw-m:first-child{margin-top:0}
+  .asw-mhd{display:flex;align-items:center;gap:5px;min-width:0}
+  .asw-mhd .ym{font-family:var(--num);font-size:13px;font-weight:900;letter-spacing:-0.02em;flex:none}
+  .asw-tag{font-size:9px;font-weight:800;padding:2px 6px;border-radius:6px;background:var(--bg2);color:var(--ink3);white-space:nowrap}
+  .asw-tag.cur{background:var(--cyan-dim);color:#1D4ED8}
+  .asw-tag.up{background:var(--green-dim);color:#0B8A50}
+  .asw-tag.dn{background:var(--red-dim);color:#B42318}
+  .asw-mhd .ops{margin-left:auto;display:flex;gap:4px;flex:none}
+  .asw-mhd .ops button{border:1px solid var(--line2);background:var(--card);border-radius:8px;font-size:10px;font-family:inherit;padding:4px 6px;cursor:pointer;color:var(--ink2);line-height:1.1;white-space:nowrap}
+  .asw-mtot{display:flex;align-items:baseline;gap:6px;margin-top:6px;flex-wrap:wrap}
+  .asw-mtot .k{font-size:9.5px;font-weight:800;color:var(--ink3)}
+  .asw-mtot b{font-family:var(--num);font-size:17px;font-weight:900;letter-spacing:-0.03em}
+  .asw-mtot .mom{margin-left:auto;font-family:var(--num);font-size:10px;font-weight:800;color:var(--ink3);white-space:nowrap}
+  .asw-mtot .mom.up{color:var(--pos)} .asw-mtot .mom.dn{color:var(--neg)}
+  .asw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:8px}
+  .asw-grid .c{background:var(--bg2);border-radius:10px;padding:7px 6px;min-width:0}
+  .asw-grid .c .k{display:block;font-size:8.5px;font-weight:800;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .asw-grid .c b{display:block;font-family:var(--num);font-size:11px;font-weight:800;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .asw-grid .c b.na{color:var(--ink4);font-family:inherit;font-size:10px}
+  .asw-mnote{font-size:9.5px;font-weight:600;color:var(--ink3);line-height:1.55;margin-top:7px;word-break:keep-all}
+  .asw-mnote .warn{color:#B45309;font-weight:800}
+  .asw-empty{padding:14px 4px;font-size:11px;font-weight:600;color:var(--ink3);text-align:center}
+  /* 스냅샷 편집 폼 */
+  .snap-f{display:block;margin-top:10px}
+  .snap-f>span{display:block;font-size:10.5px;font-weight:800;color:var(--ink2);margin-bottom:5px}
+  .snap-f input,.snap-f textarea{width:100%;border:1px solid var(--line2);border-radius:10px;background:var(--card);padding:9px 10px;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);min-width:0}
+  .snap-f textarea{font-size:13px;font-weight:600;resize:vertical;line-height:1.5}
+  .snap-f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .snap-f3 .snap-f{margin-top:0}
+  .snap-f3 .snap-f>span{font-size:9px}
+  .snap-f3 .snap-f input{padding:9px 7px;font-size:15px}
+  .snap-prev{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:11px;padding:10px 12px;border-radius:11px;background:var(--cyan-dim)}
+  .snap-prev span{font-size:10.5px;font-weight:800;color:var(--ink2);flex:none}
+  .snap-prev b{font-family:var(--num);font-size:13px;font-weight:900;color:#1D4ED8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .snap-err{font-size:10.5px;font-weight:800;color:var(--neg);margin-top:8px}
+  .snap-btns{display:flex;gap:7px;margin-top:14px}
+  .snap-btns button{flex:1;border-radius:11px;border:0;font-family:inherit;font-size:13px;font-weight:800;padding:12px 8px;cursor:pointer}
+  .snap-save{background:var(--cyan);color:#fff}
+  .snap-cancel{background:var(--bg2);color:var(--ink2)}
+  .snap-del{width:100%;margin-top:8px;border:1px solid var(--line2);border-radius:11px;background:var(--card);color:var(--neg);font-family:inherit;font-size:11.5px;font-weight:800;padding:10px 8px;cursor:pointer}
+  .snap-tip{font-size:10px;font-weight:600;color:var(--ink3);line-height:1.6;margin-top:10px;word-break:keep-all}
   .hb{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
   .hb:last-child{border-bottom:0}
   .hb .hs2{font-size:10px;font-weight:600;color:var(--ink3);margin-top:2px}
@@ -1548,6 +1630,23 @@
     <div class="crit-body" id="critBody"></div>
   </div>
 </div>
+
+<!-- ══ 📸 월별 총자산 스냅샷 편집 · 바텀시트 ══ -->
+<div id="snapModal" class="critmodal">
+  <div class="crit-bd" data-snap-close="1"></div>
+  <div class="crit-sheet" role="dialog" aria-modal="true" aria-labelledby="snapTitle">
+    <div class="crit-grab"></div>
+    <div class="crit-head">
+      <div>
+        <div class="crit-ttl" id="snapTitle">📸 월별 총자산 스냅샷</div>
+        <div class="crit-sub" id="snapSub">이 기기(localStorage)에만 저장돼요</div>
+      </div>
+      <button class="crit-x" type="button" data-snap-close="1" aria-label="닫기">✕</button>
+    </div>
+    <div class="crit-body" id="snapBody"></div>
+  </div>
+</div>
+<input type="file" id="snapImportFile" accept="application/json,.json" class="hidden" aria-hidden="true">
 
 <!--DATA_INJECT-->
 <!--CHARTS_INJECT-->
@@ -4595,8 +4694,9 @@
     var bk = (DATA && DATA.book) || null;
     var lk = (DATA && DATA.coreLock) || null;
     var h = '';
-    /* 🔐 코어 비상금 2중 잠금 + 📒 MWR 요약 — 장부 상단 */
+    /* 🔐 코어 비상금 2중 잠금 + 📸 월별 총자산 스냅샷 + 📒 MWR 요약 — 장부 상단 */
     if(lk) h += lockCard(lk);
+    h += snapBlock();
     if(bk) h += mwrBlock(bk);
     if(p){
       h += '<div class="card hero">';
@@ -5741,6 +5841,370 @@
     return h;
   }
 
+  /* ══════════════ 📸 월별 총자산 스냅샷 (localStorage · 2026-12-20) ══════════════
+     초기값은 DATA.book.assetSnapshots.items(확인 가능한 2026-12 숫자만).
+     제이님이 추가·수정·삭제한 기록은 이 기기의 localStorage에 저장하고, 필요하면 내보내기/불러오기로 옮긴다. */
+  var SNAP_KEY = 'jei-scanner:asset-snapshots:v1';
+  var SNAP_MONTH_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
+  function snapStored(){
+    try{
+      if(typeof localStorage === 'undefined' || !localStorage) return null;
+      var raw = localStorage.getItem(SNAP_KEY);
+      if(!raw) return null;
+      var o = JSON.parse(raw);
+      if(o && Array.isArray(o.items)) return o;
+    }catch(e){}
+    return null;
+  }
+  function snapSaveStored(st){
+    try{
+      if(typeof localStorage === 'undefined' || !localStorage) return false;
+      localStorage.setItem(SNAP_KEY, JSON.stringify(st));
+      return true;
+    }catch(e){ return false; }
+  }
+  function snapNum(v){
+    var n = Number(String(v==null?'':v).replace(/,/g,''));
+    return (isFinite(n) && n > 0) ? Math.round(n) : 0;
+  }
+  function snapNormalize(arr){
+    var out = [], seen = {};
+    (arr || []).forEach(function(x){
+      var m = String((x && x.month) || '');
+      if(!SNAP_MONTH_RE.test(m) || seen[m]) return;
+      seen[m] = 1;
+      var it = {month:m, stock:snapNum(x.stock), tax:snapNum(x.tax), cash:snapNum(x.cash), note:String(x.note || '')};
+      if(x.unknown && x.unknown.length) it.unknown = x.unknown.map(String);
+      if(x.seed) it.seed = true;
+      if(x.updatedAt) it.updatedAt = String(x.updatedAt);
+      out.push(it);
+    });
+    out.sort(function(a,b){ return a.month < b.month ? -1 : (a.month > b.month ? 1 : 0); });
+    return out;
+  }
+  function snapSeedItems(){
+    var bk = (DATA && DATA.book) || {};
+    return ((bk.assetSnapshots && bk.assetSnapshots.items) || []);
+  }
+  function snapState(){
+    var st = snapStored();
+    if(st){
+      var gl = (st.goal != null && isFinite(Number(st.goal)) && Number(st.goal) > 0) ? Math.round(Number(st.goal)) : null;
+      return {v:1, goal:gl, items:snapNormalize(st.items), stored:true};
+    }
+    return {v:1, goal:null, items:snapNormalize(snapSeedItems()), stored:false};
+  }
+  function snapTotal(s){ return (s.stock || 0) + (s.tax || 0) + (s.cash || 0); }
+  function snapMoM(items, i){
+    if(i <= 0) return null;
+    var cur = snapTotal(items[i]), prev = snapTotal(items[i-1]);
+    return {delta: cur - prev, pct: prev ? (cur - prev) / prev * 100 : null};
+  }
+  function snapAmt(v){
+    if(v == null || isNaN(v)) return '—';
+    var n = Number(v);
+    if(Math.abs(n) >= 100000000) return num(n / 100000000, 2) + '억';
+    if(Math.abs(n) >= 10000) return num(Math.round(n / 10000), 0) + '만';
+    return num(n, 0) + '원';
+  }
+  function snapWon(v){
+    if(v == null || isNaN(v)) return '—';
+    var n = Number(v);
+    if(Math.abs(n) >= 100000000){
+      var eok = Math.floor(n / 100000000), manPart = Math.round((n % 100000000) / 10000);
+      return num(eok, 0) + '억' + (manPart ? ' ' + num(manPart, 0) + '만원' : '원');
+    }
+    return num(Math.round(n / 10000), 0) + '만원';
+  }
+  function snapDeltaTxt(d){
+    if(!d) return '';
+    var sg = d.delta > 0 ? '+' : (d.delta < 0 ? '-' : '');
+    return sg + snapAmt(Math.abs(d.delta)) + (d.pct != null ? ' (' + (d.delta > 0 ? '+' : '') + num(d.pct, 1) + '%)' : '');
+  }
+  function snapUnknown(s, k){ return !!(s.unknown && s.unknown.indexOf(k) >= 0); }
+  function snapMonthCard(s, i, items){
+    var total = snapTotal(s), mom = snapMoM(items, i);
+    var isLatest = i === items.length - 1;
+    var tone = mom ? (mom.delta > 0 ? 'up' : (mom.delta < 0 ? 'dn' : '')) : '';
+    var h = '<div class="asw-m" data-snap-month="' + esc(s.month) + '">';
+    h += '<div class="asw-mhd"><span class="ym">' + esc(s.month) + '</span>'
+      + (isLatest ? '<span class="asw-tag cur">최신</span>' : '')
+      + (mom ? '<span class="asw-tag ' + tone + '">' + esc(snapDeltaTxt(mom)) + '</span>' : '<span class="asw-tag">기준월</span>')
+      + '<span class="ops"><button type="button" data-snap-edit="' + esc(s.month) + '" aria-label="' + esc(s.month) + ' 수정">✏️ 수정</button>'
+      + '<button type="button" data-snap-del="' + esc(s.month) + '" aria-label="' + esc(s.month) + ' 삭제">🗑️</button></span></div>';
+    h += '<div class="asw-mtot"><span class="k">총합계</span><b>' + snapWon(total) + '</b>'
+      + '<span class="mom ' + tone + '">전월 대비 ' + (mom ? esc(snapDeltaTxt(mom)) : '—') + '</span></div>';
+    h += '<div class="asw-grid">'
+      + '<div class="c"><span class="k">주식·청백</span><b title="' + num(s.stock, 0) + '원">' + snapAmt(s.stock) + '</b></div>'
+      + '<div class="c"><span class="k">절세계좌(ISA·연금)</span><b title="' + num(s.tax, 0) + '원">' + snapAmt(s.tax) + '</b></div>'
+      + '<div class="c"><span class="k">현금·예적금·기타</span>' + (snapUnknown(s,'cash') ? '<b class="na">미입력</b>' : '<b title="' + num(s.cash, 0) + '원">' + snapAmt(s.cash) + '</b>') + '</div>'
+      + '</div>';
+    if(snapUnknown(s,'cash') || s.note){
+      h += '<div class="asw-mnote">'
+        + (snapUnknown(s,'cash') ? '<span class="warn">⚠️ 현금·예적금·기타 미입력</span> — 합계에 안 들어 있어요. ' : '')
+        + esc(s.note || '') + '</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+  function snapBlock(){
+    var st = snapState(), items = st.items, n = items.length;
+    var latest = n ? items[n - 1] : null;
+    var latestTotal = latest ? snapTotal(latest) : 0;
+    var latestMom = n ? snapMoM(items, n - 1) : null;
+    var h = '<div class="sec" style="margin-top:2px"><h2>📸 월별 총자산 스냅샷</h2>'
+      + '<span class="cnt">' + (n ? n + '개월' : '0개월') + '</span>'
+      + '<span class="hint">이 기기 저장 · 매월 말 1회</span></div>';
+    h += '<div class="card asw">';
+    if(latest){
+      h += '<div class="asw-top"><span class="t">최신 월 총자산 · ' + esc(latest.month) + '</span>'
+        + '<span class="as">' + (st.stored ? '내 기록' : '초기값') + '</span></div>';
+      h += '<div class="asw-main"><div><div class="asw-big">'
+        + (latestTotal >= 100000000 ? num(latestTotal / 100000000, 2) + '<small>억원</small>' : num(Math.round(latestTotal / 10000), 0) + '<small>만원</small>')
+        + '</div><div class="asw-won">' + num(latestTotal, 0) + '원'
+        + (snapUnknown(latest, 'cash') ? ' · 현금 미입력 제외' : '') + '</div></div>';
+      h += '<div class="asw-mom"><span class="k">전월 대비</span>';
+      if(latestMom){
+        h += '<b class="' + (latestMom.delta > 0 ? 'up' : (latestMom.delta < 0 ? 'dn' : 'na')) + '">' + esc(snapDeltaTxt(latestMom)) + '</b>'
+          + '<em>직전 ' + esc(items[n-2].month) + ' 대비</em>';
+      }else{
+        h += '<b class="na">기준월</b><em>다음 달부터 증감 표시</em>';
+      }
+      h += '</div></div>';
+      /* 목표 대비 */
+      if(st.goal){
+        var gp = latestTotal / st.goal * 100, gpShow = Math.max(0, Math.min(100, gp));
+        var remain = st.goal - latestTotal;
+        h += '<div class="asw-goal"><div class="gl"><span>목표 <b>' + snapWon(st.goal) + '</b></span>'
+          + '<span>달성 <b>' + num(gp, 1) + '%</b></span>'
+          + '<button type="button" data-snap-goal="1">목표 변경</button></div>'
+          + '<div class="gbar"><i style="width:' + gpShow.toFixed(1) + '%"></i></div>'
+          + '<div class="gs">' + (remain > 0 ? '남은 금액 ' + snapWon(remain) : '🎉 목표 달성 · ' + snapWon(Math.abs(remain)) + ' 초과') + '</div></div>';
+      }else{
+        h += '<div class="asw-goal"><div class="gl"><span>목표 대비 — 목표 총자산을 넣으면 달성률을 보여드려요</span>'
+          + '<button type="button" data-snap-goal="1">목표 설정</button></div></div>';
+      }
+      /* 미니 막대 차트 — 최근 12개월, 최고 총자산 기준 */
+      if(n){
+        var chart = items.slice(-12), mx = Math.max.apply(null, chart.map(snapTotal)) || 1;
+        h += '<div class="asw-chart">';
+        chart.forEach(function(s){
+          var t = snapTotal(s) || 0, bw = Math.max(1.5, Math.min(100, t / mx * 100));
+          var bar = '';
+          if(t > 0){
+            ['stock','tax','cash'].forEach(function(k, ki){
+              var w = (s[k] || 0) / t * 100;
+              if(w > 0) bar += '<i class="s' + (ki + 1) + '" style="width:' + w.toFixed(2) + '%"></i>';
+            });
+          }
+          h += '<div class="asw-row"><span class="ym">' + esc(s.month) + '</span>'
+            + '<span class="trk"><span class="bar" style="width:' + bw.toFixed(1) + '%">' + bar + '</span></span>'
+            + '<span class="tv">' + snapAmt(t) + '</span></div>';
+        });
+        h += '<div class="asw-lg"><span><i style="background:var(--cyan)"></i>주식·청백</span>'
+          + '<span><i style="background:var(--violet)"></i>절세계좌</span>'
+          + '<span><i style="background:var(--amber)"></i>현금·예적금·기타</span></div>';
+        h += '<div class="asw-tip">' + (n < 2 ? '스냅샷이 쌓이면 막대 길이로 월별 추이를 비교할 수 있어요. ' : '')
+          + '막대는 최근 12개월을 최고 총자산 기준으로 그려요.</div>';
+        h += '</div>';
+      }
+    }else{
+      h += '<div class="asw-empty">아직 스냅샷이 없어요 — 첫 달을 기록해 보세요.</div>';
+    }
+    h += '<div class="asw-act"><button class="asw-add" type="button" data-snap="add">＋ 이번 달 스냅샷 추가 · 수정</button></div>';
+    h += '<div class="asw-tools">'
+      + '<button type="button" data-snap="export">📤 내보내기</button>'
+      + '<button type="button" data-snap="import">📥 불러오기</button>'
+      + '<button type="button" data-snap="reset">↩ 초기값으로</button></div>';
+    if(n){
+      h += '<div class="asw-list">';
+      for(var i = items.length - 1; i >= 0; i--) h += snapMonthCard(items[i], i, items);
+      h += '</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+  function snapThisMonth(){
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2);
+  }
+  function snapWonToMan(v){
+    var n = Number(v || 0);
+    if(!isFinite(n) || !n) return '';
+    return String(+(n / 10000).toFixed(4));
+  }
+  function snapManToWon(el){
+    if(!el) return 0;
+    var n = parseFloat(String(el.value == null ? '' : el.value).replace(/,/g, ''));
+    return (isFinite(n) && n > 0) ? Math.round(n * 10000) : 0;
+  }
+  function snapUpdatePreview(){
+    var el = $('#snapPreview');
+    if(!el) return;
+    var t = snapManToWon($('#snapStock')) + snapManToWon($('#snapTax')) + snapManToWon($('#snapCash'));
+    el.textContent = snapWon(t) + ' (' + num(t, 0) + '원)';
+  }
+  function snapOpenModal(title, bodyHtml){
+    var m = $('#snapModal');
+    if($('#snapTitle')) $('#snapTitle').textContent = title;
+    if($('#snapBody')) $('#snapBody').innerHTML = bodyHtml;
+    if(m) m.classList.add('on');
+  }
+  function snapClose(){
+    var m = $('#snapModal');
+    if(m) m.classList.remove('on');
+  }
+  function snapOpenEdit(month){
+    var st = snapState(), items = st.items || [], cur = null;
+    if(!month) month = snapThisMonth();
+    items.forEach(function(x){ if(x.month === month) cur = x; });
+    var isEdit = !!cur;
+    var src = cur || (items.length ? items[items.length - 1] : null); /* 새 달은 직전 금액으로 미리 채워 편하게 */
+    var goal = st.goal;
+    var h = '<label class="snap-f"><span>월 (YYYY-MM)</span>'
+      + '<input id="snapMonth" type="month" value="' + esc(month) + '"></label>'
+      + '<div class="snap-f3">'
+      + '<label class="snap-f"><span>주식·청백</span><input id="snapStock" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0" value="' + esc(src ? snapWonToMan(src.stock) : '') + '"></label>'
+      + '<label class="snap-f"><span>절세계좌</span><input id="snapTax" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0" value="' + esc(src ? snapWonToMan(src.tax) : '') + '"></label>'
+      + '<label class="snap-f"><span>현금·예적금</span><input id="snapCash" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0" value="' + esc(cur && !snapUnknown(cur,'cash') ? snapWonToMan(cur.cash) : (cur ? '' : (src && !snapUnknown(src,'cash') ? snapWonToMan(src.cash) : ''))) + '"></label>'
+      + '</div>'
+      + '<div class="snap-tip" style="margin-top:5px">세 칸 모두 <b>만 원</b> 단위예요 (예: 1889.78 = 1,889만 7,800원 · 비어 있으면 0).</div>'
+      + '<div class="snap-prev"><span>총합계</span><b id="snapPreview">—</b></div>'
+      + '<label class="snap-f"><span>메모 (선택)</span><textarea id="snapNote" rows="2" placeholder="예: 12/21 청백 1차 체결 반영">' + esc(cur ? (cur.note || '') : '') + '</textarea></label>'
+      + '<label class="snap-f"><span>목표 총자산 (선택 · 만 원)</span><input id="snapGoal" type="number" inputmode="decimal" step="1" min="0" placeholder="예: 20000" value="' + esc(goal ? snapWonToMan(goal) : '') + '"></label>'
+      + '<div class="snap-err" id="snapErr"></div>'
+      + '<div class="snap-btns"><button type="button" class="snap-save" data-snap-act="save">저장</button>'
+      + '<button type="button" class="snap-cancel" data-snap-close="1">취소</button></div>'
+      + (isEdit ? '<button type="button" class="snap-del" data-snap-del="' + esc(month) + '">이 달 스냅샷 삭제</button>' : '')
+      + '<div class="snap-tip">이 기기(localStorage)에만 저장돼요. 폰과 PC를 같이 쓰면 📤 내보내기 → 📥 불러오기로 옮길 수 있어요.</div>';
+    snapOpenModal((isEdit ? '✏️ ' : '📸 ') + month + ' 스냅샷' + (isEdit ? ' 수정' : ' 추가'), h);
+    snapUpdatePreview();
+  }
+  function snapOpenGoal(){
+    var g = snapState().goal;
+    var h = '<label class="snap-f"><span>목표 총자산 (만 원)</span>'
+      + '<input id="snapGoal" type="number" inputmode="decimal" step="1" min="0" placeholder="예: 20000" value="' + esc(g ? snapWonToMan(g) : '') + '"></label>'
+      + '<div class="snap-tip">비워 두고 저장하면 목표를 해제해요. 이 기기(localStorage)에만 저장돼요.</div>'
+      + '<div class="snap-err" id="snapErr"></div>'
+      + '<div class="snap-btns"><button type="button" class="snap-save" data-snap-act="savegoal">저장</button>'
+      + '<button type="button" class="snap-cancel" data-snap-close="1">취소</button></div>';
+    snapOpenModal('🎯 목표 총자산', h);
+  }
+  function snapSaveForm(){
+    var mEl = $('#snapMonth'), err = $('#snapErr');
+    var m = mEl ? String(mEl.value || '').trim() : '';
+    if(!SNAP_MONTH_RE.test(m)){
+      if(err) err.textContent = '월은 YYYY-MM 형식으로 넣어 주세요 (예: 2026-12).';
+      return;
+    }
+    var st = snapState();
+    var rec = {month:m, stock:snapManToWon($('#snapStock')), tax:snapManToWon($('#snapTax')),
+               cash:snapManToWon($('#snapCash')),
+               note: $('#snapNote') ? String($('#snapNote').value || '').trim() : '',
+               updatedAt:new Date().toISOString()};
+    var items = (st.items || []).filter(function(x){ return x.month !== m; });
+    items.push(rec);
+    var gEl = $('#snapGoal');
+    var goal = gEl ? snapManToWon(gEl) : st.goal;
+    snapSaveStored({v:1, goal: goal || null, items: snapNormalize(items)});
+    snapClose();
+    renderBook();
+  }
+  function snapSaveGoal(){
+    var st = snapState();
+    var goal = snapManToWon($('#snapGoal'));
+    snapSaveStored({v:1, goal: goal || null, items: st.items});
+    snapClose();
+    renderBook();
+  }
+  function snapDelete(m){
+    if(typeof confirm === 'function' && !confirm(m + ' 스냅샷을 삭제할까요?')) return;
+    var st = snapState();
+    var items = (st.items || []).filter(function(x){ return x.month !== m; });
+    snapSaveStored({v:1, goal: st.goal, items: items});
+    snapClose();
+    renderBook();
+  }
+  function snapReset(){
+    if(typeof confirm === 'function' && !confirm('이 기기에 저장한 스냅샷을 지우고 초기값으로 되돌릴까요?')) return;
+    try{ if(typeof localStorage !== 'undefined' && localStorage) localStorage.removeItem(SNAP_KEY); }catch(e){}
+    renderBook();
+  }
+  function snapExport(){
+    var st = snapState();
+    try{
+      var payload = {app:'jei-scanner', kind:'asset-snapshots', v:1,
+                     exportedAt:new Date().toISOString(), goal:st.goal, items:st.items};
+      var blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'jei-asset-snapshots-' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} }, 1500);
+    }catch(e){}
+  }
+  function snapImportFile(file){
+    if(!file) return;
+    var fr = new FileReader();
+    fr.onload = function(){
+      try{
+        var o = JSON.parse(String(fr.result || ''));
+        var items = Array.isArray(o) ? o : (o && o.items);
+        var norm = snapNormalize(items);
+        if(!norm.length) throw new Error('empty');
+        var cur = snapState();
+        var g = (o && !Array.isArray(o) && o.goal != null) ? snapNum(o.goal) : cur.goal;
+        snapSaveStored({v:1, goal: g || null, items: norm});
+        renderBook();
+      }catch(e){ if(typeof alert === 'function') alert('불러오지 못했어요 — 스냅샷 JSON 파일이 맞는지 확인해 주세요.'); }
+    };
+    fr.readAsText(file);
+  }
+  function snapBind(){
+    if(!document.addEventListener) return;
+    document.addEventListener('click', function(ev){
+      var t = ev && ev.target;
+      while(t && t !== document){
+        if(t.getAttribute){
+          var act = t.getAttribute('data-snap');
+          if(act != null){
+            if(ev.preventDefault) ev.preventDefault();
+            if(act === 'add') snapOpenEdit(null);
+            else if(act === 'export') snapExport();
+            else if(act === 'import'){ var f = $('#snapImportFile'); if(f && f.click) f.click(); }
+            else if(act === 'reset') snapReset();
+            return;
+          }
+          var a2 = t.getAttribute('data-snap-act');
+          if(a2 != null){
+            if(a2 === 'save') snapSaveForm();
+            else if(a2 === 'savegoal') snapSaveGoal();
+            return;
+          }
+          if(t.getAttribute('data-snap-goal') != null){ snapOpenGoal(); return; }
+          if(t.getAttribute('data-snap-edit') != null){ snapOpenEdit(t.getAttribute('data-snap-edit')); return; }
+          if(t.getAttribute('data-snap-del') != null){ snapDelete(t.getAttribute('data-snap-del')); return; }
+          if(t.getAttribute('data-snap-close') != null){ snapClose(); return; }
+        }
+        t = t.parentNode;
+      }
+    });
+    document.addEventListener('input', function(ev){
+      var t = ev && ev.target;
+      if(t && t.id && /^snap(Stock|Tax|Cash)$/.test(t.id)) snapUpdatePreview();
+    });
+    document.addEventListener('change', function(ev){
+      var t = ev && ev.target;
+      if(t && t.id === 'snapImportFile' && t.files && t.files[0]){
+        snapImportFile(t.files[0]);
+        try{ t.value = ''; }catch(e){}
+      }
+    });
+    document.addEventListener('keydown', function(ev){ if(ev && ev.key === 'Escape') snapClose(); });
+  }
+  window.__scannerSnap = {normalize: snapNormalize, total: snapTotal, mom: snapMoM, state: snapState, seed: snapSeedItems};
+
   /* ══════════════ 🔍 관찰 종목 (WATCH_KEEP · 자동 알림 없음) ══════════════ */
   function kwCard(x){
     var mkt = x.market || 'KR';
@@ -5924,6 +6388,8 @@
   cmBind();
   /* 📋 내 기준 한 장 — 어느 섹션의 버튼이든 data-crit 하나로 열린다 */
   critBind();
+  /* 📸 월별 총자산 스냅샷 — 추가·수정·삭제·내보내기·불러오기 */
+  snapBind();
 
   /* ── meta ── */
   function setMeta(){

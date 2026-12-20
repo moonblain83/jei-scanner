@@ -21746,13 +21746,13 @@
   ],
   "vol_ratio_min": 500.0,
   "as_of": "2026-12-18",
-  "universe": 2847,
+  "universe": 3009,
   "count": 1,
   "nearCount": 42,
   "summary": {
    "count": 1,
    "near": 42,
-   "universe": 2847,
+   "universe": 3009,
    "kr": 1,
    "us": 0,
    "usUniverse": 81
@@ -36109,8 +36109,8 @@
  },
  "alertBoard": {
   "schema": 1,
-  "updated_at": "2026-12-20T16:18:18+09:00",
-  "updated_label": "12/20 16:18 KST",
+  "updated_at": "2026-12-20T18:04:25+09:00",
+  "updated_label": "12/20 18:04 KST",
   "rules": {
    "dup": "2개 이상 전략 동시 포착",
    "m5": "최근 완성 5분봉 ①종가>당일 누적 VWAP ②EMA(9)>EMA(21) ③양봉+직전 10봉 평균 거래량 1.2배",
@@ -38291,7 +38291,7 @@
  },
  "signalLedger": {
   "schema": 2,
-  "updated_at": "2026-12-20 16:18",
+  "updated_at": "2026-12-20 18:04",
   "rule": {
    "target": 5.0,
    "target2": 7.0,
@@ -40425,7 +40425,7 @@
    "US": "2026-12-18",
    "KR": "2026-12-18"
   },
-  "updatedAt": "2026-12-20T16:18:25+09:00",
+  "updatedAt": "2026-12-20T18:04:31+09:00",
   "count": 31,
   "arrivedCount": 6,
   "waitToday": 0,
@@ -44405,7 +44405,26 @@
     "label": "하이브 매수",
     "kind": "open"
    }
-  ]
+  ],
+  "assetSnapshots": {
+   "schema": 1,
+   "label": "📸 월별 총자산 스냅샷",
+   "storage": "localStorage",
+   "note": "초기 2026-12 값은 확인된 계좌만 넣었어요 — 주식은 12/18 종가(환율 1,347원), 절세계좌는 삼성 ISA 12/15 · 미래에셋 ISA 12/04 · 연금저축 11/28 기준. 예적금·개인 현금과 12/21 전인 청백 1억 5,000만 원은 확인되지 않아 빼두었어요(미입력). 매월 말 직접 추가·수정하면 이 기기(localStorage)에 저장돼요.",
+   "items": [
+    {
+     "month": "2026-12",
+     "stock": 18897822,
+     "tax": 79019125,
+     "cash": 0,
+     "unknown": [
+      "cash"
+     ],
+     "note": "주식 12/18 종가·환율 1,347원: 단타·스윙 4종목 1,348만 9,334 + SOXL 94주 540만 8,488 · 절세: 삼성 ISA 3,939만(12/15) + 미래에셋 ISA 3,028만 3,195(12/04) + 연금저축 934만 5,930(11/28) · 현금·예적금 미확인 · 청백 1억 5,000만은 12/21 1차 전이라 제외",
+     "seed": true
+    }
+   ]
+  }
  },
  "recoverySignals": {
   "schema": 1,
@@ -45867,12 +45886,12 @@
    }
   ],
   "rule": "미국 섹터 ETF 13개와 금(GLD)의 1일·5일·20일 등락률, QQQ 대비 20일 상대강도(RS), 직전 20거래일 평균 대비 당일 거래량 배수, 청팀(성장)·백팀(방어·실물) 팀 평균을 야후 일봉으로 계산한 관찰용 게이지예요. Top 3 / Bottom 3은 오늘(1일) 등락률 기준이고 자동 알림은 없어요.",
-  "calculatedAt": "2026-12-20T16:18:26+09:00"
+  "calculatedAt": "2026-12-20T18:04:32+09:00"
  },
  "leaderBadgeMeta": {
   "schema": 1,
   "title": "천화투자자문 2년 분기 주도주 4원칙 뱃지",
-  "updated_at": "2026-12-20T16:18:26+09:00",
+  "updated_at": "2026-12-20T18:04:32+09:00",
   "leaderSetup": {
    "label": "📈 120선↑·3M+",
    "rule": "120일선 위(종가>MA120) · 최근 60거래일 수익률 +5% 이상 · (52주 고점 대비 -35%~-10% 또는 20일선 부근/아래(이격 ≤ +0.5%))",
@@ -46750,7 +46769,7 @@
  },
  "themeBadgeMeta": {
   "schema": 1,
-  "updated_at": "2026-12-20T16:19:52+09:00",
+  "updated_at": "2026-12-20T18:04:32+09:00",
   "themeMapUpdatedAt": "2026-12-20T16:19:52",
   "themes": 264,
   "mapStocks": 2322,
@@ -46760,7 +46779,7 @@
  },
  "earnings": {
   "schema": 1,
-  "updatedAt": "2026-12-20T16:19:52+09:00",
+  "updatedAt": "2026-12-20T18:04:32+09:00",
   "rule": "미국장 종목 다음 실적 발표일 · 최근 4분기 EPS 서프라이즈(예상 대비 실제) · 선행 PER — 야후 파이낸스 · 24시간 캐시 · 표시 전용(새 알림 없음)",
   "badgeDays": 7,
   "count": 82,
@@ -47050,12 +47069,15 @@
     "dday": 66
    },
    "CCL": {
+    "nextDate": "2027-03-29",
+    "estimate": true,
     "epsCount": 4,
     "epsWins": 4,
     "epsLosses": 0,
-    "lastSurprisePct": 8.03,
+    "lastSurprisePct": 8.21,
     "lastQuarter": "2026-11-30",
-    "forwardPE": 10.22
+    "forwardPE": 10.18,
+    "dday": 99
    },
    "BB": {
     "nextDate": "2027-04-08",
@@ -47065,7 +47087,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 92.84,
     "lastQuarter": "2026-11-30",
-    "forwardPE": 52.07,
+    "forwardPE": 51.47,
     "dday": 109
    },
    "LUMN": {
@@ -47286,7 +47308,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 20.49,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 30.28,
+    "forwardPE": 30.25,
     "dday": 60
    },
    "COHR": {
@@ -47407,7 +47429,7 @@
     "epsLosses": 3,
     "lastSurprisePct": 29.73,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 40.8,
+    "forwardPE": 41.11,
     "dday": 53
    },
    "WST": {
@@ -47528,7 +47550,7 @@
     "epsLosses": 1,
     "lastSurprisePct": 46.24,
     "lastQuarter": "2026-11-30",
-    "forwardPE": 15.96,
+    "forwardPE": 15.86,
     "dday": 114
    },
    "KOD": {
@@ -47652,7 +47674,7 @@
  "entryScoreMeta": {
   "schema": 1,
   "title": "🎯 100점 진입 점수 (A / B / PASS)",
-  "updated_at": "2026-12-20T16:19:52+09:00",
+  "updated_at": "2026-12-20T18:04:32+09:00",
   "rule": "자리 안전 30(당일 <+5% +15 · -5%↓ 급락 +5 · +5%↑ 추격 0 / 눌림·지지 +15 · 보통 +8 · 과열·저항 직전 0) · 신호 강도 25(5분봉 3/2/1 = 15/10/5 · 전략 중복 3+/2/1 = 10/7/3) · 수급·주도주 25(120선↑·3M+ +15 · 외인·기관 동반매도 아님 +10, 해당 없음 기본 +7) · 승률·일정 20(사후 채점 손익분기 초과 전략 +10 · 실적 임박(0~7일) 아님 +10)",
   "grades": {
    "A": "80점 이상 — 원칙 통과 · 검토",
@@ -48058,7 +48080,7 @@
  "weeklyRsiMeta": {
   "schema": 1,
   "title": "📈 주봉 RSI(14) — 매수 전 주봉 과열 체크",
-  "updated_at": "2026-12-20T16:19:53+09:00",
+  "updated_at": "2026-12-20T18:04:32+09:00",
   "rule": "주봉 Wilder RSI(14) — 일봉 종가를 주 단위 마지막 종가(월~금)로 리샘플한 뒤 Wilder 평활. 70 이상 과열(추격주의) · 30 이하 과매도 · 그 사이 중립/적정 · 주봉 15개 미만은 null · 표시 전용(새 알림·매매 신호 아님)",
   "period": 14,
   "minWeeks": 15,
@@ -50021,7 +50043,7 @@
  "weeklyMaMeta": {
   "schema": 1,
   "title": "📊 주봉 5/20 정·역배열",
-  "updated_at": "2026-12-20T16:19:53+09:00",
+  "updated_at": "2026-12-20T18:04:33+09:00",
   "rule": "주봉 SMA5·SMA20 — 일봉 종가를 주 단위 마지막 종가(월~금)로 리샘플한 뒤 단순이동평균. SMA5 > SMA20 정배열(bull) · SMA5 < SMA20 역배열(bear) · 이격률 (SMA5/SMA20−1)×100 · 주봉 20개 미만은 null · 표시 전용(새 알림·매매 신호 아님)",
   "fast": 5,
   "slow": 20,
