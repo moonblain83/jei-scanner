@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updated_at": "2026-12-20T13:12:04+09:00",
- "updated_label": "2026-12-20 13:12 KST",
+ "updated_at": "2026-12-20T13:42:00+09:00",
+ "updated_label": "2026-12-20 13:42 KST",
  "market_date": "2026-12-18",
  "us_market_date": "2026-12-18",
  "market_note": "한국장 12/18 종가 · 미국장 12/18 마감",
@@ -9,7 +9,8 @@
   "네이버 금융 (종목·수급)",
   "야후 파이낸스 (시세·지표)",
   "연준 H.4.1 · 재무부 DTS · 뉴욕연은 역레포 (순유동성)",
-  "매크로 보강: 미 재무부 10년 실질금리 · equibles (FRED 미러) · 시카고 연은 · 연준 H.4.1"
+  "매크로 보강: 미 재무부 10년 실질금리 · equibles (FRED 미러) · 시카고 연은 · 연준 H.4.1",
+  "장세판정 체크: 미 재무부 일별 국채 수익률(10Y) · 미 재무부 2Y · 뉴욕연은 EFFR(12/17) · ICE BofA HY OAS · BAMLH0A0HYM2(equibles 미러) · 야후 파이낸스 USD/JPY(JPY=X) · 미 노동통계국(BLS) LNS14000000 · 지수 신호등 Breadth(대표 20종목 근사) · 네이버 증권 투자자동향(코스피 대표 20종목 합산 근사) · 미 노동통계국(BLS) CUSR0000SA0L1E(계절조정)"
  ],
  "vcp": {
   "kr": [
@@ -2555,7 +2556,7 @@
    "2": 15,
    "3": 8
   },
-  "updated_at": "2026-12-20T13:12:04+09:00",
+  "updated_at": "2026-12-20T13:42:00+09:00",
   "session": {
    "KR": "09:00~15:30 KST",
    "US": "09:30~16:00 ET"
@@ -6089,10 +6090,7 @@
     "ret3m": 5.9,
     "off52wHigh": -3.04,
     "ma20Gap": 4.67,
-    "leaderSetup": false,
-    "entryScore": 68,
-    "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "leaderSetup": false
    },
    {
     "symbol": "425420.KQ",
@@ -6347,10 +6345,7 @@
       "rise": 46,
       "total": 91
      }
-    ],
-    "entryScore": 88,
-    "entryGrade": "A",
-    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 2/3 +10 · 중복 3 +10 · 120선↑ +15 · 수급OK +10 · 승률OK +10 · 실적여유 +10"
+    ]
    },
    {
     "symbol": "T",
@@ -6410,10 +6405,7 @@
     "ret3m": -7.19,
     "off52wHigh": -19.77,
     "ma20Gap": 3.77,
-    "leaderSetup": false,
-    "entryScore": 68,
-    "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 3/3 +15 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "leaderSetup": false
    },
    {
     "symbol": "008930.KS",
@@ -6694,15 +6686,12 @@
     "ret3m": 6.01,
     "off52wHigh": -7.95,
     "ma20Gap": 3.62,
-    "leaderSetup": false,
-    "entryScore": 58,
-    "entryGrade": "PASS",
-    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 1/3 +5 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10"
+    "leaderSetup": false
    }
   ]
  },
  "indexRegime": {
-  "asOf": "2026-12-20 13:10 KST",
+  "asOf": "2026-12-20 13:40 KST",
   "label": "10거래일 뒤 종가 수익률 ≥ +1%",
   "rule": {
    "buy": 0.58,
@@ -8574,10 +8563,10 @@
      "symbol": "BTC-USD",
      "unit": "$",
      "dec": 0,
-     "price": 46415.45,
+     "price": 46381.81,
      "prev": 45702.8281,
-     "chg": 712.6219,
-     "chgPct": 1.56,
+     "chg": 678.9819,
+     "chgPct": 1.49,
      "bp": null,
      "date": "2026-12-20",
      "source": "야후 파이낸스"
@@ -8789,6 +8778,207 @@
    "cached": true,
    "stale": false
   },
+  "regimeCheck": {
+   "schema": 1,
+   "label": "⚖️ 장세판정 체크리스트",
+   "asOf": "2026-12-20 13:34 KST",
+   "dataDate": "2026-12-18",
+   "stage": {
+    "level": 2,
+    "key": "caution",
+    "label": "탈출 2단계 · 경계",
+    "tone": "warn",
+    "text": "빨강 3개(2번 2년물 − 기준금리·3번 하이일드 가산금리·9번 외국인 코스피 순매매) + 하이일드 빨강 → 탈출 2단계(경계)"
+   },
+   "counts": {
+    "green": 4,
+    "yellow": 1,
+    "red": 3,
+    "na": 3,
+    "total": 11
+   },
+   "scenario": {
+    "key": "credit",
+    "label": "07·00년형 (신용 위기형)",
+    "text": "하이일드가 빨강 → 신용 위기, 하락폭이 커요"
+   },
+   "items": [
+    {
+     "no": 1,
+     "key": "ust10",
+     "name": "미국 10년물 금리",
+     "value": 4.98,
+     "valueText": "4.98%",
+     "status": "green",
+     "statusLabel": "괜찮아요",
+     "criterion": "5% 이하 / 5% 초과",
+     "detail": "10년물 4.98% — 5% 이하",
+     "source": "미 재무부 일별 국채 수익률(10Y)",
+     "date": "2026-12-18",
+     "approx": false,
+     "cached": false
+    },
+    {
+     "no": 2,
+     "key": "ust2y",
+     "name": "2년물 − 기준금리",
+     "value": 0.67,
+     "valueText": "+0.67%p",
+     "status": "red",
+     "statusLabel": "경고",
+     "criterion": "0 이하 / 0 초과",
+     "detail": "2년물 4.81% − 기준금리(EFFR) 4.14% = +0.67%p — 금리가 쉽게 안 내려간다는 뜻",
+     "source": "미 재무부 2Y · 뉴욕연은 EFFR(12/17)",
+     "date": "2026-12-18",
+     "approx": false,
+     "cached": false
+    },
+    {
+     "no": 3,
+     "key": "hy",
+     "name": "하이일드 가산금리",
+     "value": 3.71,
+     "valueText": "3.71%",
+     "status": "red",
+     "statusLabel": "경고",
+     "criterion": "6개월 최저 대비 +0.3%p 미만 / +0.3%p 이상 / +0.5%p 이상",
+     "detail": "6개월 최저 2.60%(08/28) 대비 +1.11%p — 불안이 먼저 드러남",
+     "source": "ICE BofA HY OAS · BAMLH0A0HYM2(equibles 미러)",
+     "date": "2026-12-17",
+     "approx": false,
+     "cached": false
+    },
+    {
+     "no": 4,
+     "key": "jpy",
+     "name": "엔화 1개월 절상률",
+     "value": -1.23,
+     "valueText": "-1.23%",
+     "status": "green",
+     "statusLabel": "괜찮아요",
+     "criterion": "3% 미만 / 3% 이상 / 5% 이상",
+     "detail": "USD/JPY 159.50(11/18) → 161.50(12/18) — 엔화 절하",
+     "source": "야후 파이낸스 USD/JPY(JPY=X)",
+     "date": "2026-12-18",
+     "approx": false,
+     "cached": false
+    },
+    {
+     "no": 5,
+     "key": "unrate",
+     "name": "미국 실업률",
+     "value": 4.0,
+     "valueText": "4.0%",
+     "status": "green",
+     "statusLabel": "괜찮아요",
+     "criterion": "직전보다 안 오름 / 직전보다 오름 / 8개월 전 대비 +0.3%p 이상",
+     "detail": "10월 4.1% → 11월 4.0% (-0.1%p) · 8개월 전 4.3% 대비 -0.3%p",
+     "source": "미 노동통계국(BLS) LNS14000000",
+     "date": "2026-11",
+     "approx": false,
+     "cached": false
+    },
+    {
+     "no": 6,
+     "key": "kr_earn",
+     "name": "삼성전자·SK하이닉스 이익 전망",
+     "value": null,
+     "valueText": "—",
+     "status": "na",
+     "statusLabel": "수동/미수집",
+     "criterion": "−5% 이상 / −5% 미만 (3개월 이익 전망 변화)",
+     "detail": "공개 API 없음 — 매뉴얼도 주 1회 기사·리서치로 수동 입력",
+     "source": "수동/미수집",
+     "date": null,
+     "approx": false,
+     "cached": false
+    },
+    {
+     "no": 7,
+     "key": "spx200",
+     "name": "S&P500 200일선 위 비율",
+     "value": 75.0,
+     "valueText": "75%",
+     "status": "green",
+     "statusLabel": "괜찮아요",
+     "criterion": "60% 이상 / 60% 미만",
+     "detail": "200일선 위 15/20 종목 — S&P500 대표 대형 20종목 근사(전 종목 아님)",
+     "source": "지수 신호등 Breadth(대표 20종목 근사)",
+     "date": "2026-12-18",
+     "approx": true,
+     "cached": false
+    },
+    {
+     "no": 8,
+     "key": "m7_earn",
+     "name": "매그니피센트7 이익 전망",
+     "value": null,
+     "valueText": "—",
+     "status": "na",
+     "statusLabel": "수동/미수집",
+     "criterion": "상향·보합 / 하향 전환 (이익 전망 방향)",
+     "detail": "공개 API 없음 — 매뉴얼도 주 1회 기사·리서치로 수동 입력",
+     "source": "수동/미수집",
+     "date": null,
+     "approx": false,
+     "cached": false
+    },
+    {
+     "no": 9,
+     "key": "kr_foreign",
+     "name": "외국인 코스피 순매매",
+     "value": -41231.7,
+     "valueText": "5일 -4.12조",
+     "status": "red",
+     "statusLabel": "경고",
+     "criterion": "평소 / 대규모 순매도 지속(5일 ≤ −1.5조 & 순매도 4일↑)",
+     "detail": "최근 5거래일 합산 -4.12조 · 순매도 5일 — 코스피 대표 20종목 합산 근사(20종목 응답)",
+     "source": "네이버 증권 투자자동향(코스피 대표 20종목 합산 근사)",
+     "date": "2026-12-18",
+     "approx": true,
+     "cached": false
+    },
+    {
+     "no": 10,
+     "key": "core_cpi",
+     "name": "미국 근원 CPI 전월비",
+     "value": 0.24,
+     "valueText": "+0.24%",
+     "status": "yellow",
+     "statusLabel": "조금 주의",
+     "criterion": "0.2% 미만 / 0.2~0.3% / 0.3% 이상",
+     "detail": "10월 339.900 → 11월 340.732 (계절조정 지수, 전월비 +0.24%)",
+     "source": "미 노동통계국(BLS) CUSR0000SA0L1E(계절조정)",
+     "date": "2026-11",
+     "approx": false,
+     "cached": false
+    },
+    {
+     "no": 11,
+     "key": "bigtech_capex",
+     "name": "빅테크 4곳 내년 설비투자",
+     "value": null,
+     "valueText": "—",
+     "status": "na",
+     "statusLabel": "수동/미수집",
+     "criterion": "증가율 20% 미만 회사 0곳 / 1곳 / 2곳 이상 (1월 말 전엔 애널 추정 근사)",
+     "detail": "공개 API 없음 — 분기 공시·주 1회 리서치로 수동 입력",
+     "source": "수동/미수집",
+     "date": null,
+     "approx": false,
+     "cached": false
+    }
+   ],
+   "notes": [
+    "6·8·11번(이익 전망·빅테크 설비투자)은 공개 API가 없어 수동/미수집 — 매뉴얼도 주 1회 기사·리서치 입력으로 운영",
+    "7번은 S&P500 대표 20종목, 9번은 코스피 대표 20종목 합산 근사치(전 종목·전 시장 기준 아님)",
+    "탈출 3·4단계(악화 a~h·위험 ①~⑤)와 회복 단계(R1~R6)는 매뉴얼 요약에 기준이 없어 미판정 — 1~2단계만 자동 판정",
+    "5번 실업률 기준 원문 '8월 기준 +0.3%p 이상'은 기준 시점이 불명확해 '8개월 전 대비 +0.3%p'로 해석",
+    "지표 모니터링이며 매매 의견 아님 · 추세 추종형이라 V자 반등에서 신호가 늦게 켜질 수 있음"
+   ],
+   "rule": "옵티머스 그린 「⚖️장세판정 패권자」 사용자 매뉴얼(2026-12-17판) 체크리스트 11신호 기준을 응용했어요. 빨강 개수와 하이일드로 탈출 1~2단계, 하이일드·2년물·근원 CPI로 시나리오 3종을 기계적으로 판정하며 사람 판단은 넣지 않아요. 지표 모니터링이며 매매 의견이 아니고, 추세 추종형이라 V자 반등에선 신호가 늦을 수 있어요.",
+   "cached": true
+  },
   "drawdownRule": {
    "bars": 504,
    "note": "고점(2년) 대비 낙폭 · 단계는 참고용이며 매수 신호 아님",
@@ -8834,7 +9024,7 @@
   }
  },
  "flow4": {
-  "asOf": "2026-12-20 13:12 KST",
+  "asOf": "2026-12-20 13:41 KST",
   "date": "2026-12-20",
   "rules": {
    "shortFloat": 10.0,
@@ -33763,7 +33953,7 @@
   "schema": 1,
   "active": false,
   "triggers": [],
-  "asOf": "2026-12-20 13:10 KST",
+  "asOf": "2026-12-20 13:40 KST",
   "vix": 17.39,
   "vixPct": 0.0,
   "questions": [
@@ -34272,6 +34462,8 @@
   "158430.KQ": "아톤",
   "263860.KQ": "지니언스",
   "443670.KQ": "에스피소프트",
+  "128940.KS": "한미약품",
+  "090430.KS": "아모레퍼시픽",
   "ZETA": "Zeta Global",
   "XENE": "Xenon Pharmaceuticals",
   "WNGRF": "Weston George Ltd. (C…",
@@ -34283,8 +34475,8 @@
  },
  "alertBoard": {
   "schema": 1,
-  "updated_at": "2026-12-20T13:12:32+09:00",
-  "updated_label": "12/20 13:12 KST",
+  "updated_at": "2026-12-20T13:42:05+09:00",
+  "updated_label": "12/20 13:42 KST",
   "rules": {
    "dup": "2개 이상 전략 동시 포착",
    "m5": "최근 완성 5분봉 ①종가>당일 누적 VWAP ②EMA(9)>EMA(21) ③양봉+직전 10봉 평균 거래량 1.2배",
@@ -35979,7 +36171,7 @@
    "rr_min": 2.0,
    "fx_usdkrw": 1347.0,
    "fx_source": "야후 파이낸스 KRW=X 2026-12-20",
-   "as_of": "2026-12-20 13:12 KST",
+   "as_of": "2026-12-20 13:42 KST",
    "picks": [
     {
      "symbol": "PLTR",
@@ -36241,7 +36433,7 @@
  },
  "signalLedger": {
   "schema": 2,
-  "updated_at": "2026-12-20 13:12",
+  "updated_at": "2026-12-20 13:42",
   "rule": {
    "target": 5.0,
    "target2": 7.0,
@@ -36277,9 +36469,9 @@
    "atrHitRate": 78.8,
    "atrAvgRet": 5.88,
    "riskDays": 26,
-   "meanDaily": 0.248,
-   "volAnnual": 22.66,
-   "sharpe": 2.76
+   "meanDaily": 0.252,
+   "volAnnual": 22.85,
+   "sharpe": 2.78
   },
   "strategies": [
    {
@@ -36460,9 +36652,9 @@
   ],
   "risk": {
    "days": 26,
-   "meanDaily": 0.248,
-   "volAnnual": 22.66,
-   "sharpe": 2.76,
+   "meanDaily": 0.252,
+   "volAnnual": 22.85,
+   "sharpe": 2.78,
    "daily": [
     {
      "date": "2026-11-13",
@@ -36474,99 +36666,99 @@
     },
     {
      "date": "2026-11-17",
-     "ret": -1.643
+     "ret": -1.666
     },
     {
      "date": "2026-11-18",
-     "ret": 1.325
+     "ret": 1.397
     },
     {
      "date": "2026-11-19",
-     "ret": -0.29
+     "ret": -0.28
     },
     {
      "date": "2026-11-20",
-     "ret": -3.778
+     "ret": -3.76
     },
     {
      "date": "2026-11-23",
-     "ret": 0.81
+     "ret": 0.726
     },
     {
      "date": "2026-11-24",
-     "ret": 1.743
+     "ret": 1.866
     },
     {
      "date": "2026-11-25",
-     "ret": -0.129
+     "ret": -0.046
     },
     {
      "date": "2026-11-26",
-     "ret": 1.122
+     "ret": 1.179
     },
     {
      "date": "2026-11-27",
-     "ret": 2.604
+     "ret": 2.606
     },
     {
      "date": "2026-11-30",
-     "ret": 1.02
+     "ret": 1.03
     },
     {
      "date": "2026-12-01",
-     "ret": 0.037
+     "ret": 0.051
     },
     {
      "date": "2026-12-02",
-     "ret": 0.074
+     "ret": 0.054
     },
     {
      "date": "2026-12-03",
-     "ret": 2.362
+     "ret": 2.428
     },
     {
      "date": "2026-12-04",
-     "ret": -0.805
+     "ret": -0.948
     },
     {
      "date": "2026-12-07",
-     "ret": 0.739
+     "ret": 0.756
     },
     {
      "date": "2026-12-08",
-     "ret": 1.45
+     "ret": 1.404
     },
     {
      "date": "2026-12-09",
-     "ret": 0.168
+     "ret": 0.204
     },
     {
      "date": "2026-12-10",
-     "ret": -0.675
+     "ret": -0.647
     },
     {
      "date": "2026-12-11",
-     "ret": -0.926
+     "ret": -0.949
     },
     {
      "date": "2026-12-14",
-     "ret": 0.673
+     "ret": 0.662
     },
     {
      "date": "2026-12-15",
-     "ret": -0.621
+     "ret": -0.631
     },
     {
      "date": "2026-12-16",
-     "ret": 0.723
+     "ret": 0.678
     },
     {
      "date": "2026-12-17",
-     "ret": 1.616
+     "ret": 1.613
     },
     {
      "date": "2026-12-18",
-     "ret": 1.329
+     "ret": 1.29
     }
    ],
    "note": "일별 바스켓 수익률 = 신호일 다음 봉부터 결판일(또는 10거래일)까지 보유했을 때 그날 살아 있던 신호들의 종가→종가 수익률 단순평균. 연환산 √252 · 샤프는 무위험 0% 기준."
@@ -37269,7 +37461,7 @@
   ],
   "counts": {
    "total": 2200,
-   "backfilled": 3415,
+   "backfilled": 3514,
    "live": 0
   }
  },
@@ -38270,7 +38462,7 @@
    "US": "2026-12-18",
    "KR": "2026-12-18"
   },
-  "updatedAt": "2026-12-20T13:12:38+09:00",
+  "updatedAt": "2026-12-20T13:42:13+09:00",
   "count": 31,
   "arrivedCount": 6,
   "waitToday": 0,
@@ -42752,7 +42944,80 @@
   "live": false,
   "bench": "QQQ",
   "benchChg20": 5.09,
+  "benchRet": {
+   "chg1": 1.57,
+   "chg5": 5.83,
+   "chg20": 5.09
+  },
   "rankBy": "chg1",
+  "teamCompare": {
+   "schema": 1,
+   "blue": {
+    "key": "blue",
+    "label": "청팀",
+    "n": 5,
+    "syms": [
+     "XLK",
+     "SMH",
+     "IGV",
+     "XLC",
+     "XLY"
+    ],
+    "chg1": 1.99,
+    "up1": 5,
+    "chg5": 6.08,
+    "up5": 5,
+    "chg20": 6.21,
+    "up20": 5
+   },
+   "white": {
+    "key": "white",
+    "label": "백팀",
+    "n": 9,
+    "syms": [
+     "XLF",
+     "XLV",
+     "XLE",
+     "XLI",
+     "XLP",
+     "XLU",
+     "XLB",
+     "XLRE",
+     "GLD"
+    ],
+    "chg1": 0.74,
+    "up1": 8,
+    "chg5": 0.49,
+    "up5": 5,
+    "chg20": 0.19,
+    "up20": 3
+   },
+   "bench": {
+    "symbol": "QQQ",
+    "chg1": 1.57,
+    "chg5": 5.83,
+    "chg20": 5.09,
+    "aboveMa120": false,
+    "ma120": 701.26,
+    "ma120Gap": -3.33,
+    "ret3m": -8.53,
+    "off52wHigh": -11.14,
+    "ma20Gap": 4.56,
+    "leaderSetup": false
+   },
+   "diff": {
+    "chg1": 1.25,
+    "chg5": 5.59,
+    "chg20": 6.02
+   },
+   "leader": {
+    "chg1": "blue",
+    "chg5": "blue",
+    "chg20": "blue"
+   },
+   "basis": "청팀 = 기술·성장·경기민감 5개(XLK·SMH·IGV·XLC·XLY) · 백팀 = 방어·실물·에너지·금 9개(XLF·XLV·XLE·XLI·XLP·XLU·XLB·XLRE·GLD) · 팀 평균은 소속 ETF 등락률의 동등가중 평균(청백운동 방식)",
+   "note": "팀 평균은 소속 ETF 등락률의 동등가중 평균 · 관찰용, 자동 알림 없음"
+  },
   "top3": [
    {
     "symbol": "IGV",
@@ -42775,29 +43040,22 @@
   ],
   "bottom3": [
    {
+    "symbol": "GLD",
+    "name": "금",
+    "short": "금",
+    "chg1": -1.53
+   },
+   {
     "symbol": "XLV",
     "name": "헬스케어",
     "short": "헬스",
     "chg1": 0.13
    },
    {
-    "symbol": "SMH",
-    "name": "반도체",
-    "short": "반도체",
-    "chg1": 0.5,
-    "aboveMa120": false,
-    "ma120": 540,
-    "ma120Gap": -12.85,
-    "ret3m": -21.63,
-    "off52wHigh": -29.95,
-    "ma20Gap": 7.58,
-    "leaderSetup": false
-   },
-   {
-    "symbol": "XLU",
-    "name": "유틸리티",
-    "short": "유틸",
-    "chg1": 0.59
+    "symbol": "XLRE",
+    "name": "부동산",
+    "short": "부동산",
+    "chg1": 0.2
    }
   ],
   "items": [
@@ -42805,6 +43063,8 @@
     "symbol": "XLK",
     "name": "기술",
     "short": "기술",
+    "team": "blue",
+    "teamLabel": "청",
     "close": 168.27,
     "asOf": "2026-12-18",
     "chg1": 1.69,
@@ -42817,6 +43077,8 @@
     "symbol": "SMH",
     "name": "반도체",
     "short": "반도체",
+    "team": "blue",
+    "teamLabel": "청",
     "close": 470.61,
     "asOf": "2026-12-18",
     "chg1": 0.5,
@@ -42836,6 +43098,8 @@
     "symbol": "IGV",
     "name": "소프트웨어",
     "short": "소프트웨어",
+    "team": "blue",
+    "teamLabel": "청",
     "close": 104.43,
     "asOf": "2026-12-18",
     "chg1": 3.19,
@@ -42845,9 +43109,39 @@
     "volRatio": 1.59
    },
    {
+    "symbol": "XLC",
+    "name": "커뮤니케이션",
+    "short": "커뮤",
+    "team": "blue",
+    "teamLabel": "청",
+    "close": 113.99,
+    "asOf": "2026-12-18",
+    "chg1": 2.58,
+    "chg5": 2.71,
+    "chg20": 10.93,
+    "rs20": 5.84,
+    "volRatio": 0.95
+   },
+   {
+    "symbol": "XLY",
+    "name": "임의소비재",
+    "short": "임의소비",
+    "team": "blue",
+    "teamLabel": "청",
+    "close": 117.67,
+    "asOf": "2026-12-18",
+    "chg1": 2.0,
+    "chg5": 2.08,
+    "chg20": 1.54,
+    "rs20": -3.55,
+    "volRatio": 1.41
+   },
+   {
     "symbol": "XLF",
     "name": "금융",
     "short": "금융",
+    "team": "white",
+    "teamLabel": "백",
     "close": 54.91,
     "asOf": "2026-12-18",
     "chg1": 1.22,
@@ -42860,6 +43154,8 @@
     "symbol": "XLV",
     "name": "헬스케어",
     "short": "헬스",
+    "team": "white",
+    "teamLabel": "백",
     "close": 178.04,
     "asOf": "2026-12-18",
     "chg1": 0.13,
@@ -42872,6 +43168,8 @@
     "symbol": "XLE",
     "name": "에너지",
     "short": "에너지",
+    "team": "white",
+    "teamLabel": "백",
     "close": 60.05,
     "asOf": "2026-12-18",
     "chg1": 2.32,
@@ -42884,6 +43182,8 @@
     "symbol": "XLI",
     "name": "산업재",
     "short": "산업재",
+    "team": "white",
+    "teamLabel": "백",
     "close": 165.98,
     "asOf": "2026-12-18",
     "chg1": 1.43,
@@ -42893,21 +43193,11 @@
     "volRatio": 1.15
    },
    {
-    "symbol": "XLY",
-    "name": "임의소비재",
-    "short": "임의소비",
-    "close": 117.67,
-    "asOf": "2026-12-18",
-    "chg1": 2.0,
-    "chg5": 2.08,
-    "chg20": 1.54,
-    "rs20": -3.55,
-    "volRatio": 1.41
-   },
-   {
     "symbol": "XLP",
     "name": "필수소비재",
     "short": "필수소비",
+    "team": "white",
+    "teamLabel": "백",
     "close": 89.14,
     "asOf": "2026-12-18",
     "chg1": 1.27,
@@ -42917,21 +43207,11 @@
     "volRatio": 1.27
    },
    {
-    "symbol": "XLC",
-    "name": "커뮤니케이션",
-    "short": "커뮤",
-    "close": 113.99,
-    "asOf": "2026-12-18",
-    "chg1": 2.58,
-    "chg5": 2.71,
-    "chg20": 10.93,
-    "rs20": 5.84,
-    "volRatio": 0.95
-   },
-   {
     "symbol": "XLU",
     "name": "유틸리티",
     "short": "유틸",
+    "team": "white",
+    "teamLabel": "백",
     "close": 42.97,
     "asOf": "2026-12-18",
     "chg1": 0.59,
@@ -42944,6 +43224,8 @@
     "symbol": "XLB",
     "name": "소재",
     "short": "소재",
+    "team": "white",
+    "teamLabel": "백",
     "close": 48.96,
     "asOf": "2026-12-18",
     "chg1": 1.01,
@@ -42951,15 +43233,43 @@
     "chg20": -0.93,
     "rs20": -6.02,
     "volRatio": 1.18
+   },
+   {
+    "symbol": "XLRE",
+    "name": "부동산",
+    "short": "부동산",
+    "team": "white",
+    "teamLabel": "백",
+    "close": 44.3,
+    "asOf": "2026-12-18",
+    "chg1": 0.2,
+    "chg5": 1.68,
+    "chg20": 3.31,
+    "rs20": -1.78,
+    "volRatio": 1.52
+   },
+   {
+    "symbol": "GLD",
+    "name": "금",
+    "short": "금",
+    "team": "white",
+    "teamLabel": "백",
+    "close": 333.99,
+    "asOf": "2026-12-18",
+    "chg1": -1.53,
+    "chg5": -2.0,
+    "chg20": -0.36,
+    "rs20": -5.45,
+    "volRatio": 0.91
    }
   ],
-  "rule": "섹터 ETF 12개의 1일·5일·20일 등락률과 QQQ 대비 20일 상대강도(RS), 직전 20거래일 평균 대비 당일 거래량 배수를 야후 일봉으로 계산한 관찰용 게이지예요. Top 3 / Bottom 3은 오늘(1일) 등락률 기준이고 자동 알림은 없어요.",
-  "calculatedAt": "2026-12-20T13:12:39+09:00"
+  "rule": "미국 섹터 ETF 13개와 금(GLD)의 1일·5일·20일 등락률, QQQ 대비 20일 상대강도(RS), 직전 20거래일 평균 대비 당일 거래량 배수, 청팀(성장)·백팀(방어·실물) 팀 평균을 야후 일봉으로 계산한 관찰용 게이지예요. Top 3 / Bottom 3은 오늘(1일) 등락률 기준이고 자동 알림은 없어요.",
+  "calculatedAt": "2026-12-20T13:42:13+09:00"
  },
  "leaderBadgeMeta": {
   "schema": 1,
   "title": "천화투자자문 2년 분기 주도주 4원칙 뱃지",
-  "updated_at": "2026-12-20T13:13:04+09:00",
+  "updated_at": "2026-12-20T13:42:13+09:00",
   "leaderSetup": {
    "label": "📈 120선↑·3M+",
    "rule": "120일선 위(종가>MA120) · 최근 60거래일 수익률 +5% 이상 · (52주 고점 대비 -35%~-10% 또는 20일선 부근/아래(이격 ≤ +0.5%))",
@@ -42972,7 +43282,7 @@
     "ma20Gap",
     "leaderSetup"
    ],
-   "count": 109
+   "count": 112
   },
   "instTrio": {
    "label": "🏦 기관2+",
@@ -42988,10 +43298,10 @@
    "count": 58
   },
   "counts": {
-   "rows": 639,
-   "krRows": 426,
-   "krRowsWithSupply": 426,
-   "leaderSetup": 109,
+   "rows": 650,
+   "krRows": 430,
+   "krRowsWithSupply": 430,
+   "leaderSetup": 112,
    "avoidDualSell": 58
   }
  },
@@ -43725,17 +44035,17 @@
  },
  "themeBadgeMeta": {
   "schema": 1,
-  "updated_at": "2026-12-20T13:13:04+09:00",
+  "updated_at": "2026-12-20T13:42:13+09:00",
   "themeMapUpdatedAt": "2026-12-19T15:59:48",
   "themes": 264,
   "mapStocks": 2322,
-  "krRows": 442,
-  "matched": 423,
+  "krRows": 446,
+  "matched": 427,
   "note": "네이버 테마 API 종목→테마 역맵(24시간 TTL) · 대표 소속 테마 = 등락률 높은 순 · 참고 표시 전용(필터·알림에 쓰지 않음)"
  },
  "earnings": {
   "schema": 1,
-  "updatedAt": "2026-12-20T13:13:04+09:00",
+  "updatedAt": "2026-12-20T13:42:13+09:00",
   "rule": "미국장 종목 다음 실적 발표일 · 최근 4분기 EPS 서프라이즈(예상 대비 실제) · 선행 PER — 야후 파이낸스 · 24시간 캐시 · 표시 전용(새 알림 없음)",
   "badgeDays": 7,
   "count": 82,
@@ -44627,7 +44937,7 @@
  "entryScoreMeta": {
   "schema": 1,
   "title": "🎯 100점 진입 점수 (A / B / PASS)",
-  "updated_at": "2026-12-20T13:13:05+09:00",
+  "updated_at": "2026-12-20T13:42:14+09:00",
   "rule": "자리 안전 30(당일 <+5% +15 · -5%↓ 급락 +5 · +5%↑ 추격 0 / 눌림·지지 +15 · 보통 +8 · 과열·저항 직전 0) · 신호 강도 25(5분봉 3/2/1 = 15/10/5 · 전략 중복 3+/2/1 = 10/7/3) · 수급·주도주 25(120선↑·3M+ +15 · 외인·기관 동반매도 아님 +10, 해당 없음 기본 +7) · 승률·일정 20(사후 채점 손익분기 초과 전략 +10 · 실적 임박(0~7일) 아님 +10)",
   "grades": {
    "A": "80점 이상 — 원칙 통과 · 검토",
