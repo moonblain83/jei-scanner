@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#050608">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="OP-01 NOVA">
+<meta name="description" content="OP-01 NOVA · 제이 전용 인터랙티브 오퍼레이터 HUD 대시보드">
+<title>OP-01 NOVA · J-LINK HUD</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+  :root{
+    --bg:#050608;
+    --panel:#0b0c0f;
+    --panel2:#111316;
+    --line:rgba(255,122,26,.30);
+    --line-soft:rgba(255,122,26,.16);
+    --orange:#ff7a1a;
+    --amber:#ffb066;
+    --amber-dim:#c98a4a;
+    --red:#ff3b2f;
+    --green:#63f5a4;
+    --text:#f2ede5;
+    --dim:#8d8479;
+    --dim2:#5f5952;
+    --mono: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, "DIN Alternate", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html, body{
+    margin:0; padding:0; height:100%; overflow:hidden; background:var(--bg); color:var(--text);
+    font-family:var(--sans); overscroll-behavior:none; -webkit-user-select:none; user-select:none;
+  }
+  body{ position:fixed; inset:0; }
+  button{ font-family:inherit; }
+
+  .app{
+    position:relative; z-index:1; margin:0 auto; max-width:480px;
+    height:100vh; height:100dvh;
+    display:flex; flex-direction:column; gap:6px;
+    padding: calc(env(safe-area-inset-top, 0px) + 7px) 8px calc(env(safe-area-inset-bottom, 0px) + 7px);
+  }
+
+  /* ── background layers ───────────────────────────── */
+  .bg-layer{ position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(120% 52% at 50% 0%, rgba(255,110,20,.13) 0%, rgba(255,90,10,.04) 42%, transparent 68%),
+      radial-gradient(90% 50% at 50% 100%, rgba(255,60,20,.06) 0%, transparent 60%),
+      var(--bg);
+  }
+  .bg-layer::before{ content:""; position:absolute; inset:0; opacity:.5;
+    background-image:
+      linear-gradient(rgba(255,122,26,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,122,26,.035) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+  .bg-layer::after{ content:""; position:absolute; inset:0;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px);
+    mix-blend-mode:multiply; opacity:.55;
+  }
+
+  /* ── top bar ─────────────────────────────────────── */
+  .topbar{ position:relative; z-index:3; flex:none; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 2px; height:34px; }
+  .datebox{ display:flex; flex-direction:column; line-height:1.15; min-width:0; }
+  .date-main{ font-size:13px; font-weight:700; letter-spacing:-.01em; color:var(--text); }
+  .date-sub{ font-family:var(--mono); font-size:8.5px; letter-spacing:.08em; color:var(--dim); margin-top:1px; }
+  .badge{ display:flex; align-items:center; gap:5px; padding:3px 7px 3px 6px; border:1px solid rgba(99,245,164,.5);
+    background:linear-gradient(180deg, rgba(20,60,40,.55), rgba(8,24,16,.55)); border-radius:2px;
+    box-shadow:0 0 12px rgba(60,255,150,.12) inset, 0 0 10px rgba(60,255,150,.08);
+    transition:border-color .3s, background .3s, box-shadow .3s;
+  }
+  .badge .bars{ display:flex; align-items:flex-end; gap:1.5px; height:11px; }
+  .badge .bars i{ display:block; width:2px; background:var(--green); border-radius:.5px; animation:barPulse 1.6s ease-in-out infinite; }
+  .badge .bars i:nth-child(1){ height:3px; animation-delay:0s; }
+  .badge .bars i:nth-child(2){ height:5px; animation-delay:.18s; }
+  .badge .bars i:nth-child(3){ height:8px; animation-delay:.36s; }
+  .badge .bars i:nth-child(4){ height:11px; animation-delay:.54s; }
+  @keyframes barPulse{ 0%,100%{opacity:.45} 50%{opacity:1} }
+  .badge-txt{ display:flex; flex-direction:column; line-height:1.05; font-family:var(--mono); }
+  .badge-txt b{ font-size:8.5px; letter-spacing:.07em; color:var(--green); }
+  .badge-txt em{ font-style:normal; font-family:var(--sans); font-size:8px; letter-spacing:.02em; color:#a6f7cd; margin-top:1px; }
+  .badge.lost{ border-color:rgba(255,59,47,.65); background:linear-gradient(180deg, rgba(70,16,12,.6), rgba(26,6,5,.6)); box-shadow:0 0 12px rgba(255,60,40,.15) inset; }
+  .badge.lost .bars i{ background:var(--red); animation:none; opacity:.7; }
+  .badge.lost .badge-txt b{ color:#ff7b6f; }
+  .badge.lost .badge-txt em{ color:#ffb0a8; }
+
+  /* ── avatar frame ────────────────────────────────── */
+  .avatar-frame{
+    position:relative; flex:1 1 auto; min-height:0; display:flex; flex-direction:column;
+    padding:8px 9px 6px; border:1px solid var(--line-soft);
+    background: linear-gradient(180deg, rgba(13,14,17,.92), rgba(7,8,10,.96));
+    box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 0 22px rgba(255,110,20,.05);
+  }
+  .avatar-frame::before{
+    content:""; position:absolute; inset:3px; border:1px solid rgba(255,122,26,.08); pointer-events:none;
+  }
+  .corner{ position:absolute; width:15px; height:15px; z-index:4; pointer-events:none; border-color:var(--orange); filter:drop-shadow(0 0 3px rgba(255,122,26,.5)); transition:border-color .25s, filter .25s; }
+  .corner.tl{ top:-1px; left:-1px; border-top:2px solid var(--orange); border-left:2px solid var(--orange); }
+  .corner.tr{ top:-1px; right:-1px; border-top:2px solid var(--orange); border-right:2px solid var(--orange); }
+  .corner.bl{ bottom:-1px; left:-1px; border-bottom:2px solid var(--orange); border-left:2px solid var(--orange); }
+  .corner.br{ bottom:-1px; right:-1px; border-bottom:2px solid var(--orange); border-right:2px solid var(--orange); }
+
+  .frame-head{ flex:none; display:flex; align-items:flex-end; justify-content:space-between; gap:6px; padding:1px 2px 5px; }
+  .frame-title{ margin:0; font-family:var(--mono); font-size:16px; font-weight:800; letter-spacing:.10em; line-height:1; color:var(--text); text-shadow:0 0 10px rgba(255,255,255,.12); }
+  .frame-sub{ font-family:var(--mono); font-size:8.5px; letter-spacing:.16em; color:var(--amber-dim); margin-top:3px; white-space:nowrap; }
+  .frame-sub span{ color:var(--orange); font-weight:700; }
+  .cam-tag{ font-family:var(--mono); font-size:7.5px; letter-spacing:.10em; color:var(--amber-dim); border:1px solid rgba(255,122,26,.28); padding:2px 4px; background:rgba(255,122,26,.05); white-space:nowrap; }
+
+  .stage{ position:relative; flex:1 1 auto; min-height:0; overflow:hidden; border:1px solid rgba(255,122,26,.22); background:#08090b; cursor:pointer; touch-action:manipulation; isolation:isolate; }
+  .avatar-wrap{ position:absolute; inset:0; transform-origin:50% 62%; will-change:transform; transition:transform .35s cubic-bezier(.2,.7,.2,1); }
+  .avatar{ width:100%; height:100%; object-fit:cover; object-position:50% 20%; display:block; will-change:transform; animation:breathe 5.4s ease-in-out infinite; transform-origin:50% 58%; pointer-events:none; -webkit-user-drag:none; }
+  @keyframes breathe{
+    0%,100%{ transform:scale(1.015) translateY(0px); }
+    50%{ transform:scale(1.045) translateY(-4px); }
+  }
+  .avatar-wrap.tilt{ transform:rotate(-1.1deg) translateX(3px) scale(1.01); }
+  .avatar-wrap.bump{ animation:bump .32s cubic-bezier(.25,1.4,.5,1); }
+  @keyframes bump{ 0%{transform:scale(1.045) translateY(-4px)} 35%{transform:scale(.985) translateY(3px)} 70%{transform:scale(1.025) translateY(-2px)} 100%{transform:scale(1.015)} }
+  .avatar-wrap.shake{ animation:shake .24s linear 3; }
+  @keyframes shake{ 0%{transform:translateX(0) rotate(0)} 25%{transform:translateX(-4px) rotate(-.6deg)} 75%{transform:translateX(4px) rotate(.6deg)} 100%{transform:translateX(0)} }
+
+  .stage-vignette{ position:absolute; inset:0; pointer-events:none; z-index:2;
+    background:
+      radial-gradient(120% 90% at 50% 35%, transparent 45%, rgba(0,0,0,.48) 100%),
+      linear-gradient(180deg, rgba(0,0,0,.35) 0%, transparent 16%, transparent 58%, rgba(0,0,0,.86) 92%, #050608 100%);
+  }
+  .scanlines{ position:absolute; inset:0; pointer-events:none; z-index:3; opacity:.4;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.30) 0 1px, transparent 1px 3px); }
+  .scan-sweep{ position:absolute; left:0; right:0; height:32%; top:0; pointer-events:none; z-index:3;
+    background: linear-gradient(180deg, transparent 0%, rgba(255,138,42,.05) 40%, rgba(255,180,90,.20) 50%, rgba(255,138,42,.05) 60%, transparent 100%);
+    animation: scanSweep 6.8s linear infinite; mix-blend-mode:screen; }
+  @keyframes scanSweep{ 0%{transform:translateY(-110%)} 100%{transform:translateY(330%)} }
+
+  .alert-veil{ position:absolute; inset:0; z-index:4; pointer-events:none; opacity:0; transition:opacity .2s;
+    background: radial-gradient(90% 75% at 50% 45%, transparent 40%, rgba(255,40,20,.30) 100%);
+    box-shadow: inset 0 0 45px rgba(255,45,25,.6); }
+  .stage.alert .alert-veil{ opacity:1; animation:alertPulse .5s ease-in-out infinite alternate; }
+  @keyframes alertPulse{ from{opacity:.45} to{opacity:1} }
+  .stage.alert .corner{ border-color:var(--red); filter:drop-shadow(0 0 5px rgba(255,60,40,.85)); }
+
+  .glitch-lines{ position:absolute; inset:0; z-index:5; pointer-events:none; opacity:0;
+    background: repeating-linear-gradient(180deg, transparent 0 7%, rgba(255,120,40,.35) 7% 8%, transparent 8% 15%, rgba(120,220,255,.22) 15% 16%, transparent 16% 28%, rgba(255,60,40,.30) 28% 29%, transparent 29% 100%);
+    mix-blend-mode:screen; }
+  .stage.glitching .glitch-lines{ opacity:1; animation:glitchLines .38s steps(2,end) both; }
+  @keyframes glitchLines{ 0%{transform:translateY(0); opacity:.9} 30%{transform:translateY(9px); opacity:.5} 60%{transform:translateY(-7px); opacity:1} 100%{transform:translateY(0); opacity:0} }
+  .stage.glitching .avatar-wrap{ animation:glitchShift .38s steps(2,end) both; }
+  @keyframes glitchShift{
+    0%{ transform:translate(0,0) skewX(0); filter:none; }
+    18%{ transform:translate(-5px,2px) skewX(-1.6deg); filter:hue-rotate(-28deg) contrast(1.22) saturate(1.35); }
+    36%{ transform:translate(5px,-2px) skewX(1.4deg); filter:none; }
+    54%{ transform:translate(-3px,1px); filter:brightness(1.22) saturate(1.2); }
+    72%{ transform:translate(3px,-1px) skewX(-.6deg); filter:contrast(1.1); }
+    100%{ transform:translate(0,0); filter:none; }
+  }
+
+  .hud-ticks{ position:absolute; inset:0; z-index:3; pointer-events:none; opacity:.55;
+    background:
+      linear-gradient(90deg, rgba(255,122,26,.5) 0 1px, transparent 1px) left 10px top 12px/1px 14px no-repeat,
+      linear-gradient(90deg, rgba(255,122,26,.5) 0 1px, transparent 1px) right 10px top 12px/1px 14px no-repeat,
+      linear-gradient(180deg, rgba(255,122,26,.5) 0 1px, transparent 1px) left 10px bottom 10px/16px 1px no-repeat,
+      linear-gradient(180deg, rgba(255,122,26,.5) 0 1px, transparent 1px) right 10px bottom 10px/16px 1px no-repeat; }
+
+  .tap-ripple{ position:absolute; z-index:6; pointer-events:none; width:8px; height:8px; margin:-4px 0 0 -4px; border-radius:50%;
+    border:1.5px solid var(--amber); box-shadow:0 0 12px rgba(255,150,60,.7); opacity:0; transform:scale(.4); }
+  .tap-ripple.go{ animation:ripple .55s ease-out forwards; }
+  @keyframes ripple{ 0%{opacity:.95; transform:scale(.4)} 100%{opacity:0; transform:scale(14)} }
+
+  .stage-topline{ position:absolute; top:7px; left:8px; right:8px; z-index:6; display:flex; justify-content:space-between; align-items:center; font-family:var(--mono); font-size:7.5px; letter-spacing:.12em; color:rgba(255,225,200,.62); pointer-events:none; }
+  .rec{ display:flex; align-items:center; gap:4px; color:#ffb98a; }
+  .rec i{ width:5px; height:5px; border-radius:50%; background:var(--red); box-shadow:0 0 6px var(--red); animation:recBlink 1.5s ease-in-out infinite; }
+  @keyframes recBlink{ 0%,100%{opacity:1} 50%{opacity:.25} }
+
+  .dialogue{ position:absolute; left:0; right:0; bottom:0; z-index:6; padding:22px 11px 10px; pointer-events:none;
+    background: linear-gradient(180deg, transparent 0%, rgba(4,5,7,.72) 32%, rgba(4,5,7,.94) 100%); }
+  .dlg-head{ display:flex; align-items:center; gap:6px; margin-bottom:4px; }
+  .dlg-speaker{ font-family:var(--mono); font-size:8px; font-weight:800; letter-spacing:.14em; color:#08090b; background:var(--orange); padding:1.5px 5px; border-radius:1px; }
+  .dlg-mood{ font-family:var(--mono); font-size:7.5px; letter-spacing:.14em; color:var(--green); border:1px solid rgba(99,245,164,.35); padding:1px 4px; border-radius:1px; transition:color .2s, border-color .2s; }
+  .stage.alert .dlg-mood{ color:var(--red); border-color:rgba(255,59,47,.6); }
+  .stage.annoyed .dlg-mood{ color:#ff6b5f; border-color:rgba(255,90,70,.6); }
+  .dlg-line{
+    margin:0; font-size:13.5px; line-height:1.46; font-weight:600; color:var(--text);
+    text-shadow: 0 1px 6px rgba(0,0,0,.95), 0 0 14px rgba(0,0,0,.7);
+    min-height: 3.1em; letter-spacing:-.005em; word-break:keep-all;
+  }
+  .dlg-line::after{ content:""; display:inline-block; width:6px; height:12px; background:var(--orange); margin-left:3px; vertical-align:-1px; animation:cursorBlink 1.05s steps(2) infinite; opacity:.85; }
+  @keyframes cursorBlink{ 0%,100%{opacity:.85} 50%{opacity:0} }
+
+  .tap-hint{ position:absolute; top:22px; right:8px; z-index:7; pointer-events:none; font-family:var(--mono); font-size:7px; letter-spacing:.12em; color:rgba(255,176,102,.85); opacity:.9; transition:opacity .4s; }
+  .tap-hint span{ border:1px solid rgba(255,122,26,.3); padding:2px 4px; background:rgba(8,9,11,.55); animation:hintPulse 2.6s ease-in-out infinite; }
+  @keyframes hintPulse{ 0%,100%{opacity:.55} 50%{opacity:1} }
+  .tap-hint.hide{ opacity:0; }
+
+  .frame-foot{ flex:none; display:flex; align-items:center; justify-content:space-between; padding:5px 2px 0; font-family:var(--mono); font-size:9px; letter-spacing:.08em; }
+  .pilot{ color:var(--amber); font-weight:700; display:flex; align-items:center; gap:4px; }
+  .pilot .diamond{ color:var(--orange); text-shadow:0 0 8px rgba(255,122,26,.8); font-size:8px; }
+  .pilot small{ font-size:7px; letter-spacing:.14em; color:var(--dim2); font-weight:400; margin-left:2px; }
+  .sync{ display:flex; align-items:center; gap:5px; color:var(--dim); font-size:8px; }
+  .sync b{ color:var(--amber); font-weight:700; }
+  .syncbar{ width:48px; height:3px; background:rgba(255,255,255,.09); overflow:hidden; }
+  .syncbar i{ display:block; height:100%; width:0%; background:linear-gradient(90deg, #ff6a12, #ffc477); box-shadow:0 0 7px rgba(255,130,40,.7); transition:width .8s ease; }
+
+  /* ── info panels ─────────────────────────────────── */
+  .info-grid{ flex:none; display:grid; grid-template-columns: .92fr 1.08fr; gap:6px; }
+  .panel{ position:relative; min-width:0; padding:7px 9px 6px; background:linear-gradient(180deg, var(--panel2), var(--panel)); border:1px solid var(--line-soft); overflow:hidden; }
+  .panel::before{ content:""; position:absolute; left:0; top:0; width:26px; height:2px; background:var(--orange); opacity:.85; }
+  .panel::after{ content:""; position:absolute; right:0; bottom:0; width:10px; height:10px; border-right:1px solid var(--orange); border-bottom:1px solid var(--orange); opacity:.5; }
+  .p-label{ display:flex; align-items:center; justify-content:space-between; font-family:var(--mono); font-size:8px; letter-spacing:.12em; color:var(--amber-dim); }
+  .p-dot{ width:5px; height:5px; border-radius:50%; background:var(--green); box-shadow:0 0 6px var(--green); animation:recBlink 2s infinite; }
+  .p-dots{ display:flex; gap:3px; }
+  .p-dots i{ width:4px; height:4px; border-radius:50%; background:rgba(255,176,102,.25); transition:background .3s; }
+  .p-dots i.on{ background:var(--orange); box-shadow:0 0 5px var(--orange); }
+  .p-main{ display:flex; align-items:baseline; gap:6px; margin-top:4px; min-width:0; }
+  .p-big{ font-family:var(--mono); font-size:25px; font-weight:800; line-height:.95; color:var(--text); letter-spacing:-.02em; flex:none; }
+  .p-date{ font-family:var(--mono); font-size:17px; font-weight:800; line-height:1; color:var(--orange); letter-spacing:.01em; flex:none; text-shadow:0 0 10px rgba(255,122,26,.35); }
+  .p-cond{ font-size:11.5px; font-weight:600; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+  .p-sub{ margin-top:4px; font-size:8.5px; color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:-.01em; }
+  .p-sub b{ color:var(--amber); font-weight:600; }
+
+  /* ── ticker ──────────────────────────────────────── */
+  .ticker{ flex:none; height:25px; display:flex; align-items:center; overflow:hidden; background:rgba(9,10,12,.94); border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft); }
+  .ticker-tag{ flex:none; align-self:stretch; display:flex; align-items:center; padding:0 5px; background:var(--orange); color:#08090b; font-family:var(--mono); font-size:7.5px; font-weight:800; letter-spacing:.12em; }
+  .ticker-view{ flex:1; overflow:hidden; white-space:nowrap; }
+  .ticker-track{ display:inline-block; white-space:nowrap; font-family:var(--mono); font-size:9.5px; letter-spacing:.02em; color:#d6cdc2; padding-left:8px; animation:marquee 26s linear infinite; will-change:transform; }
+  .ticker-track b{ color:var(--amber); font-weight:700; }
+  .ticker-track .up{ color:#ff8a7a; }
+  .ticker-track .dn{ color:#7fb6ff; }
+  @keyframes marquee{ 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+  /* ── bottom bar ──────────────────────────────────── */
+  .bottombar{ flex:none; height:32px; display:flex; align-items:center; justify-content:space-between; gap:6px; }
+  .hud-btn{ appearance:none; display:inline-flex; align-items:center; gap:5px; height:28px; padding:0 10px; font-size:10.5px; font-weight:700; letter-spacing:.01em; color:var(--amber);
+    background:linear-gradient(180deg, #1c130b, #110c07); border:1px solid rgba(255,122,26,.55); border-radius:2px; cursor:pointer;
+    box-shadow:0 0 12px rgba(255,122,26,.10) inset, 0 0 10px rgba(255,122,26,.08); transition:transform .08s, background .2s; }
+  .hud-btn:active{ transform:scale(.96); background:#241709; }
+  .count-chip{ font-family:var(--mono); font-size:8px; letter-spacing:.10em; color:var(--dim); border:1px solid rgba(255,255,255,.10); padding:5px 7px; border-radius:2px; white-space:nowrap; }
+  .count-chip b{ color:var(--amber); font-weight:700; }
+
+  /* HUD random flicker */
+  .avatar-frame.flick .frame-title,
+  .avatar-frame.flick .cam-tag,
+  .avatar-frame.flick .pilot,
+  .avatar-frame.flick .corner{ animation:hudFlicker .34s steps(2,end) both; }
+  @keyframes hudFlicker{ 0%{opacity:1} 25%{opacity:.35} 50%{opacity:.95} 75%{opacity:.5} 100%{opacity:1} }
+
+  /* ── modal ───────────────────────────────────────── */
+  .modal{ position:fixed; inset:0; z-index:60; display:flex; align-items:flex-end; justify-content:center; padding:12px; background:rgba(0,0,0,.80); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+  .modal[hidden]{ display:none; }
+  .sheet{ width:100%; max-width:460px; max-height:88dvh; overflow:auto; -webkit-overflow-scrolling:touch; background:linear-gradient(180deg, #121418, #090a0d); border:1px solid rgba(255,122,26,.45); border-radius:4px; padding:14px 14px calc(env(safe-area-inset-bottom, 0px) + 14px); box-shadow:0 0 40px rgba(255,100,20,.14); animation:sheetUp .22s ease-out; }
+  @keyframes sheetUp{ from{transform:translateY(22px); opacity:.4} to{transform:translateY(0); opacity:1} }
+  .sheet-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:10px; }
+  .sheet-title{ margin:0; font-family:var(--mono); font-size:15px; letter-spacing:.06em; color:var(--text); }
+  .sheet-sub{ margin-top:4px; font-size:10.5px; color:var(--dim); line-height:1.45; }
+  .x-btn{ flex:none; width:28px; height:28px; border-radius:2px; border:1px solid rgba(255,255,255,.18); background:#111317; color:var(--text); font-size:14px; line-height:1; cursor:pointer; }
+  .steps{ margin:0 0 10px; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px; }
+  .steps li{ display:flex; gap:8px; align-items:flex-start; font-size:11.5px; line-height:1.42; color:#d9d1c6; background:rgba(255,122,26,.05); border:1px solid rgba(255,122,26,.16); padding:7px 8px; border-radius:2px; }
+  .steps li b{ flex:none; width:18px; height:18px; display:inline-flex; align-items:center; justify-content:center; background:var(--orange); color:#08090b; font-family:var(--mono); font-size:10px; font-weight:800; border-radius:50%; margin-top:1px; }
+  .steps li em{ font-style:normal; color:var(--amber); font-weight:600; }
+  .code-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:5px; }
+  .code-label{ font-family:var(--mono); font-size:8.5px; letter-spacing:.12em; color:var(--amber-dim); }
+  .copy-btn{ appearance:none; height:30px; padding:0 12px; font-size:11px; font-weight:700; color:#08090b; background:linear-gradient(180deg, #ffb066, #ff7a1a); border:none; border-radius:2px; cursor:pointer; box-shadow:0 0 14px rgba(255,122,26,.35); }
+  .copy-btn:active{ transform:scale(.97); }
+  .copy-btn.done{ background:linear-gradient(180deg, #8dffc3, #3fd98a); }
+  .code-pre{ margin:0 0 8px; max-height:200px; overflow:auto; background:#050608; border:1px solid rgba(255,255,255,.10); padding:9px; font-family:var(--mono); font-size:9px; line-height:1.5; color:#c9c0b4; white-space:pre; -webkit-user-select:text; user-select:text; border-radius:2px; }
+  .sheet-meta{ font-family:var(--mono); font-size:8.5px; letter-spacing:.06em; color:var(--dim); display:flex; flex-wrap:wrap; gap:4px 10px; }
+  .sheet-meta b{ color:var(--amber); }
+  .note{ margin-top:8px; font-size:9.5px; color:var(--dim2); line-height:1.45; }
+
+  @media (max-height: 700px){
+    .frame-title{ font-size:14px; }
+    .dlg-line{ font-size:12.5px; min-height:2.95em; }
+    .p-big{ font-size:22px; }
+    .panel{ padding:5px 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="bg-layer" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="datebox">
+      <span class="date-main" id="dateMain">—</span>
+      <span class="date-sub" id="dateSub">—</span>
+    </div>
+    <div class="badge" id="linkBadge" title="스캐너 데이터 연결 상태">
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="badge-txt"><b id="badgeEn">SIGNAL STABLE</b><em id="badgeKo">통신 안정</em></span>
+    </div>
+  </header>
+
+  <section class="avatar-frame" id="avatarFrame" aria-label="OP-01 NOVA 아바타 창">
+    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+
+    <div class="frame-head">
+      <div>
+        <h1 class="frame-title">AVATAR WINDOW</h1>
+        <div class="frame-sub">OP-01 · J-LINK / <span>NOVA</span></div>
+      </div>
+      <div class="cam-tag">CAM_02 · ENTRY PLUG</div>
+    </div>
+
+    <div class="stage" id="stage" role="button" tabindex="0" aria-label="오퍼레이터를 톡톡 터치해 대사를 바꿔 보세요">
+      <div class="avatar-wrap" id="avatarWrap">
+        <img id="avatarImg" class="avatar" src="assets/avatar-idle.webp" alt="OP-01 NOVA 오퍼레이터" draggable="false">
+      </div>
+      <div class="stage-vignette"></div>
+      <div class="scanlines"></div>
+      <div class="scan-sweep"></div>
+      <div class="alert-veil"></div>
+      <div class="glitch-lines"></div>
+      <div class="hud-ticks"></div>
+      <span class="tap-ripple" id="ripple"></span>
+
+      <div class="stage-topline">
+        <span class="rec"><i></i>LIVE</span>
+        <span id="stageClock">--:--:--</span>
+      </div>
+      <div class="tap-hint" id="tapHint"><span>◈ TAP TO LINK</span></div>
+
+      <div class="dialogue" id="dialogue" aria-live="polite">
+        <div class="dlg-head">
+          <span class="dlg-speaker">OP-01 NOVA</span>
+          <span class="dlg-mood" id="moodTag">STANDBY</span>
+        </div>
+        <p class="dlg-line" id="line" data-full="">…</p>
+      </div>
+    </div>
+
+    <div class="frame-foot">
+      <div class="pilot"><span class="diamond">◆</span> NOVA <small>PILOT SYNC</small></div>
+      <div class="sync"><span>LINK <b id="linkMs">---ms</b></span><span>SYNC <b id="syncRate">--.-%</b></span><span class="syncbar"><i id="syncBar"></i></span></div>
+    </div>
+  </section>
+
+  <section class="info-grid">
+    <div class="panel weather" id="weatherPanel">
+      <div class="p-label"><span>WEATHER · 서울</span><span class="p-dot" id="wDot"></span></div>
+      <div class="p-main"><span class="p-big" id="wTemp">--°</span><span class="p-cond" id="wCond">연결 중…</span></div>
+      <div class="p-sub" id="wSub">최고 --° · 최저 --° · 강수 --%</div>
+    </div>
+    <div class="panel next" id="nextPanel">
+      <div class="p-label"><span>NEXT · 다음 일정</span><span class="p-dots" id="nextDots"></span></div>
+      <div class="p-main"><span class="p-date" id="nDate">--.--</span><span class="p-cond" id="nTitle">불러오는 중…</span></div>
+      <div class="p-sub" id="nDetail">—</div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-label="스캐너 상태">
+    <span class="ticker-tag">SCAN</span>
+    <div class="ticker-view"><div class="ticker-track" id="tickerTrack">스캐너 데이터 링크 중…</div></div>
+  </div>
+
+  <footer class="bottombar">
+    <button class="hud-btn" id="widgetBtn" type="button">📱 아이폰 위젯 코드</button>
+    <div class="count-chip">LINES <b id="lineCount">---</b> · FACES 5</div>
+  </footer>
+</div>
+
+<!-- Scriptable widget modal -->
+<div class="modal" id="widgetModal" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div>
+        <h2 class="sheet-title" id="sheetTitle">📱 아이폰 홈화면 위젯 (Scriptable)</h2>
+        <div class="sheet-sub">무료 앱 <b>Scriptable</b> 하나만 있으면 복사·붙여넣기 한 번으로 끝나요.</div>
+      </div>
+      <button class="x-btn" id="modalClose" type="button" aria-label="닫기">✕</button>
+    </div>
+
+    <ol class="steps">
+      <li><b>1</b><span>App Store에서 <em>Scriptable</em> 설치 → 앱 오른쪽 위 <em>+</em> → 아래 <em>코드 전체 붙여넣기</em> → 저장</span></li>
+      <li><b>2</b><span>홈 화면 길게 누르기 → <em>+</em> → Scriptable 검색 → <em>중형</em> 위젯 추가 → 위젯 길게 눌러 <em>스크립트 선택</em>에서 방금 만든 스크립트 지정</span></li>
+      <li><b>3</b><span>완료! 위젯을 탭하면 이 HUD 대시보드가 열려요. 표정·날씨·대사는 iOS가 주기적으로 새로고침해요.</span></li>
+    </ol>
+
+    <div class="code-head">
+      <span class="code-label">scriptable-widget.js · <span id="codeSize">불러오는 중…</span></span>
+      <button class="copy-btn" id="copyBtn" type="button">코드 복사</button>
+    </div>
+    <pre class="code-pre" id="widgetCode">불러오는 중…</pre>
+
+    <div class="sheet-meta">
+      <span>총 대사 <b id="modalLines">—</b>개</span>
+      <span>표정 <b>5</b>종</span>
+      <span>카테고리 <b>8</b>종</span>
+      <span>표정: idle·glance·annoyed·alert·smile</span>
+    </div>
+    <div class="note">위젯은 iOS 정책상 자동 새로고침(약 15~30분 주기)이에요. 움직이고 톡톡 터치에 바로 반응하는 건 이 대시보드 쪽이 담당합니다. 홈 화면에 추가하면 앱처럼 전체 화면으로 열려요.</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  const KST = 9 * 3600 * 1000;
+  const ASSET = "assets/avatar-";
+  const FACE_LIST = ["idle","glance","annoyed","alert","smile"];
+  const MOOD_TAG = { idle:"STANDBY", glance:"SCANNING", smile:"SOFT", alert:"CAUTION", annoyed:"ANNOYED" };
+  const WD_KO = ["일요일","월요일","화요일","수요일","목요일","금요일","토요일"];
+  const WD_EN = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
+
+  const $ = (id) => document.getElementById(id);
+  const el = {
+    dateMain: $("dateMain"), dateSub: $("dateSub"), stageClock: $("stageClock"),
+    badge: $("linkBadge"), badgeEn: $("badgeEn"), badgeKo: $("badgeKo"),
+    frame: $("avatarFrame"), stage: $("stage"), wrap: $("avatarWrap"), img: $("avatarImg"),
+    line: $("line"), mood: $("moodTag"), ripple: $("ripple"), dialogue: $("dialogue"),
+    linkMs: $("linkMs"), syncRate: $("syncRate"), syncBar: $("syncBar"),
+    wTemp: $("wTemp"), wCond: $("wCond"), wSub: $("wSub"), wDot: $("wDot"),
+    nDate: $("nDate"), nTitle: $("nTitle"), nDetail: $("nDetail"), nextDots: $("nextDots"),
+    tickerTrack: $("tickerTrack"), lineCount: $("lineCount"),
+    widgetBtn: $("widgetBtn"), modal: $("widgetModal"), modalClose: $("modalClose"),
+    copyBtn: $("copyBtn"), widgetCode: $("widgetCode"), codeSize: $("codeSize"), modalLines: $("modalLines"),
+  };
+
+  window.__hudState = {
+    ready:false, expression:"idle", mood:"idle", line:"", totalLines:0,
+    taps:0, rapid:0, weather:null, scanner:null, widgetModalOpen:false, widgetLoaded:false
+  };
+
+  const S = {
+    dialogues:null, reports:null, total:0,
+    expression:"idle", mood:"idle", lastTap:0, tapTimes:[],
+    annoyedUntil:0, annoyedTimer:null, idleTimer:null,
+    typingToken:0, upcoming:[], nextIdx:0, nextRotateTimer:null,
+    widgetCodeText:"",
+    timers:{}
+  };
+
+  /* ── utils ─────────────────────────────────────── */
+  function kstDate(){ return new Date(Date.now() + KST); }
+  function pad2(n){ return String(n).padStart(2,"0"); }
+  function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+  function kstDateStr(){ const d = kstDate(); return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth()+1) + "-" + pad2(d.getUTCDate()); }
+  function plainText(s){ return String(s).replace(/\s+/g," ").trim(); }
+
+  function updateClock(){
+    const d = kstDate();
+    const h = d.getUTCHours(), m = d.getUTCMinutes(), s = d.getUTCSeconds();
+    el.dateMain.textContent = (d.getUTCMonth()+1) + "월 " + d.getUTCDate() + "일 " + WD_KO[d.getUTCDay()];
+    el.dateSub.textContent = d.getUTCFullYear() + "." + pad2(d.getUTCMonth()+1) + "." + pad2(d.getUTCDate()) + " · " + pad2(h) + ":" + pad2(m) + " KST";
+    el.stageClock.textContent = pad2(h) + ":" + pad2(m) + ":" + pad2(s) + " KST";
+  }
+
+  /* ── dialogue typing ───────────────────────────── */
+  function setDialogue(text, instant){
+    text = plainText(text);
+    el.line.dataset.full = text;
+    window.__hudState.line = text;
+    const token = ++S.typingToken;
+    el.line.textContent = "";
+    if(instant){
+      el.line.textContent = text;
+      return;
+    }
+    let i = 0;
+    const step = () => {
+      if(token !== S.typingToken) return;
+      i += 1;
+      el.line.textContent = text.slice(0, i);
+      if(i < text.length){
+        setTimeout(step, 13);
+      }
+    };
+    setTimeout(step, 12);
+  }
+
+  /* ── expression ────────────────────────────────── */
+  function setExpression(name, opts){
+    opts = opts || {};
+    if(FACE_LIST.indexOf(name) === -1) name = "idle";
+    const prev = S.expression;
+    S.expression = name;
+    window.__hudState.expression = name;
+    el.mood.textContent = MOOD_TAG[name] || "STANDBY";
+    el.mood.style.color = name === "alert" ? "" : (name === "smile" ? "#8dffc3" : "");
+    el.stage.classList.toggle("alert", name === "alert");
+    el.stage.classList.toggle("annoyed", name === "annoyed");
+    el.wrap.classList.toggle("tilt", name === "glance");
+    if(prev !== name || opts.forceSrc){
+      el.img.src = ASSET + name + ".webp";
+      if(!opts.silent) triggerGlitch(opts.fast ? 260 : 420);
+    }
+  }
+
+  function triggerGlitch(dur){
+    el.stage.classList.remove("glitching");
+    void el.stage.offsetWidth;
+    el.stage.classList.add("glitching");
+    clearTimeout(S.timers.glitch);
+    S.timers.glitch = setTimeout(() => el.stage.classList.remove("glitching"), dur || 420);
+  }
+
+  /* ── tap ───────────────────────────────────────── */
+  function resetToIdle(silent){
+    S.tapTimes = [];
+    S.annoyedUntil = 0;
+    el.stage.classList.remove("annoyed");
+    window.__hudState.mood = "idle";
+    window.__hudState.rapid = 0;
+    const next = Math.random() < 0.65 ? "idle" : "glance";
+    setExpression(next, {silent:true});
+    if(!silent){
+      setDialogue(pickIdleLine());
+    } else {
+      setDialogue(pickIdleLine());
+    }
+  }
+
+  function resetIdleTimer(){
+    clearTimeout(S.idleTimer);
+    S.idleTimer = setTimeout(() => {
+      if(Date.now() - S.lastTap >= 10000){
+        resetToIdle(false);
+      }
+    }, 10100);
+  }
+
+  function rippleAt(x, y){
+    const r = el.stage.getBoundingClientRect();
+    const px = (x == null ? r.left + r.width/2 : x) - r.left;
+    const py = (y == null ? r.top + r.height/2 : y) - r.top;
+    el.ripple.style.left = px + "px";
+    el.ripple.style.top = py + "px";
+    el.ripple.classList.remove("go");
+    void el.ripple.offsetWidth;
+    el.ripple.classList.add("go");
+  }
+
+  function bump(){
+    el.wrap.classList.remove("bump");
+    void el.wrap.offsetWidth;
+    el.wrap.classList.add("bump");
+    setTimeout(() => el.wrap.classList.remove("bump"), 340);
+  }
+
+  function handleTap(x, y){
+    if(!S.dialogues) return;
+    const now = Date.now();
+    S.lastTap = now;
+    S.tapTimes = S.tapTimes.filter(t => now - t < 1500);
+    S.tapTimes.push(now);
+    window.__hudState.taps += 1;
+    window.__hudState.rapid = S.tapTimes.length;
+
+    const hint = document.getElementById("tapHint");
+    if(hint) hint.classList.add("hide");
+    rippleAt(x, y);
+
+    const inAnnoyed = now < S.annoyedUntil;
+
+    if(S.tapTimes.length >= 3 || inAnnoyed){
+      /* ── 연타 짜증 ── */
+      S.annoyedUntil = now + 4000;
+      window.__hudState.mood = "annoyed";
+      setExpression("annoyed");
+      el.stage.classList.add("annoyed");
+      el.wrap.classList.remove("shake");
+      void el.wrap.offsetWidth;
+      el.wrap.classList.add("shake");
+      setDialogue(pickLine("annoyed"));
+      clearTimeout(S.annoyedTimer);
+      S.annoyedTimer = setTimeout(() => {
+        if(Date.now() >= S.annoyedUntil - 60){
+          resetToIdle(false);
+        }
+      }, 4100);
+      resetIdleTimer();
+      return;
+    }
+
+    /* ── 일반 터치 반응 ── */
+    window.__hudState.mood = "tap";
+    bump();
+    const roll = Math.random();
+    let expr = "idle", line = "";
+    if(roll < 0.10){
+      const sub = pick(["smile","glance","alert"]);
+      expr = sub;
+      line = pick(S.dialogues.categories.special[sub]);
+    } else {
+      let cat = "tap";
+      const r2 = Math.random();
+      if(r2 < 0.62) cat = "tap";
+      else if(r2 < 0.74) cat = "market";
+      else if(r2 < 0.84) cat = "cheongbaek";
+      else if(r2 < 0.94) cat = "rules";
+      else cat = "tap";
+      line = pickLine(cat);
+      const er = Math.random();
+      expr = er < 0.36 ? "idle" : er < 0.60 ? "glance" : er < 0.85 ? "smile" : "alert";
+    }
+    setExpression(expr);
+    setDialogue(line);
+    resetIdleTimer();
+  }
+
+  function pickLine(cat){
+    const c = S.dialogues.categories;
+    if(cat === "time") return pickTimeLine();
+    if(cat === "special") return pick(c.special[pick(["smile","glance","alert"])]);
+    const arr = c[cat] || c.idle;
+    return pick(arr);
+  }
+
+  function timeSlot(){
+    const h = kstDate().getUTCHours();
+    if(h < 6) return "dawn";
+    if(h < 9) return "morning";
+    if(h < 12) return "forenoon";
+    if(h < 16) return "afternoon";
+    if(h < 19) return "evening";
+    if(h < 23) return "night";
+    return "late";
+  }
+  function pickTimeLine(){ return pick(S.dialogues.categories.time[timeSlot()]); }
+  function pickIdleLine(){
+    const r = Math.random();
+    if(r < 0.55) return pick(S.dialogues.categories.idle);
+    if(r < 0.72) return pickTimeLine();
+    if(r < 0.82) return pick(S.dialogues.categories.market);
+    if(r < 0.90) return pick(S.dialogues.categories.cheongbaek);
+    if(r < 0.96) return pick(S.dialogues.categories.rules);
+    return pick(S.dialogues.categories.special.smile);
+  }
+
+  /* ── ambient animations ────────────────────────── */
+  function scheduleGlance(){
+    const delay = 4200 + Math.random() * 4200;
+    S.timers.glance = setTimeout(() => {
+      const now = Date.now();
+      if(!document.hidden && now - S.lastTap > 2600 && S.expression !== "annoyed" && (S.expression === "idle" || S.expression === "glance")){
+        setExpression("glance", {silent:true, fast:true});
+        setTimeout(() => {
+          if(S.expression === "glance" && Date.now() - S.lastTap > 2600 && !!S.dialogues){
+            setExpression("idle", {silent:true, fast:true});
+          }
+        }, 2100);
+      }
+      scheduleGlance();
+    }, delay);
+  }
+
+  function scheduleFlicker(){
+    const delay = 2400 + Math.random() * 4200;
+    S.timers.flicker = setTimeout(() => {
+      if(!document.hidden){
+        el.frame.classList.remove("flick");
+        void el.frame.offsetWidth;
+        el.frame.classList.add("flick");
+        setTimeout(() => el.frame.classList.remove("flick"), 360);
+      }
+      scheduleFlicker();
+    }, delay);
+  }
+
+  function scheduleGlitch(){
+    const delay = 9000 + Math.random() * 11000;
+    S.timers.ambientGlitch = setTimeout(() => {
+      if(!document.hidden && S.expression !== "annoyed" && S.expression !== "alert"){
+        triggerGlitch(260);
+      }
+      scheduleGlitch();
+    }, delay);
+  }
+
+  function scheduleAmbientLine(){
+    const delay = 15000 + Math.random() * 9000;
+    S.timers.ambient = setTimeout(() => {
+      if(!document.hidden && S.dialogues && Date.now() - S.lastTap > 12000 && S.expression !== "annoyed"){
+        setDialogue(pickIdleLine());
+        if(Math.random() < 0.45){
+          setExpression(Math.random() < 0.6 ? "idle" : "glance", {silent:true, fast:true});
+        }
+      }
+      scheduleAmbientLine();
+    }, delay);
+  }
+
+  /* ── data: dialogues ───────────────────────────── */
+  function countLines(cats){
+    let n = 0;
+    Object.keys(cats).forEach(k => {
+      const v = cats[k];
+      if(Array.isArray(v)) n += v.length;
+      else if(v && typeof v === "object") Object.keys(v).forEach(k2 => { n += v[k2].length; });
+    });
+    return n;
+  }
+
+  async function loadDialogues(){
+    try{
+      const res = await fetch("dialogues.json", {cache:"no-store"});
+      if(!res.ok) throw new Error("dialogues " + res.status);
+      const data = await res.json();
+      S.dialogues = data;
+      S.total = countLines(data.categories);
+      window.__hudState.totalLines = S.total;
+      el.lineCount.textContent = S.total;
+      el.modalLines.textContent = S.total;
+      setExpression("idle", {silent:true});
+      /* 첫 대사: 시간대별 한 줄 */
+      const first = pickTimeLine();
+      setDialogue(first, false);
+      resetIdleTimer();
+      window.__hudState.ready = true;
+    }catch(err){
+      console.warn("dialogues load failed", err);
+      el.lineCount.textContent = "ERR";
+      setDialogue("…통신에 잡음이 섞였어. 새로고침 한 번만 눌러 줄래?", true);
+    }
+  }
+
+  /* ── data: weather (Open-Meteo 서울) ───────────── */
+  const WMO = {
+    0:["맑음","Clear"], 1:["대체로 맑음","Mostly Clear"], 2:["구름 조금","Partly Cloudy"], 3:["흐림","Overcast"],
+    45:["안개","Fog"], 48:["서리 안개","Rime Fog"],
+    51:["약한 이슬비","Light Drizzle"], 53:["이슬비","Drizzle"], 55:["짙은 이슬비","Dense Drizzle"],
+    56:["어는 이슬비","Freezing Drizzle"], 57:["어는 이슬비","Freezing Drizzle"],
+    61:["약한 비","Light Rain"], 63:["비","Rain"], 65:["강한 비","Heavy Rain"],
+    66:["어는 비","Freezing Rain"], 67:["어는 비","Freezing Rain"],
+    71:["약한 눈","Light Snow"], 73:["눈","Snow"], 75:["폭설","Heavy Snow"], 77:["싸락눈","Snow Grains"],
+    80:["약한 소나기","Light Showers"], 81:["소나기","Showers"], 82:["강한 소나기","Heavy Showers"],
+    85:["눈 소나기","Snow Showers"], 86:["강한 눈 소나기","Heavy Snow Showers"],
+    95:["뇌우","Thunderstorm"], 96:["뇌우·우박","Thunderstorm Hail"], 99:["강한 뇌우","Severe Thunderstorm"]
+  };
+
+  async function loadWeather(){
+    const url = "https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&current=temperature_2m,apparent_temperature,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul&forecast_days=1";
+    try{
+      const res = await fetch(url);
+      if(!res.ok) throw new Error("weather " + res.status);
+      const w = await res.json();
+      const cur = w.current || {};
+      const day = w.daily || {};
+      const temp = Math.round(cur.temperature_2m);
+      const code = cur.weather_code;
+      const info = WMO[code] || ["날씨","Weather"];
+      const hi = Math.round(day.temperature_2m_max ? day.temperature_2m_max[0] : temp);
+      const lo = Math.round(day.temperature_2m_min ? day.temperature_2m_min[0] : temp);
+      const rain = day.precipitation_probability_max && day.precipitation_probability_max[0] != null ? day.precipitation_probability_max[0] : 0;
+      el.wTemp.textContent = temp + "°";
+      el.wCond.textContent = info[0] + " · 체감 " + Math.round(cur.apparent_temperature) + "°";
+      el.wSub.innerHTML = "최고 <b>" + hi + "°</b> · 최저 <b>" + lo + "°</b> · 강수 <b>" + rain + "%</b>";
+      el.wDot.style.background = "#63f5a4";
+      window.__hudState.weather = {temp:temp, code:code, cond:info[0], hi:hi, lo:lo, rain:rain};
+    }catch(err){
+      console.warn("weather load failed", err);
+      el.wCond.textContent = "날씨 연결 대기";
+      el.wSub.textContent = "Open-Meteo 서울 · 다시 시도는 새로고침";
+      el.wDot.style.background = "#ff3b2f";
+    }
+  }
+
+  /* ── data: scanner latest.json ─────────────────── */
+  function fmtNum(n, dec){
+    if(n == null || isNaN(n)) return "—";
+    return Number(n).toLocaleString("en-US", {minimumFractionDigits: dec == null ? 2 : dec, maximumFractionDigits: dec == null ? 2 : dec});
+  }
+  function pct(n){
+    if(n == null || isNaN(n)) return "—";
+    return (n >= 0 ? "+" : "") + Number(n).toFixed(2) + "%";
+  }
+
+  function renderNext(){
+    const items = S.upcoming;
+    if(!items.length) return;
+    const it = items[S.nextIdx % items.length];
+    const parts = String(it.date).split("-");
+    const mmdd = parts.length === 3 ? parts[1] + "." + parts[2] : it.date;
+    const today = kstDateStr();
+    const t0 = Date.parse(today + "T00:00:00Z");
+    const t1 = Date.parse(it.date + "T00:00:00Z");
+    const diff = Math.round((t1 - t0) / 86400000);
+    const dday = diff === 0 ? "오늘" : diff > 0 ? "D-" + diff : "D+" + Math.abs(diff);
+    el.nDate.textContent = mmdd;
+    el.nTitle.textContent = it.title;
+    el.nDetail.innerHTML = "<b>" + dday + "</b> · " + (it.detail ? String(it.detail) : "일정");
+    const dots = el.nextDots.querySelectorAll("i");
+    dots.forEach((d, i) => d.classList.toggle("on", i === (S.nextIdx % items.length)));
+  }
+
+  function startNextRotation(){
+    clearInterval(S.nextRotateTimer);
+    if(S.upcoming.length <= 1) return;
+    S.nextRotateTimer = setInterval(() => {
+      S.nextIdx = (S.nextIdx + 1) % S.upcoming.length;
+      renderNext();
+    }, 5200);
+  }
+
+  function setBadge(ok){
+    el.badge.classList.toggle("lost", !ok);
+    el.badgeEn.textContent = ok ? "SIGNAL STABLE" : "SIGNAL LOST";
+    el.badgeKo.textContent = ok ? "통신 안정" : "연결 끊김";
+  }
+
+  async function loadScanner(){
+    const t0 = performance.now();
+    try{
+      const res = await fetch("../data/latest.json", {cache:"no-store"});
+      if(!res.ok) throw new Error("latest " + res.status);
+      const data = await res.json();
+      const ms = Math.max(1, Math.round(performance.now() - t0));
+      S.reports = data;
+      window.__hudState.scanner = {};
+      setBadge(true);
+      el.linkMs.textContent = ms + "ms";
+      const sync = Math.max(72, Math.min(99.9, 100 - ms / 22));
+      el.syncRate.textContent = sync.toFixed(1) + "%";
+      el.syncBar.style.width = sync.toFixed(0) + "%";
+
+      const ir = data.indexRegime || {};
+      const idx = {};
+      (ir.indices || []).forEach(x => { idx[x.key] = x; });
+      const vix = (ir.sentiment && ir.sentiment.vix) || {};
+      const fng = (ir.sentiment && ir.sentiment.fng) || {};
+      const led = (data.signalLedger && data.signalLedger.summary) || {};
+      const jr = data.journal || {};
+
+      const segs = [];
+      if(idx.kospi) segs.push("KOSPI <b>" + fmtNum(idx.kospi.price) + "</b> <span class='" + (idx.kospi.chg >= 0 ? "up" : "dn") + "'>" + pct(idx.kospi.chg) + "</span>");
+      if(idx.kosdaq) segs.push("KOSDAQ <b>" + fmtNum(idx.kosdaq.price) + "</b> <span class='" + (idx.kosdaq.chg >= 0 ? "up" : "dn") + "'>" + pct(idx.kosdaq.chg) + "</span>");
+      if(idx.spx) segs.push("S&P500 <b>" + fmtNum(idx.spx.price) + "</b> <span class='" + (idx.spx.chg >= 0 ? "up" : "dn") + "'>" + pct(idx.spx.chg) + "</span>");
+      if(idx.ndx) segs.push("NASDAQ <b>" + fmtNum(idx.ndx.price) + "</b> <span class='" + (idx.ndx.chg >= 0 ? "up" : "dn") + "'>" + pct(idx.ndx.chg) + "</span>");
+      if(vix.level != null) segs.push("VIX <b>" + vix.level + "</b> " + (vix.zone || ""));
+      if(fng.score != null) segs.push("F&G <b>" + fng.score + "</b> " + (fng.zone || ""));
+      if(led.hitRate != null) segs.push("원장 승률 <b>" + led.hitRate + "%</b> (종료 " + (led.closed != null ? led.closed : "—") + ")");
+      if(jr.record) segs.push("매매일지 <b>" + jr.record + "</b> " + (jr.pnl_krw >= 0 ? "+" : "") + Number(jr.pnl_krw || 0).toLocaleString("en-US") + "원");
+      if(data.updated_label) segs.push("SCAN <b>" + data.updated_label.replace(" KST", "") + "</b>");
+      const line = segs.join("  ·  ");
+      el.tickerTrack.innerHTML = line + "  ·  " + line + "  ·  ";
+      const dur = Math.max(16, Math.min(48, Math.round(line.length * 0.17)));
+      el.tickerTrack.style.animationDuration = dur + "s";
+
+      window.__hudState.scanner = {
+        kospi: idx.kospi ? {price:idx.kospi.price, chg:idx.kospi.chg} : null,
+        kosdaq: idx.kosdaq ? {price:idx.kosdaq.price, chg:idx.kosdaq.chg} : null,
+        vix: vix.level != null ? vix.level : null,
+        vixZone: vix.zone || null,
+        fng: fng.score != null ? fng.score : null,
+        hitRate: led.hitRate != null ? led.hitRate : null,
+        journal: jr.record || null,
+        updated: data.updated_label || null,
+        linkMs: ms
+      };
+
+      /* 다음 일정 */
+      const today = kstDateStr();
+      const ks = (data.keySchedule && data.keySchedule.items) || [];
+      S.upcoming = ks.filter(it => it && it.date >= today).slice(0, 4);
+      if(!S.upcoming.length) S.upcoming = ks.slice(0, 4);
+      S.nextIdx = 0;
+      if(S.upcoming.length){
+        el.nextDots.innerHTML = S.upcoming.map((_, i) => "<i" + (i === 0 ? " class='on'" : "") + "></i>").join("");
+      }
+      renderNext();
+      startNextRotation();
+
+      /* VIX 경고 구간이면 살짝 경계 표시 */
+      if(vix.level != null && vix.level >= 25 && S.expression !== "annoyed"){
+        setExpression("alert");
+        setDialogue(pickLine("market"));
+      }
+    }catch(err){
+      console.warn("scanner load failed", err);
+      setBadge(false);
+      el.linkMs.textContent = "ERR";
+      el.syncRate.textContent = "0%";
+      el.syncBar.style.width = "0%";
+      el.tickerTrack.innerHTML = "SCANNER DATA LINK LOST  ·  latest.json 연결 실패 — 새로고침하면 다시 시도해  ·  ";
+      el.tickerTrack.style.animationDuration = "18s";
+      if(!S.upcoming.length){
+        S.upcoming = [{date:"2026-12-23", title:"미 11월 PCE · Q3 GDP", detail:"22:30"}];
+        renderNext();
+      }
+    }
+  }
+
+  /* ── widget modal ──────────────────────────────── */
+  async function loadWidgetCode(){
+    if(S.widgetCodeText){ return S.widgetCodeText; }
+    try{
+      const res = await fetch("scriptable-widget.js", {cache:"no-store"});
+      if(!res.ok) throw new Error("widget " + res.status);
+      S.widgetCodeText = await res.text();
+      el.widgetCode.textContent = S.widgetCodeText;
+      el.codeSize.textContent = (S.widgetCodeText.length / 1024).toFixed(1) + " KB · " + S.widgetCodeText.split("\n").length + " lines";
+      window.__hudState.widgetLoaded = true;
+      return S.widgetCodeText;
+    }catch(err){
+      console.warn("widget code load failed", err);
+      el.widgetCode.textContent = "코드를 불러오지 못했어요. 새로고침 후 다시 시도해 주세요.";
+      el.codeSize.textContent = "로드 실패";
+      return "";
+    }
+  }
+
+  function openModal(){
+    el.modal.hidden = false;
+    window.__hudState.widgetModalOpen = true;
+    loadWidgetCode();
+  }
+  function closeModal(){
+    el.modal.hidden = true;
+    window.__hudState.widgetModalOpen = false;
+  }
+
+  async function copyWidgetCode(){
+    const code = await loadWidgetCode();
+    if(!code) return;
+    let ok = false;
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        await navigator.clipboard.writeText(code);
+        ok = true;
+      }
+    }catch(e){ ok = false; }
+    if(!ok){
+      try{
+        const ta = document.createElement("textarea");
+        ta.value = code;
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus(); ta.select();
+        ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+      }catch(e){ ok = false; }
+    }
+    el.copyBtn.textContent = ok ? "✓ 복사 완료!" : "코드 길게 눌러 복사";
+    el.copyBtn.classList.toggle("done", ok);
+    setTimeout(() => { el.copyBtn.textContent = "코드 복사"; el.copyBtn.classList.remove("done"); }, 1800);
+  }
+
+  /* ── events ────────────────────────────────────── */
+  el.stage.addEventListener("pointerdown", (e) => {
+    if(e.cancelable) e.preventDefault();
+    handleTap(e.clientX, e.clientY);
+  });
+  el.stage.addEventListener("keydown", (e) => {
+    if(e.key === "Enter" || e.key === " "){
+      e.preventDefault();
+      handleTap(null, null);
+    }
+  });
+  el.widgetBtn.addEventListener("click", openModal);
+  el.modalClose.addEventListener("click", closeModal);
+  el.modal.addEventListener("click", (e) => { if(e.target === el.modal) closeModal(); });
+  document.addEventListener("keydown", (e) => { if(e.key === "Escape" && !el.modal.hidden) closeModal(); });
+  el.copyBtn.addEventListener("click", copyWidgetCode);
+
+  document.addEventListener("visibilitychange", () => {
+    if(!document.hidden) updateClock();
+  });
+
+  /* ── boot ──────────────────────────────────────── */
+  (function preload(){
+    FACE_LIST.forEach(n => { const im = new Image(); im.src = ASSET + n + ".webp"; });
+  })();
+
+  updateClock();
+  setInterval(updateClock, 1000);
+  loadDialogues();
+  loadWeather();
+  loadScanner();
+  scheduleGlance();
+  scheduleFlicker();
+  scheduleGlitch();
+  scheduleAmbientLine();
+
+  /* 주기적 데이터 갱신 (5분) */
+  setInterval(() => { loadWeather(); loadScanner(); }, 5 * 60 * 1000);
+
+  window.__hud = { handleTap, setExpression, setDialogue, state:S };
+})();
+</script>
+</body>
+</html>
