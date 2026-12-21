@@ -1,10 +1,36 @@
 {
  "schema": 1,
- "updated_at": "2026-12-21T13:23:10+09:00",
+ "updated_at": "2026-12-21T17:00:20+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
- "count": 114,
+ "count": 116,
  "items": [
+  {
+   "symbol": "050890.KQ",
+   "name": "쏠리드",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-21",
+   "close": 11100.0,
+   "vol_ratio": 3.2,
+   "tv_ratio": 3.7,
+   "above_ma20": true,
+   "first_seen": "2026-12-21T17:00:04+09:00",
+   "updated_at": "2026-12-21T17:00:20+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "005380.KS",
+   "name": "현대차",
+   "market": "KOSPI",
+   "detected_date": "2026-12-21",
+   "close": 314000.0,
+   "vol_ratio": 5.0,
+   "tv_ratio": 5.7,
+   "above_ma20": true,
+   "first_seen": "2026-12-21T17:00:04+09:00",
+   "updated_at": "2026-12-21T17:00:20+09:00",
+   "surge_days": 1
+  },
   {
    "symbol": "WNGRF",
    "name": "WNGRF",
@@ -28,7 +54,7 @@
    "tv_ratio": 16.7,
    "above_ma20": false,
    "first_seen": "2026-12-19T16:11:35+09:00",
-   "updated_at": "2026-12-21T13:23:10+09:00",
+   "updated_at": "2026-12-21T17:00:20+09:00",
    "surge_days": 1
   },
   {
@@ -54,7 +80,7 @@
    "tv_ratio": 14.0,
    "above_ma20": true,
    "first_seen": "2026-12-19T16:11:35+09:00",
-   "updated_at": "2026-12-21T13:23:10+09:00",
+   "updated_at": "2026-12-21T17:00:20+09:00",
    "surge_days": 1
   },
   {
@@ -67,7 +93,7 @@
    "tv_ratio": 18.8,
    "above_ma20": false,
    "first_seen": "2026-12-19T16:11:35+09:00",
-   "updated_at": "2026-12-21T13:23:10+09:00",
+   "updated_at": "2026-12-21T17:00:20+09:00",
    "surge_days": 1
   },
   {
@@ -80,7 +106,7 @@
    "tv_ratio": 11.9,
    "above_ma20": false,
    "first_seen": "2026-12-19T16:11:35+09:00",
-   "updated_at": "2026-12-21T13:23:10+09:00",
+   "updated_at": "2026-12-21T17:00:20+09:00",
    "surge_days": 1
   },
   {
@@ -106,7 +132,7 @@
    "tv_ratio": 14.9,
    "above_ma20": false,
    "first_seen": "2026-12-19T16:11:35+09:00",
-   "updated_at": "2026-12-21T13:23:10+09:00",
+   "updated_at": "2026-12-21T17:00:20+09:00",
    "surge_days": 1
   },
   {
