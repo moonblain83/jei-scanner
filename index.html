@@ -1416,6 +1416,7 @@
   .d1-li .tx{min-width:0}
   .d1-li .tx b{display:block;color:var(--tx);font-weight:800;word-break:keep-all}
   .d1-li .tx small{display:block;color:var(--ink3);font-size:10.5px;font-weight:600;margin-top:1px;line-height:1.45;word-break:keep-all}
+  .d1-li .tx small a{color:var(--cyan);text-decoration:underline;font-weight:700}
   .d1-rule{font-size:10px;font-weight:600;color:var(--ink4);line-height:1.45;word-break:keep-all}
 
   /* ── 🧾 청백 10종 논거 카드 (초안·Q1) + ⚖️ 5/25 밴드 규칙 ── */
@@ -5801,17 +5802,21 @@
     if(!d1 || !d1.headline){ box.innerHTML = ''; return; }
     var lv = d1.level || 'green';
     var its = d1.items || [];
+    var u8 = d1.us8k || null;
+    var u8c = u8 ? ((u8.major > 0) ? 'red' : ((u8.count > 0) ? 'yellow' : '')) : '';
+    var u8Short = u8 ? ((u8.status === 'fail') ? '미국 공시 조회 실패' : ('미국 공시 ' + (u8.count || 0) + '건')) : '';
     var h = '<details class="d1 ' + esc(lv) + '"><summary>'
       + '<div class="d1-top"><span class="d1-dot"></span><span class="d1-k">일간 판정 · D1</span>'
       + '<span class="d1-v">' + esc(d1.headline || '') + '</span>'
-      + '<span class="d1-c3">' + (its.length ? '자세히 ▾' : '▾') + '</span></div>';
-    if(its.length){
+      + '<span class="d1-c3">' + ((its.length || u8) ? '자세히 ▾' : '▾') + '</span></div>';
+    if(its.length || u8){
       h += '<div class="d1-items">';
       its.slice(0, 6).forEach(function(x){
         var red = String(x.code || '').charAt(0) === 'R';
         h += '<span class="d1-it ' + (red ? 'red' : 'yellow') + '"><b>' + esc(x.code || '') + '</b>' + esc(x.text || '') + '</span>';
       });
       if(its.length > 6) h += '<span class="d1-it">+' + (its.length - 6) + '건</span>';
+      if(u8) h += '<span class="d1-it ' + u8c + '"><b>🇺🇸 8-K</b>' + esc(u8Short) + '</span>';
       h += '</div>';
     }
     h += '<div class="d1-sub">' + esc(d1.sub || '실시간 타점은 티클, 일간 판정은 화면 요약') + '</div>'
@@ -5826,6 +5831,25 @@
     }else{
       h += '<div class="d1-li"><span class="tx"><b>걸린 항목이 없어요 — 행동 없음</b>'
         + '<small>손절선 도달·급락·시장 주의·200일선 이탈·실적 임박 모두 해당 없음</small></span></div>';
+    }
+    if(u8){
+      h += '<div class="d1-li ' + u8c + '"><span class="cd">US 8-K</span><span class="tx"><b>' + esc(u8.summary || u8Short) + '</b>';
+      var u8its = u8.items || [];
+      if(u8.status === 'fail'){
+        h += '<small>EDGAR 조회 실패 — 저장된 캐시도 없어요. 다음 갱신에서 다시 조회합니다.</small>';
+      }else if(u8its.length){
+        u8its.slice(0, 4).forEach(function(x){
+          var lab = (x.labels || []).join(' · ');
+          h += '<small>· ' + esc(x.name || x.symbol) + ' (' + esc(x.date || '') + ') ' + esc(lab)
+            + (x.url ? ' — <a href="' + esc(x.url) + '" target="_blank" rel="noopener">원문</a>' : '') + '</small>';
+        });
+        if(u8its.length > 4) h += '<small>+ ' + (u8its.length - 4) + '건 더</small>';
+      }else{
+        h += '<small>최근 ' + (u8.windowDays || 14) + '일 해당 항목(중대 4.01·4.02·1.03 / 주의 5.02·2.05·1.01·2.02) 없음</small>';
+      }
+      h += '<small>미국 보유·관심 ' + (u8.checked || 0) + '종목'
+        + (u8.skipped && u8.skipped.length ? ' · ETF 제외 ' + esc(u8.skipped.join('·')) : '')
+        + ' · SEC EDGAR 8-K · 최근 ' + (u8.windowDays || 14) + '일</small></span></div>';
     }
     h += '<div class="d1-rule">' + esc(d1.rule || '') + '</div>'
       + '<div class="d1-rule">' + esc(d1.source || '') + (d1.asOf ? ' · ' + esc(d1.asOf) : '') + '</div>'
