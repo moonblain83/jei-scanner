@@ -1430,7 +1430,7 @@
   .q1-st.유효{background:var(--green-dim);color:#0B8A50}
   .q1-st.약화{background:var(--amber-dim);color:#B45309}
   .q1-st.훼손{background:var(--red-dim);color:#C62A36}
-  .q1-row{display:grid;grid-template-columns:50px 1fr;gap:6px;margin-top:6px;align-items:start}
+  .q1-row{display:grid;grid-template-columns:58px 1fr;gap:6px;margin-top:6px;align-items:start}
   .q1-lb{font-size:9.5px;font-weight:800;color:var(--ink3);padding-top:1px;letter-spacing:.01em}
   .q1-tx{font-size:11.5px;font-weight:600;color:var(--ink2);line-height:1.5;word-break:keep-all;min-width:0}
   .q1-tx b{font-weight:800;color:var(--tx)}
@@ -1438,6 +1438,11 @@
   .q1-tx li{margin:0 0 1px}
   .q1-inv{color:#8A2A33;font-weight:700}
   .q1-snote{font-size:10px;font-weight:600;color:var(--ink4);margin-top:5px;line-height:1.4}
+  .q1-warn{display:inline-block;font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:999px;background:var(--amber-dim);color:#B45309;vertical-align:1px}
+  .q1-fin-peer{font-size:10px;font-weight:700;color:var(--ink3);margin-left:3px}
+  .q1-fin-src{display:block;font-size:9.5px;font-weight:600;color:var(--ink4);margin-top:1px;line-height:1.35;word-break:keep-all}
+  .q1-fin-foot{margin:8px 0 0;padding:9px 11px;border-radius:12px;background:var(--card3);font-size:10px;font-weight:600;color:var(--ink2);line-height:1.45;word-break:keep-all}
+  .q1-fin-foot .q1-fin-src{font-weight:600;color:var(--ink4)}
   .q1-legend{display:flex;flex-direction:column;gap:3px;margin:8px 0 0;padding:9px 11px;border-radius:12px;background:var(--card3);font-size:10px;font-weight:600;color:var(--ink2);line-height:1.45;word-break:keep-all}
   .q1-legend b{font-weight:800}
   .br-card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:11px 13px 12px}
@@ -5022,6 +5027,27 @@
      데이터: DATA.book.cheongbaekQ1 — 2026-12-22 제이님 승인("1234다 좋아요", AI 8주 6·8주차).
      · 도넛 아래에 10종 논거 1문장 · 확인 지표 2개 · 숫자 폐기 조건 · 상태(유효/약화/훼손/불명).
      · 초안이라 상태는 전부 '불명' — 상태는 분기 실적 후 Q1 점검에서만 갱신한다. */
+  /* 🧮 부채비율(150% 초과 시 은은한 '주의' 뱃지) · EV/EBITDA(동일업종 중앙값 대비) —
+     값은 CHEONGBAEK_Q1에 정적 스냅샷(매 스캔 API 호출 없음). SGOV·GLDM은 finNA로 '해당 없음'. */
+  function q1FinRows(x){
+    var finNA = x.finNA || '';
+    var hasFin = !!(finNA || x.debtRatio != null || x.debtLabel || x.evEbitda != null);
+    if(!hasFin) return '';
+    var dVal = finNA ? '해당 없음' : (x.debtRatio != null ? num(x.debtRatio, 1) + '%' : (x.debtLabel || '—'));
+    var dWarn = !finNA && (x.debtWarn === true || (x.debtRatio != null && Number(x.debtRatio) > 150));
+    var dNote = finNA ? finNA : (x.debtRatioDetail || '');
+    var eVal = finNA ? '해당 없음' : (x.evEbitda != null ? num(x.evEbitda, 1) + '배' : '—');
+    var ePeer = (!finNA && x.evEbitdaPeer != null) ? ('동일업종 중앙 ' + num(x.evEbitdaPeer, 1) + '배') : '';
+    var eNote = finNA ? '' : (x.evEbitdaDetail || '');
+    return '<div class="q1-row"><span class="q1-lb">부채비율</span><div class="q1-tx"><b>' + esc(dVal) + '</b>'
+      + (dWarn ? ' <span class="q1-warn">주의</span>' : '')
+      + (dNote ? '<span class="q1-fin-src">' + esc(dNote) + '</span>' : '')
+      + '</div></div>'
+      + '<div class="q1-row"><span class="q1-lb">EV/EBITDA</span><div class="q1-tx"><b>' + esc(eVal) + '</b>'
+      + (ePeer ? ' <span class="q1-fin-peer">' + esc(ePeer) + '</span>' : '')
+      + (eNote ? '<span class="q1-fin-src">' + esc(eNote) + '</span>' : '')
+      + '</div></div>';
+  }
   function cheongbaekQ1Block(q1){
     if(!q1 || !(q1.items || []).length) return '';
     var its = q1.items || [];
@@ -5042,10 +5068,13 @@
         + (x.checks || []).map(function(c){ return '<li>' + esc(c) + '</li>'; }).join('')
         + '</ol></div></div>'
         + '<div class="q1-row"><span class="q1-lb">폐기 조건</span><div class="q1-tx q1-inv">' + esc(x.invalidate || '') + '</div></div>'
+        + q1FinRows(x)
         + (x.statusNote ? '<div class="q1-snote">상태 메모 · ' + esc(x.statusNote) + '</div>' : '')
         + '</div>';
     });
     h += '</div>';
+    if(q1.finNote) h += '<div class="q1-fin-foot">🧮 ' + esc(q1.finNote)
+      + (q1.finSource ? '<span class="q1-fin-src">' + esc(q1.finSource) + '</span>' : '') + '</div>';
     if((q1.statusLegend || []).length){
       h += '<div class="q1-legend">' + (q1.statusLegend || []).map(function(l){
         return '<span><b>' + esc(l.key) + '</b> — ' + esc(l.desc || '') + '</span>';
