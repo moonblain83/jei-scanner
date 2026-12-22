@@ -1383,6 +1383,79 @@
   .cb-wait b{color:var(--ink2);font-weight:800}
   .cb-foot{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:10px;font-weight:700;color:var(--ink3);line-height:1.5;word-break:keep-all}
   .cb-foot .sub{display:block;font-weight:600;color:var(--ink4);margin-top:2px}
+
+  /* ── 🚦 D1 일간 판정 배너 (2026-12-22 클’s 방 승인) ── */
+  .d1{display:block;margin:2px 0 10px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);border-left:5px solid var(--ink3);overflow:hidden}
+  .d1.red{border-left-color:var(--red);background:linear-gradient(180deg,#FFF3F4 0%,#fff 60%)}
+  .d1.yellow{border-left-color:var(--amber);background:linear-gradient(180deg,#FFF8E8 0%,#fff 60%)}
+  .d1.green{border-left-color:var(--green);background:linear-gradient(180deg,#EEFBF4 0%,#fff 60%)}
+  .d1>summary{list-style:none;cursor:pointer;padding:12px 14px 11px;display:block}
+  .d1>summary::-webkit-details-marker{display:none}
+  .d1-top{display:flex;align-items:center;gap:8px}
+  .d1-dot{width:11px;height:11px;border-radius:50%;flex:none;background:var(--ink3)}
+  .d1.red .d1-dot{background:var(--red)}
+  .d1.yellow .d1-dot{background:var(--amber)}
+  .d1.green .d1-dot{background:var(--green)}
+  .d1-k{font-size:10.5px;font-weight:800;color:var(--ink3);letter-spacing:.01em;flex:none}
+  .d1-v{font-size:16px;font-weight:800;letter-spacing:-.035em;color:var(--tx);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .d1.red .d1-v{color:#C62A36}
+  .d1.yellow .d1-v{color:#B45309}
+  .d1.green .d1-v{color:#0B8A50}
+  .d1-c3{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--ink4);white-space:nowrap;flex:none}
+  .d1-items{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+  .d1-it{display:inline-flex;align-items:baseline;gap:4px;max-width:100%;padding:3px 7px;border-radius:8px;background:rgba(255,255,255,.86);border:1px solid var(--line);font-size:10.5px;font-weight:700;color:var(--ink2);line-height:1.35;word-break:keep-all}
+  .d1-it b{font-family:var(--num);font-size:9.5px;font-weight:800;color:var(--ink3);flex:none}
+  .d1-it.red b{color:var(--red)}
+  .d1-it.yellow b{color:#B45309}
+  .d1-sub{margin-top:8px;font-size:10px;font-weight:600;color:var(--ink3);line-height:1.45}
+  .d1-body{border-top:1px solid var(--line);padding:10px 14px 12px;display:flex;flex-direction:column;gap:6px}
+  .d1-li{display:flex;gap:6px;align-items:flex-start;font-size:11.5px;line-height:1.45;color:var(--ink2);font-weight:600}
+  .d1-li .cd{flex:none;font-family:var(--num);font-size:10px;font-weight:800;padding:1px 5px;border-radius:6px;background:#F2F4F6;color:var(--ink2);margin-top:1px}
+  .d1-li.red .cd{background:var(--red-dim);color:#C62A36}
+  .d1-li.yellow .cd{background:var(--amber-dim);color:#B45309}
+  .d1-li .tx{min-width:0}
+  .d1-li .tx b{display:block;color:var(--tx);font-weight:800;word-break:keep-all}
+  .d1-li .tx small{display:block;color:var(--ink3);font-size:10.5px;font-weight:600;margin-top:1px;line-height:1.45;word-break:keep-all}
+  .d1-rule{font-size:10px;font-weight:600;color:var(--ink4);line-height:1.45;word-break:keep-all}
+
+  /* ── 🧾 청백 10종 논거 카드 (초안·Q1) + ⚖️ 5/25 밴드 규칙 ── */
+  .q1-note{margin:0 0 8px;padding:10px 12px;border-radius:12px;background:#FFF8E8;border:1px solid #F2DFAF;font-size:10.5px;font-weight:700;color:#7A5A0B;line-height:1.55;word-break:keep-all}
+  .q1-list{display:flex;flex-direction:column;gap:8px}
+  .q1-card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:11px 13px 12px}
+  .q1-hd{display:flex;align-items:center;gap:6px;min-width:0}
+  .q1-sym{font-family:var(--num);font-size:13px;font-weight:800;color:var(--tx);letter-spacing:-.01em;flex:none}
+  .q1-nm{font-size:11.5px;font-weight:700;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .q1-st{margin-left:auto;flex:none;font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:#F2F4F6;color:var(--ink2)}
+  .q1-st.유효{background:var(--green-dim);color:#0B8A50}
+  .q1-st.약화{background:var(--amber-dim);color:#B45309}
+  .q1-st.훼손{background:var(--red-dim);color:#C62A36}
+  .q1-row{display:grid;grid-template-columns:50px 1fr;gap:6px;margin-top:6px;align-items:start}
+  .q1-lb{font-size:9.5px;font-weight:800;color:var(--ink3);padding-top:1px;letter-spacing:.01em}
+  .q1-tx{font-size:11.5px;font-weight:600;color:var(--ink2);line-height:1.5;word-break:keep-all;min-width:0}
+  .q1-tx b{font-weight:800;color:var(--tx)}
+  .q1-tx ol{margin:0;padding-left:14px}
+  .q1-tx li{margin:0 0 1px}
+  .q1-inv{color:#8A2A33;font-weight:700}
+  .q1-snote{font-size:10px;font-weight:600;color:var(--ink4);margin-top:5px;line-height:1.4}
+  .q1-legend{display:flex;flex-direction:column;gap:3px;margin:8px 0 0;padding:9px 11px;border-radius:12px;background:var(--card3);font-size:10px;font-weight:600;color:var(--ink2);line-height:1.45;word-break:keep-all}
+  .q1-legend b{font-weight:800}
+  .br-card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:11px 13px 12px}
+  .br-row{display:grid;grid-template-columns:62px 1fr;gap:7px;padding:7px 0;border-top:1px solid var(--line);align-items:start}
+  .br-row:first-child{border-top:0;padding-top:0}
+  .br-lb{font-size:10px;font-weight:800;color:var(--cyan);line-height:1.4;word-break:keep-all}
+  .br-tx{font-size:11.5px;font-weight:600;color:var(--ink2);line-height:1.5;word-break:keep-all;min-width:0}
+  .br-tx b{color:var(--tx);font-weight:800}
+  .br-cond{margin:4px 0 0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:2px;font-size:11px}
+  .br-no{display:block;margin-top:4px;font-size:10px;font-weight:700;color:#B45309}
+  .br-tbl{width:100%;border-collapse:collapse;margin-top:8px;font-size:10.5px}
+  .br-tbl th{font-size:9.5px;font-weight:800;color:var(--ink3);text-align:left;padding:4px 3px;border-bottom:1px solid var(--line2);white-space:nowrap}
+  .br-tbl td{padding:5px 3px;border-bottom:1px solid var(--line);font-weight:700;color:var(--ink2);white-space:nowrap}
+  .br-tbl td.n{font-family:var(--num)}
+  .br-tbl td.na{color:var(--ink4);font-weight:600}
+  .br-tbl tr:last-child td{border-bottom:0}
+  .br-tbl .c1{color:#1B64DA}
+  .br-tbl .c2{color:#A57A12}
+  .br-foot{margin-top:7px;font-size:10px;font-weight:600;color:var(--ink4);line-height:1.45;word-break:keep-all}
 </style>
 </head>
 <body>
@@ -1404,6 +1477,8 @@
 
   <!-- ══ 1. 한눈에 ══ -->
   <section class="view on" id="view-home" data-tab="home">
+    <!-- 🚦 D1 일간 판정 신호등 한 줄 — 기존 최신 데이터만으로 계산 · 새 알림 없음(실시간 타점은 티클) -->
+    <div id="homeD1"></div>
     <!-- 🧯 급변·FUD 배너 — 지수 ±3% · VIX +20% · 비상 스위치에서만 켜진다(평시엔 아래 접힘 한 줄) -->
     <div id="homeFud"></div>
     <!-- 🎨 오늘 수급 쏠린 테마 TOP 3 한 줄 칩 -->
@@ -4130,7 +4205,7 @@
     if(!ob) return '';
     var picks = (ob.picks || []).filter(function(p){ return p && p.symbol; });
     var h = '<div class="critbar"><button class="critbtn" type="button" data-crit="1">📋 내 기준 한 장'
-      + '<span style="color:var(--ink4);font-weight:700">12/21 집행 전</span></button></div>';
+      + '<span style="color:var(--ink4);font-weight:700">D1·Q1·5/25 반영</span></button></div>';
     h += '<div class="sec" style="margin-top:2px"><h2>🌟 오늘의 실전 픽 주문표</h2>'
       + '<span class="cnt">'+(picks.length ? picks.length+'종목' : '관망')+'</span>'
       + '<span class="hint">1회 100만 원 기준</span></div>';
@@ -4942,6 +5017,90 @@
     return h;
   }
 
+  /* ══════════════ 🧾 청백 10종 논거 카드 (초안 · Q1) ══════════════
+     데이터: DATA.book.cheongbaekQ1 — 2026-12-22 제이님 승인("1234다 좋아요", AI 8주 6·8주차).
+     · 도넛 아래에 10종 논거 1문장 · 확인 지표 2개 · 숫자 폐기 조건 · 상태(유효/약화/훼손/불명).
+     · 초안이라 상태는 전부 '불명' — 상태는 분기 실적 후 Q1 점검에서만 갱신한다. */
+  function cheongbaekQ1Block(q1){
+    if(!q1 || !(q1.items || []).length) return '';
+    var its = q1.items || [];
+    var h = '<div class="sec"><h2>🧾 청백 10종 논거 카드</h2><span class="cnt">' + its.length + '종</span>'
+      + '<span class="hint">초안 · Q1 점검 전</span></div>';
+    if(q1.note) h += '<div class="q1-note">📝 ' + esc(q1.note) + '</div>';
+    h += '<div class="q1-list">';
+    its.forEach(function(x){
+      var st = x.status || '불명';
+      var teamCls = x.team === '청' ? 'c1' : 'c2';
+      h += '<div class="q1-card">'
+        + '<div class="q1-hd"><span class="q1-sym">' + esc(x.symbol || '') + '</span>'
+        + '<span class="team ' + teamCls + '">' + esc(x.team || '') + '</span>'
+        + '<span class="q1-nm">' + esc(x.name || '') + '</span>'
+        + '<span class="q1-st ' + esc(st) + '">' + esc(st) + '</span></div>'
+        + '<div class="q1-row"><span class="q1-lb">논거</span><div class="q1-tx">' + esc(x.thesis || '') + '</div></div>'
+        + '<div class="q1-row"><span class="q1-lb">확인 지표</span><div class="q1-tx"><ol>'
+        + (x.checks || []).map(function(c){ return '<li>' + esc(c) + '</li>'; }).join('')
+        + '</ol></div></div>'
+        + '<div class="q1-row"><span class="q1-lb">폐기 조건</span><div class="q1-tx q1-inv">' + esc(x.invalidate || '') + '</div></div>'
+        + (x.statusNote ? '<div class="q1-snote">상태 메모 · ' + esc(x.statusNote) + '</div>' : '')
+        + '</div>';
+    });
+    h += '</div>';
+    if((q1.statusLegend || []).length){
+      h += '<div class="q1-legend">' + (q1.statusLegend || []).map(function(l){
+        return '<span><b>' + esc(l.key) + '</b> — ' + esc(l.desc || '') + '</span>';
+      }).join('') + '</div>';
+    }
+    return h;
+  }
+
+  /* ══════════════ ⚖️ 청백 리밸런싱 규칙 — 5/25 밴드 · 추가매수 4조건 · 1% 룰 ══════════════
+     데이터: DATA.portfolio.rebalanceRules (스캐너 스캔 때마다 PORTFOLIO에서 최신 규칙을 붙인다). */
+  function cheongbaekRuleBlock(p, cb){
+    var r = (p || {}).rebalanceRules || null;
+    if(!r) return '';
+    var sb = r.stockBand || {}, ab = r.addBuy || {}, op = r.onePctRule || {}, tb = r.teamBand || {};
+    var h = '<div class="sec"><h2>⚖️ 청백 리밸런싱 규칙</h2><span class="cnt">5/25 밴드</span>'
+      + '<span class="hint">분기 1회 점검</span></div>';
+    h += '<div class="br-card">';
+    h += '<div class="br-row"><span class="br-lb">' + esc(sb.label || '종목별 5/25 밴드') + '</span><div class="br-tx">'
+      + '<b>목표 ' + num(sb.targetPct, 1) + '% → ' + num(sb.lowPct, 1) + '% ~ ' + num(sb.highPct, 1) + '%</b> 이탈 시 리밸런싱 검토'
+      + (sb.note ? '<div class="br-foot">' + esc(sb.note) + '</div>' : '') + '</div></div>';
+    h += '<div class="br-row"><span class="br-lb">' + esc(tb.label || '팀 균형') + '</span><div class="br-tx">' + esc(tb.rule || '') + '</div></div>';
+    h += '<div class="br-row"><span class="br-lb">' + esc(ab.label || '추가매수 4조건') + '</span><div class="br-tx"><ul class="br-cond">'
+      + (ab.conditions || []).map(function(c){ return '<li>' + esc(c) + '</li>'; }).join('')
+      + '</ul>' + (ab.note ? '<span class="br-no">⚠ ' + esc(ab.note) + '</span>' : '') + '</div></div>';
+    h += '<div class="br-row"><span class="br-lb">' + esc(op.label || '1% 룰') + '</span><div class="br-tx">' + esc(op.rule || '')
+      + (op.basis ? '<div class="br-foot">' + esc(op.basis) + '</div>' : '') + '</div></div>';
+    if(r.quarterly) h += '<div class="br-row"><span class="br-lb">점검·우선순위</span><div class="br-tx">' + esc(r.quarterly) + '</div></div>';
+
+    /* 종목별 밴드 표 — 목표 10% / 밴드 7.5~12.5% / 현재 비중(2차 완료 후 판정) */
+    var holds = (p || {}).holdings || [];
+    if(holds.length){
+      var pos = {};
+      ((cb || {}).positions || []).forEach(function(x){ if(x && x.symbol) pos[x.symbol] = x; });
+      h += '<table class="br-tbl"><thead><tr><th>종목</th><th>팀</th><th>목표</th><th>밴드</th><th>현재 비중 · 판정</th></tr></thead><tbody>';
+      holds.forEach(function(x){
+        var tg = (x.weight != null ? Number(x.weight) : Number(sb.targetPct || 10));
+        var lo = (x.bandLow != null ? Number(x.bandLow) : tg * 0.75);
+        var hi = (x.bandHigh != null ? Number(x.bandHigh) : tg * 1.25);
+        var pf = pos[x.symbol] || null;
+        var cur = pf ? ('1차 체결 ' + num(pf.pct, 1) + '%') : '—';
+        var tip = pf ? '1차 체결분 안에서의 비중 — 전체 1.5억 대비 아님 · 밴드 판정은 2차 완료 후'
+          : '아직 체결 전 — 2차 완료 후 밴드 판정';
+        h += '<tr><td><b>' + esc(x.symbol || '') + '</b></td>'
+          + '<td class="' + (x.team === '청' ? 'c1' : 'c2') + '">' + esc(x.team || '') + '</td>'
+          + '<td class="n">' + num(tg, 1) + '%</td>'
+          + '<td class="n">' + num(lo, 1) + '~' + num(hi, 1) + '%</td>'
+          + '<td class="' + (pf ? '' : 'na') + '" title="' + esc(tip) + '">'
+          + esc(cur) + (pf ? ' · 판정 보류' : '') + '</td></tr>';
+      });
+      h += '</tbody></table>';
+      h += '<div class="br-foot">현재 비중은 도넛과 같은 <b>1차 체결분 기준</b>이라 밴드 판정에 쓰지 않아요 — 전체 1억 5,000만 원이 다 들어간 뒤(2차 완료) 평가액 기준으로 7.5% 미만·12.5% 초과를 판정합니다.</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
   function renderBook(){
     var p = (DATA && DATA.portfolio) || null;
     var j = (DATA && DATA.journal) || null;
@@ -4970,6 +5129,9 @@
 
       /* 🍩 청백 포트폴리오 비중 도넛 — 1차 체결 확정분, 향후 체결 추가 시 자동 재계산 */
       if(bk) h += cheongbaekBlock(bk.cheongbaek, bk.fx);
+      /* 🧾 청백 10종 논거 카드 (초안·Q1) + ⚖️ 5/25 밴드·추가매수 4조건·1% 룰 */
+      if(bk) h += cheongbaekQ1Block(bk.cheongbaekQ1);
+      h += cheongbaekRuleBlock(p, bk && bk.cheongbaek);
 
       h += '<div class="sec"><h2>📋 10종목 구성</h2><span class="cnt">각 10%</span><span class="hint">'+(p.holdings_note||'1차 / 2차 주수')+'</span></div>';
       h += '<div class="card" style="padding:10px 13px">';
@@ -5631,8 +5793,49 @@
     document.addEventListener('keydown', function(ev){ if(ev && ev.key === 'Escape') critClose(); });
   }
 
+  /* ── 🚦 D1 일간 판정 배너 — data.dailyVerdict(기존 최신 데이터만으로 계산) ── */
+  function renderDailyVerdict(){
+    var box = $('#homeD1');
+    if(!box) return;
+    var d1 = (DATA || {}).dailyVerdict || null;
+    if(!d1 || !d1.headline){ box.innerHTML = ''; return; }
+    var lv = d1.level || 'green';
+    var its = d1.items || [];
+    var h = '<details class="d1 ' + esc(lv) + '"><summary>'
+      + '<div class="d1-top"><span class="d1-dot"></span><span class="d1-k">일간 판정 · D1</span>'
+      + '<span class="d1-v">' + esc(d1.headline || '') + '</span>'
+      + '<span class="d1-c3">' + (its.length ? '자세히 ▾' : '▾') + '</span></div>';
+    if(its.length){
+      h += '<div class="d1-items">';
+      its.slice(0, 6).forEach(function(x){
+        var red = String(x.code || '').charAt(0) === 'R';
+        h += '<span class="d1-it ' + (red ? 'red' : 'yellow') + '"><b>' + esc(x.code || '') + '</b>' + esc(x.text || '') + '</span>';
+      });
+      if(its.length > 6) h += '<span class="d1-it">+' + (its.length - 6) + '건</span>';
+      h += '</div>';
+    }
+    h += '<div class="d1-sub">' + esc(d1.sub || '실시간 타점은 티클, 일간 판정은 화면 요약') + '</div>'
+      + '</summary><div class="d1-body">';
+    if(its.length){
+      its.forEach(function(x){
+        var red = String(x.code || '').charAt(0) === 'R';
+        h += '<div class="d1-li ' + (red ? 'red' : 'yellow') + '"><span class="cd">' + esc(x.code || '') + '</span>'
+          + '<span class="tx"><b>' + esc(x.text || '') + '</b>'
+          + (x.detail ? '<small>' + esc(x.detail) + '</small>' : '') + '</span></div>';
+      });
+    }else{
+      h += '<div class="d1-li"><span class="tx"><b>걸린 항목이 없어요 — 행동 없음</b>'
+        + '<small>손절선 도달·급락·시장 주의·200일선 이탈·실적 임박 모두 해당 없음</small></span></div>';
+    }
+    h += '<div class="d1-rule">' + esc(d1.rule || '') + '</div>'
+      + '<div class="d1-rule">' + esc(d1.source || '') + (d1.asOf ? ' · ' + esc(d1.asOf) : '') + '</div>'
+      + '</div></details>';
+    box.innerHTML = h;
+  }
+
   function renderHome(){
     var d = DATA || {};
+    renderDailyVerdict();
     renderThemeTop();
     renderSectorGauge();
     var r = d.indexRegime || {}, sm = r.summary || {}, inds = r.indices || [];
