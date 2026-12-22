@@ -41769,8 +41769,8 @@
   "totalPnl": -205139,
   "pending": {
    "label": "청백 1억 분할",
-   "status": "12/21 1차 진입 대기",
-   "note": "아직 현금흐름이 없어 MWR에 들어가지 않았어요. 12/19 점검 → 12/21 1차 체결이 기록되면 그날부터 MWR에 반영됩니다."
+   "status": "1차 3종목 체결 · 잔여 대기",
+   "note": "체결 확정 3종목(LLY·CAH·GLDM)은 바로 위 '청백 포트폴리오 비중' 도넛에 반영돼요. WMT·XOM(1차 잔여)과 APH·GEV·PLTR·PANW(후속 분할), SGOV 기존 보유분은 확인되면 추가됩니다. 청백 체결분은 아직 MWR 현금흐름에는 넣지 않았어요."
   },
   "cashflows": [
    {
@@ -41886,6 +41886,102 @@
      ],
      "note": "주식 12/18 종가·환율 1,347원: 단타·스윙 4종목 1,348만 9,334 + SOXL 94주 540만 8,488 · 절세: 삼성 ISA 3,939만(12/15) + 미래에셋 ISA 3,028만 3,195(12/04) + 연금저축 934만 5,930(11/28) · 현금·예적금 미확인 · 청백 1억 5,000만은 12/21 1차 전이라 제외",
      "seed": true
+    }
+   ]
+  },
+  "cheongbaek": {
+   "label": "청백 1차 체결분",
+   "basis": "체결가 기준 · 1차 확정 3종목(LLY·CAH·GLDM) · SGOV 보유분 확인 대기",
+   "as_of": "2026-12-22",
+   "totalUsd": 9784.7,
+   "teams": {
+    "청": {
+     "usd": 2618.0,
+     "pct": 26.8
+    },
+    "백": {
+     "usd": 7166.7,
+     "pct": 73.2
+    }
+   },
+   "positions": [
+    {
+     "team": "청",
+     "symbol": "LLY",
+     "name": "일라이 릴리",
+     "shares": 2,
+     "fillPrice": 1309.0,
+     "amountUsd": 2618.0,
+     "tranche": "1차",
+     "pct": 26.8
+    },
+    {
+     "team": "백",
+     "symbol": "CAH",
+     "name": "카디널 헬스",
+     "shares": 13,
+     "fillPrice": 270.0,
+     "amountUsd": 3510.0,
+     "tranche": "1차",
+     "pct": 35.9
+    },
+    {
+     "team": "백",
+     "symbol": "GLDM",
+     "name": "SPDR Gold MiniShares",
+     "shares": 51,
+     "fillPrice": 71.7,
+     "amountUsd": 3656.7,
+     "tranche": "1차",
+     "pct": 37.4
+    }
+   ],
+   "unconfirmed": [
+    {
+     "team": "백",
+     "symbol": "SGOV",
+     "name": "미국채 0-3M",
+     "note": "기존 보유분 활용 (정확한 주수·금액 확인 대기)"
+    }
+   ],
+   "waiting": [
+    {
+     "team": "백",
+     "symbol": "WMT",
+     "name": "월마트",
+     "shares": 30,
+     "note": "1차 잔여 대기"
+    },
+    {
+     "team": "백",
+     "symbol": "XOM",
+     "name": "엑슨모빌",
+     "shares": 24,
+     "note": "1차 잔여 대기"
+    },
+    {
+     "team": "청",
+     "symbol": "APH",
+     "name": "암페놀",
+     "note": "후속 분할 대기"
+    },
+    {
+     "team": "청",
+     "symbol": "GEV",
+     "name": "GE버노바",
+     "note": "후속 분할 대기"
+    },
+    {
+     "team": "청",
+     "symbol": "PLTR",
+     "name": "팔란티어",
+     "note": "후속 분할 대기"
+    },
+    {
+     "team": "청",
+     "symbol": "PANW",
+     "name": "팔로알토",
+     "note": "후속 분할 대기"
     }
    ]
   }

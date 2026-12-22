@@ -1344,6 +1344,45 @@
   .jtr{border-bottom:1px solid var(--line);padding-bottom:6px}
   .jtr:last-child{border-bottom:0;padding-bottom:0}
   .jtr .trade{border-bottom:0;padding-bottom:4px}
+
+  /* ── 🍩 청백 포트폴리오 비중 도넛 (2026-12-22 클’s 방 요청) ── */
+  .cb-card{padding:16px 15px 14px}
+  .cb-donut{position:relative;width:min(64vw,240px);margin:2px auto 0}
+  .cb-svg{display:block;width:100%;height:auto}
+  .cb-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:60%;text-align:center;pointer-events:none}
+  .cb-center .k{display:block;font-size:10px;font-weight:800;color:var(--ink3);letter-spacing:-.02em;white-space:nowrap}
+  .cb-center .v{display:block;font-family:var(--num);font-size:19px;font-weight:900;letter-spacing:-.05em;color:var(--ink);line-height:1.2;margin-top:2px;white-space:nowrap}
+  .cb-center .t{display:block;font-size:10.5px;font-weight:800;margin-top:4px;white-space:nowrap;letter-spacing:-.02em}
+  .cb-center .t i{font-style:normal}
+  .cb-center .t i.c{color:#1B64DA} .cb-center .t i.b{color:#A57A12}
+  .cb-center .t em{font-style:normal;color:var(--ink4);margin:0 2px}
+  .cb-bar{display:flex;height:9px;border-radius:99px;overflow:hidden;background:var(--bg2);margin-top:14px;gap:2px}
+  .cb-bar span{display:block;height:100%;border-radius:99px;min-width:4px}
+  .cb-bar-lbl{display:flex;justify-content:space-between;gap:8px;margin-top:7px}
+  .cb-bar-lbl .t{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--ink2);white-space:nowrap;min-width:0}
+  .cb-bar-lbl .t i{width:8px;height:8px;border-radius:50%;flex:none}
+  .cb-bar-lbl .t b{font-family:var(--num);font-weight:800;color:var(--ink);letter-spacing:-.03em}
+  .cb-bar-lbl .t em{font-style:normal;font-family:var(--num);font-size:11px;font-weight:900}
+  .cb-bar-lbl .t.c em{color:#1B64DA} .cb-bar-lbl .t.b em{color:#A57A12}
+  .cb-list{margin-top:14px;border-top:1px solid var(--line)}
+  .cb-row{display:flex;align-items:center;gap:9px;padding:9px 1px;border-bottom:1px solid var(--line)}
+  .cb-row:active{background:var(--bg2)}
+  .cb-dot{width:11px;height:11px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(17,24,39,.06)}
+  .cb-id{min-width:0;flex:1 1 auto}
+  .cb-sym{display:flex;align-items:center;gap:5px;font-family:var(--num);font-size:13px;font-weight:900;letter-spacing:-.02em;color:var(--ink);line-height:1.25}
+  .cb-sym .cico{font-size:10px;opacity:.55}
+  .cb-nm{font-size:10.5px;font-weight:600;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  .cb-val{flex:none;text-align:right;line-height:1.2}
+  .cb-val b{display:block;font-family:var(--num);font-size:12.5px;font-weight:900;color:var(--ink);letter-spacing:-.03em;white-space:nowrap}
+  .cb-val em{display:block;font-style:normal;font-family:var(--num);font-size:12px;font-weight:900;margin-top:2px;white-space:nowrap}
+  .cb-unconf{display:flex;align-items:flex-start;gap:8px;margin-top:11px;padding:9px 10px;border-radius:11px;background:var(--bg2);border:1px dashed var(--line2)}
+  .cb-unconf .cb-sym{display:inline-flex;font-size:12px}
+  .cb-unconf .u-main{font-size:11.5px;font-weight:800;color:var(--ink2);line-height:1.35}
+  .cb-unconf .u-sub{font-size:10px;font-weight:600;color:var(--ink3);line-height:1.45;margin-top:2px}
+  .cb-wait{font-size:10px;font-weight:600;color:var(--ink3);line-height:1.55;margin-top:9px;word-break:keep-all}
+  .cb-wait b{color:var(--ink2);font-weight:800}
+  .cb-foot{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:10px;font-weight:700;color:var(--ink3);line-height:1.5;word-break:keep-all}
+  .cb-foot .sub{display:block;font-weight:600;color:var(--ink4);margin-top:2px}
 </style>
 </head>
 <body>
@@ -4767,6 +4806,142 @@
     renderWilliamWatch();
   }
 
+  /* ══════════════ 🍩 청백 포트폴리오 비중 도넛 (2026-12-22 · 클’s 방 요청) ══════════════
+     데이터: DATA.book.cheongbaek — positions의 amountUsd(없으면 shares × fillPrice)로 매번 다시 계산한다.
+     · 2·3차 체결이나 SGOV 실제 보유분이 positions에 추가되면 도넛·비율이 자동으로 재계산된다.
+     · SGOV(unconfirmed)와 대기 종목(waiting)은 도넛 조각에 넣지 않고 안내 줄로만 표시한다. */
+  var CB_TEAM_BLUE = '#1B64DA', CB_TEAM_GOLD = '#C9A227';
+  var CB_TEAM_TXT = {'청':'#1B64DA', '백':'#A57A12'};
+  var CB_SEG_COLORS = {LLY:'#1B64DA', CAH:'#8FA6BD', GLDM:'#E0B24A'};
+  var CB_SEG_FALLBACK = ['#1B64DA','#5B9BF5','#8FA6BD','#E0B24A','#C9A227','#AAB6C3'];
+  function cbUsd(v){ return '$' + num(v, 2); }
+  function cbTeamColor(t){ return t === '청' ? CB_TEAM_BLUE : (t === '백' ? CB_TEAM_GOLD : '#94A3B8'); }
+  function cbTeamTxt(t){ return CB_TEAM_TXT[t] || 'var(--ink2)'; }
+  function cbTeamChip(t){ return '<span class="team ' + (t === '청' ? 'c1' : 'c2') + '">' + esc(t) + '</span>'; }
+  function cheongbaekBlock(cb, fx){
+    if(!cb || !cb.positions || !cb.positions.length) return '';
+    var pos = [];
+    cb.positions.forEach(function(p, i){
+      var amt = (p.amountUsd != null) ? Number(p.amountUsd) : (Number(p.shares || 0) * Number(p.fillPrice || 0));
+      if(!(amt > 0)) return;
+      pos.push({p:p, amt:amt, color:(CB_SEG_COLORS[p.symbol] || CB_SEG_FALLBACK[i % CB_SEG_FALLBACK.length])});
+    });
+    if(!pos.length) return '';
+    var total = pos.reduce(function(s, x){ return s + x.amt; }, 0);
+    pos.forEach(function(x){ x.pct = total ? x.amt / total * 100 : 0; });
+    var teamUsd = {}, teamOrder = [];
+    pos.forEach(function(x){
+      var t = String(x.p.team || '기타');
+      if(!(t in teamUsd)){ teamUsd[t] = 0; teamOrder.push(t); }
+      teamUsd[t] += x.amt;
+    });
+    teamOrder.sort(function(a, b){
+      var oa = a === '청' ? 0 : (a === '백' ? 1 : 2), ob = b === '청' ? 0 : (b === '백' ? 1 : 2);
+      return oa - ob;
+    });
+    var teamPct = {};
+    teamOrder.forEach(function(t){ teamPct[t] = total ? teamUsd[t] / total * 100 : 0; });
+
+    /* SVG 도넛 — 바깥 얇은 링은 청·백 팀 합계, 안쪽 도넛은 종목별 (순수 SVG·외부 CDN 없음) */
+    var CX = 120, CY = 120, R = 78, SW = 26, RT = 101, SWT = 7;
+    var CD = 2 * Math.PI * R, CT = 2 * Math.PI * RT;
+    var svg = '<svg class="cb-svg" viewBox="0 0 240 240" role="img" aria-label="' + esc((cb.label || '청백 포트폴리오 비중') + ' 도넛 그래프') + '">';
+    svg += '<circle cx="' + CX + '" cy="' + CY + '" r="' + R + '" fill="none" stroke="#F2F4F6" stroke-width="' + SW + '"/>';
+    svg += '<circle cx="' + CX + '" cy="' + CY + '" r="' + RT + '" fill="none" stroke="#E8EBEF" stroke-width="' + SWT + '"/>';
+    var off = 0;
+    teamOrder.forEach(function(t){
+      var f = teamUsd[t] / total;
+      var len = Math.max(f * CT - (teamOrder.length > 1 ? 4 : 0), 0.01);
+      svg += '<circle cx="' + CX + '" cy="' + CY + '" r="' + RT + '" fill="none" stroke="' + cbTeamColor(t) +
+        '" stroke-width="' + SWT + '" stroke-dasharray="' + len.toFixed(2) + ' ' + (CT - len).toFixed(2) +
+        '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 ' + CX + ' ' + CY + ')"/>';
+      off += f * CT;
+    });
+    off = 0;
+    pos.forEach(function(x){
+      var f = x.amt / total;
+      var len = Math.max(f * CD - (pos.length > 1 ? 4 : 0), 0.01);
+      svg += '<circle cx="' + CX + '" cy="' + CY + '" r="' + R + '" fill="none" stroke="' + x.color +
+        '" stroke-width="' + SW + '" stroke-dasharray="' + len.toFixed(2) + ' ' + (CD - len).toFixed(2) +
+        '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 ' + CX + ' ' + CY + ')"/>';
+      off += f * CD;
+    });
+    svg += '</svg>';
+
+    var centerTeam = teamOrder.map(function(t){
+      var cls = t === '청' ? 'c' : (t === '백' ? 'b' : '');
+      return '<i class="' + cls + '">' + esc(t) + ' ' + num(teamPct[t], 1) + '%</i>';
+    }).join('<em>·</em>');
+
+    var h = '<div class="sec"><h2>🍩 청백 포트폴리오 비중</h2><span class="cnt">' + pos.length + '종목</span>'
+      + '<span class="hint">체결가 기준</span></div>';
+    h += '<div class="card cb-card">';
+    h += '<div class="cb-donut">' + svg
+      + '<div class="cb-center"><span class="k">' + esc(cb.label || '청백 1차 체결분') + '</span>'
+      + '<b class="v">' + cbUsd(total) + '</b>'
+      + '<span class="t">' + centerTeam + '</span></div></div>';
+
+    /* 청 vs 백 팀 합계 바 */
+    h += '<div class="cb-bar">' + teamOrder.map(function(t){
+      return '<span style="width:' + (teamUsd[t] / total * 100).toFixed(2) + '%;background:' + cbTeamColor(t) + '"></span>';
+    }).join('') + '</div>';
+    h += '<div class="cb-bar-lbl">' + teamOrder.map(function(t){
+      var cls = t === '청' ? 'c' : (t === '백' ? 'b' : '');
+      return '<span class="t ' + cls + '"><i style="background:' + cbTeamColor(t) + '"></i>' + esc(t) + '팀 '
+        + '<b>' + cbUsd(teamUsd[t]) + '</b><em>' + num(teamPct[t], 1) + '%</em></span>';
+    }).join('') + '</div>';
+
+    /* 종목별 범례 — 누르면 차트 팝업 (chartable) */
+    h += '<div class="cb-list">';
+    pos.forEach(function(x){
+      var p = x.p, t = String(p.team || '');
+      h += '<div class="cb-row chartable" role="button" tabindex="0"'
+        + ' data-sym="' + esc(p.symbol || '') + '" data-nm="' + esc(p.name || p.symbol || '') + '"'
+        + ' data-px="' + (p.fillPrice != null ? esc(p.fillPrice) : '') + '" data-chg=""'
+        + ' title="' + esc((p.name || p.symbol || '') + ' 차트 보기') + '">'
+        + '<span class="cb-dot" style="background:' + x.color + '"></span>'
+        + '<div class="cb-id"><div class="cb-sym">' + esc(p.symbol || '') + ' ' + cbTeamChip(t) + ' <span class="cico">📈</span></div>'
+        + '<div class="cb-nm">' + esc(p.name || '') + (p.shares != null ? ' · ' + num(p.shares, 0) + '주 × ' + cbUsd(p.fillPrice) : '')
+        + (p.tranche ? ' · ' + esc(p.tranche) : '') + '</div></div>'
+        + '<div class="cb-val"><b>' + cbUsd(x.amt) + '</b><em style="color:' + cbTeamTxt(t) + '">' + num(x.pct, 1) + '%</em></div>'
+        + '</div>';
+    });
+    h += '</div>';
+
+    /* SGOV — 정확한 주수·금액 확인 전이라 조각에 넣지 않는다 */
+    (cb.unconfirmed || []).forEach(function(u){
+      h += '<div class="cb-unconf">'
+        + '<span class="cb-dot" style="background:' + cbTeamColor(u.team) + '"></span>'
+        + '<div><div class="u-main"><span class="cb-sym">' + esc(u.symbol || '') + ' ' + cbTeamChip(String(u.team || '')) + '</span>'
+        + (u.name ? ' · ' + esc(u.name) : '') + '</div>'
+        + '<div class="u-sub">' + esc(u.note || '') + '</div></div></div>';
+    });
+
+    /* 대기 종목 — 짧은 안내 줄 */
+    if((cb.waiting || []).length){
+      var groups = [], gmap = {};
+      cb.waiting.forEach(function(w){
+        var k = w.note || '대기';
+        if(!gmap[k]){ gmap[k] = []; groups.push(k); }
+        gmap[k].push(esc(w.symbol || '') + (w.shares ? ' ' + num(w.shares, 0) + '주' : ''));
+      });
+      h += '<div class="cb-wait">⏳ <b>대기</b> · ' + groups.map(function(k){
+        return esc(k) + ': ' + gmap[k].join(' · ');
+      }).join(' / ') + '</div>';
+    }
+
+    /* 기준 문구 · 원화 참고 환산 */
+    var foot = cb.basis || '체결가 기준 · 1차 확정 3종목(LLY·CAH·GLDM) · SGOV 보유분 확인 대기';
+    h += '<div class="cb-foot">' + esc(foot);
+    if(fx){
+      var krw = total * Number(fx);
+      h += '<span class="sub">≈ ' + num(Math.round(krw / 10000), 0) + '만 원 · 환율 ' + num(fx, 2) + '원 기준 (체결가 기준)'
+        + (cb.as_of ? ' · ' + esc(cb.as_of) + ' 기준' : '') + '</span>';
+    }
+    h += '</div></div>';
+    return h;
+  }
+
   function renderBook(){
     var p = (DATA && DATA.portfolio) || null;
     var j = (DATA && DATA.journal) || null;
@@ -4792,6 +4967,9 @@
         h += '<div class="tr"><div class="d">'+esc(t.date)+'</div><div class="w">'+esc(t.label)+'</div><div class="a">'+esc(t.amount||'')+'</div></div>';
       });
       h += '</div></div>';
+
+      /* 🍩 청백 포트폴리오 비중 도넛 — 1차 체결 확정분, 향후 체결 추가 시 자동 재계산 */
+      if(bk) h += cheongbaekBlock(bk.cheongbaek, bk.fx);
 
       h += '<div class="sec"><h2>📋 10종목 구성</h2><span class="cnt">각 10%</span><span class="hint">'+(p.holdings_note||'1차 / 2차 주수')+'</span></div>';
       h += '<div class="card" style="padding:10px 13px">';
