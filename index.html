@@ -6060,6 +6060,11 @@
         var mkt = g.market || (/\.(KS|KQ)$/.test(String(sym)) ? 'KR' : 'US');
         var loGap = (g.toLoPct != null) ? ' ' + sdNum(g.toLoPct, 1) + '%' : '';
         var hiGap = (g.toHiPct != null) ? ' ' + sdNum(g.toHiPct, 1) + '%' : '';
+        /* 좁은 폭에서도 한 줄에 들어가게 기준 % 꼬리·단계는 툴팁에만 두고 라벨은 짧게 */
+        var loLab = String(g.loLabel || '하단').replace(/\s*[+−-]?\s*\d+(?:\.\d+)?%$/, '') || '하단';
+        var hiLab = String(g.hiLabel || '상단').replace(/\s*[+−-]?\s*\d+(?:\.\d+)?%$/, '') || '상단';
+        if(hiLab.indexOf('익절') >= 0) hiLab = '익절';
+        if(loLab.indexOf('손절') >= 0) loLab = '손절';
         var tip = (g.name || sym) + ' · 현재 ' + price(g.price, mkt)
           + ' · ' + (g.loLabel || '하단') + ' ' + price(g.lo, mkt) + (loGap ? ' (현재가 대비 ' + loGap.trim() + ')' : '')
           + ' · ' + (g.hiLabel || '상단') + ' ' + price(g.hi, mkt) + (hiGap ? ' (현재가 대비 ' + hiGap.trim() + ')' : '')
@@ -6068,8 +6073,8 @@
         h += '<div class="t3-row chartable" role="button" tabindex="0" data-sym="' + esc(sym) + '" data-nm="' + esc(g.name || sym) + '"'
           + ' data-px="' + esc(g.price) + '" data-chg="" title="' + esc(tip) + '">'
           + '<span class="t3-nm">' + esc(g.name || sym) + '</span>'
-          + '<span class="t3-x lo">' + esc(g.loLabel || '하단') + ' <b>' + price(g.lo, mkt) + '</b>' + esc(loGap) + '</span>'
-          + '<span class="t3-x hi">' + esc(g.hiLabel || '상단') + ' <b>' + price(g.hi, mkt) + '</b>' + esc(hiGap) + '</span>'
+          + '<span class="t3-x lo">' + esc(loLab) + ' <b>' + price(g.lo, mkt) + '</b>' + esc(loGap) + '</span>'
+          + '<span class="t3-x hi">' + esc(hiLab) + ' <b>' + price(g.hi, mkt) + '</b>' + esc(hiGap) + '</span>'
           + '</div>';
       });
       h += '</div>';
