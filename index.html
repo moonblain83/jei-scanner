@@ -1228,6 +1228,30 @@
   .tog[open]>summary{margin-bottom:4px}
   .togb{padding-top:2px}
   .tog .sec:first-child{margin-top:6px}
+  /* 접힘 요약 2줄(제목 + 실제 상태 배지) — 매매알림 접힘 2026-12-24 경량화 */
+  .tog>summary.tog2{flex-wrap:wrap;row-gap:6px}
+  .tog>summary.tog2 .ft{flex:1 1 calc(100% - 22px);white-space:normal;overflow:visible;line-height:1.35}
+  .tog>summary.tog2 .c3{order:9;margin-left:0}
+  .tog>summary.tog2 .fb{order:10;flex:0 1 auto;font-family:inherit;letter-spacing:-.02em;white-space:normal;line-height:1.35}
+  .alerts-zero{padding:14px 16px;font-size:12.5px;font-weight:700;color:var(--ink2);line-height:1.5}
+  .alerts-zero.hidden{display:none}
+
+  /* 종목 상세 '표시 전용' 참고 카드 접힘(기본 닫힘) — 2026-12-24 경량화 */
+  .cm-ref{margin-top:8px;border-radius:12px;background:var(--card);box-shadow:var(--shadow)}
+  .cm-ref>summary{list-style:none;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:9px 12px;cursor:pointer;font-size:11.5px;font-weight:800;color:var(--tx);line-height:1.4}
+  .cm-ref>summary::-webkit-details-marker{display:none}
+  .cm-ref>summary .cm-ref-t{white-space:nowrap}
+  .cm-ref>summary .cm-ref-b{font-family:var(--num);font-size:10.5px;font-weight:800;color:var(--ink2);background:var(--bg2);padding:2px 6px;border-radius:6px;white-space:nowrap}
+  .cm-ref>summary .c3{margin-left:auto;flex:none;font-size:10px;color:var(--ink4);transition:transform .2s}
+  .cm-ref[open]>summary .c3{transform:rotate(180deg)}
+  .cm-ref[open]>summary{border-bottom:1px solid var(--line)}
+  .cm-ref>summary .op-tag{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:6px;color:#6D28D9;background:var(--violet-dim);white-space:nowrap}
+  .cm-ref>summary .op-near{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:6px;color:#0B8A50;background:var(--green-dim);white-space:nowrap}
+  .cm-ref .cm-ref-body{padding:8px 10px 10px;display:flex;flex-direction:column;gap:6px}
+  .cm-ref .cm-ref-body>.cm-wrsi,.cm-ref .cm-ref-body>.cm-wma{margin-top:0;box-shadow:none;background:var(--bg2)}
+  .cm-ref.cm-ref-op{margin:12px 18px 0}
+  .cm-ref.cm-ref-op>.cm-op{margin:0;box-shadow:none;background:transparent;border-radius:0 0 14px 14px;padding:10px 12px}
+  .cm-ref.hidden{display:none}
 
   /* 보유 카드(장부 기준) — abp와 같은 골격, 다른 클래스로 카운트 분리 */
   .hld{padding:14px 16px;margin:9px 0;cursor:pointer}
@@ -1524,34 +1548,41 @@
     <div id="view-regime" class="pane">
       <div id="keySchedule"></div>
       <div id="regimeGuide" class="card rx-guide"></div>
+      <!-- ⚖️ 장세판정 체크리스트(시장 폭 1줄 포함) · 🚦 지수 신호등은 그대로 바로 보이게 유지 -->
       <div id="regimeCheck"></div>
-      <div id="regimeSentiment"></div>
-      <div id="regimeMacro"></div>
-      <div id="regimeLiquidity"></div>
-      <div id="regimeMacroGuard"></div>
       <div class="sec"><h2>🚦 지수 신호등</h2><span class="cnt" id="cRegime">0</span><span class="hint">상승 확률 · Breadth</span></div>
       <div id="marketNote" class="hidden"></div>
       <div id="regimeList"></div>
-      <div class="sec"><h2>📊 수급 4숫자</h2><span class="cnt" id="cFlow4">0</span><span class="hint">공매도 · DTC · P/C · IV</span></div>
-      <div id="flow4Body"></div>
-      <p class="note">
-        <b>수급 4숫자</b>는 급변일(±4% 이상)에 오른·내린 이유가 <b>실제 수요인지 기계적 수급인지</b> 가르는 네 숫자예요.
-        <b>공매도 비율</b> ≥10% · <b>Days to Cover</b> ≥3 · <b>풋/콜</b> ≥1.2 또는 ≤0.5 · <b>IV Rank</b> ≥70% 중
-        <b>2개 이상</b>이면 <b>‘기계적 수급 가중’</b>으로 표시합니다. 회색 <b>미확인</b>은 그 소스에서 받지 못한 값이라 비워 둔 거예요.
-      </p>
       <p class="note">
         상승 확률은 2018년부터의 지수 일봉(5·20·60·120일선 이격, RSI, MACD, 변동성 비율, 거래량 변화, 52주 고점 이격 등)으로
         <b>10거래일 뒤 +1% 이상 상승</b>을 맞히는 로지스틱 회귀 모델의 확률이에요. <b>2023~2026 워크포워드</b>는 해마다 직전 해 말까지의
         데이터로만 학습해 그해를 예측한 실제 성적입니다. 적중률이 50% 근처면 방향 예측력이 약하다는 뜻이니
         <b>60일선 추세·Breadth</b>와 함께 보세요. 매수 신호는 <b>확률 58% 이상 + 60일선 위</b>, 손절은 매수 전환가(없으면 현재가) <b>−3.5%</b>.
       </p>
-      <p class="note">
-        <b>🌊 글로벌 매크로 흐름</b>은 원/달러·달러인덱스·금·은·WTI·구리·비트코인·미10년물의 전일 대비입니다.
-        <b>💧 연준 순유동성</b>은 <b>Fed 자산 − TGA − ON RRP</b>로, 시장에 남는 달러 유동성의 크기예요.
-        <b>🧭 매크로 보강 4종</b>은 GORDON 금요지표에서 참고한 <b>10Y 실질금리(DFII10)</b>·<b>CCC 이하 스프레드(BAMLH0A3HYC)</b>·
-        <b>하이일드 스프레드(BAMLH0A0HYM2)</b>·<b>시카고 연은 금융여건지수(NFCI)</b>와 <b>연준 H.4.1 주간 변동</b>(Fed 자산·지준·TGA → Δ지준−ΔTGA)이에요.
-        모두 <b>1주 전 대비</b>이고, 빨강은 <b>긴축 압력</b>·초록은 <b>완화</b>입니다. NFCI는 음수일수록 완화이고 0 이상이면 긴축 경고예요.
-      </p>
+      <!-- 📊 보조 거시·수급 블록 6종은 '상세 거시·수급 지표' 하나로 묶어 기본 접힘 (2026-12-24 경량화 · 내용은 그대로) -->
+      <details class="tog" id="rxDetailFold">
+        <summary><span class="ft">📊 상세 거시·수급 지표</span><span class="fb">6개 지표</span><span class="c3">▾</span></summary>
+        <div class="togb">
+          <div id="regimeSentiment"></div>
+          <div id="regimeMacro"></div>
+          <div id="regimeLiquidity"></div>
+          <div id="regimeMacroGuard"></div>
+          <div class="sec"><h2>📊 수급 4숫자</h2><span class="cnt" id="cFlow4">0</span><span class="hint">공매도 · DTC · P/C · IV</span></div>
+          <div id="flow4Body"></div>
+          <p class="note">
+            <b>수급 4숫자</b>는 급변일(±4% 이상)에 오른·내린 이유가 <b>실제 수요인지 기계적 수급인지</b> 가르는 네 숫자예요.
+            <b>공매도 비율</b> ≥10% · <b>Days to Cover</b> ≥3 · <b>풋/콜</b> ≥1.2 또는 ≤0.5 · <b>IV Rank</b> ≥70% 중
+            <b>2개 이상</b>이면 <b>‘기계적 수급 가중’</b>으로 표시합니다. 회색 <b>미확인</b>은 그 소스에서 받지 못한 값이라 비워 둔 거예요.
+          </p>
+          <p class="note">
+            <b>🌊 글로벌 매크로 흐름</b>은 원/달러·달러인덱스·금·은·WTI·구리·비트코인·미10년물의 전일 대비입니다.
+            <b>💧 연준 순유동성</b>은 <b>Fed 자산 − TGA − ON RRP</b>로, 시장에 남는 달러 유동성의 크기예요.
+            <b>🧭 매크로 보강 4종</b>은 GORDON 금요지표에서 참고한 <b>10Y 실질금리(DFII10)</b>·<b>CCC 이하 스프레드(BAMLH0A3HYC)</b>·
+            <b>하이일드 스프레드(BAMLH0A0HYM2)</b>·<b>시카고 연은 금융여건지수(NFCI)</b>와 <b>연준 H.4.1 주간 변동</b>(Fed 자산·지준·TGA → Δ지준−ΔTGA)이에요.
+            모두 <b>1주 전 대비</b>이고, 빨강은 <b>긴축 압력</b>·초록은 <b>완화</b>입니다. NFCI는 음수일수록 완화이고 0 이상이면 긴축 경고예요.
+          </p>
+        </div>
+      </details>
     </div>
       </div>
     </details>
@@ -1573,8 +1604,9 @@
     <div id="ledgerPanel"></div>
     <div id="keepWatch"></div>
     <div id="williamWatch"></div>
-    <details class="tog">
-      <summary><span class="ft">🔔 가동 중인 매매알림</span><span class="fb" id="cAlerts">0개 전략</span><span class="c3">▾</span></summary>
+    <!-- 🔔 피클 개별 전략 알림은 모두 일시정지(티클이 실시간 담당) — 참고용 접힘, alerts가 0개면 한 줄 안내만 -->
+    <details class="tog" id="alertsFold">
+      <summary class="tog2"><span class="ft">🔔 실시간 타점·개별 전략 알림은 티클 담당</span><span class="fb" id="cAlerts">피클 개별 4개 일시정지 · 참고용</span><span class="c3">▾</span></summary>
       <div class="togb">
         <div id="alertList"></div>
         <p class="note">
@@ -1587,6 +1619,7 @@
         </p>
       </div>
     </details>
+    <div id="alertsZero" class="card alerts-zero hidden">🔔 실시간 타점·개별 전략 알림은 티클 담당 (정기 브리핑 13:05·17:05·22:35·00:35)</div>
   </section>
 
   <!-- ══ 3. 종목·차트 ══ -->
@@ -1721,8 +1754,14 @@
       </div>
       <div class="cm-earn hidden" id="cmEarn"></div>
       <div class="cm-es hidden" id="cmScore"></div>
-      <div class="cm-wrsi hidden" id="cmWrsi"></div>
-      <div class="cm-wma hidden" id="cmWma"></div>
+      <!-- 📊 주봉 참고(RSI · 5/20) — 표시 전용 · 기본 접힘 (2026-12-24 경량화 · 펼치면 기존 두 줄 그대로) -->
+      <details class="cm-ref" id="cmWkFold">
+        <summary><span class="cm-ref-t">📊 주봉 참고</span><span class="cm-ref-b" id="cmWkBadge">RSI — · 5/20 —</span><span class="c3">▾</span></summary>
+        <div class="cm-ref-body">
+          <div class="cm-wrsi hidden" id="cmWrsi"></div>
+          <div class="cm-wma hidden" id="cmWma"></div>
+        </div>
+      </details>
       <div class="cm-tabs" id="cmTabs">
         <button type="button" data-dt="chart" aria-pressed="true">차트·자리</button>
         <button type="button" data-dt="past" aria-pressed="false">닮은 과거</button>
@@ -1730,7 +1769,11 @@
       </div>
     </div>
     <div class="cm-body">
-      <div class="cm-op hidden" id="cmOp"></div>
+      <!-- 🃏 원펀치 0.875 참고 레벨 — 표시 전용 · 기본 접힘 (2026-12-24 경량화 · 펼치면 기존 블록 그대로) -->
+      <details class="cm-ref cm-ref-op" id="cmOpFold">
+        <summary><span class="cm-ref-t">🃏 원펀치 참고 레벨</span><span class="op-tag">표시 전용</span><span class="cm-ref-b" id="cmOpBadge"></span><span class="c3">▾</span></summary>
+        <div class="cm-op hidden" id="cmOp"></div>
+      </details>
       <div class="cm-pane on" id="dp-chart">
         <div class="cm-tf">
           <span class="cm-indl">봉</span>
@@ -2115,6 +2158,22 @@
     el.className = 'cm-wma ' + (bull ? 'bull' : (flat ? 'flat' : 'bear'));
   }
 
+  /* 종목 상세 상단 '📊 주봉 참고' 접힘 요약(핵심 배지 한 줄) — 2026-12-24 경량화 */
+  function renderWeeklyRefSum(sym){
+    var f = $('#cmWkFold');
+    if(f) f.open = false;
+    var b = $('#cmWkBadge');
+    if(!b) return;
+    var v = weeklyRsiOf(sym), o = weeklyMaOf(sym);
+    var rsi = (v == null) ? 'RSI —' : ('RSI ' + num(v, 1) + (v >= 70 ? ' ⚠️' : ''));
+    var ma = '5/20 —';
+    if(o){
+      var g = wmaGapTxt(o);
+      ma = '5/20 ' + wmaWord(o) + (g ? ' ' + g : '');
+    }
+    b.textContent = rsi + ' · ' + ma;
+  }
+
   /* ── 🃏 원펀치 0.875 참고 레벨 — 표시 전용(새 알림·실전 픽 주문표 승격 없음 · 2026-12-20 승인) ──
      DATA.onePunch[symbol] = {anchorL, highH, lv0875, lv0625, lv025, near0875, cutoffType, ...} | 없음
      0.875 = L + 0.125(H−L) 참고가 · 손절 L · 0.625(1차) · 0.25(2차) */
@@ -2146,8 +2205,13 @@
   function renderOnePunch(sym){
     var el = $('#cmOp');
     if(!el) return;
+    var fold = $('#cmOpFold');
     var o = onePunchOf(sym);
-    if(!o){ el.className = 'cm-op hidden'; el.innerHTML = ''; return; }
+    if(!o){
+      el.className = 'cm-op hidden'; el.innerHTML = '';
+      if(fold) fold.className = 'cm-ref cm-ref-op hidden';
+      return;
+    }
     var mkt = o.market || (String(sym || '').match(/\.(KS|KQ)$/) ? 'KR' : 'US');
     var dist = (o.dist0875Pct != null && !isNaN(o.dist0875Pct))
       ? ((o.dist0875Pct > 0 ? '+' : '') + num(o.dist0875Pct, 1) + '%') : '—';
@@ -2169,6 +2233,10 @@
       + '</div>'
       + '<div class="op-sub">표시 전용 · 새 알림·주문표 아님 — 0.875는 최대 60거래일 지정가 대기 참고, L 이탈 시 무효</div>';
     el.className = 'cm-op';
+    /* 🃏 표시 전용 접힘(기본 닫힘) — 요약엔 0.875 참고가만 */
+    if(fold){ fold.className = 'cm-ref cm-ref-op'; fold.open = false; }
+    var ob = $('#cmOpBadge');
+    if(ob) ob.textContent = '0.875 ' + opPx(o.lv0875, mkt);
   }
 
   /* ── 🎯 100점 진입 점수 — signals · 주문표 pick · 스캔 카드에 붙는 entryScore/entryGrade/entryBreakdown ──
@@ -3787,6 +3855,7 @@
     renderEntryScore(t.sym);
     renderWeeklyRsi(t.sym);
     renderWeeklyMa(t.sym);
+    renderWeeklyRefSum(t.sym);
     renderOnePunch(t.sym);
     renderDetail(t.sym);
     $$('#cmIndSeg button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-i') === cmIndi)); });
@@ -4912,7 +4981,11 @@
     $$('#alertList .shead').forEach(function(h){
       h.addEventListener('click', function(){ h.parentNode.classList.toggle('open'); });
     });
-    $('#cAlerts').textContent = list.length + '개 전략';
+    $('#cAlerts').textContent = list.length ? ('피클 개별 ' + list.length + '개 일시정지 · 참고용') : '티클 담당';
+    /* 🔔 피클 개별 전략이 0개면 빈 접힘 대신 한 줄 안내만 — 2026-12-24 경량화 */
+    var aFold = $('#alertsFold'), aZero = $('#alertsZero');
+    if(aFold) aFold.classList.toggle('hidden', !list.length);
+    if(aZero) aZero.classList.toggle('hidden', list.length > 0);
     var sigN = ((DATA && DATA.alertBoard && DATA.alertBoard.signals) || []).length;
     $('#nAlerts').textContent = sigN;
     renderKeepWatch();
