@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-23T17:03:22+09:00",
+ "updated_at": "2026-12-23T22:39:14+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
- "count": 106,
+ "count": 109,
  "items": [
   {
    "symbol": "491000.KQ",
@@ -11,11 +11,37 @@
    "market": "KOSDAQ",
    "detected_date": "2026-12-23",
    "close": 30550.0,
-   "vol_ratio": 5.9,
-   "tv_ratio": 3.9,
+   "vol_ratio": 6.1,
+   "tv_ratio": 4.0,
    "above_ma20": false,
    "first_seen": "2026-12-23T12:58:31+09:00",
-   "updated_at": "2026-12-23T17:03:22+09:00",
+   "updated_at": "2026-12-23T22:39:14+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "127120.KQ",
+   "name": "제이에스링크",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-23",
+   "close": 27500.0,
+   "vol_ratio": 4.2,
+   "tv_ratio": 5.3,
+   "above_ma20": true,
+   "first_seen": "2026-12-23T22:39:14+09:00",
+   "updated_at": "2026-12-23T22:39:14+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "103590.KS",
+   "name": "일진전기",
+   "market": "KOSPI",
+   "detected_date": "2026-12-23",
+   "close": 62400.0,
+   "vol_ratio": 3.2,
+   "tv_ratio": 3.2,
+   "above_ma20": true,
+   "first_seen": "2026-12-23T22:39:14+09:00",
+   "updated_at": "2026-12-23T22:39:14+09:00",
    "surge_days": 1
   },
   {
@@ -24,11 +50,11 @@
    "market": "KOSDAQ",
    "detected_date": "2026-12-23",
    "close": 46950.0,
-   "vol_ratio": 3.8,
-   "tv_ratio": 4.6,
+   "vol_ratio": 3.9,
+   "tv_ratio": 4.7,
    "above_ma20": true,
    "first_seen": "2026-12-23T08:42:41+09:00",
-   "updated_at": "2026-12-23T17:03:22+09:00",
+   "updated_at": "2026-12-23T22:39:14+09:00",
    "surge_days": 1
   },
   {
@@ -37,11 +63,24 @@
    "market": "KOSPI",
    "detected_date": "2026-12-23",
    "close": 84000.0,
-   "vol_ratio": 3.2,
-   "tv_ratio": 3.5,
+   "vol_ratio": 3.7,
+   "tv_ratio": 4.1,
    "above_ma20": true,
    "first_seen": "2026-12-23T17:03:22+09:00",
-   "updated_at": "2026-12-23T17:03:22+09:00",
+   "updated_at": "2026-12-23T22:39:14+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "038500.KQ",
+   "name": "삼표시멘트",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-23",
+   "close": 7360.0,
+   "vol_ratio": 19.6,
+   "tv_ratio": 25.1,
+   "above_ma20": true,
+   "first_seen": "2026-12-23T22:39:14+09:00",
+   "updated_at": "2026-12-23T22:39:14+09:00",
    "surge_days": 1
   },
   {
@@ -50,11 +89,11 @@
    "market": "KOSPI",
    "detected_date": "2026-12-23",
    "close": 1070000.0,
-   "vol_ratio": 3.2,
-   "tv_ratio": 3.6,
+   "vol_ratio": 3.3,
+   "tv_ratio": 3.8,
    "above_ma20": true,
    "first_seen": "2026-12-23T17:03:22+09:00",
-   "updated_at": "2026-12-23T17:03:22+09:00",
+   "updated_at": "2026-12-23T22:39:14+09:00",
    "surge_days": 1
   },
   {
@@ -80,7 +119,7 @@
    "tv_ratio": 11.0,
    "above_ma20": true,
    "first_seen": "2026-12-22T08:39:06+09:00",
-   "updated_at": "2026-12-23T17:03:22+09:00",
+   "updated_at": "2026-12-23T22:39:14+09:00",
    "surge_days": 1
   },
   {
