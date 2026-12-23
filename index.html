@@ -1236,6 +1236,30 @@
   .alerts-zero{padding:14px 16px;font-size:12.5px;font-weight:700;color:var(--ink2);line-height:1.5}
   .alerts-zero.hidden{display:none}
 
+  /* ⚡ 한눈에 맨 위 3초 확인 구역(보유 손절·익절선 + 오늘 3/3 후보) — 2026-12-24 */
+  .t3{padding:12px 14px 11px;margin:0 0 8px}
+  .t3-h{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .t3-t{font-size:12.5px;font-weight:800;letter-spacing:-.03em;color:var(--tx)}
+  .t3-n{font-family:var(--num);font-size:10px;font-weight:800;color:var(--ink3);background:var(--bg2);padding:2px 6px;border-radius:6px}
+  .t3-hint{margin-left:auto;font-size:9.5px;font-weight:700;color:var(--ink3);white-space:nowrap}
+  .t3-row{display:flex;align-items:baseline;gap:6px;padding:5px 0 0;margin-top:4px;border-top:1px dashed var(--line);font-size:10.5px;font-weight:700;color:var(--ink3);line-height:1.4;cursor:pointer}
+  .t3-h+.t3-row{border-top:0;margin-top:2px}
+  .t3-nm{flex:0 0 56px;font-size:11px;font-weight:800;color:var(--tx);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .t3-x{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .t3-x b{font-family:var(--num);font-weight:800}
+  .t3-x.lo b{color:var(--red)}
+  .t3-x.hi b{color:var(--green)}
+  .t3-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .t3-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:8px;background:var(--bg2);font-size:10.5px;font-weight:800;color:var(--ink2);cursor:pointer;line-height:1.35;white-space:nowrap}
+  .t3-chip b{font-family:var(--num);color:var(--ink3);font-weight:800}
+  .t3-chip i{font-style:normal;font-size:9px;font-weight:800;color:#0B5FBF;background:#fff;padding:1px 4px;border-radius:4px}
+  .t3-chip.pick{background:var(--cyan-dim);color:var(--tx)}
+  .t3-chip.ga{box-shadow:inset 0 0 0 1px rgba(49,130,246,.35)}
+  .t3-chip.gp{opacity:.62}
+  .t3-ft{margin-top:7px;text-align:right}
+  .t3-more{font-family:inherit;border:0;background:transparent;color:var(--cyan);font-size:10.5px;font-weight:800;cursor:pointer;padding:2px 0}
+  .t3-note{font-size:10.5px;font-weight:700;color:var(--ink3);margin-top:6px;line-height:1.45}
+
   /* 종목 상세 '표시 전용' 참고 카드 접힘(기본 닫힘) — 2026-12-24 경량화 */
   .cm-ref{margin-top:8px;border-radius:12px;background:var(--card);box-shadow:var(--shadow)}
   .cm-ref>summary{list-style:none;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:9px 12px;cursor:pointer;font-size:11.5px;font-weight:800;color:var(--tx);line-height:1.4}
@@ -1519,6 +1543,8 @@
 
   <!-- ══ 1. 한눈에 ══ -->
   <section class="view on" id="view-home" data-tab="home">
+    <!-- ⚡ 3초 확인 구역 — 보유 익절·손절선 + 오늘 5분봉 3/3 진입 후보 (renderHomeTop3 · 2026-12-24) -->
+    <div id="homeTop3"></div>
     <!-- 🚦 D1 일간 판정 신호등 한 줄 — 기존 최신 데이터만으로 계산 · 새 알림 없음(실시간 타점은 티클) -->
     <div id="homeD1"></div>
     <!-- 🧯 급변·FUD 배너 — 지수 ±3% · VIX +20% · 비상 스위치에서만 켜진다(평시엔 아래 접힘 한 줄) -->
@@ -6000,8 +6026,107 @@
     box.innerHTML = h;
   }
 
+  /* ⚡ 한눈에 맨 위 3초 확인 구역 — 📌 보유 익절·손절선 + 🎯 오늘 5분봉 3/3 진입 후보 (2026-12-24 승인)
+     · latest.json에 이미 있는 값만 요약: DATA.holdGauges(기준선·현재가 대비 %) · alertBoard.signals(m5.score=3) · orderBoard.picks(실전 픽)
+     · 새 계산·새 알림 없음. 5분봉 값은 마지막 완성봉 기준(bar_time 표시) */
+  function renderHomeTop3(){
+    var box = $('#homeTop3');
+    if(!box) return;
+    var d = DATA || {};
+    var hg = d.holdGauges || {};
+    var ab = d.alertBoard || {}, ob = ab.orderBoard || {};
+    var picks = (ob.picks || []).filter(function(p){ return p && p.symbol; });
+    var pickSym = {}; picks.forEach(function(p){ pickSym[p.symbol] = 1; });
+    var sigs3 = (ab.signals || []).filter(function(s){
+      return s && s.symbol && (s.m5_score === 3 || (s.m5 && s.m5.score === 3));
+    });
+    sigs3.sort(function(a, b){
+      var d1 = (Number(b.entryScore) || 0) - (Number(a.entryScore) || 0);
+      if(d1) return d1;
+      return (Number(b.dup) || 0) - (Number(a.dup) || 0);
+    });
+    var h = '';
+
+    /* ① 📌 보유 익절·손절선 — holdGauges(장부 보유 기준선) */
+    var hsyms = Object.keys(hg).filter(function(sym){
+      var g = hg[sym];
+      return g && g.price != null && g.lo != null && g.hi != null;
+    });
+    if(hsyms.length){
+      h += '<div class="card t3"><div class="t3-h"><span class="t3-t">📌 보유 익절·손절선</span>'
+        + '<span class="t3-n">' + hsyms.length + '종목</span><span class="t3-hint">현재가 대비</span></div>';
+      hsyms.forEach(function(sym){
+        var g = hg[sym];
+        var mkt = g.market || (/\.(KS|KQ)$/.test(String(sym)) ? 'KR' : 'US');
+        var loGap = (g.toLoPct != null) ? ' ' + sdNum(g.toLoPct, 1) + '%' : '';
+        var hiGap = (g.toHiPct != null) ? ' ' + sdNum(g.toHiPct, 1) + '%' : '';
+        var tip = (g.name || sym) + ' · 현재 ' + price(g.price, mkt)
+          + ' · ' + (g.loLabel || '하단') + ' ' + price(g.lo, mkt) + (loGap ? ' (현재가 대비 ' + loGap.trim() + ')' : '')
+          + ' · ' + (g.hiLabel || '상단') + ' ' + price(g.hi, mkt) + (hiGap ? ' (현재가 대비 ' + hiGap.trim() + ')' : '')
+          + (g.hi2 != null ? ' · ' + (g.hi2Label || '2차 익절') + ' ' + price(g.hi2, mkt) : '')
+          + (g.note ? ' · ' + g.note : '');
+        h += '<div class="t3-row chartable" role="button" tabindex="0" data-sym="' + esc(sym) + '" data-nm="' + esc(g.name || sym) + '"'
+          + ' data-px="' + esc(g.price) + '" data-chg="" title="' + esc(tip) + '">'
+          + '<span class="t3-nm">' + esc(g.name || sym) + '</span>'
+          + '<span class="t3-x lo">' + esc(g.loLabel || '하단') + ' <b>' + price(g.lo, mkt) + '</b>' + esc(loGap) + '</span>'
+          + '<span class="t3-x hi">' + esc(g.hiLabel || '상단') + ' <b>' + price(g.hi, mkt) + '</b>' + esc(hiGap) + '</span>'
+          + '</div>';
+      });
+      h += '</div>';
+    }
+
+    /* ② 🎯 오늘 3/3 진입 후보 — alertBoard.signals의 5분봉 3조건 3/3 */
+    if(sigs3.length){
+      var bt = [];
+      sigs3.forEach(function(s){ var t = s.m5 && s.m5.bar_time; if(t && bt.indexOf(t) < 0) bt.push(t); });
+      h += '<div class="card t3"><div class="t3-h"><span class="t3-t">🎯 오늘 3/3 진입 후보</span>'
+        + '<span class="t3-n">' + sigs3.length + '종목</span>'
+        + (bt.length ? '<span class="t3-hint">5분봉 ' + esc(bt.join(' / ')) + '</span>' : '')
+        + '</div><div class="t3-chips">';
+      sigs3.forEach(function(s){
+        var mkt = s.market || (/\.(KS|KQ)$/.test(String(s.symbol)) ? 'KR' : 'US');
+        var isPick = !!pickSym[s.symbol];
+        var sc = (s.entryScore != null) ? num(s.entryScore, 0) + '점' : '';
+        var gword = (s.entryGrade === 'A' || s.entryGrade === 'B') ? s.entryGrade + '급' : (s.entryGrade === 'PASS' ? '패스' : '');
+        var gcls = (s.entryGrade === 'A') ? ' ga' : ((s.entryGrade === 'PASS') ? ' gp' : '');
+        var strat = (s.strategies || []).map(function(x){ return x.label; }).join('·');
+        var tip = s.name + ' · 5분봉 3/3' + (s.m5 && s.m5.bar_time ? ' (' + s.m5.bar_time + ')' : '')
+          + (sc ? ' · 진입 점수 ' + sc + (gword ? ' (' + gword + ')' : '') : '')
+          + (strat ? ' · ' + strat : '') + (isPick ? ' · 🌟 실전 픽 주문표' : '')
+          + ' · ' + price(s.price, mkt);
+        h += '<span class="t3-chip chartable' + (isPick ? ' pick' : '') + gcls + '" role="button" tabindex="0" data-sym="' + esc(s.symbol) + '" data-nm="' + esc(s.name) + '"'
+          + ' data-px="' + (s.price != null ? esc(s.price) : '') + '" data-chg="' + (s.chg != null ? esc(s.chg) : '') + '" title="' + esc(tip) + '">'
+          + esc(s.name) + (isPick ? ' <i>실전픽</i>' : '') + (sc ? ' <b>' + esc(sc) + '</b>' : '') + '</span>';
+      });
+      h += '</div><div class="t3-ft"><button class="t3-more" id="t3More" type="button">매매알림에서 3/3 전체 보기 →</button></div></div>';
+    } else {
+      /* 5분봉 3/3 후보가 없으면 — 실전 픽(있으면) 또는 없다는 사실만 (지어내지 않음) */
+      h += '<div class="card t3"><div class="t3-h"><span class="t3-t">🎯 오늘 3/3 진입 후보</span><span class="t3-n">0종목</span></div>';
+      if(picks.length){
+        h += '<div class="t3-chips">';
+        picks.forEach(function(p){
+          h += '<span class="t3-chip chartable pick" role="button" tabindex="0" data-sym="' + esc(p.symbol) + '" data-nm="' + esc(p.name) + '"'
+            + ' data-px="' + (p.price != null ? esc(p.price) : '') + '" data-chg="' + (p.chg != null ? esc(p.chg) : '') + '"'
+            + ' title="' + esc(p.name + ' · 실전 픽 주문표' + (p.entry_label ? ' · 매수 ' + p.entry_label : '')) + '">'
+            + esc(p.name) + ' <i>실전픽</i>' + (p.entryScore != null ? ' <b>' + num(p.entryScore, 0) + '점</b>' : '') + '</span>';
+        });
+        h += '</div><div class="t3-note">지금 5분봉 3/3 후보는 없고, 아래 실전 픽 주문표만 있습니다.</div>';
+      }else{
+        h += '<div class="t3-note">지금은 5분봉 3/3 후보도 실전 픽도 없어요 — 관망.</div>';
+      }
+      h += '</div>';
+    }
+
+    box.innerHTML = h;
+    var more = $('#t3More');
+    if(more) more.addEventListener('click', function(){
+      AB.filter = 'm3'; AB.more = false; setView('alerts'); renderAlertBoard();
+    });
+  }
+
   function renderHome(){
     var d = DATA || {};
+    renderHomeTop3();
     renderDailyVerdict();
     renderThemeTop();
     renderSectorGauge();
