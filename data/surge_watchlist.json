@@ -1,10 +1,24 @@
 {
  "schema": 1,
- "updated_at": "2026-12-23T22:39:14+09:00",
+ "updated_at": "2026-12-23T23:59:06+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
  "count": 109,
  "items": [
+  {
+   "symbol": "KBR",
+   "name": "KBR",
+   "market": "US",
+   "detected_date": "2026-12-23",
+   "close": 35.78,
+   "vol_ratio": 10.9,
+   "tv_ratio": 11.0,
+   "above_ma20": true,
+   "first_seen": "2026-12-22T08:39:06+09:00",
+   "updated_at": "2026-12-23T23:59:06+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-22"
+  },
   {
    "symbol": "491000.KQ",
    "name": "리브스메드",
@@ -15,7 +29,7 @@
    "tv_ratio": 4.0,
    "above_ma20": false,
    "first_seen": "2026-12-23T12:58:31+09:00",
-   "updated_at": "2026-12-23T22:39:14+09:00",
+   "updated_at": "2026-12-23T23:59:06+09:00",
    "surge_days": 1
   },
   {
@@ -28,7 +42,7 @@
    "tv_ratio": 5.3,
    "above_ma20": true,
    "first_seen": "2026-12-23T22:39:14+09:00",
-   "updated_at": "2026-12-23T22:39:14+09:00",
+   "updated_at": "2026-12-23T23:59:06+09:00",
    "surge_days": 1
   },
   {
@@ -41,7 +55,7 @@
    "tv_ratio": 3.2,
    "above_ma20": true,
    "first_seen": "2026-12-23T22:39:14+09:00",
-   "updated_at": "2026-12-23T22:39:14+09:00",
+   "updated_at": "2026-12-23T23:59:06+09:00",
    "surge_days": 1
   },
   {
@@ -54,7 +68,7 @@
    "tv_ratio": 4.7,
    "above_ma20": true,
    "first_seen": "2026-12-23T08:42:41+09:00",
-   "updated_at": "2026-12-23T22:39:14+09:00",
+   "updated_at": "2026-12-23T23:59:06+09:00",
    "surge_days": 1
   },
   {
@@ -67,7 +81,7 @@
    "tv_ratio": 4.1,
    "above_ma20": true,
    "first_seen": "2026-12-23T17:03:22+09:00",
-   "updated_at": "2026-12-23T22:39:14+09:00",
+   "updated_at": "2026-12-23T23:59:06+09:00",
    "surge_days": 1
   },
   {
@@ -80,7 +94,7 @@
    "tv_ratio": 25.1,
    "above_ma20": true,
    "first_seen": "2026-12-23T22:39:14+09:00",
-   "updated_at": "2026-12-23T22:39:14+09:00",
+   "updated_at": "2026-12-23T23:59:06+09:00",
    "surge_days": 1
   },
   {
@@ -93,7 +107,7 @@
    "tv_ratio": 3.8,
    "above_ma20": true,
    "first_seen": "2026-12-23T17:03:22+09:00",
-   "updated_at": "2026-12-23T22:39:14+09:00",
+   "updated_at": "2026-12-23T23:59:06+09:00",
    "surge_days": 1
   },
   {
@@ -107,19 +121,6 @@
    "above_ma20": true,
    "first_seen": "2026-12-23T08:42:41+09:00",
    "updated_at": "2026-12-23T08:42:41+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "KBR",
-   "name": "KBR",
-   "market": "US",
-   "detected_date": "2026-12-22",
-   "close": 35.78,
-   "vol_ratio": 10.9,
-   "tv_ratio": 11.0,
-   "above_ma20": true,
-   "first_seen": "2026-12-22T08:39:06+09:00",
-   "updated_at": "2026-12-23T22:39:14+09:00",
    "surge_days": 1
   },
   {

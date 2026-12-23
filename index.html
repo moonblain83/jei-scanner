@@ -697,6 +697,18 @@
   .rchk-det b{color:var(--ink2);font-weight:800}
   .rchk-cri{margin-top:2px;padding-left:19px;font-size:9px;font-weight:600;color:var(--ink3);line-height:1.4;word-break:keep-all}
   .rchk-ft{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line2);font-size:9.5px;font-weight:600;color:var(--ink3);line-height:1.55;word-break:keep-all}
+  /* 📊 시장 폭(breadth) 한 줄 — 관찰용 · 알림 없음 (2026-12-23) */
+  .rchk-breadth{margin-top:7px;padding:7px 9px;border-radius:10px;background:var(--cyan-dim);font-size:10.5px;font-weight:700;color:var(--ink2);line-height:1.6;word-break:keep-all}
+  .rchk-breadth b{color:var(--ink);font-weight:800}
+  .rchk-breadth em{font-style:normal;color:var(--ink3);font-family:var(--num);font-weight:700}
+  .rchk-breadth i{font-style:normal;color:var(--ink4);margin:0 3px}
+  /* 📊 실적 복기 3칸 (행담소 책 p65 · 수동 기록 안내) */
+  .erj{margin-top:10px;padding:13px}
+  .erj-hd{font-size:12px;font-weight:800;color:var(--ink2);letter-spacing:-.02em}
+  .erj-list{margin-top:8px;display:grid;gap:6px}
+  .erj-it{display:flex;gap:7px;font-size:11.5px;font-weight:700;color:var(--ink);line-height:1.5;word-break:keep-all}
+  .erj-n{flex:none;width:17px;height:17px;border-radius:50%;background:var(--cyan-dim);color:var(--cyan);font-family:var(--num);font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+  .erj-ft{margin-top:8px;font-size:9.5px;font-weight:600;color:var(--ink3);line-height:1.5;word-break:keep-all}
 
   /* 📅 이번 주 핵심 일정 (🚦 지수 신호등 안 · KST 오늘~+7일 2~4건 자동 표시 · 관찰 전용 · 알림 없음) */
   .ksch{margin:0 0 10px;padding:13px 14px;background:linear-gradient(180deg,#F3F8FF,#fff 55%)}
@@ -2925,6 +2937,26 @@
       + '<span class="rchk-c na">미수집 ' + num(ct.na || 0, 0) + '</span>'
       + '</span></div>';
     if(st.text) h += '<div class="rchk-text">' + esc(st.text) + '</div>';
+    /* 📊 시장 폭 — 당일 스캔 유니버스 일봉에서 상승 종목 비율·50일선 위 비율 (관찰용 1줄 · 알림 없음) */
+    var mbd = (DATA && DATA.marketBreadth) || null;
+    var mbm = (mbd && mbd.markets) || {};
+    var brSegs = ['KR', 'US'].map(function(k){
+      var m = mbm[k];
+      if(!m || !m.n || m.upPct == null) return '';
+      var fl = m.flag || (k === 'KR' ? '🇰🇷' : '🇺🇸');
+      var nm = (m.name || (k === 'KR' ? '국장' : '미장'));
+      var seg = '<b>' + esc(fl + ' ' + nm) + '</b> 상승 ' + num(m.upPct, 1) + '% <em>('
+        + num(m.up, 0) + '/' + num(m.n, 0) + '종목)</em>';
+      if(m.above50Pct != null){
+        seg += ' · 50일선 위 ' + num(m.above50Pct, 1) + '%';
+        if(m.above50N != null && m.above50N !== m.n) seg += ' <em>(' + num(m.above50, 0) + '/' + num(m.above50N, 0) + ')</em>';
+      }
+      return seg;
+    }).filter(Boolean);
+    if(brSegs.length){
+      h += '<div class="rchk-breadth" title="' + esc((mbd && mbd.rule) || '') + '">📊 시장 폭 — '
+        + brSegs.join(' <i>|</i> ') + '</div>';
+    }
     if(sc.label){
       h += '<div class="rchk-scn">시나리오 <b>' + esc(sc.label) + '</b>' + (sc.text ? ' — ' + esc(sc.text) : '') + '</div>';
     }
@@ -5244,6 +5276,15 @@
       if(j.note) h += '<p class="note">'+j.note+'</p>';
       h += '<p class="note">판정은 결과가 아니라 근거로 붙입니다 — <b>판단 ✓</b> 근거대로 집행 · <b>운</b> 근거와 결과가 어긋남 · <b>보류</b> 기록이 모자라 판정하지 않음. '+
         '감정·청산 사유가 비어 있는 건은 <b>기록 전</b>으로 남깁니다.</p>';
+      /* 📊 실적 복기 3칸 — 행담소 『거인의 어깨에 올라타는 방법』 p65 · 수동 기록 안내 (알림 없음) */
+      var erj = j.earningsReview || null;
+      if(erj && (erj.items || []).length){
+        h += '<div class="card erj"><div class="erj-hd">📊 ' + esc(erj.title || '실적 복기 3칸') + '</div>'
+          + '<div class="erj-list">' + erj.items.map(function(x, i){
+              return '<div class="erj-it"><span class="erj-n">' + (i + 1) + '</span><span>' + esc(x) + '</span></div>';
+            }).join('') + '</div>'
+          + (erj.note ? '<div class="erj-ft">' + esc(erj.note) + '</div>' : '') + '</div>';
+      }
     }
     /* 🗓️ 청백 1억 분할은 아직 현금흐름이 없다 — MWR 대기 상태로 구분 */
     if(bk && bk.realized && bk.realized.note && bk.realized.outsideJournal){
