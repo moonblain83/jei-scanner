@@ -1,10 +1,51 @@
 {
  "schema": 1,
- "updated_at": "2026-12-24T00:33:51+09:00",
+ "updated_at": "2026-12-24T13:08:54+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
- "count": 93,
+ "count": 94,
  "items": [
+  {
+   "symbol": "229640.KS",
+   "name": "LS에코에너지",
+   "market": "KOSPI",
+   "detected_date": "2026-12-24",
+   "close": 44550.0,
+   "vol_ratio": 3.5,
+   "tv_ratio": 3.5,
+   "above_ma20": true,
+   "first_seen": "2026-12-24T13:08:54+09:00",
+   "updated_at": "2026-12-24T13:08:54+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "038500.KQ",
+   "name": "삼표시멘트",
+   "market": "KOSDAQ",
+   "detected_date": "2026-12-24",
+   "close": 7150.0,
+   "vol_ratio": 3.1,
+   "tv_ratio": 3.4,
+   "above_ma20": true,
+   "first_seen": "2026-12-23T22:39:14+09:00",
+   "updated_at": "2026-12-24T13:08:54+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-23"
+  },
+  {
+   "symbol": "MP",
+   "name": "MP Materials",
+   "market": "US",
+   "detected_date": "2026-12-23",
+   "close": 40.83,
+   "vol_ratio": 4.9,
+   "tv_ratio": 5.5,
+   "above_ma20": true,
+   "first_seen": "2026-12-23T08:42:41+09:00",
+   "updated_at": "2026-12-24T13:08:54+09:00",
+   "surge_days": 1,
+   "prev_detected_date": "2026-12-22"
+  },
   {
    "symbol": "KBR",
    "name": "KBR",
@@ -99,19 +140,6 @@
    "prev_detected_date": "2026-12-22"
   },
   {
-   "symbol": "038500.KQ",
-   "name": "삼표시멘트",
-   "market": "KOSDAQ",
-   "detected_date": "2026-12-23",
-   "close": 7360.0,
-   "vol_ratio": 19.6,
-   "tv_ratio": 25.1,
-   "above_ma20": true,
-   "first_seen": "2026-12-23T22:39:14+09:00",
-   "updated_at": "2026-12-23T23:59:06+09:00",
-   "surge_days": 1
-  },
-  {
    "symbol": "010130.KS",
    "name": "고려아연",
    "market": "KOSPI",
@@ -122,19 +150,6 @@
    "above_ma20": true,
    "first_seen": "2026-12-23T17:03:22+09:00",
    "updated_at": "2026-12-23T23:59:06+09:00",
-   "surge_days": 1
-  },
-  {
-   "symbol": "MP",
-   "name": "MP Materials",
-   "market": "US",
-   "detected_date": "2026-12-22",
-   "close": 40.83,
-   "vol_ratio": 4.9,
-   "tv_ratio": 5.5,
-   "above_ma20": true,
-   "first_seen": "2026-12-23T08:42:41+09:00",
-   "updated_at": "2026-12-23T08:42:41+09:00",
    "surge_days": 1
   },
   {
