@@ -300,6 +300,32 @@
   .cm-es .es-b.b{color:#B45309}
   .cm-es .es-b.p{color:var(--ink3)}
   .cm-es .es-d{color:var(--ink3);font-weight:600}
+  /* ⚡ 종목별 3초 판단 + 계획가 vs 현재가 손익비 카드 (상세 상단) */
+  .cm-vd{padding:12px 18px 0}
+  .vd-card{border-radius:16px;background:var(--card);box-shadow:var(--shadow);padding:11px 12px 10px;border-left:3px solid var(--ink4)}
+  .vd-card.t-go{border-left-color:#0B8A50}
+  .vd-card.t-buy{border-left-color:#3182F6}
+  .vd-card.t-wait{border-left-color:#F59E0B}
+  .vd-card.t-chase{border-left-color:#F04452}
+  .vd-card.t-na{border-left-color:var(--line2)}
+  .vd-top{display:flex;gap:8px;align-items:flex-start}
+  .vd-main{flex:1;min-width:0}
+  .vd-lab{font-size:9.5px;font-weight:800;color:var(--ink3);letter-spacing:.02em}
+  .vd-v{font-size:16px;font-weight:800;letter-spacing:-.04em;line-height:1.25;margin-top:1px;word-break:keep-all}
+  .vd-card.t-go .vd-v{color:#0B8A50}
+  .vd-card.t-buy .vd-v{color:#1B64DA}
+  .vd-card.t-wait .vd-v{color:#B45309}
+  .vd-card.t-chase .vd-v{color:#D92D20}
+  .vd-card.t-na .vd-v{color:var(--ink3)}
+  .vd-sub{font-size:10px;font-weight:700;color:var(--ink3);margin-top:3px;line-height:1.45;word-break:keep-all}
+  .vd-rr{flex:none;display:flex;flex-direction:column;gap:3px;align-items:flex-end}
+  .vd-rr-row{display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+  .vd-rr-row span{font-size:9px;font-weight:800;color:var(--ink3)}
+  .vd-rr-row b{font-family:var(--num);font-size:12.5px;font-weight:800;letter-spacing:-.02em}
+  .vd-rr-row b.ok{color:#0B8A50}
+  .vd-rr-row b.no{color:var(--ink3)}
+  .vd-foot{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line2);font-size:9.5px;font-weight:700;color:var(--ink3);line-height:1.5;word-break:keep-all}
+  .vd-foot b{font-family:var(--num);font-weight:800;color:var(--ink2)}
   .cm-earn{margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:700;color:var(--ink2);line-height:1.45}
   .cm-earn.hidden{display:none}
   .cm-earn .er1{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
@@ -744,6 +770,19 @@
   .fng-scale{display:flex;justify-content:space-between;margin-top:5px;font-family:var(--num);font-size:8.5px;color:var(--ink3);font-weight:700}
   .fng-spark{margin-top:8px;height:28px}
   .fng-spark svg{display:block;width:100%;height:28px}
+  /* 공포탐욕 전일·1주·1개월·1년 비교 칩 + 30일 막대 (2026-12-25) */
+  .fng-cmp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+  .fng-c{padding:7px 5px;border-radius:11px;background:var(--bg2);text-align:center;min-width:0}
+  .fng-c-l{display:block;font-size:9px;font-weight:800;color:var(--ink3);white-space:nowrap}
+  .fng-c-n{display:block;font-family:var(--num);font-size:15px;font-weight:800;letter-spacing:-.03em;margin-top:1px;line-height:1.2}
+  .fng-c-n.fear{color:var(--cyan)} .fng-c-n.greed{color:var(--red)} .fng-c-n.mid{color:#B45309}
+  .fng-c-z{display:block;font-size:8.5px;font-weight:800;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fng-c-z.fear{color:var(--cyan)} .fng-c-z.greed{color:var(--red)} .fng-c-z.mid{color:#B45309}
+  .fng-bars{display:flex;align-items:flex-end;gap:2px;height:52px;margin-top:9px}
+  .fng-bars i{flex:1;min-width:0;display:block;border-radius:2px 2px 0 0}
+  .fng-bars i.fear{background:#3182F6} .fng-bars i.greed{background:#F97316} .fng-bars i.mid{background:#F59E0B}
+  .fng-barsft{display:flex;justify-content:space-between;gap:6px;margin-top:5px;font-family:var(--num);font-size:8.5px;font-weight:700;color:var(--ink3);white-space:nowrap}
+  .fng-barsft b{font-weight:800;color:var(--ink2)}
   .fng-check{margin-top:12px;padding:12px;border-radius:13px;background:var(--bg2)}
   .fng-check.block{background:var(--red-dim)} .fng-check.pass{background:var(--green-dim)} .fng-check.mid{background:var(--amber-dim)}
   .fng-cv{font-size:13px;font-weight:800;letter-spacing:-0.02em}
@@ -968,6 +1007,26 @@
   }
   .cm-ohlc b{font-weight:800;color:var(--ink2)}
   .cm-ohlc .up{color:var(--red)} .cm-ohlc .dn{color:var(--cyan)}
+  /* 차트 오른쪽 컬러 가격 태그 (돌파·익절·현재가·지지·손절) */
+  .cm-tags{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+  .cm-tag{position:absolute;right:3px;transform:translateY(-50%);display:inline-flex;align-items:center;gap:3px;padding:2px 5px;border-radius:5px;font-family:var(--num);font-size:9px;font-weight:800;color:#fff;letter-spacing:-.02em;white-space:nowrap;line-height:1.25;box-shadow:0 1px 4px rgba(17,24,39,.22)}
+  .cm-tag i{font-style:normal;font-weight:800;opacity:.92}
+  .cm-tag b{font-weight:800}
+  .cm-tag.d-break{background:#0891B2}
+  .cm-tag.d-take{background:#F59E0B}
+  .cm-tag.d-now{background:#3182F6}
+  .cm-tag.d-sup{background:#12B76A}
+  .cm-tag.d-stop{background:#F04452}
+  /* 🛡 3줄 방어 체크 */
+  .cm-def{padding:9px 0 0;display:grid;gap:5px}
+  .df-row{display:flex;align-items:flex-start;gap:6px;padding:7px 9px;border-radius:10px;background:var(--card);box-shadow:var(--shadow);font-size:10.5px;font-weight:700;color:var(--ink2);line-height:1.45;word-break:keep-all}
+  .df-row .df-ic{flex:none;width:15px;height:15px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;margin-top:1px;background:var(--bg2);color:var(--ink3)}
+  .df-row.ok .df-ic{background:var(--green-dim);color:#0B8A50}
+  .df-row.warn .df-ic{background:var(--red-dim);color:var(--red)}
+  .df-row.warn{background:var(--red-dim)}
+  .df-row b{font-weight:800;color:var(--tx);white-space:nowrap}
+  .df-row .df-x{font-weight:600;color:var(--ink3)}
+  .df-row.warn .df-x{color:#B42318}
   .cm-src{flex:none;padding:8px 18px 0;font-size:9px;font-weight:600;color:var(--ink4);text-align:center}
   .cm-src a{color:var(--ink4);text-decoration:none;border-bottom:1px dotted rgba(139,150,173,.5)}
   .cm-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 18px 2px;flex:none}
@@ -1795,6 +1854,8 @@
       </div>
     </div>
     <div class="cm-body">
+      <!-- ⚡ 종목별 3초 판단 + 계획가 vs 현재가 손익비 (renderVerdict · 2026-12-25) -->
+      <div class="cm-vd" id="cmVerdict"></div>
       <!-- 🃏 원펀치 0.875 참고 레벨 — 표시 전용 · 기본 접힘 (2026-12-24 경량화 · 펼치면 기존 블록 그대로) -->
       <details class="cm-ref cm-ref-op" id="cmOpFold">
         <summary><span class="cm-ref-t">🃏 원펀치 참고 레벨</span><span class="op-tag">표시 전용</span><span class="cm-ref-b" id="cmOpBadge"></span><span class="c3">▾</span></summary>
@@ -1821,9 +1882,12 @@
         <div class="cm-legend" id="cmLegend"></div>
         <div class="cm-chart" id="cmChart">
           <div class="cm-cv" id="cmCv"></div>
+          <div class="cm-tags" id="cmAxisTags" aria-hidden="true"></div>
           <div class="cm-ohlc" id="cmOhlc"></div>
           <div class="cm-load" id="cmLoad">차트 불러오는 중…</div>
         </div>
+        <!-- 🛡 3줄 방어 체크 (Fake 돌파 · 2차 하락 신호 · 60일선 위/아래) -->
+        <div class="cm-def" id="cmDefense"></div>
         <div id="cmLevels"></div>
       </div>
       <div class="cm-pane" id="dp-past"></div>
@@ -2689,6 +2753,41 @@
       + '<line x1="0" y1="'+(H*0.5).toFixed(2)+'" x2="'+W+'" y2="'+(H*0.5).toFixed(2)+'" stroke="rgba(232,237,247,.16)" stroke-width="0.8"></line>'
       + '<polyline points="'+pts.join(' ')+'" fill="none" stroke="#3182F6" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"></polyline></svg></div>';
   }
+  /* 공포탐욕 구간 라벨(점수 기준 — scan_index_regime.fng_zone과 같은 경계) */
+  function fngZone(v){
+    if(v == null || isNaN(v)) return null;
+    var n = Number(v);
+    return n <= 24 ? '극단공포' : (n <= 44 ? '공포' : (n <= 55 ? '중립' : (n <= 74 ? '탐욕' : '극단탐욕')));
+  }
+  /* 전일 · 1주 · 1개월 · 1년 비교 칩 — 값이 없으면 — (추정 없음) */
+  function fngCmpChip(lab, v, chg){
+    var has = (v != null && !isNaN(v));
+    var z = has ? fngZone(v) : null;
+    var cls = z ? zoneCls(z) : 'mid';
+    var tip = lab + ' ' + (has ? num(v, 0) + ' ' + z : '값 없음')
+      + (has && chg != null && !isNaN(chg) ? ' · 현재 대비 ' + sdNum(chg, 1) : '');
+    return '<div class="fng-c" title="' + esc(tip) + '"><span class="fng-c-l">' + esc(lab) + '</span>'
+      + '<b class="fng-c-n ' + cls + '">' + (has ? num(v, 0) : '—') + '</b>'
+      + '<span class="fng-c-z ' + cls + '">' + (z || '—') + '</span></div>';
+  }
+  /* 최근 30일 공포탐욕 막대 (hist = [[날짜, 점수], ...] 실제 시계열만 사용) */
+  function fngBars30(hist){
+    var arr = (hist || []).filter(function(p){ return p && p[1] != null && !isNaN(Number(p[1])); }).slice(-30);
+    if(!arr.length) return '';
+    var vals = arr.map(function(p){ return Math.max(0, Math.min(100, Number(p[1]))); });
+    var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+    var avg = vals.reduce(function(a, b){ return a + b; }, 0) / vals.length;
+    var bars = arr.map(function(p, i){
+      var v = vals[i], z = fngZone(v);
+      return '<i class="' + zoneCls(z) + '" style="height:' + Math.max(4, v).toFixed(1) + '%" title="'
+        + esc(String(p[0] || '') + ' · ' + num(v, 0) + ' ' + z) + '"></i>';
+    }).join('');
+    var d0 = String(arr[0][0] || '').slice(5).replace('-', '/');
+    var d1 = String(arr[arr.length - 1][0] || '').slice(5).replace('-', '/');
+    return '<div class="fng-bars" role="img" aria-label="공포탐욕 최근 ' + arr.length + '일 막대">' + bars + '</div>'
+      + '<div class="fng-barsft"><span>' + esc(d0) + ' → ' + esc(d1) + ' ' + arr.length + '일</span>'
+      + '<span>최저 <b>' + num(mn, 0) + '</b> · 평균 <b>' + num(avg, 1) + '</b> · 최고 <b>' + num(mx, 0) + '</b></span></div>';
+  }
   function renderSentiment(){
     var box = $('#regimeSentiment');
     if(!box) return;
@@ -2708,7 +2807,7 @@
     h += '<div class="fng-grid">';
     h += '<div class="fng-cell"><div class="fng-lab">공포탐욕지수 (0~100)</div>'
       + '<div class="fng-num">'+num(score,0)+'<span class="fng-zn '+zoneCls(f.zone)+'">'+esc(f.zone||'—')+'</span></div>'
-      + '<div class="fng-d">전일 <b>'+(f.prevClose!=null?num(f.prevClose,0):'—')+'</b> ('+sdNum(f.chgClose)+') · 1주전 <b>'+(f.prevWeek!=null?num(f.prevWeek,0):'—')+'</b> ('+sdNum(f.chgWeek)+') · 1개월 <b>'+(f.prevMonth!=null?num(f.prevMonth,0):'—')+'</b> ('+sdNum(f.chgMonth)+')</div></div>';
+      + '<div class="fng-d">현재 ' + num(score,0) + ' · 전일 대비 <b>' + sdNum(f.chgClose) + '</b></div></div>';
     var vz = (v.zone==='공포'||v.zone==='극단공포') ? 'fear' : ((v.zone==='완화'||v.zone==='안정') ? 'greed' : 'mid');
     h += '<div class="fng-cell"><div class="fng-lab">VIX (변동성)</div>'
       + '<div class="fng-num">'+(v.level!=null?num(v.level,2):'—')+'<span class="fng-zn '+vz+'">'+esc(v.zone||'미확인')+'</span></div>'
@@ -2716,7 +2815,12 @@
     h += '</div>';
     h += '<div class="fng-bar"><div class="fng-mk" style="left:calc('+score.toFixed(1)+'% - 1.5px)"></div></div>';
     h += '<div class="fng-scale"><span>0 극단공포</span><span>25</span><span>45</span><span>56</span><span>75</span><span>100 극단탐욕</span></div>';
-    h += fngLine(f.hist);
+    /* 전일 · 1주 · 1개월 · 1년 비교 칩 + 최근 30일 막대 (CNN fng 실제 필드) */
+    h += '<div class="fng-cmp">'
+      + fngCmpChip('전일', f.prevClose, f.chgClose) + fngCmpChip('1주', f.prevWeek, f.chgWeek)
+      + fngCmpChip('1개월', f.prevMonth, f.chgMonth) + fngCmpChip('1년', f.prevYear, f.chgYear) + '</div>';
+    var fngBarsH = fngBars30(f.hist);
+    h += fngBarsH || fngLine(f.hist);
     var bcls = (ck.verdict==='차단') ? 'block' : (ck.verdict==='여유' ? 'pass' : 'mid');
     h += '<div class="fng-check '+bcls+'"><div class="fng-cv">'+esc(ck.label||'⚪ 교차 판정 미확인')+'</div>';
     if(ck.reasons && ck.reasons.length){
@@ -3468,7 +3572,9 @@
     bars: barsOf, hasData: function(sym){ return !!barsOf(sym); },
     state: function(){ return {indi: cmIndi, period: cmPeriod}; },
     count: function(){ return (chartData() && CHARTS.symbols) ? Object.keys(CHARTS.symbols).length : 0; },
-    naverUs: naverUsUrl
+    naverUs: naverUsUrl,
+    verdict: verdictOf, rrPlan: rrPlanOf, rrVal: rrValue, defense: defenseOf, axisTags: axisTagsFor,
+    fngZone: fngZone, fngBars: fngBars30
   };
 
   function cmAct(href, label, pri, icon){
@@ -3536,6 +3642,9 @@
         cmLoadMsg('이 종목의 일봉 데이터가 아직 없어요.<br>아래 버튼으로 바로 확인할 수 있어요');
         return;
       }
+      /* 일봉이 준비되면 3초 판단·3줄 방어 체크를 다시 그린다 */
+      renderVerdict(t.sym);
+      renderDefense(t.sym);
       lwcEnsure(function(){
         if(seq !== cmSeq) return;
         buildChart(t, seq);
@@ -3698,11 +3807,12 @@
       }
     }
 
-    /* 캔들 */
+    /* 캔들 — 마지막 값 라벨은 아래 컬러 가격 태그(현재가)로 대신한다 */
     var candle = chart.addCandlestickSeries({
       upColor: COL_UP, downColor: COL_DN,
       borderUpColor: COL_UP, borderDownColor: COL_DN,
-      wickUpColor: COL_UP, wickDownColor: COL_DN
+      wickUpColor: COL_UP, wickDownColor: COL_DN,
+      lastValueVisible: false
     });
     candle.setData(bars.map(function(b){
       return {time: b.t, open: b.o, high: b.h, low: b.l, close: b.c};
@@ -3710,18 +3820,25 @@
 
     /* ── 자동 선 긋기: 지지·저항·넥라인(점선) + 미충전 FVG 박스 ── */
     var it0 = intelOf(t.sym);
-    if(it0 && it0.levels){
-      var L0 = it0.levels, dash0 = (LW.LineStyle && LW.LineStyle.Dashed != null) ? LW.LineStyle.Dashed : 2;
+    var L0 = (it0 && it0.levels) || {};
+    var rp0 = rrPlanOf(t.sym) || {};
+    (function(){
+      var dash0 = (LW.LineStyle && LW.LineStyle.Dashed != null) ? LW.LineStyle.Dashed : 2;
       function addLine(price, color, title){
         if(price == null || isNaN(price)) return;
         try{
+          /* 축 라벨은 커스텀 컬러 태그(#cmAxisTags)로 그리므로 기본 축 라벨은 끈다(겹침 방지) */
           candle.createPriceLine({price: price, color: color, lineWidth: 1, lineStyle: dash0,
-            axisLabelVisible: true, title: title});
+            axisLabelVisible: false, title: title});
         }catch(e){}
       }
       addLine(L0.neckline, '#7C5CFF', '넥라인');
-      addLine(L0.resistance, '#F04452', '저항');
-      addLine(L0.support, '#3182F6', '지지');
+      addLine(L0.resistance, '#0891B2', '');
+      addLine(L0.support, '#12B76A', '');
+      addLine(rp0.target, '#F59E0B', '');
+      addLine(rp0.stop, '#F04452', '');
+    })();
+    if(it0 && it0.levels){
       var gaps0 = (it0.fvg && it0.fvg.list) || [];
       gaps0.slice(0, 3).forEach(function(g){
         if(!chart.addCustomSeries) return;
@@ -3775,6 +3892,25 @@
     var fromIdx = Math.max(0, bars.length - 130);
     var toT = ich ? ich.times[ich.times.length - 1] : bars[bars.length - 1].t;
     try{ chart.timeScale().setVisibleRange({from: bars[fromIdx].t, to: toT}); }catch(e){}
+
+    /* 차트 오른쪽 컬러 가격 태그 (돌파·익절·현재가·지지·손절) — 겹치지 않게 스택 */
+    var tags0 = axisTagsFor(t.sym, bars[bars.length - 1].c).map(function(x){
+      x.text = fmtPx(x.price); return x;
+    });
+    cmDrawAxisTags(candle, tags0, box);
+    try{
+      chart.timeScale().subscribeVisibleLogicalRangeChange(function(){
+        if(seq !== cmSeq) return;
+        cmDrawAxisTags(candle, tags0, box);
+      });
+    }catch(e){}
+    if(typeof ResizeObserver === 'function'){
+      try{
+        if(cmAxisRO) cmAxisRO.disconnect();
+        cmAxisRO = new ResizeObserver(function(){ cmDrawAxisTags(candle, tags0, box); });
+        cmAxisRO.observe(box.parentNode || box);
+      }catch(e){}
+    }
 
     /* 십자선 → 상단 OHLC */
     var idxByTime = {};
@@ -3830,6 +3966,308 @@
     acts.innerHTML = cmButtons(t);
   }
 
+  /* ── ⚡ 종목별 3초 판단 · 계획가 vs 현재가 손익비 · 3줄 방어 체크 · 차트 가격 태그 (2026-12-25) ──
+     모든 값은 latest/intel/charts에 이미 있는 필드만 사용. 없는 값은 추정하지 않고 '—'/'판단 보류'. */
+  var cmAxisRO = null;
+
+  /* 이동평균 묶음 — 일봉이 있으면 직접 계산(가격+이격%), 없으면 intel.gauges의 이격%만 사용 */
+  function vdMaPack(sym, bars){
+    var it = intelOf(sym) || {}, g = it.gauges || {}, close = it.close;
+    var out = {ma20:null, ma60:null, ma200:null, has20:false, has60:false, has200:false, g20:null, g60:null, g200:null};
+    if(bars && bars.length >= 20){
+      var n = bars.length, s20 = sma(bars, 20), s60 = sma(bars, 60), s200 = sma(bars, 200);
+      out.ma20 = s20[n-1];
+      out.ma60 = (n >= 60) ? s60[n-1] : null;
+      out.ma200 = (n >= 200) ? s200[n-1] : null;
+      if(close == null) close = bars[n-1].c;
+    }
+    out.has20 = (out.ma20 != null && !isNaN(out.ma20)) || (g.ma20 != null && !isNaN(g.ma20));
+    out.has60 = (out.ma60 != null && !isNaN(out.ma60)) || (g.ma60 != null && !isNaN(g.ma60));
+    out.has200 = (out.ma200 != null && !isNaN(out.ma200)) || (g.ma200 != null && !isNaN(g.ma200));
+    out.g20 = (out.ma20 != null && close) ? ((close / out.ma20 - 1) * 100) : (g.ma20 != null ? Number(g.ma20) : null);
+    out.g60 = (out.ma60 != null && close) ? ((close / out.ma60 - 1) * 100) : (g.ma60 != null ? Number(g.ma60) : null);
+    out.g200 = (out.ma200 != null && close) ? ((close / out.ma200 - 1) * 100) : (g.ma200 != null ? Number(g.ma200) : null);
+    out.close = close;
+    return out;
+  }
+
+  /* 스캔 목록에 실제로 저장된 계획(진입가·손절가) */
+  function scanPlanOf(sym){
+    var d = DATA || {}, i, x;
+    var wig = (d.wiggle && d.wiggle.items) || [];
+    for(i=0;i<wig.length;i++){ x = wig[i];
+      if(x && x.symbol === sym && x.entry != null && x.stop != null)
+        return {entry:+x.entry, stop:+x.stop, basis:'20이평 눌림 지정가', src:'세력 꿈틀이 계획'};
+    }
+    var vcp = [].concat((d.vcp && d.vcp.kr) || [], (d.vcp && d.vcp.us) || []);
+    for(i=0;i<vcp.length;i++){ x = vcp[i];
+      if(x && x.symbol === sym && x.pivot != null && x.stopPrice != null)
+        return {entry:+x.pivot, stop:+x.stopPrice, basis:'피벗', src:'VCP 돌파 계획'};
+    }
+    var coil = d.coil || [];
+    for(i=0;i<coil.length;i++){ x = coil[i];
+      if(x && x.symbol === sym && x.pivot != null && x.stopPrice != null)
+        return {entry:+x.pivot, stop:+x.stopPrice, basis:'피벗(저항)', src:'저항선 밀착 계획'};
+    }
+    var fib = [].concat(((d.fibBB || {}).cond1) || [], ((d.fibBB || {}).cond2) || [], ((d.fibBB || {}).near) || []);
+    for(i=0;i<fib.length;i++){ x = fib[i];
+      if(x && x.symbol === sym && x.band_value != null && x.stopPrice != null)
+        return {entry:+x.band_value, stop:+x.stopPrice, basis:'피보 밴드', src:'피보볼밴 계획'};
+    }
+    return null;
+  }
+
+  /* 계획가·손절선·목표가 — 있는 필드만. 없는 항목은 null 그대로(추정 금지) */
+  function rrPlanOf(sym){
+    var d = DATA || {}, it = intelOf(sym) || {}, L = it.levels || {};
+    var picks = ((d.alertBoard || {}).orderBoard || {}).picks || [];
+    for(var i=0;i<picks.length;i++){
+      var p = picks[i];
+      if(p && p.symbol === sym && p.entry != null && p.stop != null && p.target != null)
+        return {entry:+p.entry, stop:+p.stop, target:+p.target, basis:'주문표 매수가', src:'실전 픽 주문표', targetBasis:'목표'};
+    }
+    var hg = (d.holdGauges || {})[sym];
+    if(hg && hg.avg != null && hg.hi != null){
+      /* lo가 평단과 같은 종목(삼성전자)은 손절선이 아니라 평단 표시 — 손절 라벨일 때만 손절선으로 쓴다 */
+      var hgStop = (hg.lo != null && Number(hg.lo) < Number(hg.avg) && String(hg.loLabel || '').indexOf('손절') >= 0) ? +hg.lo : null;
+      return {entry:+hg.avg, stop:hgStop, target:+hg.hi, basis:'평단', src:'보유 기준선', targetBasis:'익절'};
+    }
+    var sp = scanPlanOf(sym);
+    if(sp){
+      var tgt = (L.resistance != null && L.resistance > sp.entry) ? +L.resistance : null;
+      return {entry:sp.entry, stop:sp.stop, target:tgt, basis:sp.basis, src:sp.src, targetBasis:(tgt != null ? '저항선' : null)};
+    }
+    if(L.support != null || L.resistance != null)
+      return {entry:(L.support != null ? +L.support : null), stop:null, target:(L.resistance != null ? +L.resistance : null),
+        basis:'지지선', src:'지지·저항 구조', targetBasis:(L.resistance != null ? '저항선' : null)};
+    return null;
+  }
+
+  /* 손익비 = (목표 - 진입) ÷ (진입 - 손절) */
+  function rrValue(entry, stop, target){
+    if(entry == null || stop == null || target == null) return null;
+    entry = +entry; stop = +stop; target = +target;
+    if(!(entry > 0 && stop > 0 && target > 0)) return null;
+    if(stop >= entry || target <= entry) return null;
+    var risk = entry - stop;
+    return risk > 0 ? (target - entry) / risk : null;
+  }
+  function rrRow(entry, stop, target, cur){
+    if(stop == null || target == null) return {txt:'—', cls:'no'};
+    if(cur != null && cur <= stop) return {txt:'손절선 이탈', cls:'no'};
+    if(cur != null && cur >= target) return {txt:'목표 도달', cls:'no'};
+    var r = rrValue(entry, stop, target);
+    if(r == null) return {txt:'—', cls:'no'};
+    return {txt:'1:' + (r >= 10 ? r.toFixed(1) : r.toFixed(2)), cls:(r >= 2 ? 'ok' : 'no')};
+  }
+
+  /* 3초 판단 — 기존 필드(20/60/200일선·RSI·25일 이격·20봉 고점)만으로 일관 규칙 */
+  function verdictOf(sym){
+    var it = intelOf(sym);
+    if(!it) return {label:'판단 보류', tone:'t-na', sub:'자리·지표 데이터가 없는 종목(지수 등)이에요'};
+    var bars = barsOf(sym);
+    var mp = vdMaPack(sym, bars);
+    var g = it.gauges || {}, rsi = (g.rsi14 != null) ? Number(g.rsi14) : null, close = mp.close;
+    if(close == null || rsi == null || !mp.has20 || !mp.has60)
+      return {label:'판단 보류', tone:'t-na', sub:'가격·이동평균·RSI 데이터가 부족해 판정하지 않았어요'};
+    var n = bars ? bars.length : 0;
+    var chg = (n > 1 && bars[n-2].c) ? ((close / bars[n-2].c - 1) * 100) : null;
+    var hi20 = null, i;
+    if(n > 21){ hi20 = -Infinity; for(i = n-21; i < n-1; i++){ if(bars[i].h > hi20) hi20 = bars[i].h; } }
+    var up20 = (mp.g20 != null) ? mp.g20 > 0 : null, up60 = (mp.g60 != null) ? mp.g60 > 0 : null, up200 = (mp.g200 != null) ? mp.g200 > 0 : null;
+    var ma20gt60 = (mp.ma20 != null && mp.ma60 != null) ? (mp.ma20 > mp.ma60)
+      : ((mp.g20 != null && mp.g60 != null) ? (mp.g20 < mp.g60) : null);  /* 이격%가 작을수록 이평선이 높다 */
+    var disp = (g.disp25 != null) ? Number(g.disp25) : null, dth = (g.disp25Th != null) ? Number(g.disp25Th) : 112;
+    var chase = [];
+    if(chg != null && chg >= 5) chase.push('당일 ' + sdNum(chg, 1) + '%');
+    if(rsi >= 70) chase.push('RSI ' + num(rsi, 1));
+    if(disp != null && disp >= dth) chase.push('25일 이격 ' + num(disp, 1) + '%');
+    var breakout = (hi20 != null && close >= hi20 && up20 && up60 && ma20gt60 !== false && rsi >= 45 && rsi <= 75);
+    var uptrend = (up20 && up60 && (up200 !== false) && ma20gt60 !== false);
+    var weak = (up60 === false) || (ma20gt60 === false && up20 === false);
+    var evTxt = '20일선 ' + (mp.g20 != null ? sdNum(mp.g20, 1) + '%' : '—')
+      + ' · 60일선 ' + (mp.g60 != null ? sdNum(mp.g60, 1) + '%' : '—')
+      + (mp.g200 != null ? ' · 200일선 ' + sdNum(mp.g200, 1) + '%' : '')
+      + ' · RSI ' + num(rsi, 1);
+    if(breakout && !chase.length) return {label:'돌파 안착 확인', tone:'t-go', sub:'직전 20봉 고점 돌파 · ' + evTxt};
+    if(chase.length) return {label:'관망 · 추격 금지', tone:'t-chase', sub:chase.join(' · ') + ' — 지금 가격은 과열 구간이에요'};
+    if(uptrend && rsi >= 35 && rsi < 70) return {label:'분할 진입 검토', tone:'t-buy', sub:'20>60일선 정배열 · ' + evTxt};
+    if(weak){
+      var wk = [];
+      if(up60 === false) wk.push('60일선 아래');
+      if(ma20gt60 === false && up20 === false) wk.push('20일선 아래 · 20<60일선');
+      return {label:'관망 · 현금 사수', tone:'t-wait', sub:(wk.length ? wk.join(' · ') : '추세 약화') + ' · ' + evTxt};
+    }
+    return {label:'관망 · 신호 대기', tone:'t-wait', sub:evTxt};
+  }
+
+  function renderVerdict(sym){
+    var el = $('#cmVerdict');
+    if(!el) return;
+    var it = intelOf(sym);
+    if(!it){
+      if(!intelData()){
+        intelEnsure(function(){ if(cmCurT && cmCurT.sym === sym) renderVerdict(sym); });
+        el.innerHTML = '';
+        return;
+      }
+      var v0 = verdictOf(sym);
+      el.innerHTML = '<div class="vd-card t-na"><div class="vd-top"><div class="vd-main"><div class="vd-lab">⚡ 3초 판단</div>'
+        + '<div class="vd-v">' + esc(v0.label) + '</div><div class="vd-sub">' + esc(v0.sub) + '</div></div></div></div>';
+      return;
+    }
+    var v = verdictOf(sym);
+    var rp = rrPlanOf(sym);
+    var close = it.close, mkt = it.market || 'KR';
+    function pxv(x){
+      if(x == null || isNaN(x)) return '—';
+      return mkt === 'US' ? '$' + fmt(x, 2) : fmt(Math.round(x), 0) + '원';
+    }
+    var rrHtml, foot = '';
+    if(rp && rp.stop != null && rp.target != null && rp.entry != null){
+      var a = rrRow(rp.entry, rp.stop, rp.target, null);
+      var b = rrRow(close, rp.stop, rp.target, close);
+      rrHtml = '<div class="vd-rr">'
+        + '<div class="vd-rr-row"><span>계획가 진입</span><b class="' + a.cls + '">' + esc(a.txt) + '</b></div>'
+        + '<div class="vd-rr-row"><span>현재가 진입</span><b class="' + b.cls + '">' + esc(b.txt) + '</b></div></div>';
+      foot = '계획가 <b>' + pxv(rp.entry) + '</b>(' + esc(rp.basis || '계획') + ') · 손절 <b>' + pxv(rp.stop)
+        + '</b> · 목표 <b>' + pxv(rp.target) + '</b>' + (rp.targetBasis ? '(' + esc(rp.targetBasis) + ')' : '')
+        + ' · ' + esc(rp.src || '');
+    }else{
+      rrHtml = '<div class="vd-rr"><div class="vd-rr-row"><span>손익비</span><b class="no">—</b></div></div>';
+      var bits = [], miss = [];
+      if(rp && rp.entry != null) bits.push(esc(rp.basis || '계획가') + ' ' + pxv(rp.entry));
+      if(rp && rp.stop != null) bits.push('손절 ' + pxv(rp.stop)); else miss.push('손절선 없음');
+      if(rp && rp.target != null) bits.push(esc(rp.targetBasis || '목표') + ' ' + pxv(rp.target)); else miss.push('목표 없음');
+      foot = bits.concat(miss, ['손익비 계산 불가']).join(' · ');
+    }
+    el.innerHTML = '<div class="vd-card ' + v.tone + '"><div class="vd-top"><div class="vd-main">'
+      + '<div class="vd-lab">⚡ 3초 판단</div><div class="vd-v">' + esc(v.label) + '</div>'
+      + '<div class="vd-sub">' + esc(v.sub) + '</div></div>' + rrHtml + '</div>'
+      + '<div class="vd-foot">' + foot + '</div></div>';
+  }
+
+  /* 🛡 3줄 방어 체크 — 일봉 OHLC/이동평균으로만 계산 (통과 ok · 주의 warn · 미확인 na) */
+  function defenseOf(sym, bars){
+    var it = intelOf(sym) || {}, L = it.levels || {};
+    var mkt = it.market || 'KR';
+    function fpx(v){
+      if(v == null || isNaN(v)) return '—';
+      return mkt === 'US' ? '$' + fmt(v, 2) : fmt(Math.round(v), 0) + '원';
+    }
+    var rows = [];
+    if(!bars || bars.length < 21){
+      rows.push({k:'fake', state:'na', label:'Fake 돌파 체크', text:'일봉 데이터가 부족해 확인하지 못했어요'});
+      rows.push({k:'drop2', state:'na', label:'2차 하락 신호', text:'일봉 데이터가 부족해 확인하지 못했어요'});
+      rows.push({k:'ma60', state:'na', label:'60일 평균단가', text:'일봉 데이터가 부족해 확인하지 못했어요'});
+      return rows;
+    }
+    var n = bars.length, close = bars[n-1].c, i, j, k;
+    /* ① Fake 돌파 — 최근 15봉: 직전 20봉 고점 돌파 후 종가가 다시 아래 / 저항 윗꼬리 */
+    var R = (L.resistance != null) ? Number(L.resistance) : null;
+    var fake = 0, wick = 0;
+    for(i = Math.max(20, n-15); i < n; i++){
+      var b = bars[i], rng = b.h - b.l, priorHi = -Infinity;
+      for(j = i-20; j < i; j++){ if(bars[j].h > priorHi) priorHi = bars[j].h; }
+      if(b.h > priorHi * 1.001 && b.c < priorHi) fake++;
+      var upWick = b.h - Math.max(b.o, b.c);
+      if(rng > 0 && upWick / rng >= 0.5 && R != null && b.h >= R * 0.995 && b.c < R) wick++;
+    }
+    if(fake + wick > 0){
+      rows.push({k:'fake', state:'warn', label:'Fake 돌파 주의',
+        text:(fake ? '고점 돌파 후 종가 밀림 ' + fake + '회' : '') + (fake && wick ? ' · ' : '') + (wick ? '저항 윗꼬리 ' + wick + '회' : '')});
+    }else{
+      rows.push({k:'fake', state:'ok', label:'Fake 돌파 없음', text:'최근 15봉 윗꼬리·돌파 후 밀림 없음'});
+    }
+    /* ② 2차 하락 신호 — 직전 저점(최근 3봉 제외 22봉 저점) 재이탈 / 하락 가속 */
+    var lo = Infinity, loFrom = Math.max(0, n-25);
+    for(k = loFrom; k < n-3; k++){ if(bars[k].l < lo) lo = bars[k].l; }
+    var s20 = sma(bars, 20), s60 = sma(bars, 60);
+    var ma20 = s20[n-1], ma60 = (n >= 60) ? s60[n-1] : null;
+    var ret3 = (bars[n-4] && bars[n-4].c) ? ((close / bars[n-4].c - 1) * 100) : null;
+    var broke = (lo < Infinity && close < lo);
+    var accel = (ma20 != null && ma60 != null && close < ma20 && ma20 < ma60 && ret3 != null && ret3 <= -3);
+    if(broke){
+      rows.push({k:'drop2', state:'warn', label:'2차 하락 신호', text:'직전 저점 ' + fpx(lo) + ' 재이탈 (' + sdNum((close / lo - 1) * 100, 1) + '%)'});
+    }else if(accel){
+      rows.push({k:'drop2', state:'warn', label:'하락 가속 주의', text:'3일 ' + sdNum(ret3, 1) + '% · 20일선 아래 · 20<60일선'});
+    }else{
+      var gapLow = (lo < Infinity && lo > 0) ? '직전 저점 대비 ' + sdNum((close / lo - 1) * 100, 1) + '%' : '직전 저점 —';
+      rows.push({k:'drop2', state:'ok', label:'2차 하락 신호 없음', text:gapLow + ' · ' + (ma20 != null ? (close >= ma20 ? '20일선 위' : '20일선 아래') : '20일선 —') + ' · 재이탈 아님'});
+    }
+    /* ③ 60일 평균단가(60일선) 위/아래 */
+    if(ma60 == null){
+      rows.push({k:'ma60', state:'na', label:'60일 평균단가', text:'60봉 데이터가 부족해 확인하지 못했어요'});
+    }else if(close >= ma60){
+      rows.push({k:'ma60', state:'ok', label:'60일 평균단가 위', text:'60봉 평균 ' + fpx(ma60) + ' 위 (' + sdNum((close / ma60 - 1) * 100, 1) + '%) — 본전 정리 압력 낮음'});
+    }else{
+      rows.push({k:'ma60', state:'warn', label:'60일 평균단가 아래', text:'60봉 평균 ' + fpx(ma60) + ' 아래 (' + sdNum((close / ma60 - 1) * 100, 1) + '%) — 물린 매물 저항'});
+    }
+    return rows;
+  }
+
+  function renderDefense(sym){
+    var el = $('#cmDefense');
+    if(!el) return;
+    if(!intelOf(sym) && !intelData()){
+      intelEnsure(function(){ if(cmCurT && cmCurT.sym === sym) renderDefense(sym); });
+      el.innerHTML = '';
+      return;
+    }
+    var bars = barsOf(sym);
+    if(!bars){ el.innerHTML = ''; return; }
+    var rows = defenseOf(sym, bars);
+    var ic = {ok:'✓', warn:'!', na:'·'};
+    el.innerHTML = rows.map(function(r){
+      return '<div class="df-row ' + r.state + '"><span class="df-ic">' + ic[r.state] + '</span>'
+        + '<span><b>' + esc(r.label) + '</b> <span class="df-x">' + esc(r.text) + '</span></span></div>';
+    }).join('');
+  }
+
+  /* 차트 오른쪽 컬러 가격 태그 목록 — 있는 레벨만 (현재가·손절·익절·돌파·지지) */
+  function axisTagsFor(sym, close){
+    var it = intelOf(sym) || {}, L = it.levels || {}, rp = rrPlanOf(sym) || {};
+    var list = [];
+    function add(label, price, cls){
+      if(price == null || isNaN(price)) return;
+      price = +price;
+      for(var i=0;i<list.length;i++){ if(Math.abs(list[i].price - price) < 1e-6) return; }
+      list.push({label:label, price:price, cls:cls});
+    }
+    add('손절', rp.stop, 'd-stop');
+    add('익절', rp.target, 'd-take');
+    add('돌파', L.resistance, 'd-break');
+    add('지지', L.support, 'd-sup');
+    add('현재가', close, 'd-now');
+    return list;
+  }
+
+  /* 태그를 y 좌표로 배치하되 19px 간격으로 밀어 겹침 없이 (위/아래로 밀리면 전체 시프트) */
+  function cmDrawAxisTags(candle, tags, box){
+    var el = $('#cmAxisTags');
+    if(!el) return;
+    if(!tags || !tags.length || !candle || typeof candle.priceToCoordinate !== 'function'){ el.innerHTML = ''; return; }
+    var h = (box && box.clientHeight) ? box.clientHeight : ((box && box.parentNode && box.parentNode.clientHeight) || 270);
+    var pts = [], i;
+    for(i=0;i<tags.length;i++){
+      var y = null;
+      try{ y = candle.priceToCoordinate(tags[i].price); }catch(e){}
+      if(y == null || isNaN(y) || y < 4 || y > h - 4) continue;
+      pts.push({t:tags[i], y:Number(y)});
+    }
+    if(!pts.length){ el.innerHTML = ''; return; }
+    pts.sort(function(a, b){ return a.y - b.y; });
+    var gap = 19, pad = 10, k;
+    for(k=1;k<pts.length;k++){ if(pts[k].y - pts[k-1].y < gap) pts[k].y = pts[k-1].y + gap; }
+    var over = pts[pts.length-1].y - (h - pad);
+    if(over > 0){ for(k=0;k<pts.length;k++) pts[k].y -= over; }
+    if(pts[0].y < pad){ var shift = pad - pts[0].y; for(k=0;k<pts.length;k++) pts[k].y += shift; }
+    el.innerHTML = pts.map(function(p){
+      return '<span class="cm-tag ' + p.t.cls + '" style="top:' + p.y.toFixed(1) + 'px">'
+        + '<i>' + esc(p.t.label) + '</i><b>' + esc(p.t.text != null ? p.t.text : p.t.price) + '</b></span>';
+    }).join('');
+  }
+
   /* ── 모달 열기/닫기 · 토글 ── */
   function cmOpen(d){
     if(!d || !d.sym) return;
@@ -3879,6 +4317,8 @@
     }
     renderEarn(t.sym);
     renderEntryScore(t.sym);
+    renderVerdict(t.sym);
+    renderDefense(t.sym);
     renderWeeklyRsi(t.sym);
     renderWeeklyMa(t.sym);
     renderWeeklyRefSum(t.sym);
@@ -3899,6 +4339,8 @@
     if(cmChart){ try{ cmChart.remove(); }catch(e){} cmChart = null; }
     var cv = $('#cmCv'); if(cv) cv.innerHTML = '';
     var oh = $('#cmOhlc'); if(oh) oh.innerHTML = '';
+    var tgs = $('#cmAxisTags'); if(tgs) tgs.innerHTML = '';
+    if(cmAxisRO){ try{ cmAxisRO.disconnect(); }catch(e){} cmAxisRO = null; }
     cmBars = [];
     var load = $('#cmLoad'); if(load) load.style.display = 'grid';
   }
