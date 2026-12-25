@@ -1616,6 +1616,17 @@
   .br-tbl .c1{color:#1B64DA}
   .br-tbl .c2{color:#A57A12}
   .br-foot{margin-top:7px;font-size:10px;font-weight:600;color:var(--ink4);line-height:1.45;word-break:keep-all}
+  /* 🏷️ 국장 전종목 희귀 적중 1줄 (pbUniverseMeta · 2026-12-25) */
+  .pbuniv{display:flex;align-items:center;gap:5px;white-space:nowrap;overflow-x:auto;padding:5px 9px;margin:6px 0 2px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:10.5px;font-weight:700;color:var(--ink2);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .pbuniv::-webkit-scrollbar{display:none}
+  .pbuniv .pu-k{font-weight:800;color:var(--ink3)}
+  .pbuniv .pu-b{font-weight:800;color:var(--ink2)}
+  .pbuniv .pu-b b{font-family:var(--num);font-weight:900;color:#1B64DA}
+  .pbuniv .pu-b.p3 b{color:#B45309}
+  .pbuniv .pu-sep{color:var(--ink4)}
+  .pbuniv .pu-hit{font-weight:800;color:var(--tx);text-decoration:none;cursor:pointer}
+  .pbuniv .pu-cd{font-family:var(--num);font-weight:600;color:var(--ink3)}
+  .pbuniv .pu-more{color:var(--ink3);font-weight:700}
 </style>
 </head>
 <body>
@@ -1641,6 +1652,8 @@
     <div id="homeTop3"></div>
     <!-- 🚦 D1 일간 판정 신호등 한 줄 — 기존 최신 데이터만으로 계산 · 새 알림 없음(실시간 타점은 티클) -->
     <div id="homeD1"></div>
+    <!-- 🏷️ 국장 전종목 희귀 적중 1줄 — pbUniverseMeta 요약(용량 보호용 · 2026-12-25) -->
+    <div id="homePbUniv"></div>
     <!-- 🧯 급변·FUD 배너 — 지수 ±3% · VIX +20% · 비상 스위치에서만 켜진다(평시엔 아래 접힘 한 줄) -->
     <div id="homeFud"></div>
     <!-- 🎨 오늘 수급 쏠린 테마 TOP 3 한 줄 칩 -->
@@ -2358,7 +2371,7 @@
       + ' · 현재 0.875 대비 <b>' + esc(dist) + '</b>'
       + (o.daysLeft != null ? ' · 만료까지 <b>' + num(o.daysLeft, 0) + '거래일</b>' : '')
       + '</div>'
-      + '<div class="op-sub">표시 전용 · 새 알림·주문표 아님 — 0.875는 최대 60거래일 지정가 대기 참고, L 이탈 시 무효</div>';
+      + '<div class="op-sub">0.875는 최대 60거래일 지정가 대기 참고 · L 이탈 시 무효</div>';
     el.className = 'cm-op';
     /* 🃏 표시 전용 접힘(기본 닫힘) — 요약엔 0.875 참고가만 */
     if(fold){ fold.className = 'cm-ref cm-ref-op'; fold.open = false; }
@@ -4141,7 +4154,7 @@
   /* 3초 판단 — 기존 필드(20/60/200일선·RSI·25일 이격·20봉 고점)만으로 일관 규칙 */
   function verdictOf(sym){
     var it = intelOf(sym);
-    if(!it) return {label:'판단 보류', tone:'t-na', sub:'자리·지표 데이터가 없는 종목(지수 등)이에요'};
+    if(!it) return {label:'판단 보류', tone:'t-na', sub:'지수 등 지표 데이터가 없는 종목이에요'};
     var bars = barsOf(sym);
     var mp = vdMaPack(sym, bars);
     var g = it.gauges || {}, rsi = (g.rsi14 != null) ? Number(g.rsi14) : null, close = mp.close;
@@ -4345,7 +4358,7 @@
       rows.push({k:'fake', state:'warn', label:'Fake 돌파 주의',
         text:(fake ? '고점 돌파 후 종가 밀림 ' + fake + '회' : '') + (fake && wick ? ' · ' : '') + (wick ? '저항 윗꼬리 ' + wick + '회' : '')});
     }else{
-      rows.push({k:'fake', state:'ok', label:'Fake 돌파 없음', text:'최근 15봉 윗꼬리·돌파 후 밀림 없음'});
+      rows.push({k:'fake', state:'ok', label:'Fake 돌파 없음', text:'최근 15봉 밀림·윗꼬리 없음'});
     }
     /* ② 2차 하락 신호 — 직전 저점(최근 3봉 제외 22봉 저점) 재이탈 / 하락 가속 */
     var lo = Infinity, loFrom = Math.max(0, n-25);
@@ -4360,16 +4373,16 @@
     }else if(accel){
       rows.push({k:'drop2', state:'warn', label:'하락 가속 주의', text:'3일 ' + sdNum(ret3, 1) + '% · 20일선 아래 · 20<60일선'});
     }else{
-      var gapLow = (lo < Infinity && lo > 0) ? '직전 저점 대비 ' + sdNum((close / lo - 1) * 100, 1) + '%' : '직전 저점 —';
-      rows.push({k:'drop2', state:'ok', label:'2차 하락 신호 없음', text:gapLow + ' · ' + (ma20 != null ? (close >= ma20 ? '20일선 위' : '20일선 아래') : '20일선 —') + ' · 재이탈 아님'});
+      var gapLow = (lo < Infinity && lo > 0) ? '직전 저점 ' + sdNum((close / lo - 1) * 100, 1) + '%' : '직전 저점 —';
+      rows.push({k:'drop2', state:'ok', label:'2차 하락 신호 없음', text:gapLow + ' · ' + (ma20 != null ? (close >= ma20 ? '20일선 위' : '20일선 아래') : '20일선 —')});
     }
     /* ③ 60일 평균단가(60일선) 위/아래 */
     if(ma60 == null){
       rows.push({k:'ma60', state:'na', label:'60일 평균단가', text:'60봉 데이터가 부족해 확인하지 못했어요'});
     }else if(close >= ma60){
-      rows.push({k:'ma60', state:'ok', label:'60일 평균단가 위', text:'60봉 평균 ' + fpx(ma60) + ' 위 (' + sdNum((close / ma60 - 1) * 100, 1) + '%) — 본전 정리 압력 낮음'});
+      rows.push({k:'ma60', state:'ok', label:'60일 평균단가 위', text:'60봉 평균 ' + fpx(ma60) + ' 위 (' + sdNum((close / ma60 - 1) * 100, 1) + '%) · 본전 압력 낮음'});
     }else{
-      rows.push({k:'ma60', state:'warn', label:'60일 평균단가 아래', text:'60봉 평균 ' + fpx(ma60) + ' 아래 (' + sdNum((close / ma60 - 1) * 100, 1) + '%) — 물린 매물 저항'});
+      rows.push({k:'ma60', state:'warn', label:'60일 평균단가 아래', text:'60봉 평균 ' + fpx(ma60) + ' 아래 (' + sdNum((close / ma60 - 1) * 100, 1) + '%) · 물린 매물 저항'});
     }
     return rows;
   }
@@ -6601,8 +6614,7 @@
       if(u8) h += '<span class="d1-it ' + u8c + '"><b>🇺🇸 8-K</b>' + esc(u8Short) + '</span>';
       h += '</div>';
     }
-    h += '<div class="d1-sub">' + esc(d1.sub || '실시간 타점은 티클, 일간 판정은 화면 요약') + '</div>'
-      + '</summary><div class="d1-body">';
+    h += '</summary><div class="d1-body">';
     if(its.length){
       its.forEach(function(x){
         var red = String(x.code || '').charAt(0) === 'R';
@@ -6636,6 +6648,46 @@
     h += '<div class="d1-rule">' + esc(d1.rule || '') + '</div>'
       + '<div class="d1-rule">' + esc(d1.source || '') + (d1.asOf ? ' · ' + esc(d1.asOf) : '') + '</div>'
       + '</div></details>';
+    box.innerHTML = h;
+  }
+
+  /* ── 🏷️ 국장 전종목 희귀 적중 1줄 — DATA.pbUniverseMeta(용량 보호용 요약: count + 상위 10종목) ──
+     적중 종목이 charts.json에 있으면(x.chart) 눌러서 차트 모달로, 아니면 네이버 증권 링크로 연다 */
+  function pbUnivItem(x){
+    var sym = x.symbol || '', nm = x.name || x.code || sym, code = x.code || String(sym).split('.')[0];
+    var tip = nm + ' (' + code + ') · RSI7 ' + (x.rsi7 != null ? num(x.rsi7, 1) : '—')
+      + ' · RSI28 ' + (x.rsi28 != null ? num(x.rsi28, 1) : '—') + ' — 차트 보기';
+    var inner = esc(nm) + '(<span class="pu-cd">' + esc(code) + '</span>)';
+    if(x.chart && sym){
+      return '<span class="pu-hit chartable" role="button" tabindex="0" data-sym="' + esc(sym) + '" data-nm="' + esc(nm)
+        + '" data-px="" data-chg="" title="' + esc(tip) + '">' + inner + '</span>';
+    }
+    if(/\.(KS|KQ)$/.test(String(sym)) && code){
+      return '<a class="pu-hit" href="https://finance.naver.com/item/main.naver?code=' + encodeURIComponent(code)
+        + '" target="_blank" rel="noopener noreferrer" title="' + esc(tip) + '">' + inner + '</a>';
+    }
+    return '<span class="pu-hit">' + inner + '</span>';
+  }
+  function renderPbUniverse(){
+    var box = $('#homePbUniv');
+    if(!box) return;
+    var U = (DATA && DATA.pbUniverseMeta) || null;
+    if(!U){ box.innerHTML = ''; return; }
+    var a = U.pb_200_rsi7 || {}, b = U.pb_3rsi || {};
+    var top200 = (a.items || []).slice(0, 5).map(function(x){ return (x.name || x.code || '') + '(' + (x.code || '') + ')'; }).join(', ');
+    var tip = '국장 전종목 ' + num(U.universe || U.scanned || 0, 0) + '종목 일봉 캐시 기준 희귀 적중'
+      + (top200 ? ' · 200↑·RSI7<35 상위: ' + top200 : '') + (U.note ? ' · ' + U.note : '');
+    var h = '<div class="pbuniv" title="' + esc(tip) + '">'
+      + '<span class="pu-k">🏷️ 전종목(' + num(U.universe || U.scanned || 0, 0) + ')</span>'
+      + '<span class="pu-b">200↑·RSI7&lt;35 <b>' + num(a.count || 0, 0) + '</b></span>'
+      + '<span class="pu-sep">·</span>'
+      + '<span class="pu-b p3">3-RSI <b>' + num(b.count || 0, 0) + '</b></span>';
+    if(b.count && (b.items || []).length){
+      var hits = (b.items || []).slice(0, 2);
+      h += '<span>: </span><span class="pu-n">' + hits.map(pbUnivItem).join(', ')
+        + (b.count > hits.length ? ' <span class="pu-more">+' + (b.count - hits.length) + '</span>' : '') + '</span>';
+    }
+    h += '</div>';
     box.innerHTML = h;
   }
 
@@ -6746,6 +6798,7 @@
     var d = DATA || {};
     renderHomeTop3();
     renderDailyVerdict();
+    renderPbUniverse();
     renderThemeTop();
     renderSectorGauge();
     var r = d.indexRegime || {}, sm = r.summary || {}, inds = r.indices || [];
@@ -6788,7 +6841,7 @@
         + '<div class="txt">' + esc(sm.text || '지수 신호를 불러오는 중이에요.') + '</div>'
         + (sm.sub && String(sm.sub).slice(0, 12) !== String(sm.text || '').slice(0, 12) ? '<div class="hsub">' + esc(sm.sub) + '</div>' : '')
         + (ddRow ? '<div class="ddrow">' + ddRow + '</div>'
-            + '<div class="ddnote">고점(2년) 대비 낙폭 · 조정 −10% / 약세장 −20% / 폭락장 −30% — 단계는 참고용이며 매수 신호 아님</div>' : '')
+            + '<div class="ddnote">2년 고점 대비 낙폭 — 조정 −10% / 약세장 −20% / 폭락장 −30% · 참고용(매수 신호 아님)</div>' : '')
         + '<div class="kpis">'
         + kpi('코스피 상승확률', (ks && ks.prob != null) ? num(ks.prob, 0) + '%' : '—',
               ks ? (ks.signalLabel || '') : '미확인',
@@ -7038,7 +7091,7 @@
       + row('지지선', L.supportBasis || '', px(L.support), L.supportDist != null ? signed(L.supportDist, 1) : null, 'g')
       + '</div>';
     var lb = $('#cmLevels');
-    if(lb) lb.innerHTML = lv + gauge(it.pos) + '<p class="note" style="margin:8px 4px 0">차트의 점선이 지지·저항·넥라인, 반투명 박스가 미충전 FVG예요. 거리는 현재가 기준입니다.</p>';
+    if(lb) lb.innerHTML = lv + gauge(it.pos) + '<p class="note" style="margin:8px 4px 0">점선 = 지지·저항·넥라인 · 박스 = 미충전 FVG (거리 현재가 기준)</p>';
 
     var s = it.similar || {};
     var ph = '<div class="sec" style="margin:2px 0 10px"><h3>이럴 땐 이랬다</h3>'
