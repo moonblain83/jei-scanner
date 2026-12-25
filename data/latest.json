@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updated_at": "2026-12-25T13:04:39+09:00",
- "updated_label": "2026-12-25 13:04 KST",
+ "updated_at": "2026-12-25T17:02:41+09:00",
+ "updated_label": "2026-12-25 17:02 KST",
  "market_date": "2026-12-24",
  "us_market_date": "2026-12-24",
  "market_note": "한국장 12/24 종가 · 미국장 12/24 마감",
@@ -2262,7 +2262,7 @@
    "2": 31,
    "3": 2
   },
-  "updated_at": "2026-12-25T13:04:39+09:00",
+  "updated_at": "2026-12-25T17:02:40+09:00",
   "session": {
    "KR": "09:00~15:30 KST",
    "US": "09:30~16:00 ET"
@@ -2278,7 +2278,7 @@
     "change_pct": 1.71,
     "trading_value_m": 2153681000000,
     "trading_value_str": "2조 1,537억원",
-    "news": "‘7만전자·20만닉스’ 전망했던 이주완 \"삼성·SK 실적, 2분기부터 꺾...",
+    "news": "재계, 종무식 없이 차분한 연말 맞이‥재충전 후 신년 집중",
     "supply": {
      "bizdate": "20261224",
      "f_today": -520470,
@@ -2355,7 +2355,7 @@
     "change_pct": 203.13,
     "trading_value_m": 1634238000000,
     "trading_value_str": "1조 6,342억원",
-    "news": "IPO 악몽의 해… 새내기주 40% 공모가比 반토막",
+    "news": "몸값 낮아진 게 되레 약 됐나...코스닥 새내기株 일제히 급등",
     "supply": {
      "bizdate": "20261224",
      "f_today": -120497,
@@ -2508,7 +2508,7 @@
     "change_pct": 3.0,
     "trading_value_m": 423049000000,
     "trading_value_str": "4,230억원",
-    "news": "삼전닉스 주춤할 때 날았다…'한 달 새 79%' 질주한 종목",
+    "news": "9일 연속 코스피 쓸어담은 기관…‘6조’ 장바구니 들여다보니 [마켓...",
     "supply": {
      "bizdate": "20261224",
      "f_today": -14227,
@@ -2663,7 +2663,7 @@
     "change_pct": 6.95,
     "trading_value_m": 279538000000,
     "trading_value_str": "2,795억원",
-    "news": "넥스트레이드 거래종목 편출입…내년에 더 늘어난다",
+    "news": "돈 냄새 맡자마자 움직인 개미들…한 달 만에 23% 뛰었다 [피지컬AI 증...",
     "supply": {
      "bizdate": "20261224",
      "f_today": 461736,
@@ -2741,7 +2741,7 @@
     "change_pct": 0.32,
     "trading_value_m": 227693000000,
     "trading_value_str": "2,277억원",
-    "news": "中이 꽉 잡고 있는데…삼성·현대차 '로봇 동맹' 기대감 솔솔 [강경주...",
+    "news": "9일 연속 코스피 쓸어담은 기관…‘6조’ 장바구니 들여다보니 [마켓...",
     "supply": {
      "bizdate": "20261224",
      "f_today": 14770,
@@ -2819,7 +2819,7 @@
     "change_pct": 5.34,
     "trading_value_m": 219018000000,
     "trading_value_str": "2,190억원",
-    "news": "[단독]해킹 공포에 美연준 출신 등 모시기… 보안 임원 1년새 36% 늘어",
+    "news": "'2027년, 이렇게 투자하면 실패한다'…월가의 경고 [빈난새의 빈틈없...",
     "supply": {
      "bizdate": "20261224",
      "f_today": -30417,
@@ -3116,7 +3116,7 @@
     "change_pct": 5.4,
     "trading_value_m": 179867000000,
     "trading_value_str": "1,799억원",
-    "news": "춘천 수열단지 3조 9천억 데이터센터 추진",
+    "news": "9일 연속 코스피 쓸어담은 기관…‘6조’ 장바구니 들여다보니 [마켓...",
     "supply": {
      "bizdate": "20261224",
      "f_today": -34453,
@@ -3264,7 +3264,7 @@
     "change_pct": 3.71,
     "trading_value_m": 169757000000,
     "trading_value_str": "1,698억원",
-    "news": "삼전닉스 주춤할 때 날았다…'한 달 새 79%' 질주한 종목",
+    "news": "9일 연속 코스피 쓸어담은 기관…‘6조’ 장바구니 들여다보니 [마켓...",
     "supply": {
      "bizdate": "20261224",
      "f_today": -60045,
@@ -6957,7 +6957,7 @@
   ]
  },
  "indexRegime": {
-  "asOf": "2026-12-25 13:03 KST",
+  "asOf": "2026-12-25 17:00 KST",
   "label": "10거래일 뒤 종가 수익률 ≥ +1%",
   "rule": {
    "buy": 0.58,
@@ -7774,7 +7774,7 @@
     "date": "2026-12-24",
     "price": 7430.93,
     "chg": 0.71,
-    "prob": 47.8,
+    "prob": 49.2,
     "prob5": 42.3,
     "signal": "sell",
     "signalLabel": "▼ 관망·매도",
@@ -8087,7 +8087,7 @@
      ],
      [
       "2026-12-24",
-      47.8,
+      49.2,
       7430.93
      ]
     ],
@@ -8739,10 +8739,10 @@
      "symbol": "KRW=X",
      "unit": "원",
      "dec": 1,
-     "price": 1333.43,
+     "price": 1338.01,
      "prev": 1336.25,
-     "chg": -2.82,
-     "chgPct": -0.21,
+     "chg": 1.76,
+     "chgPct": 0.13,
      "bp": null,
      "date": "2026-12-25",
      "source": "야후 파이낸스"
@@ -8823,10 +8823,10 @@
      "symbol": "BTC-USD",
      "unit": "$",
      "dec": 0,
-     "price": 49338.23,
-     "prev": 46998.7852,
-     "chg": 2339.4448,
-     "chgPct": 4.98,
+     "price": 49753.79,
+     "prev": 49187.4961,
+     "chg": 566.2939,
+     "chgPct": 1.15,
      "bp": null,
      "date": "2026-12-25",
      "source": "야후 파이낸스"
@@ -8972,7 +8972,7 @@
    ],
    "source": "연준 H.4.1 · 재무부 DTS · 뉴욕연은 역레포",
    "fallback": true,
-   "cached": false
+   "cached": true
   },
   "macroGuard": {
    "asOf": "2026-12-24",
@@ -9051,13 +9051,13 @@
     "reserveImpulse": 21.2
    },
    "note": "GORDON 금요지표 참고 · 실질금리↑=성장주 할인율 압박 · CCC·HY 스프레드↑=신용 경계 · NFCI 음수=완화(0 이상이면 긴축 경고) · H.4.1 Δ지준−ΔTGA>0=유동성 유입",
-   "cached": false,
+   "cached": true,
    "stale": false
   },
   "regimeCheck": {
    "schema": 1,
    "label": "⚖️ 장세판정 체크리스트",
-   "asOf": "2026-12-25 13:03 KST",
+   "asOf": "2026-12-25 17:00 KST",
    "dataDate": "2026-12-25",
    "stage": {
     "level": 2,
@@ -9128,12 +9128,12 @@
      "no": 4,
      "key": "jpy",
      "name": "엔화 1개월 절상률",
-     "value": -1.6,
-     "valueText": "-1.60%",
+     "value": -1.54,
+     "valueText": "-1.54%",
      "status": "green",
      "statusLabel": "괜찮아요",
      "criterion": "3% 미만 / 3% 이상 / 5% 이상",
-     "detail": "USD/JPY 159.26(11/25) → 161.85(12/25) — 엔화 절하",
+     "detail": "USD/JPY 159.26(11/25) → 161.75(12/25) — 엔화 절하",
      "source": "야후 파이낸스 USD/JPY(JPY=X)",
      "date": "2026-12-25",
      "approx": false,
@@ -9288,7 +9288,7 @@
    "sub": "200일선 위 비율 평균 41% · 평균 상승 확률 53% · 관망 코스피·S&P 500",
    "buys": 0,
    "sells": 2,
-   "avgProb": 52.5,
+   "avgProb": 52.9,
    "sentiment": {
     "verdict": "중립",
     "label": "🟡 중립",
@@ -9344,7 +9344,7 @@
   }
  },
  "flow4": {
-  "asOf": "2026-12-25 13:04 KST",
+  "asOf": "2026-12-25 17:02 KST",
   "date": "2026-12-25",
   "rules": {
    "shortFloat": 10.0,
@@ -9361,8 +9361,8 @@
    "나스닥 옵션 체인 (P/C·IV)",
    "야후 파이낸스 (실현변동성)"
   ],
-  "count": 5,
-  "flagged": 0,
+  "count": 6,
+  "flagged": 1,
   "rows": [
    {
     "symbol": "PLTR",
@@ -9683,9 +9683,85 @@
     "off52wHigh": -8.5,
     "ma20Gap": -1.44,
     "leaderSetup": true
+   },
+   {
+    "symbol": "XE",
+    "price": 10.75,
+    "prevClose": 10.01,
+    "chg": 7.39,
+    "surgeDay": true,
+    "shortFloat": 19.74,
+    "daysToCover": 4.58,
+    "shortInterest": "32.95M",
+    "pcVolume": null,
+    "pcOI": null,
+    "iv": null,
+    "ivRank": null,
+    "pcRatio": null,
+    "flags": [
+     {
+      "key": "shortFloat",
+      "label": "공매도 비율",
+      "value": 19.74,
+      "unit": "%",
+      "rule": "≥ 10%",
+      "hit": true
+     },
+     {
+      "key": "daysToCover",
+      "label": "Days to Cover",
+      "value": 4.58,
+      "unit": "일",
+      "rule": "≥ 3",
+      "hit": true
+     },
+     {
+      "key": "pcRatio",
+      "label": "풋/콜",
+      "value": null,
+      "unit": "",
+      "rule": "≥ 1.2 또는 ≤ 0.5",
+      "hit": false
+     },
+     {
+      "key": "ivRank",
+      "label": "IV Rank",
+      "value": null,
+      "unit": "%",
+      "rule": "≥ 70%",
+      "hit": false
+     }
+    ],
+    "hits": 2,
+    "known": 2,
+    "missing": [
+     "풋/콜",
+     "IV Rank"
+    ],
+    "verdict": "기계적 수급 가중 (정리자 판정선)",
+    "name": "X-Energy",
+    "aboveMa120": false,
+    "ma120": 13.82,
+    "ma120Gap": -22.24,
+    "ret3m": -24.19,
+    "off52wHigh": -71.02,
+    "ma20Gap": 21.73,
+    "leaderSetup": false
    }
   ],
-  "scanMovers": []
+  "scanMovers": [
+   {
+    "symbol": "XE",
+    "chg": 7.39,
+    "aboveMa120": false,
+    "ma120": 13.82,
+    "ma120Gap": -22.24,
+    "ret3m": -24.19,
+    "off52wHigh": -71.02,
+    "ma20Gap": 21.73,
+    "leaderSetup": false
+   }
+  ]
  },
  "alerts": [
   {
@@ -34137,7 +34213,7 @@
   "schema": 1,
   "active": false,
   "triggers": [],
-  "asOf": "2026-12-25 13:03 KST",
+  "asOf": "2026-12-25 17:00 KST",
   "vix": 14.82,
   "vixPct": 0.0,
   "questions": [
@@ -34707,8 +34783,8 @@
  },
  "alertBoard": {
   "schema": 1,
-  "updated_at": "2026-12-25T13:05:07+09:00",
-  "updated_label": "12/25 13:05 KST",
+  "updated_at": "2026-12-25T17:03:06+09:00",
+  "updated_label": "12/25 17:03 KST",
   "rules": {
    "dup": "2개 이상 전략 동시 포착",
    "m5": "최근 완성 5분봉 ①종가>당일 누적 VWAP ②EMA(9)>EMA(21) ③양봉+직전 10봉 평균 거래량 1.2배",
@@ -36736,9 +36812,9 @@
    "rule": "선별 ① ⭐ 전략 중복(2+)·🟢 5분봉 3/3 → ② 🟡 2/3 승률순(RSI2→IBS→볼밴하단→코스닥RSI30→VCP→FVG→첫 눌림목) · 보유·목표가 대기 종목과 당일 +5% 이상 오른 종목(차분한 자리 아님)·60거래일 저점 대비 2배(+100%) 이상 오른 고점 종목은 제외 · 1회 100만 원 기준",
    "rr_rule": "손익비 = 익절% ÷ 손절% (목표까지 거리 ÷ 손절까지 거리) · 파동마스터 기준 최소 2:1 — 2:1 미만은 제외하지 않고 '눌림 대기 · 2:1 미달' 배지로만 표시(눈으로 거르는 용도)",
    "rr_min": 2.0,
-   "fx_usdkrw": 1333.43,
+   "fx_usdkrw": 1338.01,
    "fx_source": "야후 파이낸스 KRW=X 2026-12-25",
-   "as_of": "2026-12-25 13:04 KST",
+   "as_of": "2026-12-25 17:02 KST",
    "picks": [
     {
      "symbol": "AMZN",
@@ -36760,8 +36836,8 @@
      "target_note": "",
      "qty": 2,
      "qty_label": "2주",
-     "amount_krw": 731280,
-     "amount_label": "731,280원 (환율 1,333.43)",
+     "amount_krw": 733791,
+     "amount_label": "733,791원 (환율 1,338.01)",
      "strategy_key": "fib1",
      "strategy_label": "피보볼밴①",
      "why": "피보① · 🟢 5분봉 3/3",
@@ -37178,7 +37254,7 @@
  },
  "signalLedger": {
   "schema": 2,
-  "updated_at": "2026-12-25 13:05",
+  "updated_at": "2026-12-25 17:03",
   "rule": {
    "target": 5.0,
    "target2": 7.0,
@@ -37214,7 +37290,7 @@
    "atrHitRate": 87.3,
    "atrAvgRet": 5.93,
    "riskDays": 26,
-   "meanDaily": 0.456,
+   "meanDaily": 0.457,
    "volAnnual": 24.12,
    "sharpe": 4.77
   },
@@ -37397,7 +37473,7 @@
   ],
   "risk": {
    "days": 26,
-   "meanDaily": 0.456,
+   "meanDaily": 0.457,
    "volAnnual": 24.12,
    "sharpe": 4.77,
    "daily": [
@@ -37491,19 +37567,19 @@
     },
     {
      "date": "2026-12-21",
-     "ret": 1.21
+     "ret": 1.214
     },
     {
      "date": "2026-12-22",
-     "ret": -0.109
+     "ret": -0.093
     },
     {
      "date": "2026-12-23",
-     "ret": 1.223
+     "ret": 1.22
     },
     {
      "date": "2026-12-24",
-     "ret": 1.055
+     "ret": 1.053
     }
    ],
    "note": "일별 바스켓 수익률 = 신호일 다음 봉부터 결판일(또는 10거래일)까지 보유했을 때 그날 살아 있던 신호들의 종가→종가 수익률 단순평균. 연환산 √252 · 샤프는 무위험 0% 기준."
@@ -38221,8 +38297,8 @@
   ],
   "counts": {
    "total": 2200,
-   "backfilled": 2919,
-   "live": 2
+   "backfilled": 2838,
+   "live": 0
   }
  },
  "williamWatch": {
@@ -38826,11 +38902,11 @@
   "minDayTvKrw": 200000000000,
   "minDayTv": {
    "KR": 2000.0,
-   "US": 150.0
+   "US": 149.0
   },
   "minChg": 8.0,
   "fx": {
-   "usdkrw": 1333.43,
+   "usdkrw": 1338.01,
    "src": "야후 파이낸스 KRW=X 2026-12-25"
   },
   "universe": 2499,
@@ -38933,7 +39009,7 @@
    "US": "2026-12-24",
    "KR": "2026-12-24"
   },
-  "updatedAt": "2026-12-25T13:05:29+09:00",
+  "updatedAt": "2026-12-25T17:03:10+09:00",
   "count": 28,
   "arrivedCount": 18,
   "waitToday": 0,
@@ -41866,7 +41942,7 @@
  "book": {
   "schema": 1,
   "as_of": "2026-12-25",
-  "fx": 1333.43,
+  "fx": 1338.01,
   "fxSource": "야후 파이낸스 KRW=X 2026-12-25",
   "method": "수정 디츠법(Modified Dietz) — 현금 투입 시점·규모로 가중한 금액가중수익률(MWR)",
   "why": "분할매수·단타로 돈이 들어오는 시점과 크기가 달라서 단순 합산 수익률은 착시가 생겨요. MWR은 실제로 넣은 돈과 묶여 있던 기간으로 나눠 '내 원금이 실제로 번 비율'을 보여줍니다.",
@@ -41874,17 +41950,17 @@
    "start": "2026-11-24",
    "end": "2026-12-25",
    "days": 31,
-   "contributed": 20998229,
+   "contributed": 21006720,
    "withdrawn": 7234659,
-   "net": 13763569,
-   "emv": 13859702,
-   "gain": 96133,
-   "weighted": 8918758,
+   "net": 13772060,
+   "emv": 13868329,
+   "gain": 96269,
+   "weighted": 8921771,
    "pct": 1.08,
    "annualPct": null
   },
   "simplePct": 0.46,
-  "purchased": 20998229,
+  "purchased": 21006720,
   "realized": {
    "pnl": 344010,
    "n": 5,
@@ -42081,9 +42157,9 @@
     "avg": 93.0,
     "price": 94.07,
     "date": "2026-12-24",
-    "cost": 1116081,
-    "value": 1128922,
-    "pnl": 12841,
+    "cost": 1119914,
+    "value": 1132799,
+    "pnl": 12885,
     "pct": 1.15,
     "buyDates": [
      "2026-12-14"
@@ -42112,9 +42188,9 @@
     "avg": 339.0,
     "price": 345.67,
     "date": "2026-12-24",
-    "cost": 1356098,
-    "value": 1382780,
-    "pnl": 26682,
+    "cost": 1360756,
+    "value": 1387530,
+    "pnl": 26774,
     "pct": 1.97,
     "buyDates": [
      "2026-12-14"
@@ -42191,12 +42267,12 @@
    }
   ],
   "holdingTotals": {
-   "cost": 14107579,
-   "value": 13859702,
-   "pnl": -247877,
+   "cost": 14116070,
+   "value": 13868329,
+   "pnl": -247741,
    "pct": -1.76
   },
-  "totalPnl": 96133,
+  "totalPnl": 96269,
   "pending": {
    "label": "청백 1억 분할",
    "status": "1차 3종목 체결 · 잔여 대기",
@@ -42728,13 +42804,13 @@
    },
    {
     "date": "2026-12-14",
-    "amount": 1116081,
+    "amount": 1119914,
     "label": "코카콜라 매수",
     "kind": "open"
    },
    {
     "date": "2026-12-14",
-    "amount": 1356098,
+    "amount": 1360756,
     "label": "애플 매수",
     "kind": "open"
    },
@@ -44341,12 +44417,12 @@
    }
   ],
   "rule": "미국 섹터 ETF 13개와 금(GLD)의 1일·5일·20일 등락률, QQQ 대비 20일 상대강도(RS), 직전 20거래일 평균 대비 당일 거래량 배수, 청팀(성장)·백팀(방어·실물) 팀 평균을 야후 일봉으로 계산한 관찰용 게이지예요. Top 3 / Bottom 3은 오늘(1일) 등락률 기준이고 자동 알림은 없어요.",
-  "calculatedAt": "2026-12-25T13:05:30+09:00"
+  "calculatedAt": "2026-12-25T17:03:11+09:00"
  },
  "leaderBadgeMeta": {
   "schema": 1,
   "title": "천화투자자문 2년 분기 주도주 4원칙 뱃지",
-  "updated_at": "2026-12-25T13:05:54+09:00",
+  "updated_at": "2026-12-25T17:03:11+09:00",
   "leaderSetup": {
    "label": "📈 120선↑·3M+",
    "rule": "120일선 위(종가>MA120) · 최근 60거래일 수익률 +5% 이상 · (52주 고점 대비 -35%~-10% 또는 20일선 부근/아래(이격 ≤ +0.5%))",
@@ -44375,7 +44451,7 @@
    "count": 51
   },
   "counts": {
-   "rows": 623,
+   "rows": 625,
    "krRows": 422,
    "krRowsWithSupply": 422,
    "leaderSetup": 95,
@@ -45224,7 +45300,7 @@
  },
  "themeBadgeMeta": {
   "schema": 1,
-  "updated_at": "2026-12-25T13:05:54+09:00",
+  "updated_at": "2026-12-25T17:03:11+09:00",
   "themeMapUpdatedAt": "2026-12-25T00:34:18",
   "themes": 264,
   "mapStocks": 2322,
@@ -45234,7 +45310,7 @@
  },
  "earnings": {
   "schema": 1,
-  "updatedAt": "2026-12-25T13:05:55+09:00",
+  "updatedAt": "2026-12-25T17:03:13+09:00",
   "rule": "미국장 종목 다음 실적 발표일 · 최근 4분기 EPS 서프라이즈(예상 대비 실제) · 선행 PER — 야후 파이낸스 · 24시간 캐시 · 표시 전용(새 알림 없음)",
   "badgeDays": 7,
   "count": 75,
@@ -45269,7 +45345,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 9.18,
     "lastQuarter": "2026-10-31",
-    "forwardPE": 154.89,
+    "forwardPE": 156.44,
     "dday": 67
    },
    "NOK": {
@@ -45302,7 +45378,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 8.41,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 80.95,
+    "forwardPE": 81.08,
     "dday": 38
    },
    "T": {
@@ -45313,7 +45389,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 7.75,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 9.32,
+    "forwardPE": 9.42,
     "dday": 33
    },
    "CRBG": {
@@ -45335,7 +45411,7 @@
     "epsLosses": 2,
     "lastSurprisePct": 0.32,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 12.63,
+    "forwardPE": 12.79,
     "dday": 61
    },
    "APH": {
@@ -45346,7 +45422,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 9.46,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 21.28,
+    "forwardPE": 21.29,
     "dday": 33
    },
    "BEP": {
@@ -45367,7 +45443,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 112.49,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 46.56,
+    "forwardPE": 46.63,
     "dday": 46
    },
    "AVGO": {
@@ -45378,7 +45454,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 2.14,
     "lastQuarter": "2026-10-31",
-    "forwardPE": 12.97,
+    "forwardPE": 12.93,
     "dday": 68
    },
    "AMZN": {
@@ -45389,7 +45465,7 @@
     "epsLosses": 2,
     "lastSurprisePct": -3.47,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 25.0,
+    "forwardPE": 25.08,
     "dday": 41
    },
    "NFLX": {
@@ -45400,7 +45476,7 @@
     "epsLosses": 1,
     "lastSurprisePct": 5.75,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 17.23,
+    "forwardPE": 17.45,
     "dday": 27
    },
    "AXON": {
@@ -45464,7 +45540,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 8.21,
     "lastQuarter": "2026-10-31",
-    "forwardPE": 100.77,
+    "forwardPE": 101.65,
     "dday": 53
    },
    "GEV": {
@@ -45475,7 +45551,7 @@
     "epsLosses": 1,
     "lastSurprisePct": 19.88,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 30.72,
+    "forwardPE": 30.68,
     "dday": 33
    },
    "LLY": {
@@ -45486,21 +45562,21 @@
     "epsLosses": 0,
     "lastSurprisePct": 17.88,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 26.12,
+    "forwardPE": 26.52,
     "dday": 40
    },
    "SSO": {
-    "forwardPE": 79.58
+    "forwardPE": 80.75
    },
    "TSM": {
     "nextDate": "2027-01-14",
-    "estimate": true,
+    "estimate": false,
     "epsCount": 4,
     "epsWins": 4,
     "epsLosses": 0,
     "lastSurprisePct": 1.67,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 14.94,
+    "forwardPE": 14.86,
     "dday": 20
    },
    "NVDA": {
@@ -45511,7 +45587,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 8.28,
     "lastQuarter": "2026-10-31",
-    "forwardPE": 8.47,
+    "forwardPE": 8.52,
     "dday": 61
    },
    "NBIS": {
@@ -45532,7 +45608,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 1.14,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 25.7,
+    "forwardPE": 26.09,
     "dday": 32
    },
    "KO": {
@@ -45543,7 +45619,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 3.3,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 26.54,
+    "forwardPE": 26.68,
     "dday": 46
    },
    "XOM": {
@@ -45554,7 +45630,7 @@
     "epsLosses": 1,
     "lastSurprisePct": 4.91,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 13.07,
+    "forwardPE": 13.15,
     "dday": 35
    },
    "WMT": {
@@ -45565,7 +45641,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 2.16,
     "lastQuarter": "2026-10-31",
-    "forwardPE": 38.22,
+    "forwardPE": 38.64,
     "dday": 55
    },
    "CAH": {
@@ -45576,7 +45652,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 10.91,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 19.26,
+    "forwardPE": 19.31,
     "dday": 41
    },
    "ARM": {
@@ -45587,7 +45663,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 9.33,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 60.65,
+    "forwardPE": 59.74,
     "dday": 40
    },
    "CEG": {
@@ -45598,7 +45674,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 30.08,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 21.05,
+    "forwardPE": 20.97,
     "dday": 61
    },
    "ANET": {
@@ -45609,7 +45685,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 10.99,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 38.22,
+    "forwardPE": 38.67,
     "dday": 46
    },
    "GE": {
@@ -45620,7 +45696,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 11.39,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 38.11,
+    "forwardPE": 38.54,
     "dday": 27
    },
    "CDNS": {
@@ -45631,7 +45707,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 2.77,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 28.27,
+    "forwardPE": 28.36,
     "dday": 55
    },
    "PWR": {
@@ -45642,7 +45718,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 20.49,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 30.49,
+    "forwardPE": 30.63,
     "dday": 55
    },
    "COHR": {
@@ -45653,7 +45729,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 5.99,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 16.58,
+    "forwardPE": 16.3,
     "dday": 40
    },
    "VRT": {
@@ -45664,7 +45740,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 21.18,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 18.83,
+    "forwardPE": 18.69,
     "dday": 47
    },
    "MU": {
@@ -45675,7 +45751,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 3.87,
     "lastQuarter": "2026-11-30",
-    "forwardPE": 3.75,
+    "forwardPE": 3.69,
     "dday": 89
    },
    "VEEV": {
@@ -45686,7 +45762,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 2.4,
     "lastQuarter": "2026-10-31",
-    "forwardPE": 26.5,
+    "forwardPE": 26.71,
     "dday": 75
    },
    "TSLA": {
@@ -45697,7 +45773,7 @@
     "epsLosses": 1,
     "lastSurprisePct": 6.4,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 182.39,
+    "forwardPE": 182.16,
     "dday": 33
    },
    "AAPL": {
@@ -45708,7 +45784,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 5.8,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 32.39,
+    "forwardPE": 32.69,
     "dday": 34
    },
    "MSFT": {
@@ -45719,7 +45795,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 3.59,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 18.96,
+    "forwardPE": 19.22,
     "dday": 33
    },
    "BLK": {
@@ -45730,7 +45806,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 11.39,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 17.58,
+    "forwardPE": 17.77,
     "dday": 20
    },
    "COIN": {
@@ -45741,7 +45817,7 @@
     "epsLosses": 3,
     "lastSurprisePct": 29.73,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 43.97,
+    "forwardPE": 45.53,
     "dday": 48
    },
    "WST": {
@@ -45752,7 +45828,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 21.12,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 36.58,
+    "forwardPE": 37.04,
     "dday": 55
    },
    "ICE": {
@@ -45763,7 +45839,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 2.5,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 20.18,
+    "forwardPE": 20.36,
     "dday": 41
    },
    "ECL": {
@@ -45774,7 +45850,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 0.3,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 32.26,
+    "forwardPE": 32.49,
     "dday": 46
    },
    "ETN": {
@@ -45785,7 +45861,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 3.71,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 20.53,
+    "forwardPE": 20.49,
     "dday": 39
    },
    "ALKS": {
@@ -45796,7 +45872,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 130.87,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 54.63,
+    "forwardPE": 55.18,
     "dday": 61
    },
    "ATEN": {
@@ -45807,7 +45883,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 14.81,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 36.78,
+    "forwardPE": 36.44,
     "dday": 40
    },
    "BB": {
@@ -45818,7 +45894,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 92.84,
     "lastQuarter": "2026-11-30",
-    "forwardPE": 51.71,
+    "forwardPE": 51.36,
     "dday": 104
    },
    "BSP": {
@@ -45829,7 +45905,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 38.53,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 19.53,
+    "forwardPE": 19.99,
     "dday": 48
    },
    "CCL": {
@@ -45840,7 +45916,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 8.21,
     "lastQuarter": "2026-11-30",
-    "forwardPE": 9.91,
+    "forwardPE": 9.92,
     "dday": 94
    },
    "CLF": {
@@ -45851,7 +45927,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 19.94,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 5.56,
+    "forwardPE": 5.63,
     "dday": 45
    },
    "CSGP": {
@@ -45862,7 +45938,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 11.93,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 17.76,
+    "forwardPE": 18.21,
     "dday": 60
    },
    "ENTG": {
@@ -45873,7 +45949,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 20.09,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 25.81,
+    "forwardPE": 25.4,
     "dday": 41
    },
    "KMX": {
@@ -45884,7 +45960,7 @@
     "epsLosses": 1,
     "lastSurprisePct": 46.24,
     "lastQuarter": "2026-11-30",
-    "forwardPE": 15.63,
+    "forwardPE": 15.84,
     "dday": 109
    },
    "KOD": {
@@ -45905,7 +45981,7 @@
     "epsLosses": 2,
     "lastSurprisePct": 25.27,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 15.91,
+    "forwardPE": 15.99,
     "dday": 76
    },
    "MANE": {
@@ -45926,7 +46002,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 5.68,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 31.08,
+    "forwardPE": 30.77,
     "dday": 41
    },
    "NET": {
@@ -45937,7 +46013,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 11.03,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 203.67,
+    "forwardPE": 204.47,
     "dday": 46
    },
    "ORKA": {
@@ -45958,7 +46034,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 10.85,
     "lastQuarter": "2026-10-31",
-    "forwardPE": 32.37,
+    "forwardPE": 32.72,
     "dday": 61
    },
    "PRAX": {
@@ -45979,7 +46055,7 @@
     "epsLosses": 2,
     "lastSurprisePct": -11.05,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 18.66,
+    "forwardPE": 18.41,
     "dday": 66
    },
    "RBLX": {
@@ -46000,7 +46076,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 228.19,
     "lastQuarter": "2026-10-31",
-    "forwardPE": 162.57,
+    "forwardPE": 164.37,
     "dday": 76
    },
    "RLAY": {
@@ -46021,7 +46097,7 @@
     "epsLosses": 1,
     "lastSurprisePct": 27.54,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 19.59,
+    "forwardPE": 20.39,
     "dday": 47
    },
    "XENE": {
@@ -46042,7 +46118,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 39.17,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 26.49,
+    "forwardPE": 26.81,
     "dday": 60
    }
   }
@@ -46050,7 +46126,7 @@
  "entryScoreMeta": {
   "schema": 1,
   "title": "🎯 100점 진입 점수 (A / B / PASS)",
-  "updated_at": "2026-12-25T13:05:55+09:00",
+  "updated_at": "2026-12-25T17:03:13+09:00",
   "rule": "자리 안전 30(당일 <+5% +15 · -5%↓ 급락 +5 · +5%↑ 추격 0 / 눌림·지지 +15 · 보통 +8 · 과열·저항 직전 0) · 신호 강도 25(5분봉 3/2/1 = 15/10/5 · 전략 중복 3+/2/1 = 10/7/3) · 수급·주도주 25(120선↑·3M+ +15 · 외인·기관 동반매도 아님 +10, 해당 없음 기본 +7) · 승률·일정 20(사후 채점 손익분기 초과 전략 +10 · 실적 임박(0~7일) 아님 +10)",
   "grades": {
    "A": "80점 이상 — 원칙 통과 · 검토",
@@ -46369,7 +46445,7 @@
  "weeklyRsiMeta": {
   "schema": 1,
   "title": "📈 주봉 RSI(14) — 매수 전 주봉 과열 체크",
-  "updated_at": "2026-12-25T13:05:56+09:00",
+  "updated_at": "2026-12-25T17:03:14+09:00",
   "rule": "주봉 Wilder RSI(14) — 일봉 종가를 주 단위 마지막 종가(월~금)로 리샘플한 뒤 Wilder 평활. 70 이상 과열(추격주의) · 30 이하 과매도 · 그 사이 중립/적정 · 주봉 15개 미만은 null · 표시 전용(새 알림·매매 신호 아님)",
   "period": 14,
   "minWeeks": 15,
@@ -48196,7 +48272,7 @@
  "weeklyMaMeta": {
   "schema": 1,
   "title": "📊 주봉 5/20 정·역배열",
-  "updated_at": "2026-12-25T13:05:56+09:00",
+  "updated_at": "2026-12-25T17:03:14+09:00",
   "rule": "주봉 SMA5·SMA20 — 일봉 종가를 주 단위 마지막 종가(월~금)로 리샘플한 뒤 단순이동평균. SMA5 > SMA20 정배열(bull) · SMA5 < SMA20 역배열(bear) · 이격률 (SMA5/SMA20−1)×100 · 주봉 20개 미만은 null · 표시 전용(새 알림·매매 신호 아님)",
   "fast": 5,
   "slow": 20,
@@ -49407,7 +49483,7 @@
  "onePunchMeta": {
   "schema": 1,
   "title": "🃏 원펀치 0.875 참고 레벨 (표시 전용)",
-  "updated_at": "2026-12-25T13:05:56+09:00",
+  "updated_at": "2026-12-25T17:03:14+09:00",
   "rule": "원펀치 0.875 참고 레벨(표시 전용) — 기준봉(1권 15%·300억 book1 또는 8%·3배 거래량 k8v3) 뒤 2차 상승(기준봉 고가를 종가로 재돌파, 윗꼬리 ≤30%)이 확인된 종목에 L=기준봉 이전 60거래일 최저가 · H=2차 상승 고점으로 0.875=L+0.125(H−L) · 0.625=L+0.375(H−L) · 0.25=L+0.75(H−L) · 손절 L을 표시. 최근 60거래일 안 확인분만 · L 이탈·1차 목표 도달 시 제외 · near0875는 현재가가 0.875 ±2% 또는 0.875~L 구간. 표시 전용 — 새 알림·실전 픽 주문표 승격 없음",
   "windowDays": 60,
   "anchorDays": 60,
@@ -49457,7 +49533,7 @@
   ],
   "newlyFetched": 0,
   "failed": [],
-  "asOf": "2026-12-25T13:05:56+09:00",
+  "asOf": "2026-12-25T17:03:14+09:00",
   "latest": {
    "symbol": "KO",
    "name": "코카콜라",
@@ -49547,7 +49623,7 @@
    ],
    "failed": [],
    "error": "",
-   "asOf": "2026-12-25T13:05:56+09:00",
+   "asOf": "2026-12-25T17:03:14+09:00",
    "latest": {
     "symbol": "KO",
     "name": "코카콜라",
@@ -49589,7 +49665,7 @@
     }
    ]
   },
-  "asOf": "2026-12-25 13:03 KST",
+  "asOf": "2026-12-25 17:00 KST",
   "dataDate": "2026-12-24",
   "vix": 14.82
  }
