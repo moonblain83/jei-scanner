@@ -575,6 +575,7 @@
   .op{padding:13px 14px;margin:9px 0;cursor:pointer;background:linear-gradient(180deg,#FFFDF5,#fff 62%)}
   .op-top{display:flex;align-items:center;gap:8px}
   .op-rank{flex:none;font-size:10.5px;font-weight:800;color:#B45309;background:var(--amber-dim);border-radius:7px;padding:3px 7px;white-space:nowrap}
+  .op-own{flex:none;font-size:10px;font-weight:800;color:#0B6B9E;background:rgba(0,120,190,.12);border-radius:7px;padding:3px 7px;white-space:nowrap;letter-spacing:-.02em}
   .op-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:10px}
   .op-c{padding:7px 6px;border-radius:10px;background:var(--bg2);min-width:0}
   .op-c .k{display:block;font-size:8.5px;font-weight:800;color:var(--ink3);white-space:nowrap;letter-spacing:-0.04em}
@@ -603,6 +604,11 @@
   .ddnote{margin-top:7px;font-size:9.5px;font-weight:600;color:var(--ink4);line-height:1.5}
   .op-empty{padding:18px 14px;margin:9px 0;border-radius:16px;background:var(--card);box-shadow:var(--shadow);text-align:center;font-size:13.5px;font-weight:800;color:var(--ink2)}
   .op-empty span{display:block;font-size:11px;font-weight:600;color:var(--ink3);margin-top:4px;line-height:1.55;word-break:keep-all}
+  /* 0건(관망) 카드 — 2026-12-26 200일선 위 확실한 눌림 규칙 */
+  .op-empty.op-wait{padding:18px 15px;background:linear-gradient(180deg,#FBFCFD,#fff 72%);border:1px solid var(--line2)}
+  .op-empty.op-wait b{display:block;font-size:15px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+  .op-empty.op-wait span{font-size:11.5px;font-weight:700;color:var(--ink2)}
+  .op-empty.op-wait em{display:block;font-style:normal;margin-top:9px;padding-top:8px;border-top:1px dashed var(--line2);font-size:10px;font-weight:700;color:var(--ink3);line-height:1.55;word-break:keep-all}
   .op-foot{font-size:10.5px;color:var(--ink3);font-weight:600;margin:6px 4px 0;line-height:1.55;word-break:keep-all}
 
   /* 세력 꿈틀이 / 일간 대장 */
@@ -1746,9 +1752,10 @@
           <b>📒 사후 채점</b>은 스캐너가 잡은 신호를 실제 일봉으로 다시 채점한 성적이에요. 진입가는 신호일 종가,
           <b>+5% 도달 = 적중</b>, <b>−10% 이탈 = 손절</b>, 10거래일 안에 결판이 나지 않으면 <b>만료</b>(그날 종가)로 봅니다.
           같은 봉에서 목표와 손절이 겹치면 <b>손절</b>로 채점하는 보수적 기준이고, +7% 도달도 따로 셉니다.
-          <b>🌟 오늘의 실전 픽</b>은 타점 중 ⭐ 중복 · 🟢 5분봉 3/3 → 🟡 2/3 승률순으로 최대 2종목만 골라
-          <b>1회 100만 원 기준</b> 매수가·손절가·목표·수량을 적은 거예요. 당일 <b>+5% 이상</b> 오른 종목은
-          이미 달린 자리라 빼고(차분한 자리만) 고릅니다. 조건에 맞는 후보가 없으면 억지로 채우지 않고 <b>해당 없음(관망)</b>으로 둡니다.
+          <b>🌟 오늘의 실전 픽</b>은 <b>200일선 위 + 확실한 눌림</b>(일봉 눌림품질 4/5↑ · 20일선 ±2% 이내 · RSI7 70 미만) +
+          <b>저항 코앞 아님</b>(52주 고점 −5%↓) + <b>🎯 진입점수 80점↑(A)</b>을 통과한 타점 중 ⭐ 중복 · 🟢 5분봉 3/3 → 🟡 2/3 승률순으로 최대 2종목만 골라
+          <b>1회 100만 원 기준</b> 매수가·손절가·목표·수량을 적은 거예요. 통과한 <b>보유·청백·관심종목</b>은 1순위(<b>내 종목</b> 칩)로, 신규 종목도 조건을 통과하면 그대로 노출합니다.
+          당일 <b>+5% 이상</b> 오른 종목은 이미 달린 자리라 빼고(차분한 자리만) 고릅니다. 조건에 맞는 후보가 없으면 억지로 채우지 않고 <b>0건(관망)</b>으로 둡니다.
         </p>
       </div>
     </details>
@@ -4936,8 +4943,9 @@
     var sp = (p.stop_pct!=null && !isNaN(p.stop_pct)) ? signed(p.stop_pct,1) : '';
     var tp = (p.target_pct!=null && !isNaN(p.target_pct)) ? signed(p.target_pct,1) : '';
     var esb = entryBadge(p);
+    var ownChip = p.own ? '<span class="op-own" title="' + esc('내 종목 — ' + (p.own_note || (p.own_kind ? p.own_kind + ' 목록 종목' : '보유·청백·관심종목')) + ' · 조건 통과 시 1순위') + '">내 종목</span>' : '';
     return '<article class="card op chartable"'+abAttr(p)+'>'
-      + '<div class="op-top"><span class="op-rank">'+(i+1)+'픽</span>'
+      + '<div class="op-top"><span class="op-rank">'+(i+1)+'픽</span>'+ownChip
       + '<span class="mkt '+mkt.toLowerCase()+'">'+mkt+'</span>'
       + '<div style="min-width:0;flex:1"><div class="ab-nm">'+esc(p.name)+'</div>'
       + '<div class="ab-sub">'+esc(p.symbol||'')+' · '+esc(p.strategy_label||'')+bsMini(p.symbol)+'</div></div>'
@@ -4964,10 +4972,18 @@
     var h = '<div class="critbar"><button class="critbtn" type="button" data-crit="1">📋 내 기준 한 장'
       + '<span style="color:var(--ink4);font-weight:700">D1·Q1·5/25 반영</span></button></div>';
     h += '<div class="sec" style="margin-top:2px"><h2>🌟 오늘의 실전 픽 주문표</h2>'
-      + '<span class="cnt">'+(picks.length ? picks.length+'종목' : '관망')+'</span>'
+      + '<span class="cnt">'+(picks.length ? picks.length+'종목' : '0건 · 관망')+'</span>'
       + '<span class="hint">1회 100만 원 기준</span></div>';
     if(!picks.length){
-      h += '<div class="op-empty">오늘은 패스<span>해당 없음 (관망) · '+esc(ob.empty_reason||'오늘은 조건을 통과한 최상위 후보가 없어요')+'</span></div>';
+      /* 0건(관망) 카드 — 200일선 위 확실한 눌림 자리가 없으면 억지로 채우지 않는다(2026-12-26) */
+      var sc = ob.scanned || {};
+      var crit = '기준: 200일선 위 + 눌림품질 4/5↑ + 20일선 ±2% + RSI7 70↓ + 52주 고점 −5%↓ + 진입점수 80↑';
+      var scanLine = '보유·관심 및 스캔 대상 ' + num(sc.signals || 0, 0) + '종목'
+        + (sc.own ? ' (내 종목 ' + num(sc.own, 0) + ')' : '') + ' 확인 · 통과 0종목';
+      h += '<div class="op-empty op-wait" title="' + esc(ob.empty_reason || '') + '">'
+        + '<b>오늘은 0건 · 관망</b>'
+        + '<span>보유·관심 및 스캔 대상 중 200일선 위 확실한 눌림 자리가 없습니다. 억지로 들어가지 않고 현금을 지킵니다.</span>'
+        + '<em>' + esc(scanLine + ' · ' + crit) + '</em></div>';
     }else{
       h += picks.map(opCard).join('');
     }
