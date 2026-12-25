@@ -318,12 +318,41 @@
   .vd-card.t-chase .vd-v{color:#D92D20}
   .vd-card.t-na .vd-v{color:var(--ink3)}
   .vd-sub{font-size:10px;font-weight:700;color:var(--ink3);margin-top:3px;line-height:1.45;word-break:keep-all}
-  .vd-rr{flex:none;display:flex;flex-direction:column;gap:3px;align-items:flex-end}
-  .vd-rr-row{display:flex;align-items:baseline;gap:5px;white-space:nowrap}
-  .vd-rr-row span{font-size:9px;font-weight:800;color:var(--ink3)}
-  .vd-rr-row b{font-family:var(--num);font-size:12.5px;font-weight:800;letter-spacing:-.02em}
-  .vd-rr-row b.ok{color:#0B8A50}
-  .vd-rr-row b.no{color:var(--ink3)}
+  /* 손익비 2칸 비교 (계획가 진입 vs 현재가 진입) */
+  .vd-rr2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:9px}
+  .vd-rrc{padding:7px 8px 6px;border-radius:11px;background:var(--bg2);min-width:0}
+  .vd-rrc.ok{background:var(--green-dim)}
+  .vd-rrc.bad{background:var(--red-dim)}
+  .vd-rrc-l{display:block;font-size:9px;font-weight:800;color:var(--ink3);letter-spacing:.02em;white-space:nowrap}
+  .vd-rrc-n{display:block;font-family:var(--num);font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:1px;color:var(--ink2)}
+  .vd-rrc.ok .vd-rrc-n{color:#0B8A50}
+  .vd-rrc.bad .vd-rrc-n{color:#D92D20}
+  .vd-rrc-n.sm{font-size:12.5px;letter-spacing:-.03em;padding:2px 0 1px;word-break:keep-all}
+  .vd-rrc-s{display:block;font-size:9px;font-weight:700;color:var(--ink3);line-height:1.35;margin-top:1px;word-break:keep-all}
+  .vd-rre{display:flex;align-items:center;gap:7px;margin-top:9px;padding:7px 9px;border-radius:11px;background:var(--bg2);min-width:0}
+  .vd-rre-l{flex:none;font-size:9px;font-weight:800;color:var(--ink3);white-space:nowrap}
+  .vd-rre b{flex:none;font-family:var(--num);font-size:14px;font-weight:800;color:var(--ink3)}
+  .vd-rre em{font-style:normal;font-size:9.5px;font-weight:700;color:var(--ink3);min-width:0;word-break:keep-all}
+  /* 🛡 가격 안전장치 4 (현재가·손절선·200일선·저항/돌파) — 2×2 미니 타일 */
+  .vd-safe{margin-top:9px}
+  .vd-safe-hd{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:5px}
+  .vd-safe-hd>span:first-child{font-size:9.5px;font-weight:800;color:var(--ink3);letter-spacing:.02em;white-space:nowrap}
+  .vd-safe-sum{font-size:9px;font-weight:800;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vd-safe-sum.ok{color:#0B8A50}
+  .vd-safe-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .vd-sf{padding:5px 7px 5px;border-radius:9px;background:var(--bg2);min-width:0}
+  .vd-sf-h{display:flex;align-items:center;gap:4px;min-width:0}
+  .vd-sb{flex:none;font-size:8px;font-weight:800;padding:1px 4px;border-radius:5px;background:var(--line);color:var(--ink3);white-space:nowrap}
+  .vd-sf.ok .vd-sb{background:var(--green-dim);color:#0B8A50}
+  .vd-sf.warn .vd-sb{background:var(--red-dim);color:#D92D20}
+  .vd-sf.wait .vd-sb{background:var(--amber-dim);color:#B45309}
+  .vd-sk{font-size:9px;font-weight:800;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vd-sf-b{display:flex;align-items:baseline;gap:4px;min-width:0;margin-top:1px;flex-wrap:wrap}
+  .vd-sf-v{font-family:var(--num);font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+  .vd-sf.ok .vd-sf-v{color:#0B8A50}
+  .vd-sf.warn .vd-sf-v{color:#D92D20}
+  .vd-sf.na .vd-sf-v{color:var(--ink3)}
+  .vd-sf-c{font-size:8.5px;font-weight:700;color:var(--ink3);word-break:keep-all;line-height:1.3;min-width:0}
   .vd-foot{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line2);font-size:9.5px;font-weight:700;color:var(--ink3);line-height:1.5;word-break:keep-all}
   .vd-foot b{font-family:var(--num);font-weight:800;color:var(--ink2)}
   .cm-earn{margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:700;color:var(--ink2);line-height:1.45}
@@ -1854,7 +1883,7 @@
       </div>
     </div>
     <div class="cm-body">
-      <!-- ⚡ 종목별 3초 판단 + 계획가 vs 현재가 손익비 (renderVerdict · 2026-12-25) -->
+      <!-- ⚡ 종목별 3초 판단 + 손익비 2칸 비교 + 가격 안전장치 4 (renderVerdict · 2026-12-25) -->
       <div class="cm-vd" id="cmVerdict"></div>
       <!-- 🃏 원펀치 0.875 참고 레벨 — 표시 전용 · 기본 접힘 (2026-12-24 경량화 · 펼치면 기존 블록 그대로) -->
       <details class="cm-ref cm-ref-op" id="cmOpFold">
@@ -3573,7 +3602,7 @@
     state: function(){ return {indi: cmIndi, period: cmPeriod}; },
     count: function(){ return (chartData() && CHARTS.symbols) ? Object.keys(CHARTS.symbols).length : 0; },
     naverUs: naverUsUrl,
-    verdict: verdictOf, rrPlan: rrPlanOf, rrVal: rrValue, defense: defenseOf, axisTags: axisTagsFor,
+    verdict: verdictOf, rrPlan: rrPlanOf, rrVal: rrValue, defense: defenseOf, safety: safetyOf, axisTags: axisTagsFor,
     fngZone: fngZone, fngBars: fngBars30
   };
 
@@ -4054,8 +4083,8 @@
   }
   function rrRow(entry, stop, target, cur){
     if(stop == null || target == null) return {txt:'—', cls:'no'};
-    if(cur != null && cur <= stop) return {txt:'손절선 이탈', cls:'no'};
-    if(cur != null && cur >= target) return {txt:'목표 도달', cls:'no'};
+    if(cur != null && cur <= stop) return {txt:'손절선 이탈', cls:'bad'};
+    if(cur != null && cur >= target) return {txt:'목표 도달', cls:'ok'};
     var r = rrValue(entry, stop, target);
     if(r == null) return {txt:'—', cls:'no'};
     return {txt:'1:' + (r >= 10 ? r.toFixed(1) : r.toFixed(2)), cls:(r >= 2 ? 'ok' : 'no')};
@@ -4085,9 +4114,9 @@
     var breakout = (hi20 != null && close >= hi20 && up20 && up60 && ma20gt60 !== false && rsi >= 45 && rsi <= 75);
     var uptrend = (up20 && up60 && (up200 !== false) && ma20gt60 !== false);
     var weak = (up60 === false) || (ma20gt60 === false && up20 === false);
+    /* 200일선은 바로 아래 '가격 안전장치 4' 타일에서 따로 보여 줘 여기서는 뺀다 */
     var evTxt = '20일선 ' + (mp.g20 != null ? sdNum(mp.g20, 1) + '%' : '—')
       + ' · 60일선 ' + (mp.g60 != null ? sdNum(mp.g60, 1) + '%' : '—')
-      + (mp.g200 != null ? ' · 200일선 ' + sdNum(mp.g200, 1) + '%' : '')
       + ' · RSI ' + num(rsi, 1);
     if(breakout && !chase.length) return {label:'돌파 안착 확인', tone:'t-go', sub:'직전 20봉 고점 돌파 · ' + evTxt};
     if(chase.length) return {label:'관망 · 추격 금지', tone:'t-chase', sub:chase.join(' · ') + ' — 지금 가격은 과열 구간이에요'};
@@ -4118,7 +4147,8 @@
     }
     var v = verdictOf(sym);
     var rp = rrPlanOf(sym);
-    var close = it.close, mkt = it.market || 'KR';
+    var close = (it.close != null && !isNaN(it.close)) ? +it.close : null;
+    var mkt = tickerInfo(sym).mkt || it.market || 'KR';
     function pxv(x){
       if(x == null || isNaN(x)) return '—';
       return mkt === 'US' ? '$' + fmt(x, 2) : fmt(Math.round(x), 0) + '원';
@@ -4127,30 +4157,120 @@
     if(rp && rp.stop != null && rp.target != null && rp.entry != null){
       var a = rrRow(rp.entry, rp.stop, rp.target, null);
       var b = rrRow(close, rp.stop, rp.target, close);
-      rrHtml = '<div class="vd-rr">'
-        + '<div class="vd-rr-row"><span>계획가 진입</span><b class="' + a.cls + '">' + esc(a.txt) + '</b></div>'
-        + '<div class="vd-rr-row"><span>현재가 진입</span><b class="' + b.cls + '">' + esc(b.txt) + '</b></div></div>';
-      foot = '계획가 <b>' + pxv(rp.entry) + '</b>(' + esc(rp.basis || '계획') + ') · 손절 <b>' + pxv(rp.stop)
-        + '</b> · 목표 <b>' + pxv(rp.target) + '</b>' + (rp.targetBasis ? '(' + esc(rp.targetBasis) + ')' : '')
-        + ' · ' + esc(rp.src || '');
+      rrHtml = '<div class="vd-rr2">'
+        + '<div class="vd-rrc ' + a.cls + '"><span class="vd-rrc-l">계획가 진입</span>'
+        + '<b class="vd-rrc-n' + (/^1:/.test(a.txt) ? '' : ' sm') + '">' + esc(a.txt) + '</b>'
+        + '<span class="vd-rrc-s">' + esc(rp.basis || '계획') + ' ' + pxv(rp.entry) + '</span></div>'
+        + '<div class="vd-rrc ' + b.cls + '"><span class="vd-rrc-l">현재가 진입</span>'
+        + '<b class="vd-rrc-n' + (/^1:/.test(b.txt) ? '' : ' sm') + '">' + esc(b.txt) + '</b>'
+        + '<span class="vd-rrc-s">현재 ' + pxv(close) + '</span></div></div>';
+      foot = '목표 <b>' + pxv(rp.target) + '</b>' + (rp.targetBasis ? '(' + esc(rp.targetBasis) + ')' : '')
+        + (rp.src ? ' · 근거 ' + esc(rp.src) : '');
     }else{
-      rrHtml = '<div class="vd-rr"><div class="vd-rr-row"><span>손익비</span><b class="no">—</b></div></div>';
-      var bits = [], miss = [];
-      if(rp && rp.entry != null) bits.push(esc(rp.basis || '계획가') + ' ' + pxv(rp.entry));
-      if(rp && rp.stop != null) bits.push('손절 ' + pxv(rp.stop)); else miss.push('손절선 없음');
-      if(rp && rp.target != null) bits.push(esc(rp.targetBasis || '목표') + ' ' + pxv(rp.target)); else miss.push('목표 없음');
-      foot = bits.concat(miss, ['손익비 계산 불가']).join(' · ');
+      var miss = [], bits = [];
+      if(!rp) miss.push('가격 계획 없음');
+      else{
+        if(rp.entry == null) miss.push('계획가 없음');
+        if(rp.stop == null) miss.push('손절선 없음');
+        if(rp.target == null) miss.push('목표 없음');
+        if(rp.entry != null && rp.stop != null && rp.target != null) miss.push('가격 조건 불일치');
+      }
+      miss.push('손익비 계산 불가');
+      rrHtml = '<div class="vd-rre"><span class="vd-rre-l">손익비</span><b>—</b><em>' + esc(miss.join(' · ')) + '</em></div>';
+      if(rp){
+        if(rp.entry != null) bits.push(esc(rp.basis || '계획가') + ' <b>' + pxv(rp.entry) + '</b>');
+        if(rp.stop != null) bits.push('손절 <b>' + pxv(rp.stop) + '</b>');
+        if(rp.target != null) bits.push(esc(rp.targetBasis || '목표') + ' <b>' + pxv(rp.target) + '</b>');
+        if(rp.src) bits.push(esc(rp.src));
+      }
+      foot = bits.length ? bits.join(' · ') : '가격 계획 데이터 없음';
     }
+    /* 🛡 가격 안전장치 4 — 현재가·손절선·200일선(추세)·저항/돌파 요약 */
+    var sf = safetyOf(sym);
+    var cnt = {ok:0, warn:0, wait:0, na:0};
+    for(var si = 0; si < sf.length; si++){ cnt[sf[si].state] = (cnt[sf[si].state] || 0) + 1; }
+    var sumTxt;
+    if(cnt.ok === 4){ sumTxt = '4/4 통과'; }
+    else{
+      var sp = [];
+      if(cnt.ok) sp.push('통과 ' + cnt.ok);
+      if(cnt.warn) sp.push('주의 ' + cnt.warn);
+      if(cnt.wait) sp.push('대기 ' + cnt.wait);
+      if(cnt.na) sp.push('확인불가 ' + cnt.na);
+      sumTxt = sp.join(' · ');
+    }
+    var sbadge = {ok:'✓ 통과', warn:'! 주의', wait:'· 대기', na:'– 없음'};
+    var safeHtml = '<div class="vd-safe"><div class="vd-safe-hd"><span>🛡 가격 안전장치 4</span>'
+      + '<span class="vd-safe-sum' + (cnt.ok === 4 ? ' ok' : '') + '">' + esc(sumTxt) + '</span></div>'
+      + '<div class="vd-safe-grid">'
+      + sf.map(function(x){
+          return '<div class="vd-sf ' + x.state + '"><div class="vd-sf-h"><span class="vd-sb">' + sbadge[x.state] + '</span>'
+            + '<span class="vd-sk">' + esc(x.label) + '</span></div>'
+            + '<div class="vd-sf-b"><span class="vd-sf-v">' + esc(x.val) + '</span>'
+            + '<span class="vd-sf-c">' + esc(x.sub) + '</span></div></div>';
+        }).join('')
+      + '</div></div>';
     el.innerHTML = '<div class="vd-card ' + v.tone + '"><div class="vd-top"><div class="vd-main">'
       + '<div class="vd-lab">⚡ 3초 판단</div><div class="vd-v">' + esc(v.label) + '</div>'
-      + '<div class="vd-sub">' + esc(v.sub) + '</div></div>' + rrHtml + '</div>'
+      + '<div class="vd-sub">' + esc(v.sub) + '</div></div></div>'
+      + rrHtml + safeHtml
       + '<div class="vd-foot">' + foot + '</div></div>';
+  }
+
+  /* 🛡 가격 안전장치 4 — 현재가·손절선·200일선(추세)·저항/돌파. 없는 값은 추정하지 않고 '—'/'없음' */
+  function safetyOf(sym){
+    var it = intelOf(sym) || {}, L = it.levels || {}, mkt = tickerInfo(sym).mkt || it.market || 'KR';
+    var mp = vdMaPack(sym, barsOf(sym));
+    var rp = rrPlanOf(sym) || {};
+    var close = (it.close != null && !isNaN(it.close)) ? +it.close : ((mp.close != null && !isNaN(mp.close)) ? +mp.close : null);
+    function px(v){
+      if(v == null || isNaN(v)) return '—';
+      return mkt === 'US' ? '$' + fmt(+v, 2) : fmt(Math.round(+v), 0) + '원';
+    }
+    var stop = (rp.stop != null && !isNaN(rp.stop)) ? +rp.stop : null;
+    var res = (L.resistance != null && !isNaN(L.resistance)) ? +L.resistance : null;
+    var rows = [];
+    /* ① 현재가 — 손절선 위/아래 */
+    if(close == null){
+      rows.push({k:'now', label:'현재가', state:'na', val:'—', sub:'현재가 데이터 없음'});
+    }else if(stop == null){
+      rows.push({k:'now', label:'현재가', state:'na', val:px(close), sub:'손절선 없음'});
+    }else if(close > stop){
+      rows.push({k:'now', label:'현재가', state:'ok', val:px(close), sub:'손절선 위 ' + sdNum((close / stop - 1) * 100, 1) + '%'});
+    }else{
+      rows.push({k:'now', label:'현재가', state:'warn', val:px(close), sub:'손절선 이탈 ' + sdNum((close / stop - 1) * 100, 1) + '%'});
+    }
+    /* ② 손절선 */
+    if(stop == null){
+      rows.push({k:'stop', label:'손절선', state:'na', val:'—', sub:'미정'});
+    }else if(close != null && close <= stop){
+      rows.push({k:'stop', label:'손절선', state:'warn', val:px(stop), sub:'현재가 위 ' + sdNum((stop / close - 1) * 100, 1) + '%'});
+    }else{
+      rows.push({k:'stop', label:'손절선', state:'ok', val:px(stop), sub:'현재가 아래 ' + sdNum((stop / close - 1) * 100, 1) + '%'});
+    }
+    /* ③ 200일선(추세) */
+    if(mp.g200 == null || isNaN(mp.g200) || !mp.has200){
+      rows.push({k:'ma200', label:'200일선', state:'na', val:'—', sub:'데이터 없음'});
+    }else if(mp.g200 >= 0){
+      rows.push({k:'ma200', label:'200일선', state:'ok', val: sdNum(mp.g200, 1) + '%', sub:'위 · 추세 유지'});
+    }else{
+      rows.push({k:'ma200', label:'200일선', state:'warn', val: sdNum(mp.g200, 1) + '%', sub:'아래 · 추세 약화'});
+    }
+    /* ④ 저항·돌파 여부 */
+    if(res == null || close == null){
+      rows.push({k:'res', label:'저항·돌파', state:'na', val:'—', sub:(res == null ? '저항선 없음' : '현재가 데이터 없음')});
+    }else if(close >= res){
+      rows.push({k:'res', label:'저항·돌파', state:'ok', val:'돌파', sub: px(res) + ' 저항선 위'});
+    }else{
+      rows.push({k:'res', label:'저항·돌파', state:'wait', val: px(res), sub:'돌파 전 ' + sdNum((close / res - 1) * 100, 1) + '%'});
+    }
+    return rows;
   }
 
   /* 🛡 3줄 방어 체크 — 일봉 OHLC/이동평균으로만 계산 (통과 ok · 주의 warn · 미확인 na) */
   function defenseOf(sym, bars){
     var it = intelOf(sym) || {}, L = it.levels || {};
-    var mkt = it.market || 'KR';
+    var mkt = tickerInfo(sym).mkt || it.market || 'KR';
     function fpx(v){
       if(v == null || isNaN(v)) return '—';
       return mkt === 'US' ? '$' + fmt(v, 2) : fmt(Math.round(v), 0) + '원';
