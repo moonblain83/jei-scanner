@@ -9,6 +9,10 @@ export function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+export function uid(prefix = 'e') {
+  return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+}
+
 export function toDateStr(d) {
   return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
 }
@@ -59,7 +63,7 @@ export function seededRandom(seed) {
   };
 }
 
-// id 해시 기반의 살짝 기울어진 각도 (스티커가 손으로 붙인 느낌)
+// id 해시 기반의 살짝 기울어진 각도 (손으로 붙인 느낌)
 export function tiltFor(id, range = 5) {
   const h = hashStr(String(id));
   return ((h % (range * 200 + 1)) / 100 - range);
@@ -146,6 +150,40 @@ export function toSquareCanvas(src, size = 800) {
   ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(src, sx, sy, side, side, 0, 0, size, size);
   return c;
+}
+
+// 원본 비율 그대로 줄여서 사진(최대 1400px) + 달력용 정사각 썸네일(240px)을 만든다
+export function photoFromSource(src, maxSide = 1400) {
+  const w0 = src.naturalWidth || src.width;
+  const h0 = src.naturalHeight || src.height;
+  if (!w0 || !h0) throw new Error('사진 크기를 읽지 못했어요');
+  const scale = Math.min(1, maxSide / Math.max(w0, h0));
+  const w = Math.max(1, Math.round(w0 * scale));
+  const h = Math.max(1, Math.round(h0 * scale));
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext('2d');
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(src, 0, 0, w, h);
+  const out = canvasToDataURL(c, 'image/jpeg', 0.86);
+  const thumb = canvasToDataURL(toSquareCanvas(src, 240), 'image/webp', 0.8);
+  return { src: out, thumb, w, h };
+}
+
+export async function photoFromFile(file, maxSide = 1400) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await loadImage(url);
+    return photoFromSource(img, maxSide);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+export function canvasToPhoto(canvas, maxSide = 1400) {
+  return photoFromSource(canvas, maxSide);
 }
 
 // 둥근 사각형 경로

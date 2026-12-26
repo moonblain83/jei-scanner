@@ -1,15 +1,15 @@
 {
-  "name": "제이의 그림일기 · jei-mote",
-  "short_name": "그림일기",
-  "description": "사진으로 그리는 그림일기 — 사진 한 장이 손그림 스티커가 되는 제이님 전용 그림일기",
+  "name": "제이의 종이 일기장 · jei-mote",
+  "short_name": "종이일기",
+  "description": "사진과 메모를 마스킹 테이프로 붙이는 제이님 전용 종이 일기장",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#FAF7F2",
-  "theme_color": "#FAF7F2",
+  "background_color": "#F4EDE0",
+  "theme_color": "#F4EDE0",
   "categories": ["lifestyle", "photo", "productivity"],
   "icons": [
     {

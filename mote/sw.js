@@ -1,16 +1,12 @@
 // jei-mote — 오프라인에서도 열리는 앱 셸 서비스 워커
-const CACHE = 'jei-mote-v1.0.1';
+const CACHE = 'jei-mote-v2.0.0';
 const ASSETS = [
   './',
   './index.html',
   './css/style.css',
   './js/app.js',
-  './js/ai.js',
   './js/db.js',
-  './js/filters.js',
-  './js/maker.js',
   './js/samples.js',
-  './js/sticker.js',
   './js/util.js',
   './manifest.webmanifest',
   './icons/icon.svg',

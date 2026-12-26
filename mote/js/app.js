@@ -1,10 +1,11 @@
-// jei-mote — 제이의 그림일기 · 메인 앱
+// jei-mote — 제이의 종이 일기장 · 메인 앱 (Lei 감성 종이 일기장 v2)
 
 import {
   $,
   $$,
   esc,
   pad2,
+  uid,
   toDateStr,
   parseDateStr,
   todayStr,
@@ -12,70 +13,182 @@ import {
   fmtDateKo,
   fmtShort,
   fmtDot,
+  hashStr,
   tiltFor,
   debounce,
   downloadBlob,
-  loadImage,
-  canvasToDataURL,
-  canvasToBlob,
-  toSquareCanvas,
+  photoFromFile,
+  canvasToPhoto,
   showToast,
 } from './util.js';
 import { getAllEntries, putEntry, deleteEntry, clearAllEntries, bulkPutEntries } from './db.js';
-import { SAMPLE_META, SAMPLE_MEMOS, getSampleCanvas } from './samples.js';
-import { FILTERS, FILTER_NAME, applyFilter, FILTER_SIZE } from './filters.js';
-import { FRAMES, FRAME_NAME, composeSticker, makeThumbCanvas } from './sticker.js';
-import { THEMES, POSTER_TYPES, defaultTitle, renderPoster } from './maker.js';
-import { getAISettings, saveAISettings, AI_PROVIDERS, aiTransform } from './ai.js';
+import { SAMPLE_META, getSampleCanvas } from './samples.js';
+
+// ---------------------------------------------------------------- constants
+export const TAPES = [
+  { id: 'cream', label: '크림', css: '232, 213, 176' },
+  { id: 'sage', label: '세이지', css: '164, 189, 147' },
+  { id: 'rose', label: '로즈', css: '227, 167, 163' },
+  { id: 'sky', label: '스카이', css: '156, 191, 220' },
+  { id: 'mustard', label: '머스타드', css: '222, 180, 86' },
+  { id: 'lavender', label: '라벤더', css: '185, 167, 213' },
+];
+export const FONTS = [
+  { id: 'sans', label: '고딕', sample: '가나다 고딕' },
+  { id: 'serif', label: '명조', sample: '가나다 명조' },
+  { id: 'hand', label: '손글씨', sample: '가나다 손글씨' },
+];
+const MOODS = [
+  { e: '😊', l: '좋음' },
+  { e: '😌', l: '편안' },
+  { e: '🥰', l: '설렘' },
+  { e: '🤩', l: '신남' },
+  { e: '😴', l: '피곤' },
+  { e: '🥲', l: '울적' },
+  { e: '😤', l: '화남' },
+  { e: '😐', l: '평온' },
+];
+const WEATHERS = [
+  { e: '☀️', l: '맑음' },
+  { e: '⛅', l: '구름' },
+  { e: '🌧️', l: '비' },
+  { e: '❄️', l: '눈' },
+  { e: '🌫️', l: '안개' },
+  { e: '🌙', l: '밤' },
+];
+const QUESTIONS = [
+  '오늘 가장 마음에 남은 장면은?',
+  '오늘 나를 웃게 한 작은 일은?',
+  '오늘 먹은 것 중 제일 맛있었던 건?',
+  '오늘 누구와 어떤 이야기를 나눴나요?',
+  '오늘 하늘은 어떤 색이었나요?',
+  '오늘 내가 수고한 일 하나를 칭찬해 본다면?',
+  '오늘 문득 떠오른 생각은?',
+  '내일의 나에게 한마디 남긴다면?',
+  '오늘 가장 좋았던 소리는?',
+  '오늘 아쉬웠던 건 뭐였나요?',
+  '오늘의 작은 발견은?',
+  '오늘 몸과 마음은 몇 점이었나요? 왜?',
+  '오늘 다시 돌아가고 싶은 순간은?',
+  '오늘 고마웠던 사람이나 순간은?',
+];
+const CLOSINGS = ['그런 하루였어요.', '잔잔하게 마음에 남는 하루였어요.', '별일 없어도 괜찮은 하루였어요.', '오늘도 수고했어요.'];
+
+const MAX_PHOTOS = 6;
+const SETTINGS_KEY = 'jei-mote-settings-v2';
+const DEFAULT_SETTINGS = { fontStyle: 'serif', tapeColor: 'sage', titleSize: 1, bodySize: 1 };
+
+const tapeById = (id) => TAPES.find((t) => t.id === id) || TAPES.find((t) => t.id === DEFAULT_SETTINGS.tapeColor);
+const fontById = (id) => FONTS.find((f) => f.id === id) || FONTS.find((f) => f.id === DEFAULT_SETTINGS.fontStyle);
+
+// ---------------------------------------------------------------- settings
+function loadSettings() {
+  let raw = {};
+  try {
+    raw = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') || {};
+  } catch (e) {
+    raw = {};
+  }
+  const num = (v, lo, hi, def) => {
+    const n = Number(v);
+    return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : def;
+  };
+  return {
+    fontStyle: FONTS.some((f) => f.id === raw.fontStyle) ? raw.fontStyle : DEFAULT_SETTINGS.fontStyle,
+    tapeColor: TAPES.some((t) => t.id === raw.tapeColor) ? raw.tapeColor : DEFAULT_SETTINGS.tapeColor,
+    titleSize: num(raw.titleSize, 0.85, 1.4, DEFAULT_SETTINGS.titleSize),
+    bodySize: num(raw.bodySize, 0.9, 1.35, DEFAULT_SETTINGS.bodySize),
+  };
+}
+function saveSettings() {
+  try {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(state.settings));
+  } catch (e) {
+    console.warn('settings save', e);
+  }
+}
 
 // ---------------------------------------------------------------- state
-const today = new Date();
+const now = new Date();
 const state = {
   tab: 'calendar',
   entries: [],
-  calYear: today.getFullYear(),
-  calMonth: today.getMonth(),
-  galYear: today.getFullYear(),
-  galView: 'grid',
-  maker: {
-    type: 'calendar',
-    themeId: 'cream',
-    title: '',
-    titleTouched: false,
-    year: today.getFullYear(),
-    month: today.getMonth(),
-  },
+  calYear: now.getFullYear(),
+  calMonth: now.getMonth(),
+  settings: loadSettings(),
 };
-state.maker.title = defaultTitle('calendar', state.maker.year, state.maker.month);
+let readerDate = null;
 window.__jeiMote = state;
 
 const byDateCreated = (a, b) => (a.date === b.date ? (a.createdAt || 0) - (b.createdAt || 0) : a.date < b.date ? -1 : 1);
 const entriesByDate = (date) => state.entries.filter((e) => e.date === date).sort(byDateCreated);
 const entriesInMonth = (y, m) => state.entries.filter((e) => e.date.startsWith(`${y}-${pad2(m + 1)}-`));
-const entriesInYear = (y) => state.entries.filter((e) => e.date.startsWith(`${y}-`));
+
+// v2 스키마로 정리 (예전 레거시 기록이 남아 있으면 가볍게 읽어 오기)
+function normalizeEntry(raw) {
+  if (!raw || typeof raw !== 'object' || typeof raw.date !== 'string') return null;
+  let photos = [];
+  if (Array.isArray(raw.photos)) {
+    photos = raw.photos
+      .map((p) => (typeof p === 'string' ? { src: p, thumb: p, w: 0, h: 0 } : p))
+      .filter((p) => p && (p.src || p.thumb))
+      .map((p) => ({ src: p.src || p.thumb, thumb: p.thumb || p.src, w: p.w || 0, h: p.h || 0 }));
+  } else if (raw.photo) {
+    photos = [{ src: raw.photo, thumb: raw.thumb || raw.photo, w: 0, h: 0 }];
+  } else if (raw.sticker || raw.thumb) {
+    photos = [{ src: raw.sticker || raw.thumb, thumb: raw.thumb || raw.sticker, w: 0, h: 0 }];
+  }
+  const legacyTitle = raw.title === undefined ? raw.memo || '' : raw.title;
+  const legacyBody = raw.body === undefined ? (raw.title === undefined ? '' : raw.memo || '') : raw.body;
+  return {
+    id: raw.id || uid(`e-${raw.date}`),
+    date: raw.date,
+    title: legacyTitle || '',
+    body: legacyBody || '',
+    mood: raw.mood || '',
+    weather: raw.weather || '',
+    photos,
+    tapeColor: TAPES.some((t) => t.id === raw.tapeColor) ? raw.tapeColor : null,
+    fontStyle: FONTS.some((f) => f.id === raw.fontStyle) ? raw.fontStyle : null,
+    createdAt: raw.createdAt || 0,
+    updatedAt: raw.updatedAt || 0,
+  };
+}
+
+const entryTape = (e) => tapeById(e.tapeColor || state.settings.tapeColor);
+const entryFont = (e) => fontById(e.fontStyle || state.settings.fontStyle);
+const entryThumb = (e) => (e.photos[0] && (e.photos[0].thumb || e.photos[0].src)) || '';
+const questionFor = (date) => QUESTIONS[hashStr(date) % QUESTIONS.length];
+
+function applySettings() {
+  const s = state.settings;
+  document.documentElement.style.setProperty('--title-scale', String(s.titleSize));
+  document.documentElement.style.setProperty('--body-scale', String(s.bodySize));
+}
 
 // ---------------------------------------------------------------- init
 if ('serviceWorker' in navigator) {
-  // load 이벤트를 놓치지 않도록 모듈 평가 직후 바로 건다
   navigator.serviceWorker.register('./sw.js').catch((err) => console.warn('SW', err));
 }
 
 async function init() {
   const t = new Date();
   $('#todayChip').textContent = `${t.getMonth() + 1}월 ${t.getDate()}일 ${WEEKDAYS[t.getDay()]}`;
+  applySettings();
 
   bindTabbar();
   bindCalendar();
-  bindGallery();
-  bindMaker();
+  bindDiary();
+  bindReader();
   bindSettings();
   bindGlobal();
 
   try {
-    state.entries = (await getAllEntries()).sort(byDateCreated);
+    const raw = await getAllEntries();
+    state.entries = raw.map(normalizeEntry).filter(Boolean).sort(byDateCreated);
   } catch (e) {
     console.error(e);
-    showToast('저장된 그림일기를 불러오지 못했어요');
+    showToast('저장된 일기를 불러오지 못했어요');
   }
   renderAll();
   switchTab('calendar');
@@ -83,22 +196,21 @@ async function init() {
 
 function renderAll() {
   renderCalendar();
-  renderGallery();
+  renderDiary();
   renderSettings();
-  if (state.tab === 'maker') {
-    renderMakerControls();
-    scheduleMakerPreview();
-  }
 }
 
 async function refreshData() {
-  state.entries = (await getAllEntries()).sort(byDateCreated);
+  const raw = await getAllEntries();
+  state.entries = raw.map(normalizeEntry).filter(Boolean).sort(byDateCreated);
   renderAll();
+  if (readerDate && !$('#reader').hidden) renderReader(readerDate);
 }
 
 // ---------------------------------------------------------------- tabs
 function bindTabbar() {
   $$('#tabbar .tab').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+  $('#fabToday').addEventListener('click', () => openEditor({ date: todayStr() }));
 }
 
 function switchTab(tab) {
@@ -108,11 +220,7 @@ function switchTab(tab) {
   $('#fabToday').classList.toggle('hidden', tab !== 'calendar');
   window.scrollTo(0, 0);
   if (tab === 'calendar') renderCalendar();
-  if (tab === 'gallery') renderGallery();
-  if (tab === 'maker') {
-    renderMakerControls();
-    scheduleMakerPreview();
-  }
+  if (tab === 'diary') renderDiary();
   if (tab === 'settings') renderSettings();
 }
 
@@ -129,9 +237,10 @@ function bindCalendar() {
   $('#calGrid').addEventListener('click', (ev) => {
     const cell = ev.target.closest('.day-cell');
     if (!cell) return;
-    handleDayClick(cell.dataset.date);
+    const date = cell.dataset.date;
+    if (entriesByDate(date).length) openDay(date);
+    else openEditor({ date });
   });
-  $('#fabToday').addEventListener('click', () => openEditor({ date: todayStr() }));
 }
 
 function shiftCalendarMonth(delta) {
@@ -141,20 +250,15 @@ function shiftCalendarMonth(delta) {
   renderCalendar();
 }
 
-function handleDayClick(date) {
-  if (entriesByDate(date).length) openDetailSheet(date);
-  else openEditor({ date });
-}
-
 function renderCalendar() {
   const y = state.calYear;
   const m = state.calMonth;
   $('#calMonthLabel').innerHTML = `<span>${y}년</span> <strong>${m + 1}월</strong>`;
   const monthEntries = entriesInMonth(y, m);
-  $('#calCount').textContent = `이달의 스티커 ${monthEntries.length}개`;
+  $('#calCount').textContent = `이달의 일기 ${monthEntries.length}편`;
   const filledDays = new Set(monthEntries.map((e) => e.date)).size;
   $('#calSummaryText').textContent = monthEntries.length
-    ? `${filledDays}일의 순간이 모였어요`
+    ? `${filledDays}일의 하루가 모였어요`
     : '아직 비어 있어요 — 오늘 한 장 남겨볼까요?';
 
   const first = new Date(y, m, 1);
@@ -194,6 +298,8 @@ function renderCalendar() {
     }
     const list = (map.get(date) || []).sort(byDateCreated);
     const main = list[list.length - 1];
+    const thumb = main ? entryThumb(main) : '';
+    const tape = main ? entryTape(main) : null;
     const dow = i % 7;
     const cls = ['day-cell'];
     if (!inMonth) cls.push('muted');
@@ -201,16 +307,181 @@ function renderCalendar() {
     if (main) cls.push('has-entry');
     if (dow === 0) cls.push('sun');
     if (dow === 6) cls.push('sat');
-    const rot = main ? tiltFor(main.id || date, 4).toFixed(1) : '0';
-    html += `<button type="button" class="${cls.join(' ')}" data-date="${date}" aria-label="${esc(fmtDateKo(date))}${main ? ' 그림일기 있음' : ' 그림일기 쓰기'}">`;
+    const rot = main ? tiltFor(main.id || date, 1.6).toFixed(1) : '0';
+    html += `<button type="button" class="${cls.join(' ')}" data-date="${date}" style="${tape ? `--tape:${tape.css}` : ''}" aria-label="${esc(fmtDateKo(date))}${main ? ' 일기 있음' : ' 일기 쓰기'}">`;
     html += `<span class="dnum">${label}</span>`;
     if (main) {
-      html += `<img class="cell-sticker" alt="" src="${main.thumb || main.sticker}" style="transform: rotate(${rot}deg)">`;
+      if (thumb) {
+        html += `<span class="cell-tape" aria-hidden="true"></span>`;
+        html += `<img class="cell-thumb" alt="" src="${thumb}" style="rotate: ${rot}deg">`;
+      }
+      if (list.length > 1) html += `<span class="cell-more">+${list.length - 1}</span>`;
     }
-    if (list.length > 1) html += `<span class="cell-more">+${list.length - 1}</span>`;
     html += '</button>';
   }
   $('#calGrid').innerHTML = html;
+}
+
+// ---------------------------------------------------------------- diary list
+function bindDiary() {
+  $('#diaryList').addEventListener('click', (ev) => {
+    const item = ev.target.closest('.dl-item');
+    if (item) openDay(item.dataset.date, { focusId: item.dataset.id });
+    const go = ev.target.closest('#diaryGoCal');
+    if (go) switchTab('calendar');
+  });
+}
+
+function firstLine(text) {
+  return String(text || '').split('\n').map((s) => s.trim()).filter(Boolean)[0] || '';
+}
+
+function renderDiary() {
+  const list = [...state.entries].sort((a, b) => (a.date === b.date ? (b.createdAt || 0) - (a.createdAt || 0) : a.date < b.date ? 1 : -1));
+  $('#diaryCount').textContent = `${list.length}편`;
+  const body = $('#diaryList');
+  if (!list.length) {
+    body.innerHTML = `<div class="empty-state"><div class="big">📖</div><p>아직 일기장이 비어 있어요.<br>달력에서 오늘의 종이 일기를 남겨볼까요?</p><button type="button" class="btn btn-primary" id="diaryGoCal">달력으로 가기</button></div>`;
+    return;
+  }
+  const groups = new Map();
+  list.forEach((e) => {
+    const key = e.date.slice(0, 7);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(e);
+  });
+  let html = '';
+  for (const [key, items] of groups) {
+    const [gy, gm] = key.split('-').map(Number);
+    html += `<div class="dl-month"><h3>${gy}년 ${gm}월</h3><span>${items.length}편</span></div><div class="dl-list">`;
+    for (const e of items) {
+      const d = parseDateStr(e.date);
+      const thumb = entryThumb(e);
+      const tape = entryTape(e);
+      const titleText = e.title || firstLine(e.body) || '제목 없는 하루';
+      const excerpt = e.title ? e.body : e.body.split('\n').slice(1).join(' ').trim() || (e.photos.length ? '사진으로 남긴 하루' : '');
+      const chip = [e.mood, e.weather].filter(Boolean).join(' ');
+      html += `<button type="button" class="dl-item" data-date="${e.date}" data-id="${esc(e.id)}" style="--tape:${tape.css}">
+        <div class="dl-thumb-wrap">
+          ${thumb ? `<img class="dl-thumb" src="${thumb}" alt="" style="transform: rotate(${tiltFor(e.id, 1.8).toFixed(1)}deg)">` : '<div class="dl-thumb-empty">📄</div>'}
+          ${thumb ? '<span class="dl-tape" aria-hidden="true"></span>' : ''}
+        </div>
+        <div class="dl-text">
+          <span class="dl-day">${d.getMonth() + 1}월 ${d.getDate()}일 ${WEEKDAYS[d.getDay()]}요일${chip ? ` · ${esc(chip)}` : ''}</span>
+          <p class="dl-title">${esc(titleText)}</p>
+          ${excerpt ? `<p class="dl-excerpt">${esc(excerpt)}</p>` : ''}
+        </div>
+      </button>`;
+    }
+    html += '</div>';
+  }
+  body.innerHTML = html;
+}
+
+// ---------------------------------------------------------------- reader (책처럼 읽는 하루)
+function bindReader() {
+  $('#readerBack').addEventListener('click', closeReader);
+  $('#readerWrite').addEventListener('click', () => readerDate && openEditor({ date: readerDate }));
+  $('#readerAdd').addEventListener('click', () => readerDate && openEditor({ date: readerDate }));
+  $('#readerPages').addEventListener('click', async (ev) => {
+    const btn = ev.target.closest('[data-p]');
+    if (!btn) return;
+    const entry = state.entries.find((x) => x.id === btn.dataset.id);
+    if (!entry) return;
+    if (btn.dataset.p === 'edit') {
+      openEditor({ date: entry.date, entry });
+      return;
+    }
+    if (btn.dataset.p === 'delete') {
+      const ok = await openConfirm({
+        title: '이 일기를 지울까요?',
+        message: `${fmtShort(entry.date)}의 종이 일기 한 장을 지워요. 되돌릴 수 없어요.`,
+        confirmText: '지우기',
+        danger: true,
+      });
+      if (!ok) return;
+      await deleteEntry(entry.id);
+      await refreshData();
+      if (!entriesByDate(readerDate).length) {
+        closeReader();
+        showToast('일기를 지웠어요');
+      }
+    }
+  });
+}
+
+function paperHTML(e, idx, total) {
+  const tape = entryTape(e);
+  const font = entryFont(e);
+  const photos = e.photos || [];
+  const photoHTML = photos.length
+    ? `<div class="paper-photos ${photos.length > 1 ? 'multi' : 'single'}">
+        ${photos
+          .map(
+            (p, i) =>
+              `<figure class="photo-card"><span class="tape" aria-hidden="true"></span><img src="${p.src}" alt="${esc(e.title || '일기 사진')} ${i + 1}"></figure>`
+          )
+          .join('')}
+      </div>`
+    : '';
+  const chips = [e.mood, e.weather].filter(Boolean);
+  const d = parseDateStr(e.date);
+  return `<article class="paper" data-tape="${tape.id}" data-font="${font.id}" data-id="${esc(e.id)}" style="--tape:${tape.css}">
+    <span class="page-tape" aria-hidden="true"></span>
+    <div class="paper-top">
+      <span class="paper-date">${fmtDot(e.date)} · ${WEEKDAYS[d.getDay()]}요일</span>
+      ${chips.length ? `<span class="paper-chips">${chips.map((c) => `<span class="paper-chip" aria-label="기분·날씨">${esc(c)}</span>`).join('')}</span>` : ''}
+    </div>
+    ${e.title ? `<h2 class="paper-title">${esc(e.title)}</h2>` : ''}
+    ${photoHTML}
+    ${e.body ? `<div class="paper-body">${esc(e.body).replace(/\n/g, '<br>')}</div>` : ''}
+    ${!e.title && !e.body && !photos.length ? '<p class="paper-empty">내용이 비어 있는 페이지예요</p>' : ''}
+    <div class="paper-foot">
+      <span class="paper-sign">— 제이의 종이 일기장</span>
+      ${total > 1 ? `<span class="paper-page">${idx + 1} / ${total}</span>` : ''}
+    </div>
+    <div class="paper-actions">
+      <button type="button" class="paper-act" data-p="edit" data-id="${esc(e.id)}">✏️ 수정</button>
+      <button type="button" class="paper-act danger" data-p="delete" data-id="${esc(e.id)}">🗑 삭제</button>
+    </div>
+  </article>`;
+}
+
+function renderReader(date) {
+  const d = parseDateStr(date);
+  $('#readerDate').textContent = `${fmtShort(date)} ${WEEKDAYS[d.getDay()]}요일`;
+  const list = entriesByDate(date);
+  const pages = $('#readerPages');
+  if (!list.length) {
+    pages.innerHTML = `<article class="paper" data-font="${state.settings.fontStyle}" style="--tape:${tapeById(state.settings.tapeColor).css}">
+      <span class="page-tape" aria-hidden="true"></span>
+      <p class="paper-empty">이 날의 종이 일기가 아직 없어요.<br>오늘의 순간을 한 장 남겨 볼까요?</p>
+    </article>`;
+  } else {
+    pages.innerHTML = list.map((e, i) => paperHTML(e, i, list.length)).join('');
+  }
+  $('#readerAdd').textContent = list.length ? '＋ 이 날에 하나 더 쓰기' : '＋ 이 날 일기 쓰기';
+}
+
+function openDay(date, { focusId } = {}) {
+  readerDate = date;
+  renderReader(date);
+  $('#reader').hidden = false;
+  document.body.classList.add('reader-open');
+  const scroll = $('#readerScroll');
+  scroll.scrollTop = 0;
+  if (focusId) {
+    requestAnimationFrame(() => {
+      const el = $('#readerPages').querySelector(`[data-id="${focusId}"]`);
+      if (el && scroll) scroll.scrollTop = Math.max(0, el.offsetTop - 12);
+    });
+  }
+}
+
+function closeReader() {
+  $('#reader').hidden = true;
+  document.body.classList.remove('reader-open');
+  readerDate = null;
 }
 
 // ---------------------------------------------------------------- sheets
@@ -286,214 +557,117 @@ function openConfirm({ title, message, confirmText = '확인', cancelText = '취
   });
 }
 
-// ---------------------------------------------------------------- detail
-function openDetailSheet(date) {
-  const list = entriesByDate(date);
-  if (!list.length) {
-    openEditor({ date });
-    return;
-  }
-  const cards = list
-    .map(
-      (e) => `
-    <article class="detail-card" data-id="${esc(e.id)}">
-      <div class="detail-sticker-wrap"><img class="detail-sticker" src="${e.sticker}" alt="${esc(e.memo || '그림일기 스티커')}"></div>
-      ${e.memo ? `<p class="detail-memo">“${esc(e.memo)}”</p>` : '<p class="detail-memo empty">메모 없이 남긴 그림이에요</p>'}
-      <div class="detail-tags">
-        <span class="tag">${esc(FILTER_NAME[e.filter] || '손그림')}</span>
-        <span class="tag">${esc(FRAME_NAME[e.frame] || '스티커')}</span>
-        <span class="tag">${esc(fmtDot(e.date))}</span>
-      </div>
-      <div class="detail-actions">
-        <button type="button" class="btn btn-soft btn-sm" data-act="save">이미지 저장</button>
-        <button type="button" class="btn btn-soft btn-sm" data-act="edit">수정</button>
-        <button type="button" class="btn btn-danger-soft btn-sm" data-act="delete">삭제</button>
-      </div>
-    </article>`
-    )
-    .join('');
-
-  const html = `
-    <div class="sheet-handle"></div>
-    <div class="sheet-head">
-      <div>
-        <h2 class="sheet-title">${esc(fmtDateKo(date))}</h2>
-        <p class="sheet-sub">그림일기 ${list.length}장</p>
-      </div>
-      <button type="button" class="icon-btn" data-act="close" aria-label="닫기">✕</button>
-    </div>
-    <div class="detail-list">${cards}</div>
-    <button type="button" class="btn btn-primary btn-block" data-act="add">＋ 이 날에 하나 더 그리기</button>`;
-
-  const s = openSheet(html);
-  s.root.addEventListener('click', async (ev) => {
-    const btn = ev.target.closest('[data-act]');
-    if (!btn) return;
-    const act = btn.dataset.act;
-    if (act === 'close') {
-      s.close();
-      return;
-    }
-    if (act === 'add') {
-      s.close();
-      openEditor({ date });
-      return;
-    }
-    const card = btn.closest('.detail-card');
-    const entry = state.entries.find((x) => x.id === (card && card.dataset.id));
-    if (!entry) return;
-    if (act === 'edit') {
-      s.close();
-      openEditor({ date, entry });
-      return;
-    }
-    if (act === 'save') {
-      await saveEntryImage(entry);
-      return;
-    }
-    if (act === 'delete') {
-      const ok = await openConfirm({
-        title: '그림일기를 지울까요?',
-        message: `${fmtShort(entry.date)}의 그림일기 한 장을 지워요. 되돌릴 수 없어요.`,
-        confirmText: '지우기',
-        danger: true,
-      });
-      if (!ok) return;
-      await deleteEntry(entry.id);
-      await refreshData();
-      const rest = entriesByDate(date);
-      s.close();
-      if (rest.length) openDetailSheet(date);
-      showToast('그림일기를 지웠어요');
-    }
-  });
-}
-
-async function saveEntryImage(entry) {
-  try {
-    const img = await loadImage(entry.sticker);
-    const c = document.createElement('canvas');
-    c.width = 780;
-    c.height = 780;
-    const ctx = c.getContext('2d');
-    ctx.fillStyle = '#FAF7F2';
-    ctx.fillRect(0, 0, 780, 780);
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(img, 30, 30, 720, 720);
-    const blob = await canvasToBlob(c, 'image/png');
-    downloadBlob(blob, `jei-mote-${entry.date}.png`);
-    showToast('스티커 이미지를 저장했어요 💾');
-  } catch (e) {
-    console.error(e);
-    showToast('이미지를 저장하지 못했어요');
-  }
-}
-
 // ---------------------------------------------------------------- editor
 let currentEditor = null;
 
+function tapeChipsHTML(selected, attr) {
+  return TAPES.map(
+    (t) =>
+      `<button type="button" class="tape-chip${t.id === selected ? ' active' : ''}" data-${attr}="${t.id}" aria-label="${t.label} 테이프" aria-pressed="${t.id === selected}"><span class="tape-swatch" style="--tape:${t.css}"></span><span>${t.label}</span></button>`
+  ).join('');
+}
+
+function fontChipsHTML(selected, attr) {
+  return FONTS.map(
+    (f) =>
+      `<button type="button" class="font-chip font-${f.id}${f.id === selected ? ' active' : ''}" data-${attr}="${f.id}" aria-pressed="${f.id === selected}">${f.sample}</button>`
+  ).join('');
+}
+
+function weaveMemo(raw, date) {
+  const parts = String(raw)
+    .split(/[\n/]+/)
+    .map((s) => s.replace(/^[\s\-•·*]+/, '').trim())
+    .filter(Boolean)
+    .slice(0, 7);
+  if (!parts.length) return '';
+  const sents = parts.map((p, i) => {
+    let line = p.replace(/[.!?…~]+$/, '').trim();
+    if (i === 0 && !/^(오늘|아침|점심|저녁|밤|새벽|오전|오후|어제)/.test(line)) line = `오늘은 ${line}`;
+    if (/함$/.test(line)) line = line.replace(/함$/, '했어요');
+    else if (/음$/.test(line)) line = line.replace(/음$/, '었어요');
+    else if (!/(다|요|죠|네|까|지|라|냐)$/.test(line)) line = `${line}이었어요`;
+    return `${line}.`;
+  });
+  const closing = CLOSINGS[hashStr(date) % CLOSINGS.length];
+  return `${sents.join(' ')} ${closing}`;
+}
+
 function openEditor({ date, entry = null }) {
-  const ai = getAISettings();
+  const s0 = state.settings;
   const ed = {
     date,
-    entryId: entry ? entry.id : null,
-    entry: entry || null,
-    sourceCanvas: null,
-    sourceDataURL: entry ? entry.photo || entry.sticker || null : null,
-    filteredCanvas: null,
-    filter: entry ? entry.filter || 'pencil' : 'pencil',
-    isAI: entry ? entry.filter === 'ai' : false,
-    frame: entry ? entry.frame || 'circle' : 'circle',
-    border: entry ? Number(entry.border ?? 18) : 18,
-    bg: entry ? entry.bg || 'transparent' : 'transparent',
-    memo: entry ? entry.memo || '' : '',
-    composed: null,
-    busy: false,
+    entry,
+    photos: entry ? entry.photos.map((p) => ({ ...p })) : [],
+    title: entry ? entry.title || '' : '',
+    body: entry ? entry.body || '' : '',
+    mood: entry ? entry.mood || '' : '',
+    weather: entry ? entry.weather || '' : '',
+    tapeColor: (entry && entry.tapeColor) || s0.tapeColor,
+    fontStyle: (entry && entry.fontStyle) || s0.fontStyle,
+    question: questionFor(date),
     sheet: null,
+    busy: false,
   };
   currentEditor = ed;
 
-  const sampleChips = SAMPLE_META.map(
-    (s) => `<button type="button" class="sample-chip" data-sample="${s.id}"><span>${s.emoji}</span>${esc(s.label)}</button>`
+  const sampleBtns = SAMPLE_META.map(
+    (s) => `<button type="button" class="btn btn-ghost btn-sm" data-sample="${s.id}" title="샘플 사진 붙이기">${s.emoji} ${esc(s.label)}</button>`
   ).join('');
-  const filterCards = FILTERS.map(
-    (f) =>
-      `<button type="button" class="filter-card" data-filter="${f.id}"><span class="filter-emoji">${f.emoji}</span><span class="filter-name">${f.short}</span><span class="filter-desc">${f.desc}</span></button>`
+  const moodBtns = MOODS.map(
+    (m) => `<button type="button" class="emoji-chip${ed.mood === m.e ? ' active' : ''}" data-mood="${m.e}" aria-label="기분 ${m.l}" aria-pressed="${ed.mood === m.e}">${m.e}</button>`
   ).join('');
-  const frameChips = FRAMES.map(
-    (f) => `<button type="button" class="chip" data-frame="${f.id}"><span>${f.emoji}</span>${f.label}</button>`
+  const weatherBtns = WEATHERS.map(
+    (w) => `<button type="button" class="emoji-chip${ed.weather === w.e ? ' active' : ''}" data-weather="${w.e}" aria-label="날씨 ${w.l}" aria-pressed="${ed.weather === w.e}">${w.e}</button>`
   ).join('');
 
   const html = `
     <div class="sheet-handle"></div>
     <div class="sheet-head">
       <div>
-        <h2 class="sheet-title">${entry ? '그림일기 고치기' : '그림일기 쓰기'}</h2>
+        <h2 class="sheet-title">${entry ? '종이 일기 고치기' : '오늘의 종이 일기'}</h2>
         <p class="sheet-sub">${esc(fmtDateKo(date))}</p>
       </div>
       <button type="button" class="icon-btn" data-act="close" aria-label="닫기">✕</button>
     </div>
 
-    <input type="file" id="edFile" accept="image/*" class="visually-hidden">
-
-    <div class="editor-photo-empty" id="edPhotoEmpty">
-      <p class="ed-step" style="margin-top:4px">1 · 사진 한 장을 골라 주세요</p>
-      <label class="photo-drop" for="edFile">
-        <span class="photo-drop-emoji">📷</span>
-        <strong>사진 고르기</strong>
-        <small>카메라로 찍거나 앨범에서 선택</small>
-      </label>
-      <p class="ed-or">또는 샘플 사진으로 바로 체험</p>
-      <div class="sample-row" id="edSamples">${sampleChips}</div>
+    <div class="ed-label">사진 <span class="ed-label-sub">원본 그대로 · 여러 장 붙이기</span><span class="ed-label-sub" id="edPhotoCount"></span></div>
+    <div class="ed-photos" id="edPhotos"></div>
+    <div class="ed-photo-btns">
+      <input type="file" id="edFile" accept="image/*" multiple class="visually-hidden">
+      <label class="btn btn-soft btn-sm" for="edFile">📷 사진 고르기</label>
+      ${sampleBtns}
     </div>
 
-    <div class="editor-body" id="edBody" hidden>
-      <div class="ed-photo-bar">
-        <img id="edSourceThumb" class="ed-source-thumb" alt="원본 사진">
-        <div class="ed-photo-meta">
-          <strong id="edPhotoLabel">사진 준비 완료</strong>
-          <span>스티커 모양과 테두리는 아래에서 바꿀 수 있어요</span>
-        </div>
-        <label class="btn btn-soft btn-sm" for="edFile">사진 바꾸기</label>
-      </div>
+    <div class="ed-label">마스킹 테이프</div>
+    <div class="tape-row" id="edTapes">${tapeChipsHTML(ed.tapeColor, 'tape')}</div>
 
-      <p class="ed-step">2 · 손그림 스타일 (API 키 없이 바로!)</p>
-      <div class="filter-grid" id="edFilters">${filterCards}</div>
-      <div class="ai-row" id="edAiRow" ${ai.enabled ? '' : 'hidden'}>
-        <button type="button" class="btn btn-ai btn-sm" id="edAiBtn">✨ AI 손그림 변환</button>
-        <span class="ai-note" id="edAiNote"></span>
-      </div>
+    <div class="ed-label">기분 · 날씨</div>
+    <div class="emoji-row" id="edMoods">${moodBtns}</div>
+    <div class="emoji-row" id="edWeathers" style="margin-top:6px">${weatherBtns}</div>
 
-      <p class="ed-step">3 · 스티커 오려내기</p>
-      <div class="preview-stage">
-        <span class="preview-badge" id="edPreviewBadge" hidden>✨ AI 손그림</span>
-        <canvas id="edPreview" width="720" height="720" aria-label="스티커 미리보기"></canvas>
-      </div>
+    <div class="ed-label">한 줄 제목</div>
+    <input type="text" class="input" id="edTitle" maxlength="60" placeholder="오늘을 한 줄로 (비워도 돼요)" value="${esc(ed.title)}" autocomplete="off">
 
-      <div class="field-label">프레임</div>
-      <div class="chip-row" id="edFrames">${frameChips}</div>
+    <div class="ed-label">오늘의 질문 <span class="ed-label-sub">답이 떠오르면 본문에 적어 보세요</span></div>
+    <p class="ed-question" id="edQuestion">${esc(ed.question)}</p>
 
-      <div class="slider-row">
-        <label for="edBorder">흰 테두리</label>
-        <input type="range" id="edBorder" min="0" max="36" step="2" value="${ed.border}">
-        <span class="slider-val" id="edBorderVal">${ed.border}px</span>
-      </div>
+    <div class="ed-label">자유 일기</div>
+    <textarea class="input textarea" id="edBody" rows="5" placeholder="오늘 있었던 일, 마음에 남은 장면을 편하게 적어 보세요">${esc(ed.body)}</textarea>
 
-      <div class="field-label">스티커 배경</div>
-      <div class="seg" id="edBgSeg">
-        <button type="button" data-bg="transparent">투명 (오려내기)</button>
-        <button type="button" data-bg="cream">크림색 종이</button>
-      </div>
+    <div class="memo-box">
+      <div class="ed-label">메모로 모아 쓰기 <span class="ed-label-sub">한 줄씩 툭툭 적고 버튼을 누르면 일기 문단이 돼요</span></div>
+      <textarea class="input textarea memo-drafts" id="edDrafts" rows="3" placeholder="예)&#10;아침에 커피가 유난히 맛있었다&#10;점심에 오랜만에 산책했다"></textarea>
+      <button type="button" class="btn btn-accent btn-sm btn-block" id="edWeave">🪄 일기 문단으로 엮기</button>
+    </div>
 
-      <p class="ed-step">4 · 한 줄 메모</p>
-      <input type="text" class="input memo-input" id="edMemo" maxlength="60" placeholder="오늘의 한 장면을 한 줄로 남겨보세요" value="${esc(ed.memo)}" autocomplete="off">
-      <div class="ed-error" id="edError" hidden></div>
+    <div class="ed-label">글꼴</div>
+    <div class="font-row" id="edFonts">${fontChipsHTML(ed.fontStyle, 'font')}</div>
+    <div class="ed-error" id="edError" hidden></div>
 
-      <div class="sheet-actions">
-        <button type="button" class="btn btn-soft" data-act="close">취소</button>
-        <button type="button" class="btn btn-primary btn-save" id="edSave">${entry ? '수정 저장하기 🖍️' : '일기 저장하기 🖍️'}</button>
-      </div>
+    <div class="sheet-actions">
+      <button type="button" class="btn btn-soft" data-act="close">취소</button>
+      <button type="button" class="btn btn-primary btn-save" id="edSave">${entry ? '수정 저장' : '종이에 붙이기'}</button>
     </div>`;
 
   const s = openSheet(html, {
@@ -504,17 +678,9 @@ function openEditor({ date, entry = null }) {
   ed.sheet = s;
   const root = s.root;
 
-  const showEditorBody = (label) => {
-    root.querySelector('#edPhotoEmpty').hidden = true;
-    root.querySelector('#edBody').hidden = false;
-    const thumb = root.querySelector('#edSourceThumb');
-    if (ed.sourceDataURL) thumb.src = ed.sourceDataURL;
-    root.querySelector('#edPhotoLabel').textContent = label || '사진 준비 완료';
-  };
-  ed.showEditorBody = showEditorBody;
-
   const setError = (msg) => {
     const el = root.querySelector('#edError');
+    if (!el) return;
     if (!msg) {
       el.hidden = true;
       el.textContent = '';
@@ -523,519 +689,256 @@ function openEditor({ date, entry = null }) {
       el.textContent = msg;
     }
   };
-  ed.setError = setError;
+
+  const renderPhotos = () => {
+    const wrap = root.querySelector('#edPhotos');
+    if (!wrap) return;
+    wrap.innerHTML = ed.photos
+      .map(
+        (p, i) =>
+          `<div class="ed-photo"><img src="${p.thumb || p.src}" alt="붙인 사진 ${i + 1}"><button type="button" class="ed-photo-remove" data-remove-photo="${i}" aria-label="사진 빼기">✕</button></div>`
+      )
+      .join('');
+    const cnt = root.querySelector('#edPhotoCount');
+    if (cnt) cnt.textContent = ed.photos.length ? `${ed.photos.length}장` : '';
+  };
+  renderPhotos();
 
   const syncUI = () => {
-    root.querySelectorAll('.filter-card').forEach((b) => b.classList.toggle('active', !ed.isAI && b.dataset.filter === ed.filter));
-    root.querySelectorAll('[data-frame]').forEach((b) => b.classList.toggle('active', b.dataset.frame === ed.frame));
-    root.querySelectorAll('#edBgSeg button').forEach((b) => b.classList.toggle('active', b.dataset.bg === ed.bg));
-    const bv = root.querySelector('#edBorderVal');
-    if (bv) bv.textContent = `${ed.border}px`;
-    const br = root.querySelector('#edBorder');
-    if (br && Number(br.value) !== ed.border) br.value = ed.border;
-    const badge = root.querySelector('#edPreviewBadge');
-    if (badge) badge.hidden = !ed.isAI;
-    const note = root.querySelector('#edAiNote');
-    if (note) {
-      const cur = getAISettings();
-      if (ed.isAI) {
-        note.textContent = '✨ AI가 그린 결과를 보여주고 있어요';
-        note.classList.remove('error');
-      } else if (cur.key) {
-        note.textContent = '현재 고른 스타일로 AI가 다시 그려줘요';
-        note.classList.remove('error');
-      } else {
-        note.textContent = '설정 탭에서 API 키를 먼저 저장해 주세요';
-        note.classList.add('error');
-      }
-    }
-  };
-  ed.syncUI = syncUI;
-
-  const renderStickerPreview = () => {
-    if (!ed.filteredCanvas) return;
-    const label = `${Number(ed.date.slice(5, 7))}.${Number(ed.date.slice(8, 10))}`;
-    ed.composed = composeSticker(ed.filteredCanvas, { frame: ed.frame, border: ed.border, bg: ed.bg, label });
-    const prev = root.querySelector('#edPreview');
-    const pctx = prev.getContext('2d');
-    pctx.clearRect(0, 0, prev.width, prev.height);
-    pctx.drawImage(ed.composed, 0, 0, prev.width, prev.height);
-  };
-  ed.renderStickerPreview = renderStickerPreview;
-
-  const runCanvasFilter = () => {
-    if (!ed.sourceCanvas) return;
-    ed.isAI = false;
-    ed.filteredCanvas = applyFilter(ed.sourceCanvas, ed.filter);
-    syncUI();
-    renderStickerPreview();
+    root.querySelectorAll('[data-tape]').forEach((b) => {
+      const on = b.dataset.tape === ed.tapeColor;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    root.querySelectorAll('[data-font]').forEach((b) => {
+      const on = b.dataset.font === ed.fontStyle;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    root.querySelectorAll('[data-mood]').forEach((b) => {
+      const on = b.dataset.mood === ed.mood;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    root.querySelectorAll('[data-weather]').forEach((b) => {
+      const on = b.dataset.weather === ed.weather;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
   };
 
-  const handleSample = (kind) => {
-    if (ed.busy) return;
-    setError('');
-    const meta = SAMPLE_META.find((x) => x.id === kind);
-    const c = getSampleCanvas(kind);
-    ed.sourceCanvas = c;
-    ed.sourceDataURL = canvasToDataURL(toSquareCanvas(c, 800), 'image/jpeg', 0.85);
-    ed.isAI = false;
-    if (ed.filter === 'ai') ed.filter = 'pencil';
-    if (!ed.memo.trim()) {
-      const arr = SAMPLE_MEMOS[kind] || ['오늘의 한 장면'];
-      ed.memo = arr[Math.floor(Math.random() * arr.length)];
-      const mi = root.querySelector('#edMemo');
-      if (mi) mi.value = ed.memo;
-    }
-    showEditorBody(meta ? `${meta.emoji} ${meta.label} 샘플 사진` : '샘플 사진');
-    runCanvasFilter();
-  };
-
-  const handleFile = async (file) => {
-    if (!file) return;
-    setError('');
-    try {
-      const url = URL.createObjectURL(file);
-      const img = await loadImage(url);
-      URL.revokeObjectURL(url);
-      ed.sourceCanvas = toSquareCanvas(img, 800);
-      ed.sourceDataURL = canvasToDataURL(ed.sourceCanvas, 'image/jpeg', 0.85);
-      ed.isAI = false;
-      if (ed.filter === 'ai') ed.filter = 'pencil';
-      showEditorBody(`📷 ${(file.name || '내 사진').slice(0, 24)}`);
-      runCanvasFilter();
-    } catch (e) {
-      console.error(e);
-      showToast('사진을 불러오지 못했어요. 다른 사진으로 다시 골라 주세요');
-    }
-  };
-
-  const runAI = async () => {
-    if (ed.busy || !ed.sourceCanvas) return;
-    const settings = getAISettings();
-    if (!settings.key) {
-      setError('AI 변환을 쓰려면 설정 탭에서 API 키를 먼저 저장해 주세요. 키 없이도 위 3가지 손그림 필터는 바로 쓸 수 있어요.');
+  const handleFiles = async (files) => {
+    const list = [...files].slice(0, Math.max(0, MAX_PHOTOS - ed.photos.length));
+    if (!list.length) {
+      showToast(`사진은 최대 ${MAX_PHOTOS}장까지 붙일 수 있어요`);
       return;
     }
-    const style = ed.filter === 'ai' ? 'pencil' : ed.filter;
-    ed.busy = true;
-    setError('');
-    const btn = root.querySelector('#edAiBtn');
-    const note = root.querySelector('#edAiNote');
-    if (btn) {
-      btn.disabled = true;
-      btn.textContent = '✨ 그리는 중…';
-    }
-    if (note) {
-      note.textContent = `${AI_PROVIDERS[settings.provider].label} AI가 손그림으로 바꾸는 중이에요…`;
-      note.classList.remove('error');
-    }
-    try {
-      const result = await aiTransform(ed.sourceCanvas, style);
-      if (currentEditor !== ed) return;
-      ed.filteredCanvas = result;
-      ed.isAI = true;
-      syncUI();
-      renderStickerPreview();
-      showToast('AI 손그림 변환 완료 ✨');
-    } catch (err) {
-      console.error(err);
-      if (currentEditor === ed) setError(`AI 변환에 실패했어요 · ${err.message || err}`);
-    } finally {
-      ed.busy = false;
-      if (currentEditor === ed) {
-        const b = root.querySelector('#edAiBtn');
-        if (b) {
-          b.disabled = false;
-          b.textContent = '✨ AI 손그림 변환';
-        }
-        syncUI();
+    for (const f of list) {
+      try {
+        const p = await photoFromFile(f);
+        if (currentEditor !== ed) return;
+        ed.photos.push(p);
+      } catch (e) {
+        console.error(e);
+        showToast('사진을 불러오지 못했어요. 다른 사진으로 다시 골라 주세요');
       }
     }
+    if (currentEditor === ed) {
+      renderPhotos();
+      setError('');
+    }
+  };
+
+  const addSample = (kind) => {
+    if (ed.photos.length >= MAX_PHOTOS) {
+      showToast(`사진은 최대 ${MAX_PHOTOS}장까지 붙일 수 있어요`);
+      return;
+    }
+    const meta = SAMPLE_META.find((x) => x.id === kind);
+    try {
+      ed.photos.push(canvasToPhoto(getSampleCanvas(kind)));
+      renderPhotos();
+      setError('');
+      showToast(`${meta ? `${meta.emoji} ${meta.label}` : '샘플'} 사진을 붙였어요`);
+    } catch (e) {
+      console.error(e);
+      showToast('샘플 사진을 만들지 못했어요');
+    }
+  };
+
+  const weave = () => {
+    const drafts = root.querySelector('#edDrafts');
+    const raw = drafts.value;
+    if (!raw.trim()) {
+      showToast('먼저 메모를 한 줄씩 적어 주세요');
+      drafts.focus();
+      return;
+    }
+    const text = weaveMemo(raw, ed.date);
+    const bodyEl = root.querySelector('#edBody');
+    const titleEl = root.querySelector('#edTitle');
+    ed.body = ed.body.trim() ? `${ed.body.trim()}\n${text}` : text;
+    bodyEl.value = ed.body;
+    if (!ed.title.trim()) {
+      const first = raw
+        .split(/[\n/]+/)
+        .map((x) => x.trim())
+        .filter(Boolean)[0]
+        .replace(/[.!?…~]+$/, '')
+        .slice(0, 24);
+      ed.title = first;
+      titleEl.value = first;
+    }
+    drafts.value = '';
+    showToast('메모를 한 편의 일기 문단으로 엮었어요 ✍️');
+    bodyEl.focus();
   };
 
   const saveEditor = async () => {
     if (ed.busy) return;
-    if (!ed.sourceCanvas || !ed.filteredCanvas) {
-      setError('먼저 사진을 골라 주세요');
+    ed.title = root.querySelector('#edTitle').value.trim().slice(0, 60);
+    ed.body = root.querySelector('#edBody').value.trim();
+    if (!ed.photos.length && !ed.title && !ed.body) {
+      setError('사진이나 글을 하나는 남겨 주세요');
       return;
     }
-    const label = `${Number(ed.date.slice(5, 7))}.${Number(ed.date.slice(8, 10))}`;
-    const composed = composeSticker(ed.filteredCanvas, { frame: ed.frame, border: ed.border, bg: ed.bg, label });
-    const sticker = canvasToDataURL(composed, 'image/webp', 0.92);
-    const thumb = canvasToDataURL(makeThumbCanvas(composed, 240), 'image/webp', 0.82);
-    const prevEntry = ed.entry;
+    ed.busy = true;
+    const prev = ed.entry;
+    const ts = Date.now();
     const entry = {
-      id: ed.entryId || `e-${ed.date}-${Date.now()}`,
+      id: prev ? prev.id : uid(`e-${ed.date}`),
       date: ed.date,
-      memo: ed.memo.trim().slice(0, 60),
-      sticker,
-      thumb,
-      photo: ed.sourceDataURL || (prevEntry && prevEntry.photo) || '',
-      filter: ed.isAI ? 'ai' : ed.filter,
-      frame: ed.frame,
-      border: ed.border,
-      bg: ed.bg,
-      createdAt: prevEntry ? prevEntry.createdAt || Date.now() : Date.now(),
-      updatedAt: Date.now(),
+      title: ed.title,
+      body: ed.body,
+      mood: ed.mood,
+      weather: ed.weather,
+      photos: ed.photos.map((p) => ({ src: p.src, thumb: p.thumb || p.src, w: p.w || 0, h: p.h || 0 })),
+      tapeColor: ed.tapeColor,
+      fontStyle: ed.fontStyle,
+      createdAt: prev ? prev.createdAt || ts : ts,
+      updatedAt: ts,
     };
     try {
       await putEntry(entry);
+      const y = Number(entry.date.slice(0, 4));
+      const m = Number(entry.date.slice(5, 7)) - 1;
+      state.calYear = y;
+      state.calMonth = m;
+      const readerOpenForDate = !$('#reader').hidden && readerDate === entry.date;
       s.close();
       await refreshData();
-      state.calYear = Number(entry.date.slice(0, 4));
-      state.calMonth = Number(entry.date.slice(5, 7)) - 1;
-      if (state.tab !== 'calendar') switchTab('calendar');
-      renderCalendar();
-      showToast(prevEntry ? '그림일기를 고쳤어요 ✏️' : '그림일기를 저장했어요 🖍️');
+      if (!readerOpenForDate) openDay(entry.date, { focusId: entry.id });
+      showToast(prev ? '종이 일기를 고쳤어요 ✏️' : '종이 일기에 붙였어요 📎');
     } catch (err) {
       console.error(err);
+      ed.busy = false;
       setError('저장하지 못했어요 · ' + (err.message || err));
     }
   };
 
-  // --- 이벤트
+  // --- events
   root.addEventListener('click', (ev) => {
-    const t = ev.target.closest('[data-act]');
-    if (t && t.dataset.act === 'close') {
+    const actBtn = ev.target.closest('[data-act]');
+    if (actBtn && actBtn.dataset.act === 'close') {
       s.close();
+      return;
+    }
+    const rm = ev.target.closest('[data-remove-photo]');
+    if (rm) {
+      const i = Number(rm.dataset.removePhoto);
+      if (Number.isInteger(i)) {
+        ed.photos.splice(i, 1);
+        renderPhotos();
+      }
       return;
     }
     const sampleBtn = ev.target.closest('[data-sample]');
     if (sampleBtn) {
-      handleSample(sampleBtn.dataset.sample);
+      addSample(sampleBtn.dataset.sample);
       return;
     }
-    const fbtn = ev.target.closest('.filter-card');
-    if (fbtn && ed.sourceCanvas) {
-      ed.filter = fbtn.dataset.filter;
-      runCanvasFilter();
-      return;
-    }
-    const frbtn = ev.target.closest('[data-frame]');
-    if (frbtn) {
-      ed.frame = frbtn.dataset.frame;
+    const tapeBtn = ev.target.closest('[data-tape]');
+    if (tapeBtn) {
+      ed.tapeColor = tapeBtn.dataset.tape;
       syncUI();
-      renderStickerPreview();
       return;
     }
-    const bgbtn = ev.target.closest('[data-bg]');
-    if (bgbtn) {
-      ed.bg = bgbtn.dataset.bg;
+    const fontBtn = ev.target.closest('[data-font]');
+    if (fontBtn) {
+      ed.fontStyle = fontBtn.dataset.font;
       syncUI();
-      renderStickerPreview();
       return;
     }
-    if (ev.target.closest('#edAiBtn')) {
-      runAI();
+    const moodBtn = ev.target.closest('[data-mood]');
+    if (moodBtn) {
+      ed.mood = ed.mood === moodBtn.dataset.mood ? '' : moodBtn.dataset.mood;
+      syncUI();
+      return;
+    }
+    const weatherBtn = ev.target.closest('[data-weather]');
+    if (weatherBtn) {
+      ed.weather = ed.weather === weatherBtn.dataset.weather ? '' : weatherBtn.dataset.weather;
+      syncUI();
+      return;
+    }
+    if (ev.target.closest('#edWeave')) {
+      weave();
       return;
     }
     if (ev.target.closest('#edSave')) {
       saveEditor();
-      return;
     }
   });
 
   root.querySelector('#edFile').addEventListener('change', (ev) => {
-    const file = ev.target.files && ev.target.files[0];
-    handleFile(file);
+    const files = ev.target.files ? [...ev.target.files] : [];
     ev.target.value = '';
+    if (files.length) handleFiles(files);
+  });
+  root.querySelector('#edTitle').addEventListener('input', (ev) => {
+    ed.title = ev.target.value;
+    setError('');
+  });
+  root.querySelector('#edBody').addEventListener('input', (ev) => {
+    ed.body = ev.target.value;
+    setError('');
   });
 
-  root.querySelector('#edBorder').addEventListener('input', (ev) => {
-    ed.border = Number(ev.target.value) || 0;
-    const bv = root.querySelector('#edBorderVal');
-    if (bv) bv.textContent = `${ed.border}px`;
-    renderStickerPreview();
-  });
-
-  root.querySelector('#edMemo').addEventListener('input', (ev) => {
-    ed.memo = ev.target.value;
-  });
-
-  // 기존 일기 수정: 사진과 필터 결과 불러오기
-  if (entry) {
-    (async () => {
-      try {
-        const srcURL = ed.sourceDataURL;
-        const img = await loadImage(srcURL);
-        ed.sourceCanvas = toSquareCanvas(img, 800);
-        if (ed.isAI) {
-          const st = await loadImage(entry.sticker);
-          ed.filteredCanvas = toSquareCanvas(st, FILTER_SIZE);
-        } else {
-          ed.filteredCanvas = applyFilter(ed.sourceCanvas, ed.filter);
-        }
-        if (currentEditor !== ed) return;
-        showEditorBody('저장된 그림일기 수정 중');
-        syncUI();
-        renderStickerPreview();
-      } catch (e) {
-        console.error(e);
-        showToast('그림일기를 불러오지 못했어요');
-      }
-    })();
-  }
   return ed;
 }
 
-// ---------------------------------------------------------------- gallery
-function bindGallery() {
-  $('#galPrev').addEventListener('click', () => {
-    state.galYear -= 1;
-    renderGallery();
-  });
-  $('#galNext').addEventListener('click', () => {
-    state.galYear += 1;
-    renderGallery();
-  });
-  $('#galleryViewSeg').addEventListener('click', (ev) => {
-    const b = ev.target.closest('button[data-view]');
-    if (!b) return;
-    state.galView = b.dataset.view;
-    renderGallery();
-  });
-}
-
-function renderGallery() {
-  const y = state.galYear;
-  $('#galYearLabel').textContent = `${y}년`;
-  const yearEntries = entriesInYear(y);
-  $('#galCount').textContent = `${yearEntries.length}장`;
-  $$('#galleryViewSeg button').forEach((b) => b.classList.toggle('active', b.dataset.view === state.galView));
-  const body = $('#galleryBody');
-
-  if (state.galView === 'grid') {
-    let html = '<div class="mini-grid">';
-    for (let m = 0; m < 12; m++) {
-      const list = yearEntries
-        .filter((e) => Number(e.date.slice(5, 7)) === m + 1)
-        .sort(byDateCreated);
-      const thumbs = list
-        .slice(0, 4)
-        .map((e) => `<img src="${e.thumb || e.sticker}" style="transform: rotate(${tiltFor(e.id, 4).toFixed(1)}deg)" alt="">`)
-        .join('');
-      html += `<button type="button" class="mini-month ${list.length ? 'has' : 'empty'}" data-month="${m + 1}" aria-label="${y}년 ${m + 1}월 ${list.length}장">
-        <div class="mini-head"><strong>${m + 1}월</strong><span>${list.length ? `${list.length}장` : '—'}</span></div>
-        <div class="mini-thumbs">${thumbs || '<span class="mini-empty">· · ·</span>'}${list.length > 4 ? `<span class="mini-more">+${list.length - 4}</span>` : ''}</div>
-      </button>`;
-    }
-    html += '</div>';
-    body.innerHTML = html;
-    body.querySelectorAll('.mini-month').forEach((btn) =>
-      btn.addEventListener('click', () => {
-        const m = Number(btn.dataset.month);
-        state.calYear = y;
-        state.calMonth = m - 1;
-        switchTab('calendar');
-        renderCalendar();
-      })
-    );
-    return;
-  }
-
-  // 타임라인
-  const months = [];
-  for (let m = 11; m >= 0; m--) {
-    const list = yearEntries.filter((e) => Number(e.date.slice(5, 7)) === m + 1).sort(byDateCreated);
-    if (list.length) months.push({ m, list });
-  }
-  if (!months.length) {
-    body.innerHTML = `<div class="empty-state"><div class="big">🖍️</div><p>${y}년에는 아직 그림일기가 없어요.<br>달력에서 첫 그림일기를 남겨볼까요?</p><button type="button" class="btn btn-primary" id="galGoCal">달력으로 가기</button></div>`;
-    const b = $('#galGoCal');
-    if (b) b.addEventListener('click', () => switchTab('calendar'));
-    return;
-  }
-  body.innerHTML = months
-    .map(
-      ({ m, list }) => `
-    <div class="tl-month">
-      <div class="tl-head"><h3>${m + 1}월</h3><span>${list.length}장</span></div>
-      <div class="tl-list">
-        ${list
-          .map(
-            (e) => `<button type="button" class="tl-item" data-date="${e.date}">
-              <img src="${e.sticker}" style="transform: rotate(${tiltFor(e.id, 3).toFixed(1)}deg)" alt="">
-              <div class="tl-text">
-                <span class="tl-day">${Number(e.date.slice(8, 10))}일 ${WEEKDAYS[parseDateStr(e.date).getDay()]}요일</span>
-                <p>${esc(e.memo || '메모 없이 남긴 그림')}</p>
-              </div>
-            </button>`
-          )
-          .join('')}
-      </div>
-    </div>`
-    )
-    .join('');
-  body.querySelectorAll('.tl-item').forEach((b) => b.addEventListener('click', () => openDetailSheet(b.dataset.date)));
-}
-
-// ---------------------------------------------------------------- maker
-let makerToken = 0;
-let makerBusy=false;
-
-function bindMaker() {
-  $('#makerTypes').addEventListener('click', (ev) => {
-    const b = ev.target.closest('[data-maker-type]');
-    if (!b) return;
-    const mk = state.maker;
-    mk.type = b.dataset.makerType;
-    if (!mk.titleTouched) mk.title = defaultTitle(mk.type, mk.year, mk.month);
-    renderMakerControls();
-    scheduleMakerPreview();
-  });
-  $('#makerThemes').addEventListener('click', (ev) => {
-    const b = ev.target.closest('[data-theme]');
-    if (!b) return;
-    state.maker.themeId = b.dataset.theme;
-    renderMakerControls();
-    scheduleMakerPreview();
-  });
-  $('#makerMonthPrev').addEventListener('click', () => shiftMakerMonth(-1));
-  $('#makerMonthNext').addEventListener('click', () => shiftMakerMonth(1));
-  $('#makerTitle').addEventListener('input', (ev) => {
-    state.maker.title = ev.target.value;
-    state.maker.titleTouched = true;
-    scheduleMakerPreview();
-  });
-  $('#makerDownload').addEventListener('click', exportMaker);
-}
-
-function shiftMakerMonth(delta) {
-  const mk = state.maker;
-  const d = new Date(mk.year, mk.month + delta, 1);
-  mk.year = d.getFullYear();
-  mk.month = d.getMonth();
-  if (!mk.titleTouched) mk.title = defaultTitle(mk.type, mk.year, mk.month);
-  renderMakerControls();
-  scheduleMakerPreview();
-}
-
-function renderMakerControls() {
-  const mk = state.maker;
-  $('#makerTypes').innerHTML = POSTER_TYPES.map(
-    (t) =>
-      `<button type="button" class="maker-type ${mk.type === t.id ? 'active' : ''}" data-maker-type="${t.id}"><span class="mt-emoji">${t.emoji}</span><span class="mt-label">${t.label}</span><span class="mt-ratio">${t.ratio}</span></button>`
-  ).join('');
-  $('#makerMonthField').hidden = mk.type !== 'calendar';
-  $('#makerMonthLabel').textContent = `${mk.year}년 ${mk.month + 1}월`;
-  const ti = $('#makerTitle');
-  if (ti.value !== mk.title) ti.value = mk.title;
-  $('#makerThemes').innerHTML = THEMES.map(
-    (t) =>
-      `<button type="button" class="theme-chip ${mk.themeId === t.id ? 'active' : ''}" data-theme="${t.id}"><span class="swatch" style="background:${t.swatch[0]}"><i style="background:${t.swatch[1]}"></i></span>${t.label}</button>`
-  ).join('');
-  const wrap = $('#makerPreviewWrap');
-  wrap.dataset.type = mk.type;
-  wrap.dataset.theme = mk.themeId;
-}
-
-function getMakerEntries() {
-  const mk = state.maker;
-  if (mk.type === 'calendar') return entriesInMonth(mk.year, mk.month);
-  return state.entries;
-}
-
-function makerOptions() {
-  const mk = state.maker;
-  return {
-    type: mk.type,
-    themeId: mk.themeId,
-    title: mk.title,
-    year: mk.year,
-    month: mk.month,
-    entries: getMakerEntries(),
-    todayLabel: fmtDot(todayStr()),
-  };
-}
-
-const scheduleMakerPreview = debounce(() => runMakerPreview(), 140);
-
-async function runMakerPreview() {
-  const token = ++makerToken;
-  const mk = state.maker;
-  const opts = makerOptions();
-  makerBusy = true;
-  try {
-    const out = await renderPoster(opts);
-    if (token !== makerToken) return;
-    const canvas = $('#makerPreview');
-    canvas.width = out.width;
-    canvas.height = out.height;
-    const ctx = canvas.getContext('2d');
-    ctx.clearRect(0, 0, out.width, out.height);
-    ctx.drawImage(out, 0, 0);
-    canvas.dataset.ready = '1';
-    const typeLabel = POSTER_TYPES.find((t) => t.id === mk.type).label;
-    $('#makerMeta').textContent = `${typeLabel} · 스티커 ${opts.entries.length}장 · ${out.width}×${out.height} PNG`;
-  } catch (e) {
-    console.error(e);
-    if (token === makerToken) $('#makerMeta').textContent = '미리보기를 만들지 못했어요';
-  } finally {
-    if (token === makerToken) makerBusy = false;
-  }
-}
-
-async function exportMaker() {
-  const btn = $('#makerDownload');
-  const mk = state.maker;
-  btn.disabled = true;
-  btn.textContent = '만드는 중…';
-  try {
-    const out = await renderPoster(makerOptions());
-    const blob = await canvasToBlob(out, 'image/png');
-    const name =
-      mk.type === 'calendar'
-        ? `jei-mote-calendar-${mk.year}-${pad2(mk.month + 1)}.png`
-        : mk.type === 'stickers'
-          ? `jei-mote-stickers-${todayStr()}.png`
-          : `jei-mote-wallpaper-${todayStr()}.png`;
-    downloadBlob(blob, name);
-    showToast('고해상도 PNG를 저장했어요 🎉');
-  } catch (e) {
-    console.error(e);
-    showToast('저장하지 못했어요 · ' + (e.message || e));
-  } finally {
-    btn.disabled = false;
-    btn.textContent = 'PNG 저장하기';
-  }
-}
-
 // ---------------------------------------------------------------- settings
+const saveSettingsDebounced = debounce(() => saveSettings(), 200);
+
 function bindSettings() {
-  $('#aiToggle').addEventListener('change', (ev) => {
-    saveAISettings({ enabled: ev.target.checked });
-    renderSettings();
-    showToast(ev.target.checked ? 'AI 손그림 변환을 켰어요 ✨' : '자체 손그림 필터 3종만 사용해요');
-  });
-  $('#aiProviderSeg').addEventListener('click', (ev) => {
-    const b = ev.target.closest('button[data-provider]');
+  $('#setFonts').addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-sfont]');
     if (!b) return;
-    saveAISettings({ provider: b.dataset.provider });
+    state.settings.fontStyle = b.dataset.sfont;
+    saveSettings();
+    applySettings();
     renderSettings();
+    showToast(`기본 글꼴을 ${fontById(b.dataset.sfont).label}(으)로 바꿨어요`);
   });
-  $('#aiKeyToggle').addEventListener('click', () => {
-    const inp = $('#aiKeyInput');
-    const showing = inp.type === 'text';
-    inp.type = showing ? 'password' : 'text';
-    $('#aiKeyToggle').textContent = showing ? '보기' : '숨기기';
-  });
-  $('#aiKeySave').addEventListener('click', () => {
-    const inp = $('#aiKeyInput');
-    const key = inp.value.trim();
-    if (!key) {
-      showToast('API 키를 붙여넣어 주세요');
-      inp.focus();
-      return;
-    }
-    saveAISettings({ key, enabled: true });
-    inp.value = '';
+  $('#setTapes').addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-stape]');
+    if (!b) return;
+    state.settings.tapeColor = b.dataset.stape;
+    saveSettings();
     renderSettings();
-    showToast('API 키를 이 브라우저에만 저장했어요 🔐');
+    showToast(`기본 테이프를 ${tapeById(b.dataset.stape).label}(으)로 바꿨어요 🎀`);
   });
-  $('#aiKeyDelete').addEventListener('click', () => {
-    saveAISettings({ key: '' });
-    renderSettings();
-    showToast('저장된 API 키를 지웠어요');
+  $('#setTitleSize').addEventListener('input', (ev) => {
+    state.settings.titleSize = Number(ev.target.value) || 1;
+    applySettings();
+    saveSettingsDebounced();
+    $('#setTitleSizeVal').textContent = `${Math.round(state.settings.titleSize * 100)}%`;
+  });
+  $('#setBodySize').addEventListener('input', (ev) => {
+    state.settings.bodySize = Number(ev.target.value) || 1;
+    applySettings();
+    saveSettingsDebounced();
+    $('#setBodySizeVal').textContent = `${Math.round(state.settings.bodySize * 100)}%`;
   });
   $('#exportBtn').addEventListener('click', exportJSON);
   $('#importBtn').addEventListener('click', () => $('#importFile').click());
@@ -1045,37 +948,30 @@ function bindSettings() {
 }
 
 function renderSettings() {
-  const ai = getAISettings();
-  $('#aiToggle').checked = ai.enabled;
-  $('#aiPanel').hidden = !ai.enabled;
-  $$('#aiProviderSeg button').forEach((b) => b.classList.toggle('active', b.dataset.provider === ai.provider));
-  const prov = AI_PROVIDERS[ai.provider];
-  $('#aiEndpointNote').textContent = prov.endpoint;
-  $('#aiModelNote').textContent = prov.model;
-  const status = $('#aiKeyStatus');
-  if (ai.key) {
-    status.textContent = `저장됨 · ${ai.key.slice(0, 4)}••••${ai.key.slice(-4)} (${prov.label})`;
-    status.style.color = '#3F7D5B';
-  } else {
-    status.textContent = '저장된 키 없음 — 키 없이도 자체 손그림 필터 3종은 무료로 바로 써요';
-    status.style.color = '';
-  }
+  const s = state.settings;
+  const setFonts = $('#setFonts');
+  if (setFonts) setFonts.innerHTML = fontChipsHTML(s.fontStyle, 'sfont');
+  const setTapes = $('#setTapes');
+  if (setTapes) setTapes.innerHTML = tapeChipsHTML(s.tapeColor, 'stape');
+  const ts = $('#setTitleSize');
+  const bs = $('#setBodySize');
+  if (ts && document.activeElement !== ts) ts.value = s.titleSize;
+  if (bs && document.activeElement !== bs) bs.value = s.bodySize;
+  const tsv = $('#setTitleSizeVal');
+  const bsv = $('#setBodySizeVal');
+  if (tsv) tsv.textContent = `${Math.round(s.titleSize * 100)}%`;
+  if (bsv) bsv.textContent = `${Math.round(s.bodySize * 100)}%`;
   const bytes = new Blob([JSON.stringify(state.entries)]).size;
   const kb = bytes / 1024;
-  $('#storageInfo').textContent = `저장된 그림일기 ${state.entries.length}편 · 약 ${kb < 1000 ? `${Math.max(1, Math.round(kb))}KB` : `${(kb / 1024).toFixed(1)}MB`}`;
-  const keyInput = $('#aiKeyInput');
-  keyInput.placeholder = ai.key ? '새 키로 바꾸려면 여기에 붙여넣기' : 'API 키를 붙여넣어 주세요';
-  if (keyInput.type === 'text') {
-    keyInput.type = 'password';
-    $('#aiKeyToggle').textContent = '보기';
-  }
+  const info = $('#storageInfo');
+  if (info) info.textContent = `저장된 일기 ${state.entries.length}편 · 약 ${kb < 1000 ? `${Math.max(1, Math.round(kb))}KB` : `${(kb / 1024).toFixed(1)}MB`}`;
 }
 
 function exportJSON() {
-  const payload = { app: 'jei-mote', version: 1, exportedAt: new Date().toISOString(), entries: state.entries };
+  const payload = { app: 'jei-mote', schema: 2, version: 2, exportedAt: new Date().toISOString(), entries: state.entries };
   const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
   downloadBlob(blob, `jei-mote-backup-${todayStr()}.json`);
-  showToast(`그림일기 ${state.entries.length}편을 내보냈어요`);
+  showToast(`종이 일기 ${state.entries.length}편을 내보냈어요`);
 }
 
 async function handleImportFile(ev) {
@@ -1087,8 +983,8 @@ async function handleImportFile(ev) {
     const json = JSON.parse(text);
     const raw = Array.isArray(json) ? json : json && Array.isArray(json.entries) ? json.entries : null;
     if (!raw) throw new Error('jei-mote 백업 JSON 형식이 아니에요');
-    const valid = raw.filter((e) => e && typeof e === 'object' && e.id && e.date && (e.sticker || e.thumb));
-    if (!valid.length) throw new Error('가져올 그림일기가 없어요');
+    const valid = raw.map(normalizeEntry).filter((e) => e && e.id && e.date);
+    if (!valid.length) throw new Error('가져올 일기가 없어요');
     const merged = new Map(state.entries.map((e) => [e.id, e]));
     let added = 0;
     let updated = 0;
@@ -1104,89 +1000,131 @@ async function handleImportFile(ev) {
     });
     await bulkPutEntries([...merged.values()]);
     await refreshData();
-    showToast(`그림일기 ${added + updated}편을 가져왔어요 (새로 ${added} · 갱신 ${updated})`);
+    showToast(`일기 ${added + updated}편을 가져왔어요 (새로 ${added} · 갱신 ${updated})`);
   } catch (e) {
     console.error(e);
     showToast('가져오지 못했어요 · ' + (e.message || 'JSON 파일을 확인해 주세요'));
   }
 }
 
-async function fillSamples() {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = now.getMonth();
-  const daysInMonth = new Date(y, m + 1, 0).getDate();
-  const todayD = now.getDate();
-  let days = [2, 4, 7, 10, 13, 16, 18].filter((d) => d <= daysInMonth && d <= todayD);
-  if (days.length < 2) days = Array.from({ length: Math.max(1, Math.min(todayD, 4)) }, (_, i) => i + 1);
+const SAMPLE_DRAFTS = [
+  {
+    offset: 0,
+    kind: 'sunset',
+    title: '노을이 번진 저녁',
+    mood: '😌',
+    weather: '🌙',
+    tapeColor: 'rose',
+    fontStyle: 'serif',
+    body: '퇴근길에 하늘이 분홍빛으로 물들었다. 오늘은 아무것도 못 한 것 같았는데, 이 노을 한 장면은 마음에 오래 남을 것 같다. 내일은 조금 더 여유 있게 걸어 봐야지.',
+  },
+  {
+    offset: -2,
+    kind: 'flowers',
+    title: '꽃 한 다발 들고 집에 오는 길',
+    mood: '🥰',
+    weather: '☀️',
+    tapeColor: 'sage',
+    fontStyle: 'hand',
+    body: '지나가다 꽃집 앞에서 발이 멈췄다. 별 이유 없이 한 다발 샀는데 집에 오는 내내 기분이 좋았다. 꽃병에 꽂아 두니 방이 조금 환해진 느낌.',
+  },
+  {
+    offset: -5,
+    kind: 'cat',
+    title: '계단참의 치즈냥',
+    mood: '😊',
+    weather: '⛅',
+    tapeColor: 'mustard',
+    fontStyle: 'sans',
+    body: '퇴근길 계단참에 치즈냥이 앉아 있었다. 오늘도 쿨하게 한 번 쳐다보고 지나갔지만, 그 눈빛 덕분에 피곤함이 조금 풀렸다.',
+  },
+  {
+    offset: -9,
+    kind: 'sunset',
+    title: '바다 색이 사탕 같던 날',
+    mood: '🤩',
+    weather: '☀️',
+    tapeColor: 'sky',
+    fontStyle: 'serif',
+    body: '바다 색이 사탕 같았다. 파도 소리를 한참 듣다가 집에 갔다. 사진으로 담으면 절반만 남는 게 아쉽지만, 그래도 이 한 장이면 충분하다.',
+  },
+  {
+    offset: -13,
+    kind: 'flowers',
+    title: '주말 아침 꽃시장 구경',
+    mood: '😌',
+    weather: '⛅',
+    tapeColor: 'lavender',
+    fontStyle: 'hand',
+    body: '주말 아침 일찍 꽃시장에 다녀왔다. 사람도 꽃도 많아서 구경만 해도 즐거웠다. 다음엔 물뿌리개도 하나 사 와야지.',
+  },
+  {
+    offset: -18,
+    kind: 'cat',
+    title: '동네 대장 고양이',
+    mood: '😐',
+    weather: '🌫️',
+    tapeColor: 'cream',
+    fontStyle: 'sans',
+    body: '동네 대장 고양이를 만났다. 오늘도 아무 일도 없었다는 듯 앉아 있었다. 별일 없어도 괜찮은 하루였다.',
+  },
+];
 
-  const kinds = ['sunset', 'cat', 'flowers', 'sunset', 'flowers', 'cat', 'sunset'];
-  const filterIds = ['pencil', 'watercolor', 'pen', 'watercolor', 'pencil', 'pen', 'watercolor'];
-  const frameIds = ['circle', 'polaroid', 'heart', 'square', 'cloud', 'circle', 'polaroid'];
-  const borders = [18, 20, 16, 22, 18, 20, 16];
+async function fillSamples() {
+  const base = new Date();
   const entries = [];
-  let k = 0;
-  for (const d of days) {
-    const date = `${y}-${pad2(m + 1)}-${pad2(d)}`;
-    const id = `sample-${date}`;
-    if (state.entries.some((e) => e.id === id)) {
-      k++;
-      continue;
-    }
-    const kind = kinds[k % kinds.length];
-    const filterId = filterIds[k % filterIds.length];
-    const frame = frameIds[k % frameIds.length];
-    const border = borders[k % borders.length];
-    const bg = k % 4 === 3 ? 'cream' : 'transparent';
-    const src = getSampleCanvas(kind);
-    const filtered = applyFilter(src, filterId);
-    const composed = composeSticker(filtered, { frame, border, bg, label: `${m + 1}.${d}` });
-    const memo = SAMPLE_MEMOS[kind][k % SAMPLE_MEMOS[kind].length];
+  for (let i = 0; i < SAMPLE_DRAFTS.length; i++) {
+    const d = SAMPLE_DRAFTS[i];
+    const dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + d.offset);
+    const date = toDateStr(dt);
+    const id = `sample2-${date}-${d.kind}`;
+    if (state.entries.some((e) => e.date === date)) continue; // 이미 일기가 있는 날은 건드리지 않아요
+    const photo = canvasToPhoto(getSampleCanvas(d.kind));
     entries.push({
       id,
       date,
-      memo,
-      sticker: canvasToDataURL(composed, 'image/webp', 0.9),
-      thumb: canvasToDataURL(makeThumbCanvas(composed, 240), 'image/webp', 0.82),
-      photo: canvasToDataURL(toSquareCanvas(src, 800), 'image/jpeg', 0.82),
-      filter: filterId,
-      frame,
-      border,
-      bg,
-      createdAt: Date.now() + k,
-      updatedAt: Date.now() + k,
+      title: d.title,
+      body: d.body,
+      mood: d.mood,
+      weather: d.weather,
+      photos: [photo],
+      tapeColor: d.tapeColor,
+      fontStyle: d.fontStyle,
+      createdAt: Date.now() + i,
+      updatedAt: Date.now() + i,
       sample: true,
     });
-    k++;
   }
   if (!entries.length) {
-    showToast('샘플 그림일기는 이미 채워져 있어요');
+    showToast('샘플 일기는 이미 채워져 있어요');
     return;
   }
   await bulkPutEntries(entries);
-  state.calYear = y;
-  state.calMonth = m;
+  state.calYear = base.getFullYear();
+  state.calMonth = base.getMonth();
   await refreshData();
-  showToast(`샘플 그림일기 ${entries.length}편을 채웠어요 🌅`);
+  showToast(`샘플 종이 일기 ${entries.length}편을 채웠어요 📖`);
 }
 
 async function resetAll() {
   const ok = await openConfirm({
-    title: '모든 그림일기를 지울까요?',
-    message: '이 기기에 저장된 그림일기와 스티커가 모두 사라져요. 되돌릴 수 없어요. (먼저 JSON 내보내기로 백업할 수 있어요)',
+    title: '모든 일기를 지울까요?',
+    message: '이 기기에 저장된 종이 일기와 사진이 모두 사라져요. 되돌릴 수 없어요. (먼저 JSON 내보내기로 백업할 수 있어요)',
     confirmText: '전부 지우기',
     danger: true,
   });
   if (!ok) return;
   await clearAllEntries();
   await refreshData();
-  showToast('모든 그림일기를 지웠어요');
+  showToast('모든 일기를 지웠어요');
 }
 
 // ---------------------------------------------------------------- global
 function bindGlobal() {
   document.addEventListener('keydown', (ev) => {
-    if (ev.key === 'Escape' && sheetStack.length) closeActiveSheet();
+    if (ev.key !== 'Escape') return;
+    if (sheetStack.length) closeActiveSheet();
+    else if (readerDate) closeReader();
   });
 }
 
