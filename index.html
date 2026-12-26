@@ -582,6 +582,10 @@
   .op-c b{display:block;font-family:var(--num);font-size:12.5px;font-weight:800;letter-spacing:-0.05em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .op-c .s{display:block;font-size:8.5px;font-weight:700;color:var(--ink3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-0.03em}
   .op-c.entry b{color:var(--cyan)} .op-c.stop b{color:var(--red)} .op-c.tp b{color:var(--green)} .op-c.qty b{color:#B45309}
+  /* 📏 변동성(2×ATR) 참고 1줄 — 표시 전용(2026-12-26) · 390px에서 1~2줄로 줄바꿈 */
+  .op-vol{margin-top:8px;padding:6px 9px;border-radius:9px;background:var(--bg2);font-size:10.5px;font-weight:700;color:var(--ink2);line-height:1.5;word-break:keep-all;overflow-wrap:break-word}
+  .op-vol .k{font-weight:800;color:var(--ink3);margin-right:3px}
+  .op-vol .nb{white-space:nowrap}
   .op-why{font-size:11px;color:var(--ink2);font-weight:600;margin-top:8px;line-height:1.5;word-break:keep-all}
   .op-why .ln{display:block;color:var(--ink3);font-size:10.5px;margin-top:3px}
   /* ② 손익비 · ③ 일봉 눌림 품질 — 주문표 카드의 얇은 한 줄 */
@@ -4938,6 +4942,11 @@
     return '<span class="pbt' + (pb.score >= 4 ? ' hi' : '') + '" title="' + esc('일봉 눌림 품질 ' + pb.score + '/' + of + ' — ' + parts) + '">'
       + '일봉 눌림품질 <b>' + pb.score + '/' + of + '</b><span class="tag5">일봉</span></span>';
   }
+  /* 📏 변동성(2×ATR) 참고 1줄 — 괄호 묶음((2×ATR) · (1만원) · (약 17.9만원))은 줄바꿈되지 않게 묶는다 */
+  function volRefHtml(line){
+    if(!line) return '';
+    return esc(line).replace(/\(([^()]+)\)/g, '<span class="nb">($1)</span>');
+  }
   function opCard(p, i){
     var mkt = p.market || 'KR';
     var sp = (p.stop_pct!=null && !isNaN(p.stop_pct)) ? signed(p.stop_pct,1) : '';
@@ -4956,6 +4965,7 @@
       + '<div class="op-c tp"><span class="k">익절 목표</span><b>'+esc(p.target_label||'—')+'</b><span class="s">'+esc(tp+(p.target_note?' · '+p.target_note:''))+'</span></div>'
       + '<div class="op-c qty"><span class="k">100만 원 수량</span><b>'+esc(p.qty_label||'—')+'</b><span class="s">'+esc(p.amount_label||'')+'</span></div>'
       + '</div>'
+      + (p.vol_ref_line ? '<div class="op-vol" title="'+esc('Wilder ATR(14) × 2 = 2N · 1%룰(허용 손실 10,000원) 기준 권장 수량 — 표시 전용 참고, 위 100만 원 수량·손절·익절은 그대로')+'"><span class="k">📏</span>'+volRefHtml(p.vol_ref_line)+'</div>' : '')
       + ((earnBadge(p.symbol) || esb || rrBadge(p) || pbBadge(p.pullback) || wrsiBadge(p.symbol) || pbPrecPills(p)) ? '<div class="op-tags">' + esb + wrsiBadge(p.symbol) + earnBadge(p.symbol) + rrBadge(p) + pbBadge(p.pullback) + pbPrecPills(p) + '</div>' : '')
       + themeRow(p)
       + (p.why ? '<div class="op-why">'+esc(p.why)+'</div>' : '')
@@ -4994,7 +5004,8 @@
     if(ob.rule){
       h += '<details class="more" style="margin:8px 4px 0"><summary>선별 기준 <span class="c3">▾</span></summary>'
         + '<div class="op-foot" style="margin:6px 0 0">' + esc(ob.rule)
-        + (ob.rr_rule ? '<br>' + esc(ob.rr_rule) : '') + '</div></details>';
+        + (ob.rr_rule ? '<br>' + esc(ob.rr_rule) : '')
+        + (ob.atr_rule ? '<br>' + esc(ob.atr_rule) : '') + '</div></details>';
     }
     return h;
   }
