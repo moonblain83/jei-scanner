@@ -1,23 +1,35 @@
 {
  "schema": 1,
- "updated_at": "2026-12-28T13:10:41+09:00",
+ "updated_at": "2026-12-28T17:03:04+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
- "count": 67,
+ "count": 68,
  "items": [
   {
    "symbol": "229640.KS",
    "name": "LS에코에너지",
    "market": "KOSPI",
    "detected_date": "2026-12-28",
-   "close": 53300.0,
-   "vol_ratio": 8.5,
-   "tv_ratio": 10.2,
+   "close": 54800.0,
+   "vol_ratio": 12.1,
+   "tv_ratio": 15.0,
    "above_ma20": true,
    "first_seen": "2026-12-24T13:08:54+09:00",
-   "updated_at": "2026-12-28T13:10:41+09:00",
-   "surge_days": 1,
-   "prev_detected_date": "2026-12-24"
+   "updated_at": "2026-12-28T17:03:04+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "090460.KS",
+   "name": "비에이치",
+   "market": "KOSPI",
+   "detected_date": "2026-12-28",
+   "close": 20200.0,
+   "vol_ratio": 3.9,
+   "tv_ratio": 4.3,
+   "above_ma20": true,
+   "first_seen": "2026-12-28T17:03:04+09:00",
+   "updated_at": "2026-12-28T17:03:04+09:00",
+   "surge_days": 1
   },
   {
    "symbol": "BEP",
@@ -29,7 +41,7 @@
    "tv_ratio": 6.4,
    "above_ma20": true,
    "first_seen": "2026-12-25T13:05:56+09:00",
-   "updated_at": "2026-12-28T13:10:41+09:00",
+   "updated_at": "2026-12-28T17:03:04+09:00",
    "surge_days": 1
   },
   {
