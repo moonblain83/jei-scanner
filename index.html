@@ -1637,6 +1637,43 @@
   .pbuniv .pu-hit{font-weight:800;color:var(--tx);text-decoration:none;cursor:pointer}
   .pbuniv .pu-cd{font-family:var(--num);font-weight:600;color:var(--ink3)}
   .pbuniv .pu-more{color:var(--ink3);font-weight:700}
+  /* ── 💠 천화투자 탭 (천화투자 참고용 · 기본 스캐너·청백 기준과 분리) ── */
+  .cx-badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:#6D28D9;background:var(--violet-dim);border-radius:999px;padding:6px 11px;margin:2px 0 10px;line-height:1.35}
+  .cx-brake{padding:14px 16px 13px;margin-bottom:6px;border-left:4px solid var(--ink4)}
+  .cx-brake.on{border-left-color:var(--green)}
+  .cx-brake.off{border-left-color:var(--red)}
+  .cx-brake-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .cx-brake-lb{font-size:13px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+  .cx-brake-num{margin-top:8px;font-size:12px;color:var(--ink2);font-weight:700;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .cx-brake-num b{font-family:var(--num);font-size:17px;color:var(--ink);font-weight:800}
+  .cx-brake-num em{font-style:normal;font-family:var(--num);font-weight:800}
+  .cx-brake-num em.up{color:var(--pos)}
+  .cx-brake-num em.dn{color:var(--neg)}
+  .cx-brake-sub{margin-top:5px;font-size:11px;color:var(--ink3);font-weight:600;line-height:1.5}
+  .cx-trans{font-size:12px;font-weight:800;color:var(--red);margin-bottom:6px}
+  .cx-card{padding:13px 15px 12px;margin:8px 0 0;border-radius:var(--r2)}
+  .cx-card:active{transform:scale(.995)}
+  .cx-hd{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .cx-rk{flex:none;font-family:var(--num);font-size:10.5px;font-weight:800;color:var(--ink3);background:var(--card3);border-radius:7px;padding:2px 6px;white-space:nowrap}
+  .cx-nm{font-size:15px;font-weight:800;letter-spacing:-.03em;color:var(--tx)}
+  .cx-cd{font-family:var(--num);font-size:10.5px;color:var(--ink4);font-weight:700}
+  .cx-rt{margin-left:auto;font-family:var(--num);font-size:17px;font-weight:800;white-space:nowrap}
+  .cx-rt.up{color:var(--pos)}
+  .cx-rt.dn{color:var(--neg)}
+  .cx-pills{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+  .cx-pills .pill{font-size:10.5px;padding:3px 7px;font-weight:800;white-space:nowrap}
+  .cx-inst{margin-top:8px;font-size:11.5px;color:var(--ink2);font-weight:700}
+  .cx-inst b{font-family:var(--num);font-weight:800;color:#1D4ED8}
+  .cx-sub{margin-top:5px;font-size:10.5px;color:var(--ink4);font-weight:600}
+  .cx-sub .cg{font-family:var(--num);font-weight:800}
+  .cx-sub .cg.up{color:var(--pos)}
+  .cx-sub .cg.dn{color:var(--neg)}
+  .cx-rows .osd{cursor:pointer}
+  .cx-rows .osd .rt{font-family:var(--num);font-weight:800}
+  .cx-rows .osd .rt.up{color:var(--pos)}
+  .cx-rows .osd .rt.dn{color:var(--neg)}
+  .cx-rows .osd .kv.inst{color:#1D4ED8}
+  .cx-empty{padding:12px 4px;font-size:12px;color:var(--ink3);font-weight:600}
 </style>
 </head>
 <body>
@@ -1867,6 +1904,11 @@
     <div id="bookBody"></div>
   </section>
 
+  <!-- ══ 6. 천화투자 (천화투자 참고용 · 기본 스캐너·청백 기준과 분리) ══ -->
+  <section class="view" id="view-cheonhwa" data-tab="cheonhwa">
+    <div id="cheonhwaBody"></div>
+  </section>
+
 </main>
 
 <nav class="tabbar" id="tabbar" role="tablist">
@@ -1875,6 +1917,7 @@
   <button class="tab" role="tab" data-view="stocks" aria-selected="false"><span class="ic">📈</span><span class="lb">종목·차트</span></button>
   <button class="tab" role="tab" data-view="flow" aria-selected="false"><span class="ic">🐋</span><span class="lb">큰손수급</span></button>
   <button class="tab" role="tab" data-view="book" aria-selected="false"><span class="ic">📒</span><span class="lb">장부·일정</span></button>
+  <button class="tab" role="tab" data-view="cheonhwa" aria-selected="false"><span class="ic">💠</span><span class="lb">천화투자</span></button>
 </nav>
 
 <!-- ══ 종목 상세 · 바텀시트 ══ -->
@@ -1995,6 +2038,7 @@
 <!--DATA_INJECT-->
 <!--CHARTS_INJECT-->
 <!--INTEL_INJECT-->
+<!--EXTERNAL_INJECT-->
 
 <script>
 
@@ -7768,7 +7812,8 @@
 
   /* ── 탭 (하단 5탭 + 종목 서브탭) ── */
   var ALIAS = {home:'home', regime:'home', vcp:'stocks', fib:'stocks', surge:'stocks',
-               leader:'stocks', alerts:'alerts', flow:'flow', book:'book', stocks:'stocks'};
+               leader:'stocks', alerts:'alerts', flow:'flow', book:'book', stocks:'stocks',
+               cheonhwa:'cheonhwa', external:'cheonhwa'};
   function setSub(s){
     state.sub = s;
     $$('#stockSub button').forEach(function(b){
@@ -7862,10 +7907,128 @@
     document.title = '제이 급등전조 스캐너';
   }
 
+  /* ══════════════ 💠 천화투자 (천화투자 참고용 · 기본 스캐너·청백 기준과 분리) ══════════════ */
+  var CHEONHWA = null, cheonhwaLoading = false;
+  function cxPct(v, d){
+    if(v == null || isNaN(Number(v))) return '—';
+    var n = Number(v);
+    return (n > 0 ? '+' : '') + n.toFixed(d == null ? 1 : d) + '%';
+  }
+  function cxShares(v){
+    if(v == null || isNaN(Number(v))) return '—';
+    var n = Math.round(Number(v));
+    return (n > 0 ? '+' : '') + n.toLocaleString('ko-KR');
+  }
+  function cxAttr(x, nm, sym){
+    return ' data-sym="' + esc(sym) + '" data-nm="' + esc(nm) + '" data-px="' + esc(x.close != null ? x.close : '')
+      + '" data-chg="' + esc(x.chg != null ? x.chg : '') + '" role="button" tabindex="0" title="' + esc(nm) + ' 차트 보기"';
+  }
+  function cxCard(x){
+    var sym = x.symbol || x.code || '';
+    var nm = x.name || sym;
+    var up = Number(x.ret20) >= 0;
+    var h = '<article class="card cx-card chartable"' + cxAttr(x, nm, sym) + '>'
+      + '<div class="cx-hd">'
+      + (x.rank != null ? '<span class="cx-rk">' + esc(x.rank) + '위</span>' : '')
+      + (x.group ? '<span class="cx-rk">' + esc(x.group) + '</span>' : '')
+      + '<b class="cx-nm">' + esc(nm) + '</b>'
+      + '<span class="cx-cd">' + esc(x.code || String(sym).replace(/\.(KS|KQ)$/, '')) + '</span>'
+      + '<span class="cx-rt ' + (up ? 'up' : 'dn') + '">' + cxPct(x.ret20, 1) + '</span></div>'
+      + '<div class="cx-pills">'
+      + (x.touch ? '<span class="pill cyan">🎯 5·10일선 터치</span>' : '')
+      + (x.d5 != null ? '<span class="pill ' + (Math.abs(Number(x.d5)) <= 2 ? 'on' : 'wait') + '">5일선 ' + cxPct(x.d5, 1) + '</span>' : '')
+      + (x.d10 != null ? '<span class="pill ' + (Math.abs(Number(x.d10)) <= 2 ? 'on' : 'wait') + '">10일선 ' + cxPct(x.d10, 1) + '</span>' : '')
+      + '</div>';
+    if(x.inst5 != null || x.inst10 != null){
+      h += '<div class="cx-inst">🏦 기관 5일 <b>' + cxShares(x.inst5) + '</b> · 10일 <b>' + cxShares(x.inst10) + '</b>주</div>';
+    }
+    if(x.close != null){
+      h += '<div class="cx-sub">종가 ' + price(x.close, 'KR')
+        + (x.chg != null ? ' · <span class="cg ' + (Number(x.chg) >= 0 ? 'up' : 'dn') + '">' + cxPct(x.chg, 2) + '</span>' : '')
+        + ' · 차트 ›</div>';
+    }
+    return h + '</article>';
+  }
+  function cxRow(x){
+    var sym = x.symbol || x.code || '';
+    var nm = x.name || sym;
+    var up = Number(x.ret20) >= 0;
+    var h = '<div class="osd chartable"' + cxAttr(x, nm, sym) + '>'
+      + (x.rank != null ? '<span class="ab">' + esc(x.rank) + '위</span>' : '')
+      + '<span class="nm">' + esc(nm) + '<i>' + esc(x.code || String(sym).replace(/\.(KS|KQ)$/, '')) + '</i></span>'
+      + '<span class="rt ' + (up ? 'up' : 'dn') + '">' + cxPct(x.ret20, 1) + '</span>'
+      + (x.d5 != null ? '<span class="ab">5일 ' + cxPct(x.d5, 1) + '</span>' : '')
+      + (x.d10 != null ? '<span class="ab">10일 ' + cxPct(x.d10, 1) + '</span>' : '')
+      + (x.inst10 != null ? '<span class="kv inst">기관 5일 ' + cxShares(x.inst5) + ' / 10일 ' + cxShares(x.inst10) + '주</span>'
+                          : (x.inst ? '<span class="kv inst">기관 순매수</span>' : ''))
+      + '</div>';
+    return h;
+  }
+  function renderCheonhwa(){
+    var box = $('#cheonhwaBody');
+    if(!box) return;
+    var d = CHEONHWA || window.__SCANNER_EXTERNAL__ || null;
+    if(!d || !d.baskets){
+      box.innerHTML = '<div class="cx-badge">💠 천화투자 참고용 · 기본 스캐너·청백 기준과 분리</div>'
+        + '<div class="card cx-brake"><div class="cx-brake-lb">💠 천화투자</div>'
+        + '<div class="cx-brake-sub">' + (cheonhwaLoading ? '불러오는 중…' : '표시할 천화투자 데이터가 없어요.') + '</div></div>';
+      return;
+    }
+    var b = d.brake || {};
+    var on = String(b.state || '').toUpperCase() === 'ON';
+    var h = '<div class="cx-badge">💠 ' + esc(d.badge || '천화투자 참고용 · 기본 스캐너·청백 기준과 분리') + '</div>';
+    h += '<div class="card cx-brake ' + (on ? 'on' : 'off') + '">'
+      + (b.transition ? '<div class="cx-trans">🚨 브레이크 전환</div>' : '')
+      + '<div class="cx-brake-top"><span class="cx-brake-lb">🚦 ' + esc(b.name || '코스닥 20일선 브레이크') + '</span>'
+      + '<span class="pill ' + (on ? 'on' : 'red') + '">' + esc(b.headline || (on ? '🟢 ON (비중 유지)' : '🔴 OFF (비중 축소 참고)')) + '</span></div>'
+      + '<div class="cx-brake-num">' + esc(b.index || '코스닥')
+      + ' <b>' + (b.close != null ? num(Number(b.close), 2) : '—') + '</b>'
+      + '<span>vs 20일선 ' + (b.ma20 != null ? num(Number(b.ma20), 2) : '—') + '</span>'
+      + '<em class="' + (Number(b.gapPct) >= 0 ? 'up' : 'dn') + '">' + cxPct(b.gapPct, 2) + '</em></div>'
+      + '<div class="cx-brake-sub">기준 ' + esc(b.asOf || d.asOf || '—') + (b.note ? ' · ' + esc(b.note) : '')
+      + (b.rule ? '<br>' + esc(b.rule) : '') + '</div></div>';
+    (d.baskets || []).forEach(function(bk){
+      var feat = bk.featured || [];
+      h += '<div class="sec"><h2>' + esc(bk.title || '') + '</h2><span class="cnt">' + esc(feat.length) + '</span>'
+        + (bk.hint ? '<span class="hint">' + esc(bk.hint) + '</span>' : '') + '</div>';
+      if(bk.rule) h += '<p class="note" style="margin:4px 4px 2px">' + esc(bk.rule) + '</p>';
+      if(feat.length){
+        feat.forEach(function(x){ h += cxCard(x); });
+      }else{
+        h += '<div class="cx-empty">' + esc(bk.emptyText || '오늘 조건 충족 0건 (관망)') + '</div>';
+      }
+      if(bk.top30 && bk.top30.length){
+        h += '<div class="cx-rows">' + fold('📋 ' + esc(bk.topLabel || 'TOP 30 한눈에'), bk.top30.length + '종목',
+          bk.top30.map(cxRow).join('')) + '</div>';
+      }
+      if(bk.watch && bk.watch.length){
+        h += '<div class="cx-rows">' + fold('👀 ' + esc(bk.watchLabel || '기관 5·10일 순매수 · 이격 대기'), bk.watch.length + '종목',
+          bk.watch.map(cxRow).join('')) + '</div>';
+      }
+    });
+    if(d.sourceNote) h += '<p class="note">' + esc(d.sourceNote) + '</p>';
+    if(d.updatedLabel) h += '<p class="note" style="margin-top:4px">갱신 ' + esc(d.updatedLabel) + '</p>';
+    box.innerHTML = h;
+  }
+  function cheonhwaEnsure(){
+    if(window.__SCANNER_EXTERNAL__){
+      CHEONHWA = window.__SCANNER_EXTERNAL__;
+      renderCheonhwa();
+      return;
+    }
+    if(CHEONHWA || cheonhwaLoading || typeof fetch !== 'function'){ renderCheonhwa(); return; }
+    cheonhwaLoading = true;
+    fetch('data/external_lecture.json?t=' + Date.now(), {cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(d){ CHEONHWA = d || null; })
+      .catch(function(){ CHEONHWA = null; })
+      .then(function(){ cheonhwaLoading = false; renderCheonhwa(); });
+  }
+
   function renderAll(){
     renderHome(); renderLedger(); renderBigMoney(); renderScanUni();
     renderVcp(); renderRegime(); renderKeySchedule(); renderRegimeCheck(); renderSentiment(); renderMacro(); renderLiquidity(); renderMacroGuard(); renderFlow4();
-    renderFib(); renderSurge(); renderAlerts(); renderKrLeaderWatch(); renderLeader(); renderWiggle(); renderBook(); setMeta();
+    renderFib(); renderSurge(); renderAlerts(); renderKrLeaderWatch(); renderLeader(); renderWiggle(); renderBook(); renderCheonhwa(); setMeta();
   }
   /* intel.json 도착 후 게이지·원장 카드만 다시 그린다 */
   function reRenderForIntel(){
@@ -7876,16 +8039,16 @@
   function boot(){
     if(window.__SCANNER_DATA__){
       DATA = window.__SCANNER_DATA__;
-      renderAll(); applyDeepLink();
+      renderAll(); applyDeepLink(); cheonhwaEnsure();
       intelEnsure(reRenderForIntel);
       return;
     }
     fetch('data/latest.json?t='+Date.now(), {cache:'no-store'})
       .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(d){ DATA = d; renderAll(); applyDeepLink(); intelEnsure(reRenderForIntel); })
+      .then(function(d){ DATA = d; renderAll(); applyDeepLink(); cheonhwaEnsure(); intelEnsure(reRenderForIntel); })
       .catch(function(){
         DATA = emptyData();
-        renderAll(); applyDeepLink();
+        renderAll(); applyDeepLink(); cheonhwaEnsure();
         $('#updatedAt').innerHTML = '<b style="color:#fbbf24">데이터 없음</b> · data/latest.json을 확인해 주세요';
       });
   }
