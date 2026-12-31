@@ -395,6 +395,8 @@
   /* 📈 EMA 21·50 위 배지 (2026-12-30) — 둘 다 위면 민트/초록 · 하나라도 아래면 차분한 회색 (표시 전용) */
   .pill.ema-on{color:#047857;background:#D1FAE5;font-weight:800;white-space:nowrap;box-shadow:inset 0 0 0 1px #6EE7B7}
   .pill.ema-off{color:var(--ink3);background:#F2F4F6;font-weight:700;white-space:nowrap}
+  /* 🏷️ 건전눌림 배지 (2026-12-31) — 거래량 2형: 하락폭 -5% 미만 + 다음 날 거래량 30%↓ 급감 (충족 종목만 · 표시 전용) */
+  .pill.healthy-pb{color:#0F766E;background:#CCFBF1;font-weight:800;white-space:nowrap;box-shadow:inset 0 0 0 1px #5EEAD4}
   /* 🏷️ 정밀 백테스트 통과 배지 (2026-12-25) — 200일선↑·RSI7<35 · 3-RSI 눌림 (해당 종목만 · 표시 전용) */
   .pill.pb200{color:#0B6B5B;background:#E4F5F1;font-weight:800;white-space:nowrap}
   .pill.pb3{color:#6D28D9;background:var(--violet-dim);font-weight:800;white-space:nowrap}
@@ -2399,6 +2401,28 @@
     return '<span class="pill ema-off" title="' + esc(tip) + '">EMA21·50↓</span>';
   }
 
+  /* ── 🏷️ 건전눌림 배지 — 거래량 급감 동반 흔들기 (표시 전용 · 2026-12-31 클’s 승인) ──
+     DATA.healthyPullback[symbol] = {ok, dDate, nextDate, retPct, volRatio, volDropPct, dClose, latestClose, latestGapPct}
+     최근 5거래일 (d, d+1): d 하락폭 -5% < r < 0% · d+1 거래량 30%↓ 급감 · 현재가 ≥ d 종가 × 0.95
+     충족 종목에만 틸/그린 '건전눌림' 배지 — 아니면 아무것도 그리지 않는다 */
+  function healthyPullbackOf(sym){
+    var H = (DATA && DATA.healthyPullback) || {};
+    var o = sym ? H[sym] : null;
+    return (o && o.ok !== false) ? o : null;
+  }
+  function healthyPbBadge(sym){
+    var o = healthyPullbackOf(sym);
+    if(!o) return '';
+    var tip = '🏷️ 건전눌림 — ' + (o.dDate || 'd') + ' 하락 '
+      + (o.retPct != null ? (o.retPct > 0 ? '+' : '') + num(o.retPct, 2) + '%' : '—')
+      + ' (하락폭 -5% 미만) · ' + (o.nextDate || 'd+1') + ' 거래량 '
+      + (o.volDropPct != null ? num(o.volDropPct, 1) + '%↓' : '—')
+      + (o.volRatio != null ? ' (' + num(o.volRatio, 2) + '배)' : '')
+      + ' · 현재가 d 종가 대비 ' + (o.latestGapPct != null ? (o.latestGapPct > 0 ? '+' : '') + num(o.latestGapPct, 1) + '%' : '—')
+      + ' — 하락폭 -5% 미만 + 다음 날 거래량 30%↓ 급감 (최근 5거래일) · 표시 전용(매매 신호 아님)';
+    return '<span class="pill healthy-pb" title="' + esc(tip) + '">건전눌림</span>';
+  }
+
   /* ── 🃏 원펀치 0.875 참고 레벨 — 표시 전용(새 알림·실전 픽 주문표 승격 없음 · 2026-12-20 승인) ──
      DATA.onePunch[symbol] = {anchorL, highH, lv0875, lv0625, lv025, near0875, cutoffType, ...} | 없음
      0.875 = L + 0.125(H−L) 참고가 · 손절 L · 0.625(1차) · 0.25(2차) */
@@ -2625,6 +2649,8 @@
   }
   function lbRow(x){
     var b = lbPills(x);
+    var hpb = healthyPbBadge(x && (x.symbol || x.code));  /* 🏷️ 건전눌림 — 충족 종목에만(없으면 미표시) */
+    if(hpb) b = [hpb].concat(b);
     var emb = emaBadge(x && (x.symbol || x.code));  /* 📈 EMA 21·50 위 — 둘 다 위면 민트(EMA21·50↑) · 아니면 회색 */
     if(emb) b = [emb].concat(b);
     var eb = earnBadge(x && (x.symbol || x.code));
@@ -4931,7 +4957,7 @@
       + '<div class="ab-bot">'+abPill((p.badge&&p.badge.text)||'감시', (p.badge&&p.badge.tone)||'cyan')
       + abGap(p)+abM5(p.m5)+'<span class="ab-next">'+esc(p.next||'')+'</span></div>'
       + themeRow(p)
-      + ((wmaBadge(p.symbol) || emaBadge(p.symbol) || wrsiBadge(p.symbol) || earnBadge(p.symbol) || pbPrecPills(p) || consensusPill(p.symbol, p.price)) ? '<div class="ab-badges">'+wmaBadge(p.symbol)+emaBadge(p.symbol)+wrsiBadge(p.symbol)+earnBadge(p.symbol)+pbPrecPills(p)+consensusPill(p.symbol, p.price)+'</div>' : '')
+      + ((wmaBadge(p.symbol) || emaBadge(p.symbol) || healthyPbBadge(p.symbol) || wrsiBadge(p.symbol) || earnBadge(p.symbol) || pbPrecPills(p) || consensusPill(p.symbol, p.price)) ? '<div class="ab-badges">'+wmaBadge(p.symbol)+emaBadge(p.symbol)+healthyPbBadge(p.symbol)+wrsiBadge(p.symbol)+earnBadge(p.symbol)+pbPrecPills(p)+consensusPill(p.symbol, p.price)+'</div>' : '')
       + holdGaugeBar(p.symbol)
       + (p.rule?'<div class="ab-rule">'+esc(p.rule)+'</div>':'')
       + '</article>';
@@ -4971,7 +4997,7 @@
       + '<div style="min-width:0;flex:1"><div class="ab-nm">'+esc(s.name)+'</div>'
       + '<div class="ab-sub">'+esc(s.symbol||'')+bsMini(s.symbol)+'</div></div>'
       + '<div class="ab-px">'+price(s.price, mkt)+abChg(s.chg)+'</div></div>'
-      + '<div class="ab-badges">'+entryBadge(s)+emaBadge(s.symbol)+wrsiBadge(s.symbol)+earnBadge(s.symbol)+star+gate+first+abM5(s.m5)+rsPill(s.symbol)+sigPb(s.symbol)+lbPills(s).join('')+pbPrecPills(s)+consensusPill(s.symbol, s.price)+'</div>'
+      + '<div class="ab-badges">'+entryBadge(s)+emaBadge(s.symbol)+healthyPbBadge(s.symbol)+wrsiBadge(s.symbol)+earnBadge(s.symbol)+star+gate+first+abM5(s.m5)+rsPill(s.symbol)+sigPb(s.symbol)+lbPills(s).join('')+pbPrecPills(s)+consensusPill(s.symbol, s.price)+'</div>'
       + themeRow(s)
       + (s.line?'<div class="ab-line">'+esc(s.line)+'</div>':'')
       + det
@@ -5042,7 +5068,7 @@
       + '<div class="op-c qty"><span class="k">100만 원 수량</span><b>'+esc(p.qty_label||'—')+'</b><span class="s">'+esc(p.amount_label||'')+'</span></div>'
       + '</div>'
       + (p.vol_ref_line ? '<div class="op-vol" title="'+esc('Wilder ATR(14) × 2 = 2N · 1%룰(허용 손실 10,000원) 기준 권장 수량 — 표시 전용 참고, 위 100만 원 수량·손절·익절은 그대로')+'"><span class="k">📏</span>'+volRefHtml(p.vol_ref_line)+'</div>' : '')
-      + ((earnBadge(p.symbol) || esb || rrBadge(p) || pbBadge(p.pullback) || wrsiBadge(p.symbol) || emaBadge(p.symbol) || pbPrecPills(p)) ? '<div class="op-tags">' + esb + emaBadge(p.symbol) + wrsiBadge(p.symbol) + earnBadge(p.symbol) + rrBadge(p) + pbBadge(p.pullback) + pbPrecPills(p) + '</div>' : '')
+      + ((earnBadge(p.symbol) || esb || rrBadge(p) || pbBadge(p.pullback) || wrsiBadge(p.symbol) || emaBadge(p.symbol) || healthyPbBadge(p.symbol) || pbPrecPills(p)) ? '<div class="op-tags">' + esb + emaBadge(p.symbol) + healthyPbBadge(p.symbol) + wrsiBadge(p.symbol) + earnBadge(p.symbol) + rrBadge(p) + pbBadge(p.pullback) + pbPrecPills(p) + '</div>' : '')
       + themeRow(p)
       + (p.why ? '<div class="op-why">'+esc(p.why)+'</div>' : '')
       + (p.line ? '<details class="more"><summary>근거 지표 <span class="c3">▾</span></summary><div class="op-why"><span class="ln">'+esc(p.line)+'</span></div></details>' : '')
@@ -5112,7 +5138,7 @@
       + (tgt != null ? '<span class="ab-next">익절 ' + price(tgt, mkt) + (toTgt != null ? '까지 ' + signed(toTgt, 1) : '') + '</span>' : '')
       + '</div>'
       + themeRow(hv)
-      + ((wmaBadge(hv.symbol) || emaBadge(hv.symbol) || wrsiBadge(hv.symbol) || earnBadge(hv.symbol) || pbPrecPills(hv) || consensusPill(hv.symbol, px)) ? '<div class="ab-badges">'+wmaBadge(hv.symbol)+emaBadge(hv.symbol)+wrsiBadge(hv.symbol)+earnBadge(hv.symbol)+pbPrecPills(hv)+consensusPill(hv.symbol, px)+'</div>' : '')
+      + ((wmaBadge(hv.symbol) || emaBadge(hv.symbol) || healthyPbBadge(hv.symbol) || wrsiBadge(hv.symbol) || earnBadge(hv.symbol) || pbPrecPills(hv) || consensusPill(hv.symbol, px)) ? '<div class="ab-badges">'+wmaBadge(hv.symbol)+emaBadge(hv.symbol)+healthyPbBadge(hv.symbol)+wrsiBadge(hv.symbol)+earnBadge(hv.symbol)+pbPrecPills(hv)+consensusPill(hv.symbol, px)+'</div>' : '')
       + holdGaugeBar(hv.symbol)
       + '<details class="more"><summary>상세 지표 보기 <span class="c3">▾</span></summary><div class="hl-k">'
       + (next != null ? '<span>다음 분할 ' + (rh && rh.tranches ? (Number(rh.tranches) + 1) + '차' : '2차') + ' ' + price(next, mkt)
