@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updated_at": "2026-12-31T13:07:27+09:00",
- "updated_label": "2026-12-31 13:07 KST",
+ "updated_at": "2026-12-31T17:02:55+09:00",
+ "updated_label": "2026-12-31 17:02 KST",
  "market_date": "2026-12-30",
  "us_market_date": "2026-12-30",
  "market_note": "한국장 12/30 종가 · 미국장 12/30 마감",
@@ -2729,9 +2729,9 @@
    "off52wHigh": -30.7,
    "ma20Gap": -1.54,
    "leaderSetup": false,
-   "entryScore": 69,
+   "entryScore": 65,
    "entryGrade": "B",
-   "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 1/3 +5 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+   "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 1/3 +5 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
    "weeklyRsi": 53.8,
    "weeklyMa": {
     "sma5": 21.05,
@@ -3378,6 +3378,72 @@
    "healthy_pullback_vol_drop_pct": 32.4
   },
   {
+   "symbol": "NECPY",
+   "name": "NECPY",
+   "close": 19.3,
+   "chg": 3.65,
+   "vol_ratio": 3.3,
+   "tv_ratio": 3.6,
+   "tv_unit": 77.8,
+   "above_ma20": true,
+   "sma200": 14.85,
+   "above_200": true,
+   "sma240": null,
+   "above_240": null,
+   "run60": 53.1,
+   "m5": {
+    "score": 2,
+    "total": 3,
+    "c1_vwap": true,
+    "c2_ema": true,
+    "c3_vol": false,
+    "vwap_gap_pct": 0.41,
+    "vol_ratio": 4.54,
+    "bar_time": "12/30 15:55 EST",
+    "whipsaw_warn": false,
+    "close": 19.3,
+    "vwap": 19.2214,
+    "vol": 142400,
+    "avg_vol10": 31390.4,
+    "ema9": 19.2723,
+    "ema21": 19.2432
+   },
+   "rsi7": 86.33,
+   "rsi28": 65.74,
+   "rsi7_prev": 81.05,
+   "pb_200_rsi7": false,
+   "pb_3rsi": false,
+   "aboveMa120": true,
+   "ma120": 15.51,
+   "ma120Gap": 24.43,
+   "ret3m": 23.96,
+   "off52wHigh": -6.54,
+   "ma20Gap": 12.06,
+   "leaderSetup": false,
+   "entryScore": 70,
+   "entryGrade": "B",
+   "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 2/3 +10 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+   "weeklyRsi": 63.4,
+   "weeklyMa": {
+    "sma5": 17.61,
+    "sma20": 15.83,
+    "bull": true,
+    "gapPct": 11.3
+   },
+   "above_ema21": true,
+   "above_ema50": true,
+   "ema21_50_ok": true,
+   "ema21": 17.2273,
+   "ema50": 16.3432,
+   "ema21_gap_pct": 12.03,
+   "ema50_gap_pct": 18.09,
+   "healthy_pullback": false,
+   "healthy_pullback_d": null,
+   "healthy_pullback_next": null,
+   "healthy_pullback_ret_pct": null,
+   "healthy_pullback_vol_drop_pct": null
+  },
+  {
    "symbol": "TRP",
    "name": "TRP",
    "close": 68.58,
@@ -3713,6 +3779,72 @@
     "healthy_pullback_vol_drop_pct": 37.6
    },
    {
+    "symbol": "FRFHF",
+    "name": "FRFHF",
+    "close": 2091.1,
+    "chg": 0.84,
+    "vol_ratio": 2.5,
+    "tv_ratio": 2.6,
+    "tv_unit": 54.4,
+    "above_ma20": true,
+    "sma200": 1716.07,
+    "above_200": true,
+    "sma240": 1712.31,
+    "above_240": true,
+    "run60": 35.5,
+    "m5": {
+     "score": 2,
+     "total": 3,
+     "c1_vwap": true,
+     "c2_ema": true,
+     "c3_vol": false,
+     "vwap_gap_pct": 0.33,
+     "vol_ratio": 0.37,
+     "bar_time": "12/30 15:55 EST",
+     "whipsaw_warn": false,
+     "close": 2091.1,
+     "vwap": 2084.29,
+     "vol": 6,
+     "avg_vol10": 16.1,
+     "ema9": 2089.39,
+     "ema21": 2086.37
+    },
+    "rsi7": 79.41,
+    "rsi28": 67.28,
+    "rsi7_prev": 76.31,
+    "pb_200_rsi7": false,
+    "pb_3rsi": false,
+    "aboveMa120": true,
+    "ma120": 1748.85,
+    "ma120Gap": 19.57,
+    "ret3m": 34.79,
+    "off52wHigh": -0.19,
+    "ma20Gap": 5.29,
+    "leaderSetup": false,
+    "entryScore": 70,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 2/3 +10 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 72.7,
+    "weeklyMa": {
+     "sma5": 2014.75,
+     "sma20": 1788.55,
+     "bull": true,
+     "gapPct": 12.6
+    },
+    "above_ema21": true,
+    "above_ema50": true,
+    "ema21_50_ok": true,
+    "ema21": 1993.18,
+    "ema50": 1907.6,
+    "ema21_gap_pct": 4.91,
+    "ema50_gap_pct": 9.62,
+    "healthy_pullback": false,
+    "healthy_pullback_d": null,
+    "healthy_pullback_next": null,
+    "healthy_pullback_ret_pct": null,
+    "healthy_pullback_vol_drop_pct": null
+   },
+   {
     "symbol": "AXGN",
     "name": "AXGN",
     "close": 67.38,
@@ -3777,87 +3909,21 @@
     "healthy_pullback_next": null,
     "healthy_pullback_ret_pct": null,
     "healthy_pullback_vol_drop_pct": null
-   },
-   {
-    "symbol": "OCTV",
-    "name": "OCTV",
-    "close": 20.79,
-    "chg": 0.48,
-    "vol_ratio": 2.2,
-    "tv_ratio": 2.2,
-    "tv_unit": 127.3,
-    "above_ma20": false,
-    "sma200": null,
-    "above_200": null,
-    "sma240": null,
-    "above_240": null,
-    "run60": 8.1,
-    "m5": {
-     "score": 1,
-     "total": 3,
-     "c1_vwap": false,
-     "c2_ema": false,
-     "c3_vol": true,
-     "vwap_gap_pct": -0.55,
-     "vol_ratio": 4.36,
-     "bar_time": "12/30 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 20.81,
-     "vwap": 20.9248,
-     "vol": 178424,
-     "avg_vol10": 40885.7,
-     "ema9": 20.7967,
-     "ema21": 20.8304
-    },
-    "rsi7": 48.91,
-    "rsi28": 49.76,
-    "rsi7_prev": 45.28,
-    "pb_200_rsi7": false,
-    "pb_3rsi": false,
-    "aboveMa120": true,
-    "ma120": 19.75,
-    "ma120Gap": 5.25,
-    "ret3m": 3.38,
-    "off52wHigh": -30.7,
-    "ma20Gap": -1.54,
-    "leaderSetup": false,
-    "entryScore": 69,
-    "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 1/3 +5 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
-    "weeklyRsi": 53.8,
-    "weeklyMa": {
-     "sma5": 21.05,
-     "sma20": 20.3,
-     "bull": true,
-     "gapPct": 3.7
-    },
-    "above_ema21": false,
-    "above_ema50": false,
-    "ema21_50_ok": false,
-    "ema21": 20.9532,
-    "ema50": 20.9014,
-    "ema21_gap_pct": -0.78,
-    "ema50_gap_pct": -0.53,
-    "healthy_pullback": true,
-    "healthy_pullback_d": "2026-12-23",
-    "healthy_pullback_next": "2026-12-24",
-    "healthy_pullback_ret_pct": -0.63,
-    "healthy_pullback_vol_drop_pct": 42.0
    }
   ]
  },
  "intraday5m": {
   "rule": "최근 완성 5분봉 ①종가>당일 누적 VWAP ②EMA(9)>EMA(21) ③양봉+직전 10봉 평균 거래량 1.2배",
-  "count": 72,
-  "ok": 72,
+  "count": 74,
+  "ok": 74,
   "failed": [],
   "scored": {
    "0": 12,
    "1": 24,
-   "2": 28,
+   "2": 30,
    "3": 8
   },
-  "updated_at": "2026-12-31T13:07:26+09:00",
+  "updated_at": "2026-12-31T17:02:55+09:00",
   "session": {
    "KR": "09:00~15:30 KST",
    "US": "09:30~16:00 ET"
@@ -3873,7 +3939,7 @@
     "change_pct": 21.68,
     "trading_value_m": 602510000000,
     "trading_value_str": "6,025억원",
-    "news": "작년엔 3종목 있었는데…10배 수익 '텐베거' 올해는 無",
+    "news": "\"유망 중소형주는 반도체 소부장…후성·티에스이·예스티 등 눈길\"",
     "supply": {
      "bizdate": "20261230",
      "f_today": 68708,
@@ -3993,7 +4059,7 @@
     "change_pct": 0.92,
     "trading_value_m": 472063000000,
     "trading_value_str": "4,721억원",
-    "news": "코스피 가온전선·코스닥 대한광통신…올해 상승률 1위",
+    "news": "\"유망 중소형주는 반도체 소부장…후성·티에스이·예스티 등 눈길\"",
     "supply": {
      "bizdate": "20261230",
      "f_today": -22815,
@@ -4207,7 +4273,7 @@
     "change_pct": 4.28,
     "trading_value_m": 222998000000,
     "trading_value_str": "2,230억원",
-    "news": "삼성SDS·LG CNS, 한 달 새 주가 50% 이상 급등…AI 보안·로봇 수혜 기...",
+    "news": "삼성전자 2배, 하이닉스 3배 간다?…증권가의 새해 전망",
     "supply": {
      "bizdate": "20261230",
      "f_today": 207851,
@@ -4507,7 +4573,7 @@
     "change_pct": 1.18,
     "trading_value_m": 193386000000,
     "trading_value_str": "1,934억원",
-    "news": "현대차그룹, 엔비디아·테슬라·애플 출신 대거 영입…빅테크 인재로...",
+    "news": "[NOW AI]4.6조 풀리는데 엔비디아만 웃나…프론티어AI, 국내 기업 몫은...",
     "supply": {
      "bizdate": "20261230",
      "f_today": 15587,
@@ -4589,7 +4655,7 @@
     "change_pct": 0.32,
     "trading_value_m": 186495000000,
     "trading_value_str": "1,865억원",
-    "news": "전기차 호황 때 손잡았는데…북미서 홀로서기 나선 K배터리 3사",
+    "news": "삼성전자 2배, 하이닉스 3배 간다?…증권가의 새해 전망",
     "supply": {
      "bizdate": "20261230",
      "f_today": 10141,
@@ -4671,7 +4737,7 @@
     "change_pct": 8.25,
     "trading_value_m": 181814000000,
     "trading_value_str": "1,818억원",
-    "news": "시총 톱10서 사라진 ‘조방원’...삼성전기·셀트리온이 대체",
+    "news": "기업 공시 [12월 31일]",
     "supply": {
      "bizdate": "20261230",
      "f_today": 10031,
@@ -4754,7 +4820,7 @@
     "change_pct": 3.34,
     "trading_value_m": 169791000000,
     "trading_value_str": "1,698억원",
-    "news": "시총 톱10서 사라진 ‘조방원’...삼성전기·셀트리온이 대체",
+    "news": "삼성전자 2배, 하이닉스 3배 간다?…증권가의 새해 전망",
     "supply": {
      "bizdate": "20261230",
      "f_today": -15061,
@@ -8802,6 +8868,9 @@
       "total": 71
      }
     ],
+    "entryScore": 55,
+    "entryGrade": "PASS",
+    "entryBreakdown": "추격 +7.3% 0 · 과열 아님 +8 · 5분봉 2/3 +10 · 중복 2 +7 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
     "weeklyRsi": 47.5,
     "weeklyMa": {
      "sma5": 71840.0,
@@ -9206,6 +9275,9 @@
       "total": 26
      }
     ],
+    "entryScore": 70,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 과열 아님 +8 · 5분봉 2/3 +10 · 중복 2 +7 · 주도주 아님 0 · 수급OK +10 · 승률OK +10 · 실적여유 +10",
     "weeklyRsi": 43.1,
     "weeklyMa": {
      "sma5": 51670.0,
@@ -9313,7 +9385,7 @@
   ]
  },
  "indexRegime": {
-  "asOf": "2026-12-31 13:05 KST",
+  "asOf": "2026-12-31 17:00 KST",
   "label": "10거래일 뒤 종가 수익률 ≥ +1%",
   "rule": {
    "buy": 0.58,
@@ -10140,7 +10212,7 @@
     "date": "2026-12-30",
     "price": 7331.44,
     "chg": -0.84,
-    "prob": 60.6,
+    "prob": 63.8,
     "prob5": 50.5,
     "signal": "neutral",
     "signalLabel": "중립",
@@ -10459,7 +10531,7 @@
      ],
      [
       "2026-12-30",
-      60.6,
+      63.8,
       7331.44
      ]
     ],
@@ -10547,7 +10619,7 @@
     "date": "2026-12-30",
     "price": 24729.82,
     "chg": -0.83,
-    "prob": 69.3,
+    "prob": 69.4,
     "prob5": 63.2,
     "signal": "neutral",
     "signalLabel": "중립",
@@ -10866,7 +10938,7 @@
      ],
      [
       "2026-12-30",
-      69.3,
+      69.4,
       24729.82
      ]
     ],
@@ -10950,20 +11022,16 @@
     "score": 44.4,
     "zone": "중립",
     "rating": "fear",
-    "time": "2026-12-30T23:59:53+00:00",
-    "prevClose": 49.2,
-    "prevWeek": 51.7,
+    "time": "2026-12-31T01:00:00+00:00",
+    "prevClose": 44.4,
+    "prevWeek": 52.4,
     "prevMonth": 30.0,
-    "prevYear": 46.1,
-    "chgClose": -4.8,
-    "chgWeek": -7.3,
+    "prevYear": 43.3,
+    "chgClose": -0.0,
+    "chgWeek": -8.0,
     "chgMonth": 14.4,
-    "chgYear": -1.7,
+    "chgYear": 1.1,
     "hist": [
-     [
-      "2026-11-19",
-      15.9
-     ],
      [
       "2026-11-20",
       18.6
@@ -11079,6 +11147,10 @@
      [
       "2026-12-31",
       44.4
+     ],
+     [
+      "2026-12-31",
+      44.4
      ]
     ],
     "vix": {
@@ -11090,7 +11162,7 @@
      "source": "CNN (market_volatility_vix)"
     },
     "source": "https://production.dataviz.cnn.io/index/fearandgreed/graphdata",
-    "cached": true
+    "cached": false
    },
    "vix": {
     "level": 16.82,
@@ -11121,9 +11193,9 @@
      "symbol": "KRW=X",
      "unit": "원",
      "dec": 1,
-     "price": 1329.32,
+     "price": 1329.35,
      "prev": 1330.55,
-     "chg": -1.23,
+     "chg": -1.2,
      "chgPct": -0.09,
      "bp": null,
      "date": "2026-12-31",
@@ -11140,10 +11212,10 @@
      "symbol": "DX-Y.NYB",
      "unit": "",
      "dec": 2,
-     "price": 107.011,
+     "price": 107.148,
      "prev": 107.0,
-     "chg": 0.011,
-     "chgPct": 0.01,
+     "chg": 0.148,
+     "chgPct": 0.14,
      "bp": null,
      "date": "2026-12-31",
      "source": "야후 파이낸스",
@@ -11159,10 +11231,10 @@
      "symbol": "GC=F",
      "unit": "$/oz",
      "dec": 1,
-     "price": 3580.3,
+     "price": 3581.4,
      "prev": 3533.6001,
-     "chg": 46.6999,
-     "chgPct": 1.32,
+     "chg": 47.7999,
+     "chgPct": 1.35,
      "bp": null,
      "date": "2026-12-31",
      "source": "야후 파이낸스",
@@ -11178,10 +11250,10 @@
      "symbol": "SI=F",
      "unit": "$/oz",
      "dec": 2,
-     "price": 41.815,
+     "price": 42.505,
      "prev": 40.274,
-     "chg": 1.541,
-     "chgPct": 3.83,
+     "chg": 2.231,
+     "chgPct": 5.54,
      "bp": null,
      "date": "2026-12-31",
      "source": "야후 파이낸스",
@@ -11197,10 +11269,10 @@
      "symbol": "CL=F",
      "unit": "$/bbl",
      "dec": 2,
-     "price": 78.88,
+     "price": 79.72,
      "prev": 76.36,
-     "chg": 2.52,
-     "chgPct": 3.3,
+     "chg": 3.36,
+     "chgPct": 4.4,
      "bp": null,
      "date": "2026-12-31",
      "source": "야후 파이낸스",
@@ -11216,10 +11288,10 @@
      "symbol": "HG=F",
      "unit": "$/lb",
      "dec": 3,
-     "price": 6.101,
+     "price": 6.272,
      "prev": 5.4325,
-     "chg": 0.6685,
-     "chgPct": 12.31,
+     "chg": 0.8395,
+     "chgPct": 15.45,
      "bp": null,
      "date": "2026-12-31",
      "source": "야후 파이낸스",
@@ -11235,10 +11307,10 @@
      "symbol": "BTC-USD",
      "unit": "$",
      "dec": 0,
-     "price": 51213.58,
-     "prev": 48033.0781,
-     "chg": 3180.5019,
-     "chgPct": 6.62,
+     "price": 51208.27,
+     "prev": 49938.2031,
+     "chg": 1270.0669,
+     "chgPct": 2.54,
      "bp": null,
      "date": "2026-12-31",
      "source": "야후 파이낸스",
@@ -11491,7 +11563,7 @@
   "regimeCheck": {
    "schema": 1,
    "label": "⚖️ 장세판정 체크리스트",
-   "asOf": "2026-12-31 11:38 KST",
+   "asOf": "2026-12-31 17:00 KST",
    "dataDate": "2026-12-31",
    "stage": {
     "level": 2,
@@ -11562,12 +11634,12 @@
      "no": 4,
      "key": "jpy",
      "name": "엔화 1개월 절상률",
-     "value": -1.69,
-     "valueText": "-1.69%",
+     "value": -1.76,
+     "valueText": "-1.76%",
      "status": "green",
      "statusLabel": "괜찮아요",
      "criterion": "3% 미만 / 3% 이상 / 5% 이상",
-     "detail": "USD/JPY 159.61(12/01) → 162.35(12/31) — 엔화 절하",
+     "detail": "USD/JPY 159.61(12/01) → 162.47(12/31) — 엔화 절하",
      "source": "야후 파이낸스 USD/JPY(JPY=X)",
      "date": "2026-12-31",
      "approx": false,
@@ -11687,7 +11759,7 @@
     "지표 모니터링이며 매매 의견 아님 · 추세 추종형이라 V자 반등에서 신호가 늦게 켜질 수 있음"
    ],
    "rule": "옵티머스 그린 「⚖️장세판정 패권자」 사용자 매뉴얼(2026-12-17판) 체크리스트 11신호 기준을 응용했어요. 빨강 개수와 하이일드로 탈출 1~2단계, 하이일드·2년물·근원 CPI로 시나리오 3종을 기계적으로 판정하며 사람 판단은 넣지 않아요. 지표 모니터링이며 매매 의견이 아니고, 추세 추종형이라 V자 반등에선 신호가 늦을 수 있어요.",
-   "cached": true
+   "cached": false
   },
   "drawdownRule": {
    "bars": 504,
@@ -11719,10 +11791,10 @@
    "level": "neutral",
    "label": "⚪ 중립",
    "text": "신호가 엇갈림 — 단타·스윙은 손절 짧게, 소액으로만 대응",
-   "sub": "200일선 위 비율 평균 42% · 평균 상승 확률 60% · 매수 코스닥 · 관망 코스피",
+   "sub": "200일선 위 비율 평균 42% · 평균 상승 확률 61% · 매수 코스닥 · 관망 코스피",
    "buys": 1,
    "sells": 1,
-   "avgProb": 60.4,
+   "avgProb": 61.2,
    "sentiment": {
     "verdict": "중립",
     "label": "🟡 중립",
@@ -11778,7 +11850,7 @@
   }
  },
  "flow4": {
-  "asOf": "2026-12-31 13:07 KST",
+  "asOf": "2026-12-31 17:02 KST",
   "date": "2026-12-31",
   "rules": {
    "shortFloat": 10.0,
@@ -26735,16 +26807,16 @@
   ],
   "vol_ratio_min": 500.0,
   "as_of": "2026-12-30",
-  "universe": 2521,
+  "universe": 2523,
   "count": 2,
   "nearCount": 56,
   "summary": {
    "count": 2,
    "near": 56,
-   "universe": 2521,
+   "universe": 2523,
    "kr": 1,
    "us": 1,
-   "usUniverse": 80
+   "usUniverse": 82
   },
   "items": [
    {
@@ -43262,7 +43334,7 @@
   "schema": 1,
   "active": false,
   "triggers": [],
-  "asOf": "2026-12-31 13:05 KST",
+  "asOf": "2026-12-31 17:00 KST",
   "vix": 16.82,
   "vixPct": 0.0,
   "questions": [
@@ -44220,6 +44292,15 @@
    "pb_200_rsi7": false,
    "pb_3rsi": false
   },
+  "NECPY": {
+   "rsi7": 86.33,
+   "rsi28": 65.74,
+   "rsi7_prev": 81.05,
+   "ma200": 14.61,
+   "aboveMa200": true,
+   "pb_200_rsi7": false,
+   "pb_3rsi": false
+  },
   "TRP": {
    "rsi7": 67.97,
    "rsi28": 60.45,
@@ -44244,6 +44325,15 @@
    "rsi7_prev": 37.67,
    "ma200": 281.19,
    "aboveMa200": false,
+   "pb_200_rsi7": false,
+   "pb_3rsi": false
+  },
+  "FRFHF": {
+   "rsi7": 79.41,
+   "rsi28": 67.28,
+   "rsi7_prev": 76.31,
+   "ma200": 1716.07,
+   "aboveMa200": true,
    "pb_200_rsi7": false,
    "pb_3rsi": false
   },
@@ -47860,21 +47950,21 @@
  "pbScanMeta": {
   "schema": 1,
   "title": "🏷️ 정밀 백테스트 통과 배지 — 200일선↑·RSI7<35 · 3-RSI 눌림",
-  "updated_at": "2026-12-31T13:07:47+09:00",
+  "updated_at": "2026-12-31T17:03:51+09:00",
   "rule": "정밀 백테스트 통과 배지 2종(표시 전용 · 새 알림 없음) — ① 200일선 위 + RSI7<35: 종가 > MA200 & Wilder RSI(7) < 35 (20일 평균 미장 +1.40%·국장 +1.81%) · ② 3-RSI 눌림: Wilder RSI(7) < 35 & RSI(28) > 50 & 오늘 RSI7 > 어제 RSI7 (미장 +1.88%·국장 +2.34%) · charts.json 일봉 Wilder 평활 · 결측이면 null/false",
   "rsiShort": 7,
   "rsiLong": 28,
   "rsi7Max": 35.0,
   "rsi28Min": 50.0,
   "counts": {
-   "total": 441,
+   "total": 443,
    "pb_200_rsi7": 17,
    "pb_3rsi": 0,
    "pb_200_rsi7KR": 16,
    "pb_200_rsi7US": 1,
    "pb_3rsiKR": 0,
    "pb_3rsiUS": 0,
-   "rows": 458
+   "rows": 460
   },
   "pb_200_rsi7Symbols": [
    "001940.KS",
@@ -47902,7 +47992,7 @@
  },
  "pbUniverseMeta": {
   "schema": 1,
-  "updated_at": "2026-12-31T13:07:47+09:00",
+  "updated_at": "2026-12-31T17:03:51+09:00",
   "market": "KR",
   "universe": 2441,
   "scanned": 2418,
@@ -48030,17 +48120,17 @@
  },
  "alertBoard": {
   "schema": 1,
-  "updated_at": "2026-12-31T13:07:37+09:00",
-  "updated_label": "12/31 13:07 KST",
+  "updated_at": "2026-12-31T17:03:43+09:00",
+  "updated_label": "12/31 17:03 KST",
   "rules": {
    "dup": "2개 이상 전략 동시 포착",
    "m5": "최근 완성 5분봉 ①종가>당일 누적 VWAP ②EMA(9)>EMA(21) ③양봉+직전 10봉 평균 거래량 1.2배",
    "watch": "IBS · RSI(2) · 볼밴 하단 · FVG — 일봉 종가 기준 가벼운 조건 확인"
   },
   "summary": {
-   "dup": 11,
+   "dup": 10,
    "m5_3": 7,
-   "m5_2": 22,
+   "m5_2": 24,
    "positions": 1,
    "watch": 10
   },
@@ -49987,6 +50077,146 @@
     "pb_3rsi": false
    },
    {
+    "symbol": "FRFHF",
+    "name": "FRFHF",
+    "market": "US",
+    "price": 2091.1,
+    "chg": 0.84,
+    "strategies": [
+     {
+      "key": "pre",
+      "label": "전조"
+     }
+    ],
+    "alertTags": [],
+    "m5": {
+     "score": 2,
+     "total": 3,
+     "c1_vwap": true,
+     "c2_ema": true,
+     "c3_vol": false,
+     "vwap_gap_pct": 0.33,
+     "vol_ratio": 0.37,
+     "bar_time": "12/30 15:55 EST",
+     "whipsaw_warn": false,
+     "close": 2091.1,
+     "vwap": 2084.29,
+     "vol": 6,
+     "avg_vol10": 16.1,
+     "ema9": 2089.39,
+     "ema21": 2086.37
+    },
+    "above_200": true,
+    "above_240": true,
+    "dup": 1,
+    "m5_score": 2,
+    "line": "거래량 2.5배 선행 · 대금 2.6배",
+    "aboveMa120": true,
+    "ma120": 1748.85,
+    "ma120Gap": 19.57,
+    "ret3m": 34.79,
+    "off52wHigh": -0.19,
+    "ma20Gap": 5.29,
+    "leaderSetup": false,
+    "entryScore": 70,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 2/3 +10 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 72.7,
+    "weeklyMa": {
+     "sma5": 2014.75,
+     "sma20": 1788.55,
+     "bull": true,
+     "gapPct": 12.6
+    },
+    "above_ema21": true,
+    "above_ema50": true,
+    "ema21_50_ok": true,
+    "ema21": 1993.18,
+    "ema50": 1907.6,
+    "ema21_gap_pct": 4.91,
+    "ema50_gap_pct": 9.62,
+    "healthy_pullback": false,
+    "healthy_pullback_d": null,
+    "healthy_pullback_next": null,
+    "healthy_pullback_ret_pct": null,
+    "healthy_pullback_vol_drop_pct": null,
+    "rsi7": 79.41,
+    "rsi28": 67.28,
+    "rsi7_prev": 76.31,
+    "pb_200_rsi7": false,
+    "pb_3rsi": false
+   },
+   {
+    "symbol": "NECPY",
+    "name": "NECPY",
+    "market": "US",
+    "price": 19.3,
+    "chg": 3.65,
+    "strategies": [
+     {
+      "key": "surge",
+      "label": "급증"
+     }
+    ],
+    "alertTags": [],
+    "m5": {
+     "score": 2,
+     "total": 3,
+     "c1_vwap": true,
+     "c2_ema": true,
+     "c3_vol": false,
+     "vwap_gap_pct": 0.41,
+     "vol_ratio": 4.54,
+     "bar_time": "12/30 15:55 EST",
+     "whipsaw_warn": false,
+     "close": 19.3,
+     "vwap": 19.2214,
+     "vol": 142400,
+     "avg_vol10": 31390.4,
+     "ema9": 19.2723,
+     "ema21": 19.2432
+    },
+    "above_200": true,
+    "above_240": null,
+    "dup": 1,
+    "m5_score": 2,
+    "line": "거래량 3.3배 · 대금 3.6배",
+    "aboveMa120": true,
+    "ma120": 15.51,
+    "ma120Gap": 24.43,
+    "ret3m": 23.96,
+    "off52wHigh": -6.54,
+    "ma20Gap": 12.06,
+    "leaderSetup": false,
+    "entryScore": 70,
+    "entryGrade": "B",
+    "entryBreakdown": "추격안전 +15 · 눌림 2/5 +15 · 5분봉 2/3 +10 · 단일전략 +3 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
+    "weeklyRsi": 63.4,
+    "weeklyMa": {
+     "sma5": 17.61,
+     "sma20": 15.83,
+     "bull": true,
+     "gapPct": 11.3
+    },
+    "above_ema21": true,
+    "above_ema50": true,
+    "ema21_50_ok": true,
+    "ema21": 17.2273,
+    "ema50": 16.3432,
+    "ema21_gap_pct": 12.03,
+    "ema50_gap_pct": 18.09,
+    "healthy_pullback": false,
+    "healthy_pullback_d": null,
+    "healthy_pullback_next": null,
+    "healthy_pullback_ret_pct": null,
+    "healthy_pullback_vol_drop_pct": null,
+    "rsi7": 86.33,
+    "rsi28": 65.74,
+    "rsi7_prev": 81.05,
+    "pb_200_rsi7": false,
+    "pb_3rsi": false
+   },
+   {
     "symbol": "012330.KS",
     "name": "현대모비스",
     "market": "KR",
@@ -50089,80 +50319,6 @@
     "rsi7": 76.14,
     "rsi28": 61.88,
     "rsi7_prev": 76.65,
-    "pb_200_rsi7": false,
-    "pb_3rsi": false
-   },
-   {
-    "symbol": "OCTV",
-    "name": "OCTV",
-    "market": "US",
-    "price": 20.79,
-    "chg": 0.48,
-    "strategies": [
-     {
-      "key": "coil",
-      "label": "저항선"
-     },
-     {
-      "key": "pre",
-      "label": "전조"
-     }
-    ],
-    "alertTags": [],
-    "m5": {
-     "score": 1,
-     "total": 3,
-     "c1_vwap": false,
-     "c2_ema": false,
-     "c3_vol": true,
-     "vwap_gap_pct": -0.55,
-     "vol_ratio": 4.36,
-     "bar_time": "12/30 15:55 EST",
-     "whipsaw_warn": false,
-     "close": 20.81,
-     "vwap": 20.9248,
-     "vol": 178424,
-     "avg_vol10": 40885.7,
-     "ema9": 20.7967,
-     "ema21": 20.8304
-    },
-    "above_200": null,
-    "above_240": null,
-    "dup": 2,
-    "m5_score": 1,
-    "line": "200일선 -2.4% · 5봉폭 1.71% · 거래량 2.2배 선행 · 대금 2.2배",
-    "aboveMa120": true,
-    "ma120": 19.75,
-    "ma120Gap": 5.25,
-    "ret3m": 3.38,
-    "off52wHigh": -30.7,
-    "ma20Gap": -1.54,
-    "leaderSetup": false,
-    "entryScore": 69,
-    "entryGrade": "B",
-    "entryBreakdown": "추격안전 +15 · 눌림 3/5 +15 · 5분봉 1/3 +5 · 중복 2 +7 · 주도주 아님 0 · 수급기본 +7 · 승률OK +10 · 실적여유 +10",
-    "weeklyRsi": 53.8,
-    "weeklyMa": {
-     "sma5": 21.05,
-     "sma20": 20.3,
-     "bull": true,
-     "gapPct": 3.7
-    },
-    "above_ema21": false,
-    "above_ema50": false,
-    "ema21_50_ok": false,
-    "ema21": 20.9532,
-    "ema50": 20.9014,
-    "ema21_gap_pct": -0.78,
-    "ema50_gap_pct": -0.53,
-    "healthy_pullback": true,
-    "healthy_pullback_d": "2026-12-23",
-    "healthy_pullback_next": "2026-12-24",
-    "healthy_pullback_ret_pct": -0.63,
-    "healthy_pullback_vol_drop_pct": 42.0,
-    "rsi7": 48.91,
-    "rsi28": 49.76,
-    "rsi7_prev": 45.28,
     "pb_200_rsi7": false,
     "pb_3rsi": false
    },
@@ -51791,11 +51947,11 @@
    "atr_n": 14,
    "risk_pct": 1.0,
    "risk_krw": 10000,
-   "fx_usdkrw": 1329.32,
+   "fx_usdkrw": 1329.35,
    "fx_source": "latest.json 매크로",
-   "as_of": "2026-12-31 13:07 KST",
+   "as_of": "2026-12-31 17:02 KST",
    "picks": [],
-   "empty_reason": "200일선 위 확실한 눌림 자리가 없어요 — 후보 34종목 모두 제외 (서진시스템 차분한 자리 아님 (당일 +8.0%) · AXGN 눌림 품질 2/5 (기준 4/5) · 한화시스템 200일선 아래)",
+   "empty_reason": "200일선 위 확실한 눌림 자리가 없어요 — 후보 35종목 모두 제외 (서진시스템 차분한 자리 아님 (당일 +8.0%) · AXGN 눌림 품질 2/5 (기준 4/5) · 한화시스템 200일선 아래)",
    "excluded": [
     {
      "symbol": "178320.KQ",
@@ -52083,6 +52239,39 @@
      "pb_3rsi": false
     },
     {
+     "symbol": "FRFHF",
+     "name": "FRFHF",
+     "reason": "눌림 품질 2/5 (기준 4/5)",
+     "fails": [
+      "눌림 품질 2/5 (기준 4/5)",
+      "20일선 근접 아님 (+5.3%)",
+      "단기 과열 (RSI7 79.4)",
+      "저항 코앞 (52주 고점 -0.2%)",
+      "진입 점수 70점 B (기준 80점↑)"
+     ],
+     "rsi7": 79.41,
+     "rsi28": 67.28,
+     "rsi7_prev": 76.31,
+     "pb_200_rsi7": false,
+     "pb_3rsi": false
+    },
+    {
+     "symbol": "NECPY",
+     "name": "NECPY",
+     "reason": "눌림 품질 2/5 (기준 4/5)",
+     "fails": [
+      "눌림 품질 2/5 (기준 4/5)",
+      "20일선 근접 아님 (+12.1%)",
+      "단기 과열 (RSI7 86.3)",
+      "진입 점수 70점 B (기준 80점↑)"
+     ],
+     "rsi7": 86.33,
+     "rsi28": 65.74,
+     "rsi7_prev": 81.05,
+     "pb_200_rsi7": false,
+     "pb_3rsi": false
+    },
+    {
      "symbol": "012330.KS",
      "name": "현대모비스",
      "reason": "눌림 품질 2/5 (기준 4/5)",
@@ -52095,21 +52284,6 @@
      "rsi7": 76.14,
      "rsi28": 61.88,
      "rsi7_prev": 76.65,
-     "pb_200_rsi7": false,
-     "pb_3rsi": false
-    },
-    {
-     "symbol": "OCTV",
-     "name": "OCTV",
-     "reason": "200일선 확인 불가",
-     "fails": [
-      "200일선 확인 불가",
-      "눌림 품질 3/5 (기준 4/5)",
-      "진입 점수 69점 B (기준 80점↑)"
-     ],
-     "rsi7": 48.91,
-     "rsi28": 49.76,
-     "rsi7_prev": 45.28,
      "pb_200_rsi7": false,
      "pb_3rsi": false
     },
@@ -52292,7 +52466,7 @@
     }
    ],
    "scanned": {
-    "signals": 34,
+    "signals": 35,
     "own": 6,
     "qualified": 0
    }
@@ -52300,7 +52474,7 @@
  },
  "signalLedger": {
   "schema": 2,
-  "updated_at": "2026-12-31 13:07",
+  "updated_at": "2026-12-31 17:03",
   "rule": {
    "target": 5.0,
    "target2": 7.0,
@@ -52316,29 +52490,29 @@
   },
   "summary": {
    "n": 2200,
-   "win": 498,
+   "win": 508,
    "loss": 10,
    "expired": 0,
-   "open": 1692,
-   "closed": 508,
-   "hitRate": 98.0,
-   "avgRet": 4.7,
-   "hit7": 98.0,
+   "open": 1682,
+   "closed": 518,
+   "hitRate": 98.1,
+   "avgRet": 4.71,
+   "hit7": 98.1,
    "breakEven": 66.7,
-   "vsBreakEven": 31.3,
+   "vsBreakEven": 31.4,
    "atrN": 2174,
-   "atrWin": 336,
+   "atrWin": 346,
    "atrLoss": 50,
    "atrExpired": 0,
-   "atrOpen": 1788,
-   "atrClosed": 386,
+   "atrOpen": 1778,
+   "atrClosed": 396,
    "atrAmbiguous": 0,
-   "atrHitRate": 87.0,
-   "atrAvgRet": 6.99,
+   "atrHitRate": 87.4,
+   "atrAvgRet": 6.89,
    "riskDays": 26,
-   "meanDaily": 0.726,
-   "volAnnual": 21.54,
-   "sharpe": 8.5
+   "meanDaily": 0.732,
+   "volAnnual": 21.37,
+   "sharpe": 8.63
   },
   "strategies": [
    {
@@ -52347,49 +52521,49 @@
     "emoji": "🌀",
     "rule": "볼밴폭 60일 하위 25% + 박스·거래량 수축 + 50·200일선 위, 등락 −2.5~+4.5%",
     "n": 469,
-    "win": 81,
+    "win": 83,
     "loss": 0,
     "expired": 0,
-    "open": 388,
+    "open": 386,
     "hitRate": 100.0,
     "avgRet": 5.0,
-    "closed": 81,
+    "closed": 83,
     "hit7": 100.0,
     "vsBreakEven": 33.3,
     "atrN": 465,
-    "atrWin": 63,
+    "atrWin": 65,
     "atrLoss": 8,
     "atrExpired": 0,
-    "atrOpen": 394,
-    "atrClosed": 71,
+    "atrOpen": 392,
+    "atrClosed": 73,
     "atrAmbiguous": 0,
-    "atrHitRate": 88.7,
-    "atrAvgRet": 5.06
+    "atrHitRate": 89.0,
+    "atrAvgRet": 5.07
    },
    {
     "key": "coil",
     "name": "저항선 밀착",
     "emoji": "🧲",
     "rule": "120·200일선 위 + 60일 고점 −3.5% 이내",
-    "n": 347,
-    "win": 65,
+    "n": 349,
+    "win": 68,
     "loss": 2,
     "expired": 0,
-    "open": 280,
-    "hitRate": 97.0,
-    "avgRet": 4.55,
-    "closed": 67,
-    "hit7": 97.0,
-    "vsBreakEven": 30.3,
-    "atrN": 340,
-    "atrWin": 49,
+    "open": 279,
+    "hitRate": 97.1,
+    "avgRet": 4.57,
+    "closed": 70,
+    "hit7": 97.1,
+    "vsBreakEven": 30.4,
+    "atrN": 342,
+    "atrWin": 52,
     "atrLoss": 12,
     "atrExpired": 0,
-    "atrOpen": 279,
-    "atrClosed": 61,
+    "atrOpen": 278,
+    "atrClosed": 64,
     "atrAmbiguous": 0,
-    "atrHitRate": 80.3,
-    "atrAvgRet": 4.78
+    "atrHitRate": 81.2,
+    "atrAvgRet": 4.79
    },
    {
     "key": "surge",
@@ -52397,74 +52571,74 @@
     "emoji": "🔥",
     "rule": "거래량·거래대금 20일 평균 3배 이상",
     "n": 142,
-    "win": 36,
+    "win": 37,
     "loss": 2,
     "expired": 0,
-    "open": 104,
-    "hitRate": 94.7,
-    "avgRet": 4.21,
-    "closed": 38,
-    "hit7": 94.7,
-    "vsBreakEven": 28.0,
+    "open": 103,
+    "hitRate": 94.9,
+    "avgRet": 4.23,
+    "closed": 39,
+    "hit7": 94.9,
+    "vsBreakEven": 28.2,
     "atrN": 134,
-    "atrWin": 20,
+    "atrWin": 21,
     "atrLoss": 3,
     "atrExpired": 0,
-    "atrOpen": 111,
-    "atrClosed": 23,
+    "atrOpen": 110,
+    "atrClosed": 24,
     "atrAmbiguous": 0,
-    "atrHitRate": 87.0,
-    "atrAvgRet": 9.12
+    "atrHitRate": 87.5,
+    "atrAvgRet": 8.95
    },
    {
     "key": "pre",
     "name": "급등 전조",
     "emoji": "👀",
     "rule": "등락 −2~+3% + 거래량·거래대금 2배 이상",
-    "n": 69,
-    "win": 11,
+    "n": 72,
+    "win": 14,
     "loss": 1,
     "expired": 0,
     "open": 57,
-    "hitRate": 91.7,
-    "avgRet": 3.75,
-    "closed": 12,
-    "hit7": 91.7,
-    "vsBreakEven": 25.0,
-    "atrN": 66,
-    "atrWin": 6,
+    "hitRate": 93.3,
+    "avgRet": 4.0,
+    "closed": 15,
+    "hit7": 93.3,
+    "vsBreakEven": 26.6,
+    "atrN": 69,
+    "atrWin": 9,
     "atrLoss": 4,
     "atrExpired": 0,
     "atrOpen": 56,
-    "atrClosed": 10,
+    "atrClosed": 13,
     "atrAmbiguous": 0,
-    "atrHitRate": 60.0,
-    "atrAvgRet": 4.59
+    "atrHitRate": 69.2,
+    "atrAvgRet": 4.67
    },
    {
     "key": "fib1",
     "name": "피보볼밴①",
     "emoji": "📐",
     "rule": "상단 피보밴 −3.5~+1.5% 이내 + 5일 거래량 20일 평균 2배",
-    "n": 495,
-    "win": 115,
+    "n": 492,
+    "win": 117,
     "loss": 3,
     "expired": 0,
-    "open": 377,
+    "open": 372,
     "hitRate": 97.5,
     "avgRet": 4.62,
-    "closed": 118,
+    "closed": 120,
     "hit7": 97.5,
     "vsBreakEven": 30.8,
-    "atrN": 492,
-    "atrWin": 78,
+    "atrN": 489,
+    "atrWin": 80,
     "atrLoss": 14,
     "atrExpired": 0,
-    "atrOpen": 400,
-    "atrClosed": 92,
+    "atrOpen": 395,
+    "atrClosed": 94,
     "atrAmbiguous": 0,
-    "atrHitRate": 84.8,
-    "atrAvgRet": 7.05
+    "atrHitRate": 85.1,
+    "atrAvgRet": 6.91
    },
    {
     "key": "fib2",
@@ -52496,32 +52670,32 @@
     "name": "리커버리",
     "emoji": "🩹",
     "rule": "RSI(2) 10 이하 또는 IBS 0.2 이하(과매도 반등 자리)",
-    "n": 630,
-    "win": 185,
+    "n": 628,
+    "win": 184,
     "loss": 2,
     "expired": 0,
-    "open": 443,
+    "open": 442,
     "hitRate": 98.9,
     "avgRet": 4.84,
-    "closed": 187,
+    "closed": 186,
     "hit7": 98.9,
     "vsBreakEven": 32.2,
-    "atrN": 630,
-    "atrWin": 118,
+    "atrN": 628,
+    "atrWin": 117,
     "atrLoss": 8,
     "atrExpired": 0,
-    "atrOpen": 504,
-    "atrClosed": 126,
+    "atrOpen": 503,
+    "atrClosed": 125,
     "atrAmbiguous": 0,
-    "atrHitRate": 93.7,
-    "atrAvgRet": 8.98
+    "atrHitRate": 93.6,
+    "atrAvgRet": 8.93
    }
   ],
   "risk": {
    "days": 26,
-   "meanDaily": 0.726,
-   "volAnnual": 21.54,
-   "sharpe": 8.5,
+   "meanDaily": 0.732,
+   "volAnnual": 21.37,
+   "sharpe": 8.63,
    "daily": [
     {
      "date": "2026-11-24",
@@ -52541,91 +52715,91 @@
     },
     {
      "date": "2026-11-30",
-     "ret": 1.879
+     "ret": 1.88
     },
     {
      "date": "2026-12-01",
-     "ret": 0.085
+     "ret": 0.118
     },
     {
      "date": "2026-12-02",
-     "ret": 0.076
+     "ret": 0.082
     },
     {
      "date": "2026-12-03",
-     "ret": 2.967
+     "ret": 2.933
     },
     {
      "date": "2026-12-04",
-     "ret": -1.421
+     "ret": -1.349
     },
     {
      "date": "2026-12-07",
-     "ret": 0.805
+     "ret": 0.793
     },
     {
      "date": "2026-12-08",
-     "ret": 1.744
+     "ret": 1.729
     },
     {
      "date": "2026-12-09",
-     "ret": -0.636
+     "ret": -0.588
     },
     {
      "date": "2026-12-10",
-     "ret": -0.3
-    },
-    {
-     "date": "2026-12-11",
-     "ret": -0.992
-    },
-    {
-     "date": "2026-12-14",
-     "ret": 1.294
-    },
-    {
-     "date": "2026-12-15",
      "ret": -0.326
     },
     {
+     "date": "2026-12-11",
+     "ret": -0.975
+    },
+    {
+     "date": "2026-12-14",
+     "ret": 1.217
+    },
+    {
+     "date": "2026-12-15",
+     "ret": -0.3
+    },
+    {
      "date": "2026-12-16",
-     "ret": 0.553
+     "ret": 0.542
     },
     {
      "date": "2026-12-17",
-     "ret": 1.356
+     "ret": 1.395
     },
     {
      "date": "2026-12-18",
-     "ret": 1.021
+     "ret": 1.038
     },
     {
      "date": "2026-12-21",
-     "ret": 1.56
+     "ret": 1.588
     },
     {
      "date": "2026-12-22",
-     "ret": -0.415
+     "ret": -0.412
     },
     {
      "date": "2026-12-23",
-     "ret": 1.12
+     "ret": 1.114
     },
     {
      "date": "2026-12-24",
-     "ret": 0.214
+     "ret": 0.234
     },
     {
      "date": "2026-12-28",
-     "ret": -0.027
+     "ret": -0.021
     },
     {
      "date": "2026-12-29",
-     "ret": 1.615
+     "ret": 1.603
     },
     {
      "date": "2026-12-30",
-     "ret": 1.363
+     "ret": 1.381
     }
    ],
    "note": "일별 바스켓 수익률 = 신호일 다음 봉부터 결판일(또는 10거래일)까지 보유했을 때 그날 살아 있던 신호들의 종가→종가 수익률 단순평균. 연환산 √252 · 샤프는 무위험 0% 기준."
@@ -53470,7 +53644,7 @@
   ],
   "counts": {
    "total": 2200,
-   "backfilled": 3811,
+   "backfilled": 3889,
    "live": 0
   }
  },
@@ -55130,12 +55304,12 @@
   },
   "minChg": 8.0,
   "fx": {
-   "usdkrw": 1329.32,
+   "usdkrw": 1329.35,
    "src": "야후 파이낸스 KRW=X 2026-12-31"
   },
-  "universe": 2503,
+  "universe": 2505,
   "universeByMarket": {
-   "US": 81,
+   "US": 83,
    "KR": 2422
   },
   "usSource": "TradingView 스캐너(미국 전 종목) 후보 + 야후 일봉 검증",
@@ -55145,7 +55319,7 @@
   },
   "funnel": {
    "US": {
-    "rs": 47,
+    "rs": 49,
     "dayTv": 36,
     "overheat": 2,
     "final": 3
@@ -55235,7 +55409,7 @@
     "open": 13.67,
     "bull": true,
     "dayTv": 643.5,
-    "dayTvKrw": 855450583875.36,
+    "dayTvKrw": 855469889623.7999,
     "rs20": 45.3,
     "rs60": 65.09,
     "above200": true,
@@ -55290,7 +55464,7 @@
     "open": 153.0,
     "bull": true,
     "dayTv": 1208.7,
-    "dayTvKrw": 1606691261238.64,
+    "dayTvKrw": 1606727520933.7,
     "rs20": 64.51,
     "rs60": 40.02,
     "above200": true,
@@ -55345,7 +55519,7 @@
     "open": 20.01,
     "bull": true,
     "dayTv": 167.0,
-    "dayTvKrw": 221969119815.36,
+    "dayTvKrw": 221974129198.8,
     "rs20": 22.51,
     "rs60": 56.18,
     "above200": true,
@@ -55402,7 +55576,7 @@
     "open": 13.67,
     "bull": true,
     "dayTv": 643.5,
-    "dayTvKrw": 855450583875.36,
+    "dayTvKrw": 855469889623.7999,
     "rs20": 45.3,
     "rs60": 65.09,
     "above200": true,
@@ -55457,7 +55631,7 @@
     "open": 153.0,
     "bull": true,
     "dayTv": 1208.7,
-    "dayTvKrw": 1606691261238.64,
+    "dayTvKrw": 1606727520933.7,
     "rs20": 64.51,
     "rs60": 40.02,
     "above200": true,
@@ -55512,7 +55686,7 @@
     "open": 20.01,
     "bull": true,
     "dayTv": 167.0,
-    "dayTvKrw": 221969119815.36,
+    "dayTvKrw": 221974129198.8,
     "rs20": 22.51,
     "rs60": 56.18,
     "above200": true,
@@ -55574,7 +55748,7 @@
    }
   },
   "indexDownStockUp": {
-   "US": 32,
+   "US": 34,
    "KR": 1680
   }
  },
@@ -55596,7 +55770,7 @@
    "US": "2026-12-30",
    "KR": "2026-12-30"
   },
-  "updatedAt": "2026-12-31T13:07:45+09:00",
+  "updatedAt": "2026-12-31T17:03:49+09:00",
   "count": 25,
   "arrivedCount": 11,
   "waitToday": 0,
@@ -58939,7 +59113,7 @@
  "book": {
   "schema": 1,
   "as_of": "2026-12-31",
-  "fx": 1329.32,
+  "fx": 1329.35,
   "fxSource": "야후 파이낸스 KRW=X 2026-12-31",
   "method": "수정 디츠법(Modified Dietz) — 현금 투입 시점·규모로 가중한 금액가중수익률(MWR)",
   "why": "분할매수·단타로 돈이 들어오는 시점과 크기가 달라서 단순 합산 수익률은 착시가 생겨요. MWR은 실제로 넣은 돈과 묶여 있던 기간으로 나눠 '내 원금이 실제로 번 비율'을 보여줍니다.",
@@ -61545,21 +61719,22 @@
     {
      "en": "Technology",
      "name": "기술",
-     "count": 24,
+     "count": 25,
      "symbols": [
       "IOT",
       "QLYS",
       "APPN",
       "CRWD",
       "AVPT",
+      "NECPY",
       "NATL",
       "ESE",
-      "OCTV",
       "S",
       "BB",
       "FROG",
       "AVGO",
       "APH",
+      "OCTV",
       "RBRK",
       "NTSK",
       "ANET",
@@ -61601,8 +61776,8 @@
      ]
     }
    ],
-   "symbols": 46,
-   "sectorSymbols": 45,
+   "symbols": 48,
+   "sectorSymbols": 47,
    "source": "오늘 스캐너에 포착된 미장 종목을 섹터로 묶음(Yahoo) · ETF 제외"
   }
  },
@@ -62106,12 +62281,12 @@
    }
   ],
   "rule": "미국 섹터 ETF 13개와 금(GLD)의 1일·5일·20일 등락률, QQQ 대비 20일 상대강도(RS), 직전 20거래일 평균 대비 당일 거래량 배수, 청팀(성장)·백팀(방어·실물) 팀 평균을 야후 일봉으로 계산한 관찰용 게이지예요. Top 3 / Bottom 3은 오늘(1일) 등락률 기준이고 자동 알림은 없어요.",
-  "calculatedAt": "2026-12-31T13:07:45+09:00"
+  "calculatedAt": "2026-12-31T17:03:49+09:00"
  },
  "leaderBadgeMeta": {
   "schema": 1,
   "title": "천화투자자문 2년 분기 주도주 4원칙 뱃지",
-  "updated_at": "2026-12-31T13:07:45+09:00",
+  "updated_at": "2026-12-31T17:03:50+09:00",
   "leaderSetup": {
    "label": "📈 120선↑·3M+",
    "rule": "120일선 위(종가>MA120) · 최근 60거래일 수익률 +5% 이상 · (52주 고점 대비 -35%~-10% 또는 20일선 부근/아래(이격 ≤ +0.5%))",
@@ -62140,9 +62315,9 @@
    "count": 18
   },
   "counts": {
-   "rows": 745,
-   "krRows": 499,
-   "krRowsWithSupply": 456,
+   "rows": 738,
+   "krRows": 491,
+   "krRowsWithSupply": 448,
    "leaderSetup": 101,
    "avoidDualSell": 18
   }
@@ -63261,20 +63436,20 @@
  },
  "themeBadgeMeta": {
   "schema": 1,
-  "updated_at": "2026-12-31T13:07:45+09:00",
+  "updated_at": "2026-12-31T17:03:50+09:00",
   "themeMapUpdatedAt": "2026-12-30T18:01:27",
   "themes": 260,
   "mapStocks": 2255,
-  "krRows": 515,
-  "matched": 485,
+  "krRows": 507,
+  "matched": 477,
   "note": "네이버 테마 API 종목→테마 역맵(24시간 TTL) · 대표 소속 테마 = 등락률 높은 순 · 참고 표시 전용(필터·알림에 쓰지 않음)"
  },
  "earnings": {
   "schema": 1,
-  "updatedAt": "2026-12-31T13:07:45+09:00",
+  "updatedAt": "2026-12-31T17:03:50+09:00",
   "rule": "미국장 종목 다음 실적 발표일 · 최근 4분기 EPS 서프라이즈(예상 대비 실제) · 선행 PER — 야후 파이낸스 · 24시간 캐시 · 표시 전용(새 알림 없음)",
   "badgeDays": 7,
-  "count": 81,
+  "count": 82,
   "items": {
    "CUZ": {
     "nextDate": "2027-02-04",
@@ -63371,7 +63546,7 @@
     "epsLosses": 1,
     "lastSurprisePct": 21.44,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 6.76,
+    "forwardPE": 6.72,
     "dday": 41
    },
    "T": {
@@ -63473,6 +63648,17 @@
     "forwardPE": 19.6,
     "dday": 35
    },
+   "FRFHF": {
+    "nextDate": "2027-02-18",
+    "estimate": true,
+    "epsCount": 4,
+    "epsWins": 2,
+    "epsLosses": 2,
+    "lastSurprisePct": 81.67,
+    "lastQuarter": "2026-09-30",
+    "forwardPE": 10.87,
+    "dday": 49
+   },
    "S": {
     "nextDate": "2027-03-11",
     "estimate": true,
@@ -63481,7 +63667,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 20.42,
     "lastQuarter": "2026-10-31",
-    "forwardPE": 75.68,
+    "forwardPE": 81.54,
     "dday": 70
    },
    "BB": {
@@ -64156,7 +64342,7 @@
  "entryScoreMeta": {
   "schema": 1,
   "title": "🎯 100점 진입 점수 (A / B / PASS)",
-  "updated_at": "2026-12-31T13:07:46+09:00",
+  "updated_at": "2026-12-31T17:03:50+09:00",
   "rule": "자리 안전 30(당일 <+5% +15 · -5%↓ 급락 +5 · +5%↑ 추격 0 / 눌림·지지 +15 · 보통 +8 · 과열·저항 직전 0) · 신호 강도 25(5분봉 3/2/1 = 15/10/5 · 전략 중복 3+/2/1 = 10/7/3) · 수급·주도주 25(120선↑·3M+ +15 · 외인·기관 동반매도 아님 +10, 해당 없음 기본 +7) · 승률·일정 20(사후 채점 손익분기 초과 전략 +10 · 실적 임박(0~7일) 아님 +10)",
   "grades": {
    "A": "80점 이상 — 원칙 통과 · 검토",
@@ -64167,7 +64353,7 @@
   "belowBreakEven": [],
   "counts": {
    "A": 1,
-   "B": 29,
+   "B": 30,
    "PASS": 4
   },
   "note": "기존 스캔·일봉·사후채점·실적 데이터만 재사용(외부 API 추가 호출 0회) · 표시 전용 · 새 알림 없음"
@@ -64210,9 +64396,11 @@
   "450080.KS": 54.2,
   "322000.KS": 52.0,
   "AVPT": 76.9,
+  "NECPY": 63.4,
   "TRP": 58.6,
   "NATL": 65.4,
   "ESE": 34.3,
+  "FRFHF": 72.7,
   "263860.KQ": 87.7,
   "0091L0.KQ": null,
   "053800.KQ": 91.1,
@@ -64546,17 +64734,17 @@
  "weeklyRsiMeta": {
   "schema": 1,
   "title": "📈 주봉 RSI(14) — 매수 전 주봉 과열 체크",
-  "updated_at": "2026-12-31T13:07:46+09:00",
+  "updated_at": "2026-12-31T17:03:50+09:00",
   "rule": "주봉 Wilder RSI(14) — 일봉 종가를 주 단위 마지막 종가(월~금)로 리샘플한 뒤 Wilder 평활. 70 이상 과열(추격주의) · 30 이하 과매도 · 그 사이 중립/적정 · 주봉 15개 미만은 null · 표시 전용(새 알림·매매 신호 아님)",
   "period": 14,
   "minWeeks": 15,
   "overheat": 70.0,
   "oversold": 30.0,
   "counts": {
-   "total": 369,
-   "overheat": 32,
+   "total": 371,
+   "overheat": 33,
    "oversold": 1,
-   "neutral": 332,
+   "neutral": 333,
    "insufficient": 4
   },
   "overheatSymbols": [
@@ -64588,6 +64776,7 @@
    "AVPT",
    "AXGN",
    "BB",
+   "FRFHF",
    "NTSK",
    "RBLX",
    "S",
@@ -64617,6 +64806,7 @@
    "AVPT",
    "AXGN",
    "BB",
+   "FRFHF",
    "NTSK",
    "RBLX",
    "S",
@@ -64848,6 +65038,12 @@
    "bull": true,
    "gapPct": 20.7
   },
+  "NECPY": {
+   "sma5": 17.61,
+   "sma20": 15.83,
+   "bull": true,
+   "gapPct": 11.3
+  },
   "TRP": {
    "sma5": 67.07,
    "sma20": 63.15,
@@ -64865,6 +65061,12 @@
    "sma20": 244.92,
    "bull": false,
    "gapPct": -8.8
+  },
+  "FRFHF": {
+   "sma5": 2014.75,
+   "sma20": 1788.55,
+   "bull": true,
+   "gapPct": 12.6
   },
   "263860.KQ": {
    "sma5": 70760.0,
@@ -66824,13 +67026,13 @@
  "weeklyMaMeta": {
   "schema": 1,
   "title": "📊 주봉 5/20 정·역배열",
-  "updated_at": "2026-12-31T13:07:46+09:00",
+  "updated_at": "2026-12-31T17:03:51+09:00",
   "rule": "주봉 SMA5·SMA20 — 일봉 종가를 주 단위 마지막 종가(월~금)로 리샘플한 뒤 단순이동평균. SMA5 > SMA20 정배열(bull) · SMA5 < SMA20 역배열(bear) · 이격률 (SMA5/SMA20−1)×100 · 주봉 20개 미만은 null · 표시 전용(새 알림·매매 신호 아님)",
   "fast": 5,
   "slow": 20,
   "counts": {
-   "total": 369,
-   "bull": 150,
+   "total": 371,
+   "bull": 152,
    "bear": 215,
    "insufficient": 4
   },
@@ -66951,6 +67153,7 @@
    "CUZ",
    "ECL",
    "ENTG",
+   "FRFHF",
    "FROG",
    "GE",
    "ICE",
@@ -66964,6 +67167,7 @@
    "MPWR",
    "MRNA",
    "NATL",
+   "NECPY",
    "NET",
    "NTSK",
    "OCTV",
@@ -67577,6 +67781,16 @@
    "gap21Pct": 17.56,
    "gap50Pct": 25.84
   },
+  "NECPY": {
+   "price": 19.3,
+   "ema21": 17.2273,
+   "ema50": 16.3432,
+   "above21": true,
+   "above50": true,
+   "both": true,
+   "gap21Pct": 12.03,
+   "gap50Pct": 18.09
+  },
   "TRP": {
    "price": 68.58,
    "ema21": 66.5938,
@@ -67606,6 +67820,16 @@
    "both": false,
    "gap21Pct": -1.4,
    "gap50Pct": -4.78
+  },
+  "FRFHF": {
+   "price": 2091.1,
+   "ema21": 1993.18,
+   "ema50": 1907.6,
+   "above21": true,
+   "above50": true,
+   "both": true,
+   "gap21Pct": 4.91,
+   "gap50Pct": 9.62
   },
   "263860.KQ": {
    "price": 91400.0,
@@ -70865,13 +71089,13 @@
  "emaTrendMeta": {
   "schema": 1,
   "title": "📈 EMA 21·50 위 배지",
-  "updated_at": "2026-12-31T13:07:46+09:00",
+  "updated_at": "2026-12-31T17:03:51+09:00",
   "rule": "일봉 종가 EMA21·EMA50 — 표준 지수이동평균(첫 21/50봉 단순평균 시드, k=2/(n+1)). 현재가(마지막 종가)가 EMA21·EMA50 둘 다 위면 ema21_50_ok=true(EMA21·50↑ 초록 배지), 하나라도 아래면 false(회색 배지) · 50봉 미만은 null(배지 없음) · 표시 전용(새 알림·매매 신호 아님)",
   "fast": 21,
   "slow": 50,
   "counts": {
-   "total": 369,
-   "both": 264,
+   "total": 371,
+   "both": 266,
    "below": 101,
    "insufficient": 4
   },
@@ -71109,6 +71333,7 @@
    "CRWD",
    "ECL",
    "F",
+   "FRFHF",
    "FROG",
    "GE",
    "ICE",
@@ -71119,6 +71344,7 @@
    "MPWR",
    "MRNA",
    "NATL",
+   "NECPY",
    "NET",
    "NTSK",
    "P",
@@ -71142,8 +71368,8 @@
    "^KQ11"
   ],
   "scanCounts": {
-   "rows": 69,
-   "both": 46,
+   "rows": 70,
+   "both": 48,
    "below": 10,
    "none": 0
   },
@@ -71187,9 +71413,11 @@
    "BB",
    "CRWD",
    "F",
+   "FRFHF",
    "IOT",
    "MRNA",
    "NATL",
+   "NECPY",
    "QLYS",
    "S",
    "T",
@@ -71397,17 +71625,6 @@
    "dClose": 32.27,
    "latestClose": 32.44,
    "latestGapPct": 0.53
-  },
-  "^GSPC": {
-   "ok": true,
-   "dDate": "2026-12-29",
-   "nextDate": "2026-12-30",
-   "retPct": -0.34,
-   "volRatio": 0.492,
-   "volDropPct": 50.8,
-   "dClose": 7393.4,
-   "latestClose": 7331.44,
-   "latestGapPct": -0.84
   },
   "GEV": {
    "ok": true,
@@ -72557,7 +72774,7 @@
  "healthyPullbackMeta": {
   "schema": 1,
   "title": "🏷️ 건전눌림 배지",
-  "updated_at": "2026-12-31T13:07:46+09:00",
+  "updated_at": "2026-12-31T17:03:51+09:00",
   "rule": "건전눌림(거래량 2형) — 일봉 종가 기준 최근 5거래일 연속 쌍 (d, d+1): d는 하루 수익률 -5.0% < r < 0.0%인 약한 눌림·흔들기, d+1은 거래량이 d의 70% 이하(30% 이상 급감, vol[d]>0), 현재 종가가 d 종가의 95% 이상 유지(close[-1] ≥ close[d]×0.95). 충족 종목에만 '건전눌림' 배지 · 표시 전용(새 알림·매매 신호 아님)",
   "window": 5,
   "thresholds": {
@@ -72566,9 +72783,9 @@
    "floorOfD": 0.95
   },
   "counts": {
-   "total": 369,
-   "matched": 122,
-   "unmatched": 247,
+   "total": 371,
+   "matched": 121,
+   "unmatched": 250,
    "insufficient": 0
   },
   "matchedSymbols": [
@@ -72692,13 +72909,12 @@
    "VEEV",
    "WMT",
    "XENE",
-   "ZETA",
-   "^GSPC"
+   "ZETA"
   ],
   "scanCounts": {
-   "rows": 69,
+   "rows": 70,
    "matched": 13,
-   "unmatched": 43,
+   "unmatched": 45,
    "none": 0
   },
   "scanMatchedSymbols": [
@@ -73018,6 +73234,30 @@
    "rsi7": 87.85,
    "rsi28": 70.9,
    "rsi7_prev": 69.39,
+   "pb_200_rsi7": false,
+   "pb_3rsi": false
+  },
+  "FRFHF": {
+   "market": "US",
+   "cutoffType": "8%·3배",
+   "mode": "reclaim",
+   "anchorL": 1543.01,
+   "highH": 2027.0,
+   "lv0875": 1603.51,
+   "lv0625": 1724.51,
+   "lv025": 1906.0,
+   "near0875": false,
+   "price": 2091.1,
+   "dist0875Pct": 30.4,
+   "baseDate": "2026-11-04",
+   "secondDate": "2026-12-18",
+   "daysSince": 7,
+   "daysLeft": 53,
+   "filled": false,
+   "symbol": "FRFHF",
+   "rsi7": 79.41,
+   "rsi28": 67.28,
+   "rsi7_prev": 76.31,
    "pb_200_rsi7": false,
    "pb_3rsi": false
   },
@@ -74849,17 +75089,17 @@
  "onePunchMeta": {
   "schema": 1,
   "title": "🃏 원펀치 0.875 참고 레벨 (표시 전용)",
-  "updated_at": "2026-12-31T13:07:46+09:00",
+  "updated_at": "2026-12-31T17:03:51+09:00",
   "rule": "원펀치 0.875 참고 레벨(표시 전용) — 기준봉(1권 15%·300억 book1 또는 8%·3배 거래량 k8v3) 뒤 2차 상승(기준봉 고가를 종가로 재돌파, 윗꼬리 ≤30%)이 확인된 종목에 L=기준봉 이전 60거래일 최저가 · H=2차 상승 고점으로 0.875=L+0.125(H−L) · 0.625=L+0.375(H−L) · 0.25=L+0.75(H−L) · 손절 L을 표시. 최근 60거래일 안 확인분만 · L 이탈·1차 목표 도달 시 제외 · near0875는 현재가가 0.875 ±2% 또는 0.875~L 구간. 표시 전용 — 새 알림·실전 픽 주문표 승격 없음",
   "windowDays": 60,
   "anchorDays": 60,
   "nearPct": 2.0,
   "counts": {
-   "total": 88,
+   "total": 89,
    "near": 0,
    "book1": 16,
-   "k8v3": 72,
-   "reclaim": 55,
+   "k8v3": 73,
+   "reclaim": 56,
    "swing": 33
   },
   "nearSymbols": [],
@@ -74897,7 +75137,7 @@
   ],
   "newlyFetched": 0,
   "failed": [],
-  "asOf": "2026-12-31T13:07:47+09:00",
+  "asOf": "2026-12-31T17:03:51+09:00",
   "latest": null,
   "items": []
  },
@@ -74934,11 +75174,11 @@
    ],
    "failed": [],
    "error": "",
-   "asOf": "2026-12-31T13:07:47+09:00",
+   "asOf": "2026-12-31T17:03:51+09:00",
    "latest": null,
    "items": []
   },
-  "asOf": "2026-12-31 13:05 KST",
+  "asOf": "2026-12-31 17:00 KST",
   "dataDate": "2026-12-30",
   "vix": 16.82
  }
