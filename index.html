@@ -7981,10 +7981,12 @@
     return ' data-sym="' + esc(sym) + '" data-nm="' + esc(nm) + '" data-px="' + esc(x.close != null ? x.close : '')
       + '" data-chg="' + esc(x.chg != null ? x.chg : '') + '" role="button" tabindex="0" title="' + esc(nm) + ' 차트 보기"';
   }
-  function cxCard(x){
+  function cxCard(x, withHealthy){
     var sym = x.symbol || x.code || '';
     var nm = x.name || sym;
     var up = Number(x.ret20) >= 0;
+    /* 🏷️ 건전눌림 배지(표시 전용 · 2026-12-31 승인) — 바구니 1 카드에만, 충족 종목만 */
+    var hpb = withHealthy ? healthyPbBadge(sym) : '';
     var h = '<article class="card cx-card chartable"' + cxAttr(x, nm, sym) + '>'
       + '<div class="cx-hd">'
       + (x.rank != null ? '<span class="cx-rk">' + esc(x.rank) + '위</span>' : '')
@@ -7993,6 +7995,7 @@
       + '<span class="cx-cd">' + esc(x.code || String(sym).replace(/\.(KS|KQ)$/, '')) + '</span>'
       + '<span class="cx-rt ' + (up ? 'up' : 'dn') + '">' + cxPct(x.ret20, 1) + '</span></div>'
       + '<div class="cx-pills">'
+      + hpb
       + (x.touch ? '<span class="pill cyan">🎯 5·10일선 터치</span>' : '')
       + (x.d5 != null ? '<span class="pill ' + (Math.abs(Number(x.d5)) <= 2 ? 'on' : 'wait') + '">5일선 ' + cxPct(x.d5, 1) + '</span>' : '')
       + (x.d10 != null ? '<span class="pill ' + (Math.abs(Number(x.d10)) <= 2 ? 'on' : 'wait') + '">10일선 ' + cxPct(x.d10, 1) + '</span>' : '')
@@ -8051,7 +8054,8 @@
         + (bk.hint ? '<span class="hint">' + esc(bk.hint) + '</span>' : '') + '</div>';
       if(bk.rule) h += '<p class="note" style="margin:4px 4px 2px">' + esc(bk.rule) + '</p>';
       if(feat.length){
-        feat.forEach(function(x){ h += cxCard(x); });
+        var isB1 = bk.id === 'b1' || bk.key === 'basket1';  /* 🏷️ 건전눌림 배지는 바구니 1 카드에만 (바구니 2·TOP30 행은 그대로) */
+        feat.forEach(function(x){ h += cxCard(x, isB1); });
       }else{
         h += '<div class="cx-empty">' + esc(bk.emptyText || '오늘 조건 충족 0건 (관망)') + '</div>';
       }
