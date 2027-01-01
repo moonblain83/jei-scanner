@@ -1,10 +1,23 @@
 {
  "schema": 1,
- "updated_at": "2027-01-01T13:09:16+09:00",
+ "updated_at": "2027-01-01T17:03:15+09:00",
  "keep_days": 12,
  "source": "latest.json 급등(거래량·거래대금 3배 이상) 포착 누적 — 📉 급등주 첫 눌림목 알림",
- "count": 52,
+ "count": 55,
  "items": [
+  {
+   "symbol": "WCPRF",
+   "name": "WCPRF",
+   "market": "US",
+   "detected_date": "2026-12-31",
+   "close": 11.39,
+   "vol_ratio": 7.8,
+   "tv_ratio": 7.8,
+   "above_ma20": true,
+   "first_seen": "2027-01-01T17:03:15+09:00",
+   "updated_at": "2027-01-01T17:03:15+09:00",
+   "surge_days": 1
+  },
   {
    "symbol": "TGB",
    "name": "Trekor Metals Limited",
@@ -15,7 +28,20 @@
    "tv_ratio": 8.1,
    "above_ma20": true,
    "first_seen": "2027-01-01T13:09:16+09:00",
-   "updated_at": "2027-01-01T13:09:16+09:00",
+   "updated_at": "2027-01-01T17:03:15+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "NPIFF",
+   "name": "NPIFF",
+   "market": "US",
+   "detected_date": "2026-12-31",
+   "close": 17.41,
+   "vol_ratio": 11.9,
+   "tv_ratio": 11.8,
+   "above_ma20": false,
+   "first_seen": "2027-01-01T17:03:15+09:00",
+   "updated_at": "2027-01-01T17:03:15+09:00",
    "surge_days": 1
   },
   {
@@ -54,7 +80,20 @@
    "tv_ratio": 6.7,
    "above_ma20": false,
    "first_seen": "2027-01-01T13:09:16+09:00",
-   "updated_at": "2027-01-01T13:09:16+09:00",
+   "updated_at": "2027-01-01T17:03:15+09:00",
+   "surge_days": 1
+  },
+  {
+   "symbol": "DPMLF",
+   "name": "DPMLF",
+   "market": "US",
+   "detected_date": "2026-12-31",
+   "close": 30.01,
+   "vol_ratio": 13.2,
+   "tv_ratio": 12.4,
+   "above_ma20": false,
+   "first_seen": "2027-01-01T17:03:15+09:00",
+   "updated_at": "2027-01-01T17:03:15+09:00",
    "surge_days": 1
   },
   {
@@ -160,7 +199,7 @@
    "tv_ratio": 16.2,
    "above_ma20": true,
    "first_seen": "2026-12-30T13:09:33+09:00",
-   "updated_at": "2027-01-01T13:09:16+09:00",
+   "updated_at": "2027-01-01T17:03:15+09:00",
    "surge_days": 1
   },
   {
@@ -173,7 +212,7 @@
    "tv_ratio": 3.7,
    "above_ma20": true,
    "first_seen": "2026-12-28T22:34:04+09:00",
-   "updated_at": "2027-01-01T13:09:16+09:00",
+   "updated_at": "2027-01-01T17:03:15+09:00",
    "surge_days": 1
   },
   {
@@ -186,7 +225,7 @@
    "tv_ratio": 5.0,
    "above_ma20": true,
    "first_seen": "2026-12-29T13:09:20+09:00",
-   "updated_at": "2027-01-01T13:09:16+09:00",
+   "updated_at": "2027-01-01T17:03:15+09:00",
    "surge_days": 1
   },
   {
@@ -199,7 +238,7 @@
    "tv_ratio": 5.4,
    "above_ma20": true,
    "first_seen": "2026-12-29T13:09:20+09:00",
-   "updated_at": "2027-01-01T13:09:16+09:00",
+   "updated_at": "2027-01-01T17:03:15+09:00",
    "surge_days": 1
   },
   {
@@ -240,7 +279,7 @@
    "tv_ratio": 3.9,
    "above_ma20": true,
    "first_seen": "2026-12-30T17:03:45+09:00",
-   "updated_at": "2027-01-01T13:09:16+09:00",
+   "updated_at": "2027-01-01T17:03:15+09:00",
    "surge_days": 1
   },
   {
