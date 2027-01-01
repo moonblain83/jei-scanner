@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updated_at": "2027-01-01T22:33:11+09:00",
- "updated_label": "2027-01-01 22:33 KST",
+ "updated_at": "2027-01-02T00:32:14+09:00",
+ "updated_label": "2027-01-02 00:32 KST",
  "market_date": "2026-12-30",
  "us_market_date": "2026-12-31",
  "market_note": "한국장 12/30 종가 · 미국장 12/31 마감",
@@ -3921,7 +3921,7 @@
    "2": 33,
    "3": 10
   },
-  "updated_at": "2027-01-01T22:33:11+09:00",
+  "updated_at": "2027-01-02T00:32:14+09:00",
   "session": {
    "KR": "09:00~15:30 KST",
    "US": "09:30~16:00 ET"
@@ -4057,7 +4057,7 @@
     "change_pct": 0.92,
     "trading_value_m": 472063000000,
     "trading_value_str": "4,721억원",
-    "news": "SK하이닉스 하루 만에 1조 넘게 팔더니…개미들 돌연 '변심' [한경우의...",
+    "news": "개미들 삼전닉스만 쳐다볼 때 조용히 웃었다…'500% 폭등' 놀라운 성적",
     "supply": {
      "bizdate": "20261230",
      "f_today": -22815,
@@ -9468,14 +9468,14 @@
   ]
  },
  "indexRegime": {
-  "asOf": "2027-01-01 22:31 KST",
+  "asOf": "2027-01-02 00:30 KST",
   "label": "10거래일 뒤 종가 수익률 ≥ +1%",
   "rule": {
    "buy": 0.58,
    "sell": 0.42,
    "stopPct": -3.5
   },
-  "cached": true,
+  "cached": false,
   "indices": [
    {
     "key": "kospi",
@@ -9808,7 +9808,7 @@
      "high": 9114.55,
      "highDate": "2026-06-22",
      "dd": -43.2,
-     "bars": 487,
+     "bars": 504,
      "stage": "crash",
      "stageLabel": "폭락장"
     },
@@ -10215,7 +10215,7 @@
      "high": 1226.18,
      "highDate": "2026-04-27",
      "dd": -36.5,
-     "bars": 487,
+     "bars": 504,
      "stage": "crash",
      "stageLabel": "폭락장"
     },
@@ -10622,7 +10622,7 @@
      "high": 7818.93,
      "highDate": "2026-10-06",
      "dd": -7.1,
-     "bars": 501,
+     "bars": 504,
      "stage": "nearhigh",
      "stageLabel": "고점권"
     },
@@ -11029,7 +11029,7 @@
      "high": 27599.79,
      "highDate": "2026-10-06",
      "dd": -11.3,
-     "bars": 501,
+     "bars": 504,
      "stage": "correction",
      "stageLabel": "조정"
     },
@@ -11390,10 +11390,10 @@
      "symbol": "BTC-USD",
      "unit": "$",
      "dec": 0,
-     "price": 49446.92,
+     "price": 48905.58,
      "prev": 49323.1875,
-     "chg": 123.7325,
-     "chgPct": 0.25,
+     "chg": -417.6075,
+     "chgPct": -0.85,
      "bp": null,
      "date": "2027-01-01",
      "source": "야후 파이낸스",
@@ -11565,7 +11565,7 @@
    ],
    "source": "연준 H.4.1 · 재무부 DTS · 뉴욕연은 역레포",
    "fallback": true,
-   "cached": false
+   "cached": true
   },
   "macroGuard": {
    "asOf": "2026-12-31",
@@ -11644,7 +11644,7 @@
     "reserveImpulse": 12.5
    },
    "note": "GORDON 금요지표 참고 · 실질금리↑=성장주 할인율 압박 · CCC·HY 스프레드↑=신용 경계 · NFCI 음수=완화(0 이상이면 긴축 경고) · H.4.1 Δ지준−ΔTGA>0=유동성 유입",
-   "cached": false,
+   "cached": true,
    "stale": false
   },
   "regimeCheck": {
@@ -11846,7 +11846,7 @@
     "지표 모니터링이며 매매 의견 아님 · 추세 추종형이라 V자 반등에서 신호가 늦게 켜질 수 있음"
    ],
    "rule": "옵티머스 그린 「⚖️장세판정 패권자」 사용자 매뉴얼(2026-12-17판) 체크리스트 11신호 기준을 응용했어요. 빨강 개수와 하이일드로 탈출 1~2단계, 하이일드·2년물·근원 CPI로 시나리오 3종을 기계적으로 판정하며 사람 판단은 넣지 않아요. 지표 모니터링이며 매매 의견이 아니고, 추세 추종형이라 V자 반등에선 신호가 늦을 수 있어요.",
-   "cached": false
+   "cached": true
   },
   "drawdownRule": {
    "bars": 504,
@@ -11937,8 +11937,8 @@
   }
  },
  "flow4": {
-  "asOf": "2027-01-01 22:33 KST",
-  "date": "2027-01-01",
+  "asOf": "2027-01-02 00:32 KST",
+  "date": "2027-01-02",
   "rules": {
    "shortFloat": 10.0,
    "daysToCover": 3.0,
@@ -31244,7 +31244,7 @@
  },
  "bigMoney": {
   "schema": 1,
-  "as_of": "2027-01-01",
+  "as_of": "2027-01-02",
   "universe": 157,
   "source": "네이버 금융 외인·기관 일별 순매수(원 환산) · DART 공시",
   "note": "유니버스 = 코스피·코스닥 시총 상위 + 이번 스캔 포착 종목. 5일 순매수 = 최근 5거래일 외인·기관 순매수 수량 × 종가(억 원).",
@@ -43684,7 +43684,7 @@
   "schema": 1,
   "active": false,
   "triggers": [],
-  "asOf": "2027-01-01 22:31 KST",
+  "asOf": "2027-01-02 00:30 KST",
   "vix": 17.69,
   "vixPct": 0.0,
   "questions": [
@@ -48245,7 +48245,7 @@
  "pbScanMeta": {
   "schema": 1,
   "title": "🏷️ 정밀 백테스트 통과 배지 — 200일선↑·RSI7<35 · 3-RSI 눌림",
-  "updated_at": "2027-01-01T22:34:13+09:00",
+  "updated_at": "2027-01-02T00:34:14+09:00",
   "rule": "정밀 백테스트 통과 배지 2종(표시 전용 · 새 알림 없음) — ① 200일선 위 + RSI7<35: 종가 > MA200 & Wilder RSI(7) < 35 (20일 평균 미장 +1.40%·국장 +1.81%) · ② 3-RSI 눌림: Wilder RSI(7) < 35 & RSI(28) > 50 & 오늘 RSI7 > 어제 RSI7 (미장 +1.88%·국장 +2.34%) · charts.json 일봉 Wilder 평활 · 결측이면 null/false",
   "rsiShort": 7,
   "rsiLong": 28,
@@ -48286,7 +48286,7 @@
  },
  "pbUniverseMeta": {
   "schema": 1,
-  "updated_at": "2027-01-01T22:34:13+09:00",
+  "updated_at": "2027-01-02T00:34:14+09:00",
   "market": "KR",
   "universe": 2441,
   "scanned": 2418,
@@ -48414,8 +48414,8 @@
  },
  "alertBoard": {
   "schema": 1,
-  "updated_at": "2027-01-01T22:33:38+09:00",
-  "updated_label": "01/01 22:33 KST",
+  "updated_at": "2027-01-02T00:32:41+09:00",
+  "updated_label": "01/02 00:32 KST",
   "rules": {
    "dup": "2개 이상 전략 동시 포착",
    "m5": "최근 완성 5분봉 ①종가>당일 누적 VWAP ②EMA(9)>EMA(21) ③양봉+직전 10봉 평균 거래량 1.2배",
@@ -52619,7 +52619,7 @@
    "risk_krw": 10000,
    "fx_usdkrw": 1326.8,
    "fx_source": "latest.json 매크로",
-   "as_of": "2027-01-01 22:33 KST",
+   "as_of": "2027-01-02 00:32 KST",
    "picks": [],
    "empty_reason": "200일선 위 확실한 눌림 자리가 없어요 — 후보 40종목 모두 제외 (서진시스템 차분한 자리 아님 (당일 +8.0%) · 한화시스템 200일선 아래 · CCC Intelligent Solut… 눌림 품질 3/5 (기준 4/5))",
    "excluded": [
@@ -53217,7 +53217,7 @@
  },
  "signalLedger": {
   "schema": 2,
-  "updated_at": "2027-01-01 22:33",
+  "updated_at": "2027-01-02 00:32",
   "rule": {
    "target": 5.0,
    "target2": 7.0,
@@ -56179,7 +56179,7 @@
    "US": "2026-12-31",
    "KR": "2026-12-30"
   },
-  "updatedAt": "2027-01-01T22:33:43+09:00",
+  "updatedAt": "2027-01-02T00:32:46+09:00",
   "count": 20,
   "arrivedCount": 10,
   "waitToday": 0,
@@ -58873,21 +58873,21 @@
  },
  "book": {
   "schema": 1,
-  "as_of": "2027-01-01",
+  "as_of": "2027-01-02",
   "fx": 1326.8,
   "fxSource": "야후 파이낸스 KRW=X 2027-01-01",
   "method": "수정 디츠법(Modified Dietz) — 현금 투입 시점·규모로 가중한 금액가중수익률(MWR)",
   "why": "분할매수·단타로 돈이 들어오는 시점과 크기가 달라서 단순 합산 수익률은 착시가 생겨요. MWR은 실제로 넣은 돈과 묶여 있던 기간으로 나눠 '내 원금이 실제로 번 비율'을 보여줍니다.",
   "mwr": {
    "start": "2026-11-24",
-   "end": "2027-01-01",
-   "days": 38,
+   "end": "2027-01-02",
+   "days": 39,
    "contributed": 21009631,
    "withdrawn": 10891423,
    "net": 10118207,
    "emv": 9861600,
    "gain": -256607,
-   "weighted": 9491386,
+   "weighted": 9507458,
    "pct": -2.7,
    "annualPct": null
   },
@@ -61956,12 +61956,12 @@
    }
   ],
   "rule": "미국 섹터 ETF 13개와 금(GLD)의 1일·5일·20일 등락률, QQQ 대비 20일 상대강도(RS), 직전 20거래일 평균 대비 당일 거래량 배수, 청팀(성장)·백팀(방어·실물) 팀 평균을 야후 일봉으로 계산한 관찰용 게이지예요. Top 3 / Bottom 3은 오늘(1일) 등락률 기준이고 자동 알림은 없어요.",
-  "calculatedAt": "2027-01-01T22:33:44+09:00"
+  "calculatedAt": "2027-01-02T00:32:47+09:00"
  },
  "leaderBadgeMeta": {
   "schema": 1,
   "title": "천화투자자문 2년 분기 주도주 4원칙 뱃지",
-  "updated_at": "2027-01-01T22:34:11+09:00",
+  "updated_at": "2027-01-02T00:32:47+09:00",
   "leaderSetup": {
    "label": "📈 120선↑·3M+",
    "rule": "120일선 위(종가>MA120) · 최근 60거래일 수익률 +5% 이상 · (52주 고점 대비 -35%~-10% 또는 20일선 부근/아래(이격 ≤ +0.5%))",
@@ -63111,8 +63111,8 @@
  },
  "themeBadgeMeta": {
   "schema": 1,
-  "updated_at": "2027-01-01T22:34:11+09:00",
-  "themeMapUpdatedAt": "2026-12-31T22:38:43",
+  "updated_at": "2027-01-02T00:34:12+09:00",
+  "themeMapUpdatedAt": "2027-01-02T00:34:12",
   "themes": 264,
   "mapStocks": 2306,
   "krRows": 511,
@@ -63121,7 +63121,7 @@
  },
  "earnings": {
   "schema": 1,
-  "updatedAt": "2027-01-01T22:34:12+09:00",
+  "updatedAt": "2027-01-02T00:34:13+09:00",
   "rule": "미국장 종목 다음 실적 발표일 · 최근 4분기 EPS 서프라이즈(예상 대비 실제) · 선행 PER — 야후 파이낸스 · 24시간 캐시 · 표시 전용(새 알림 없음)",
   "badgeDays": 7,
   "count": 77,
@@ -63134,8 +63134,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 16.53,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 14.74,
-    "dday": 53
+    "forwardPE": 14.76,
+    "dday": 52
    },
    "GVA": {
     "nextDate": "2027-02-11",
@@ -63146,7 +63146,7 @@
     "lastSurprisePct": 14.48,
     "lastQuarter": "2026-09-30",
     "forwardPE": 15.49,
-    "dday": 41
+    "dday": 40
    },
    "CRWD": {
     "nextDate": "2027-03-02",
@@ -63156,8 +63156,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 9.18,
     "lastQuarter": "2026-10-31",
-    "forwardPE": 163.95,
-    "dday": 60
+    "forwardPE": 162.42,
+    "dday": 59
    },
    "NWS": {
     "nextDate": "2027-02-04",
@@ -63168,7 +63168,7 @@
     "lastSurprisePct": 7.74,
     "lastQuarter": "2026-09-30",
     "forwardPE": 19.6,
-    "dday": 34
+    "dday": 33
    },
    "SE": {
     "nextDate": "2027-03-02",
@@ -63179,7 +63179,7 @@
     "lastSurprisePct": -5.95,
     "lastQuarter": "2026-09-30",
     "forwardPE": 15.8,
-    "dday": 60
+    "dday": 59
    },
    "NOK": {
     "nextDate": "2027-01-28",
@@ -63189,8 +63189,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 36.92,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 16.96,
-    "dday": 27
+    "forwardPE": 16.98,
+    "dday": 26
    },
    "CHRW": {
     "nextDate": "2027-01-27",
@@ -63200,8 +63200,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 3.01,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 20.01,
-    "dday": 26
+    "forwardPE": 20.0,
+    "dday": 25
    },
    "LI": {
     "nextDate": "2027-03-11",
@@ -63212,7 +63212,7 @@
     "lastSurprisePct": 85.64,
     "lastQuarter": "2026-09-30",
     "forwardPE": 6.66,
-    "dday": 69
+    "dday": 68
    },
    "T": {
     "nextDate": "2027-01-27",
@@ -63222,8 +63222,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 7.75,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 9.33,
-    "dday": 26
+    "forwardPE": 9.35,
+    "dday": 25
    },
    "PLTR": {
     "nextDate": "2027-02-01",
@@ -63233,8 +63233,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 8.41,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 82.93,
-    "dday": 31
+    "forwardPE": 82.01,
+    "dday": 30
    },
    "FRPT": {
     "nextDate": "2027-02-22",
@@ -63245,7 +63245,7 @@
     "lastSurprisePct": 26.15,
     "lastQuarter": "2026-09-30",
     "forwardPE": 32.16,
-    "dday": 52
+    "dday": 51
    },
    "AMZN": {
     "nextDate": "2027-02-04",
@@ -63255,29 +63255,29 @@
     "epsLosses": 2,
     "lastSurprisePct": -3.47,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 24.87,
-    "dday": 34
+    "forwardPE": 24.7,
+    "dday": 33
    },
    "FOX": {
     "nextDate": "2027-02-04",
     "estimate": true,
     "forwardPE": 12.78,
-    "dday": 34
+    "dday": 33
    },
    "DPMLF": {
     "nextDate": "2027-02-09",
     "estimate": true,
-    "dday": 39
+    "dday": 38
    },
    "NPIFF": {
     "nextDate": "2027-02-24",
     "estimate": true,
-    "dday": 54
+    "dday": 53
    },
    "WCPRF": {
     "nextDate": "2027-02-24",
     "estimate": false,
-    "dday": 54
+    "dday": 53
    },
    "TGB": {
     "nextDate": "2027-02-17",
@@ -63288,7 +63288,7 @@
     "lastSurprisePct": -19.64,
     "lastQuarter": "2026-09-30",
     "forwardPE": 7.61,
-    "dday": 47
+    "dday": 46
    },
    "EQH": {
     "nextDate": "2027-02-03",
@@ -63299,7 +63299,7 @@
     "lastSurprisePct": 14.56,
     "lastQuarter": "2026-09-30",
     "forwardPE": 5.64,
-    "dday": 33
+    "dday": 32
    },
    "CRBG": {
     "nextDate": "2027-02-08",
@@ -63310,7 +63310,7 @@
     "lastSurprisePct": -1.44,
     "lastQuarter": "2026-09-30",
     "forwardPE": 5.61,
-    "dday": 38
+    "dday": 37
    },
    "FCX": {
     "nextDate": "2027-01-21",
@@ -63320,8 +63320,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 5.94,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 13.98,
-    "dday": 20
+    "forwardPE": 13.85,
+    "dday": 19
    },
    "BB": {
     "nextDate": "2027-04-08",
@@ -63331,8 +63331,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 92.84,
     "lastQuarter": "2026-11-30",
-    "forwardPE": 56.86,
-    "dday": 97
+    "forwardPE": 56.39,
+    "dday": 96
    },
    "BG": {
     "nextDate": "2027-02-03",
@@ -63343,7 +63343,7 @@
     "lastSurprisePct": 5.56,
     "lastQuarter": "2026-09-30",
     "forwardPE": 8.41,
-    "dday": 33
+    "dday": 32
    },
    "APH": {
     "nextDate": "2027-01-27",
@@ -63353,8 +63353,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 9.46,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 20.97,
-    "dday": 26
+    "forwardPE": 20.51,
+    "dday": 25
    },
    "PANW": {
     "nextDate": "2027-02-16",
@@ -63364,8 +63364,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 8.21,
     "lastQuarter": "2026-10-31",
-    "forwardPE": 106.11,
-    "dday": 46
+    "forwardPE": 104.33,
+    "dday": 45
    },
    "GEV": {
     "nextDate": "2027-01-27",
@@ -63375,8 +63375,8 @@
     "epsLosses": 1,
     "lastSurprisePct": 19.88,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 30.43,
-    "dday": 26
+    "forwardPE": 30.04,
+    "dday": 25
    },
    "LLY": {
     "nextDate": "2027-02-03",
@@ -63386,11 +63386,11 @@
     "epsLosses": 0,
     "lastSurprisePct": 17.88,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 26.32,
-    "dday": 33
+    "forwardPE": 26.07,
+    "dday": 32
    },
    "SSO": {
-    "forwardPE": 78.46
+    "forwardPE": 77.0
    },
    "TSM": {
     "nextDate": "2027-01-14",
@@ -63400,8 +63400,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 1.67,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 14.57,
-    "dday": 13
+    "forwardPE": 14.48,
+    "dday": 12
    },
    "NVDA": {
     "nextDate": "2027-02-24",
@@ -63411,8 +63411,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 8.28,
     "lastQuarter": "2026-10-31",
-    "forwardPE": 8.21,
-    "dday": 54
+    "forwardPE": 8.1,
+    "dday": 53
    },
    "NBIS": {
     "nextDate": "2027-02-11",
@@ -63422,7 +63422,7 @@
     "epsLosses": 1,
     "lastSurprisePct": 89.5,
     "lastQuarter": "2026-09-30",
-    "dday": 41
+    "dday": 40
    },
    "V": {
     "nextDate": "2027-01-26",
@@ -63432,8 +63432,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 1.14,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 25.83,
-    "dday": 25
+    "forwardPE": 25.32,
+    "dday": 24
    },
    "AVGO": {
     "nextDate": "2027-03-03",
@@ -63443,8 +63443,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 2.14,
     "lastQuarter": "2026-10-31",
-    "forwardPE": 12.78,
-    "dday": 61
+    "forwardPE": 12.57,
+    "dday": 60
    },
    "KO": {
     "nextDate": "2027-02-09",
@@ -63454,8 +63454,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 3.3,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 26.69,
-    "dday": 39
+    "forwardPE": 26.45,
+    "dday": 38
    },
    "XOM": {
     "nextDate": "2027-01-29",
@@ -63465,8 +63465,8 @@
     "epsLosses": 1,
     "lastSurprisePct": 4.91,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 13.29,
-    "dday": 28
+    "forwardPE": 13.45,
+    "dday": 27
    },
    "WMT": {
     "nextDate": "2027-02-18",
@@ -63476,8 +63476,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 2.16,
     "lastQuarter": "2026-10-31",
-    "forwardPE": 38.21,
-    "dday": 48
+    "forwardPE": 38.18,
+    "dday": 47
    },
    "CAH": {
     "nextDate": "2027-02-04",
@@ -63487,8 +63487,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 10.91,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 19.59,
-    "dday": 34
+    "forwardPE": 19.45,
+    "dday": 33
    },
    "ARM": {
     "nextDate": "2027-02-03",
@@ -63498,8 +63498,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 9.33,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 56.71,
-    "dday": 33
+    "forwardPE": 55.47,
+    "dday": 32
    },
    "CEG": {
     "nextDate": "2027-02-24",
@@ -63509,8 +63509,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 30.08,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 20.25,
-    "dday": 54
+    "forwardPE": 19.97,
+    "dday": 53
    },
    "ANET": {
     "nextDate": "2027-02-09",
@@ -63520,8 +63520,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 10.99,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 38.45,
-    "dday": 39
+    "forwardPE": 37.59,
+    "dday": 38
    },
    "GE": {
     "nextDate": "2027-01-21",
@@ -63531,8 +63531,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 11.39,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 37.61,
-    "dday": 20
+    "forwardPE": 36.49,
+    "dday": 19
    },
    "CDNS": {
     "nextDate": "2027-02-18",
@@ -63542,8 +63542,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 2.77,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 27.6,
-    "dday": 48
+    "forwardPE": 27.2,
+    "dday": 47
    },
    "PWR": {
     "nextDate": "2027-02-18",
@@ -63553,8 +63553,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 20.49,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 30.69,
-    "dday": 48
+    "forwardPE": 30.24,
+    "dday": 47
    },
    "COHR": {
     "nextDate": "2027-02-03",
@@ -63564,8 +63564,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 5.99,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 15.49,
-    "dday": 33
+    "forwardPE": 15.17,
+    "dday": 32
    },
    "VRT": {
     "nextDate": "2027-02-10",
@@ -63575,8 +63575,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 21.18,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 18.19,
-    "dday": 40
+    "forwardPE": 17.74,
+    "dday": 39
    },
    "MU": {
     "nextDate": "2027-03-24",
@@ -63586,8 +63586,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 3.87,
     "lastQuarter": "2026-11-30",
-    "forwardPE": 3.36,
-    "dday": 82
+    "forwardPE": 3.27,
+    "dday": 81
    },
    "VEEV": {
     "nextDate": "2027-03-10",
@@ -63597,8 +63597,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 2.4,
     "lastQuarter": "2026-10-31",
-    "forwardPE": 27.05,
-    "dday": 68
+    "forwardPE": 27.02,
+    "dday": 67
    },
    "TSLA": {
     "nextDate": "2027-01-27",
@@ -63608,8 +63608,8 @@
     "epsLosses": 1,
     "lastSurprisePct": 6.4,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 179.39,
-    "dday": 26
+    "forwardPE": 181.04,
+    "dday": 25
    },
    "AAPL": {
     "nextDate": "2027-01-28",
@@ -63619,8 +63619,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 5.8,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 32.16,
-    "dday": 27
+    "forwardPE": 31.91,
+    "dday": 26
    },
    "MSFT": {
     "nextDate": "2027-01-27",
@@ -63630,8 +63630,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 3.59,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 19.04,
-    "dday": 26
+    "forwardPE": 18.84,
+    "dday": 25
    },
    "BLK": {
     "nextDate": "2027-01-14",
@@ -63641,8 +63641,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 11.39,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 17.46,
-    "dday": 13
+    "forwardPE": 17.19,
+    "dday": 12
    },
    "COIN": {
     "nextDate": "2027-02-11",
@@ -63652,8 +63652,8 @@
     "epsLosses": 3,
     "lastSurprisePct": 29.73,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 41.0,
-    "dday": 41
+    "forwardPE": 41.51,
+    "dday": 40
    },
    "WST": {
     "nextDate": "2027-02-18",
@@ -63663,8 +63663,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 21.12,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 36.42,
-    "dday": 48
+    "forwardPE": 36.29,
+    "dday": 47
    },
    "ICE": {
     "nextDate": "2027-02-04",
@@ -63674,8 +63674,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 2.5,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 20.26,
-    "dday": 34
+    "forwardPE": 20.12,
+    "dday": 33
    },
    "ECL": {
     "nextDate": "2027-02-09",
@@ -63685,8 +63685,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 0.3,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 32.21,
-    "dday": 39
+    "forwardPE": 31.72,
+    "dday": 38
    },
    "ETN": {
     "nextDate": "2027-02-02",
@@ -63696,8 +63696,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 3.71,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 20.24,
-    "dday": 32
+    "forwardPE": 19.84,
+    "dday": 31
    },
    "ISRG": {
     "nextDate": "2027-01-21",
@@ -63707,8 +63707,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 13.61,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 34.45,
-    "dday": 20
+    "forwardPE": 34.5,
+    "dday": 19
    },
    "APP": {
     "nextDate": "2027-02-10",
@@ -63718,8 +63718,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 6.68,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 22.89,
-    "dday": 40
+    "forwardPE": 22.8,
+    "dday": 39
    },
    "ASML": {
     "nextDate": "2027-01-27",
@@ -63729,8 +63729,8 @@
     "epsLosses": 1,
     "lastSurprisePct": 9.86,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 23.98,
-    "dday": 26
+    "forwardPE": 23.75,
+    "dday": 25
    },
    "ALAB": {
     "nextDate": "2027-02-09",
@@ -63740,8 +63740,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 10.73,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 26.86,
-    "dday": 39
+    "forwardPE": 26.59,
+    "dday": 38
    },
    "RDDT": {
     "nextDate": "2027-02-04",
@@ -63751,8 +63751,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 5.6,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 11.82,
-    "dday": 34
+    "forwardPE": 11.52,
+    "dday": 33
    },
    "ALKS": {
     "nextDate": "2027-02-24",
@@ -63762,8 +63762,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 130.87,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 54.13,
-    "dday": 54
+    "forwardPE": 53.6,
+    "dday": 53
    },
    "ATEN": {
     "nextDate": "2027-02-03",
@@ -63773,8 +63773,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 14.81,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 38.9,
-    "dday": 33
+    "forwardPE": 37.97,
+    "dday": 32
    },
    "AVPT": {
     "nextDate": "2027-02-25",
@@ -63785,7 +63785,7 @@
     "lastSurprisePct": 34.8,
     "lastQuarter": "2026-09-30",
     "forwardPE": 43.94,
-    "dday": 55
+    "dday": 54
    },
    "BSP": {
     "nextDate": "2027-02-11",
@@ -63795,8 +63795,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 38.53,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 20.52,
-    "dday": 41
+    "forwardPE": 20.69,
+    "dday": 40
    },
    "CCL": {
     "nextDate": "2027-03-29",
@@ -63806,8 +63806,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 8.21,
     "lastQuarter": "2026-11-30",
-    "forwardPE": 9.85,
-    "dday": 87
+    "forwardPE": 9.45,
+    "dday": 86
    },
    "CLF": {
     "nextDate": "2027-02-08",
@@ -63817,8 +63817,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 19.94,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 5.63,
-    "dday": 38
+    "forwardPE": 5.45,
+    "dday": 37
    },
    "CSGP": {
     "nextDate": "2027-02-23",
@@ -63828,8 +63828,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 11.93,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 17.53,
-    "dday": 53
+    "forwardPE": 17.51,
+    "dday": 52
    },
    "ENTG": {
     "nextDate": "2027-02-04",
@@ -63839,8 +63839,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 20.09,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 24.98,
-    "dday": 34
+    "forwardPE": 24.61,
+    "dday": 33
    },
    "KMX": {
     "nextDate": "2027-04-13",
@@ -63851,7 +63851,7 @@
     "lastSurprisePct": 46.24,
     "lastQuarter": "2026-11-30",
     "forwardPE": 15.01,
-    "dday": 102
+    "dday": 101
    },
    "MPWR": {
     "nextDate": "2027-02-04",
@@ -63861,8 +63861,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 5.68,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 30.14,
-    "dday": 34
+    "forwardPE": 29.66,
+    "dday": 33
    },
    "P": {
     "nextDate": "2027-02-24",
@@ -63872,8 +63872,8 @@
     "epsLosses": 0,
     "lastSurprisePct": 10.85,
     "lastQuarter": "2026-10-31",
-    "forwardPE": 32.36,
-    "dday": 54
+    "forwardPE": 31.63,
+    "dday": 53
    },
    "PRAX": {
     "nextDate": "2027-02-18",
@@ -63883,7 +63883,7 @@
     "epsLosses": 1,
     "lastSurprisePct": 11.13,
     "lastQuarter": "2026-09-30",
-    "dday": 48
+    "dday": 47
    },
    "RBLX": {
     "nextDate": "2027-02-04",
@@ -63893,7 +63893,7 @@
     "epsLosses": 0,
     "lastSurprisePct": 24.12,
     "lastQuarter": "2026-09-30",
-    "dday": 34
+    "dday": 33
    },
    "S": {
     "nextDate": "2027-03-11",
@@ -63904,7 +63904,7 @@
     "lastSurprisePct": 20.42,
     "lastQuarter": "2026-10-31",
     "forwardPE": 81.29,
-    "dday": 69
+    "dday": 68
    },
    "U": {
     "nextDate": "2027-02-10",
@@ -63914,8 +63914,8 @@
     "epsLosses": 1,
     "lastSurprisePct": 27.54,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 20.28,
-    "dday": 40
+    "forwardPE": 20.11,
+    "dday": 39
    },
    "XENE": {
     "nextDate": "2027-03-01",
@@ -63925,7 +63925,7 @@
     "epsLosses": 1,
     "lastSurprisePct": 3.42,
     "lastQuarter": "2026-09-30",
-    "dday": 59
+    "dday": 58
    },
    "ZETA": {
     "nextDate": "2027-02-23",
@@ -63935,15 +63935,15 @@
     "epsLosses": 0,
     "lastSurprisePct": 39.17,
     "lastQuarter": "2026-09-30",
-    "forwardPE": 26.21,
-    "dday": 53
+    "forwardPE": 26.26,
+    "dday": 52
    }
   }
  },
  "entryScoreMeta": {
   "schema": 1,
   "title": "🎯 100점 진입 점수 (A / B / PASS)",
-  "updated_at": "2027-01-01T22:34:12+09:00",
+  "updated_at": "2027-01-02T00:34:13+09:00",
   "rule": "자리 안전 30(당일 <+5% +15 · -5%↓ 급락 +5 · +5%↑ 추격 0 / 눌림·지지 +15 · 보통 +8 · 과열·저항 직전 0) · 신호 강도 25(5분봉 3/2/1 = 15/10/5 · 전략 중복 3+/2/1 = 10/7/3) · 수급·주도주 25(120선↑·3M+ +15 · 외인·기관 동반매도 아님 +10, 해당 없음 기본 +7) · 승률·일정 20(사후 채점 손익분기 초과 전략 +10 · 실적 임박(0~7일) 아님 +10)",
   "grades": {
    "A": "80점 이상 — 원칙 통과 · 검토",
@@ -64330,7 +64330,7 @@
  "weeklyRsiMeta": {
   "schema": 1,
   "title": "📈 주봉 RSI(14) — 매수 전 주봉 과열 체크",
-  "updated_at": "2027-01-01T22:34:12+09:00",
+  "updated_at": "2027-01-02T00:34:14+09:00",
   "rule": "주봉 Wilder RSI(14) — 일봉 종가를 주 단위 마지막 종가(월~금)로 리샘플한 뒤 Wilder 평활. 70 이상 과열(추격주의) · 30 이하 과매도 · 그 사이 중립/적정 · 주봉 15개 미만은 null · 표시 전용(새 알림·매매 신호 아님)",
   "period": 14,
   "minWeeks": 15,
@@ -66580,7 +66580,7 @@
  "weeklyMaMeta": {
   "schema": 1,
   "title": "📊 주봉 5/20 정·역배열",
-  "updated_at": "2027-01-01T22:34:12+09:00",
+  "updated_at": "2027-01-02T00:34:14+09:00",
   "rule": "주봉 SMA5·SMA20 — 일봉 종가를 주 단위 마지막 종가(월~금)로 리샘플한 뒤 단순이동평균. SMA5 > SMA20 정배열(bull) · SMA5 < SMA20 역배열(bear) · 이격률 (SMA5/SMA20−1)×100 · 주봉 20개 미만은 null · 표시 전용(새 알림·매매 신호 아님)",
   "fast": 5,
   "slow": 20,
@@ -70588,7 +70588,7 @@
  "emaTrendMeta": {
   "schema": 1,
   "title": "📈 EMA 21·50 위 배지",
-  "updated_at": "2027-01-01T22:34:12+09:00",
+  "updated_at": "2027-01-02T00:34:14+09:00",
   "rule": "일봉 종가 EMA21·EMA50 — 표준 지수이동평균(첫 21/50봉 단순평균 시드, k=2/(n+1)). 현재가(마지막 종가)가 EMA21·EMA50 둘 다 위면 ema21_50_ok=true(EMA21·50↑ 초록 배지), 하나라도 아래면 false(회색 배지) · 50봉 미만은 null(배지 없음) · 표시 전용(새 알림·매매 신호 아님)",
   "fast": 21,
   "slow": 50,
@@ -72180,7 +72180,7 @@
  "healthyPullbackMeta": {
   "schema": 1,
   "title": "🏷️ 건전눌림 배지",
-  "updated_at": "2027-01-01T22:34:12+09:00",
+  "updated_at": "2027-01-02T00:34:14+09:00",
   "rule": "건전눌림(거래량 2형) — 일봉 종가 기준 최근 5거래일 연속 쌍 (d, d+1): d는 하루 수익률 -5.0% < r < 0.0%인 약한 눌림·흔들기, d+1은 거래량이 d의 70% 이하(30% 이상 급감, vol[d]>0), 현재 종가가 d 종가의 95% 이상 유지(close[-1] ≥ close[d]×0.95). 충족 종목에만 '건전눌림' 배지 · 표시 전용(새 알림·매매 신호 아님)",
   "window": 5,
   "thresholds": {
@@ -74461,7 +74461,7 @@
  "onePunchMeta": {
   "schema": 1,
   "title": "🃏 원펀치 0.875 참고 레벨 (표시 전용)",
-  "updated_at": "2027-01-01T22:34:13+09:00",
+  "updated_at": "2027-01-02T00:34:14+09:00",
   "rule": "원펀치 0.875 참고 레벨(표시 전용) — 기준봉(1권 15%·300억 book1 또는 8%·3배 거래량 k8v3) 뒤 2차 상승(기준봉 고가를 종가로 재돌파, 윗꼬리 ≤30%)이 확인된 종목에 L=기준봉 이전 60거래일 최저가 · H=2차 상승 고점으로 0.875=L+0.125(H−L) · 0.625=L+0.375(H−L) · 0.25=L+0.75(H−L) · 손절 L을 표시. 최근 60거래일 안 확인분만 · L 이탈·1차 목표 도달 시 제외 · near0875는 현재가가 0.875 ±2% 또는 0.875~L 구간. 표시 전용 — 새 알림·실전 픽 주문표 승격 없음",
   "windowDays": 60,
   "anchorDays": 60,
@@ -74507,9 +74507,9 @@
     "reason": "CIK 없음(ETF 등 8-K 미해당)"
    }
   ],
-  "newlyFetched": 0,
+  "newlyFetched": 9,
   "failed": [],
-  "asOf": "2027-01-01T22:34:13+09:00",
+  "asOf": "2027-01-02T00:34:17+09:00",
   "latest": null,
   "items": []
  },
@@ -74546,11 +74546,11 @@
    ],
    "failed": [],
    "error": "",
-   "asOf": "2027-01-01T22:34:13+09:00",
+   "asOf": "2027-01-02T00:34:17+09:00",
    "latest": null,
    "items": []
   },
-  "asOf": "2027-01-01 22:31 KST",
+  "asOf": "2027-01-02 00:30 KST",
   "dataDate": "2026-12-30",
   "vix": 17.69
  }
